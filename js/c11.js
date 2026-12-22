@@ -80,7 +80,7 @@
     },
     hoc: {
       ten: "Xích thu nhỏ", dong: true,
-      so: { z1: ["$Z_1$ (đĩa dẫn)", "răng", 9, 30, 1, 18], z2: ["$Z_2$ (đĩa bị dẫn)", "răng", 18, 60, 1, 36], n: ["$n_1$", "vg/ph", 100, 1200, 20, 400], p: ["Bước xích $p_t$", "mm", 0, 5, 1, 2, PT.map(goc)], N: ["Công suất $N$", "kW", 1, 20, .5, 5], a: ["Khoảng cách trục $A$", "mm", 400, 1500, 10, 800], k: ["Điều kiện làm việc $K$", "", 8, 30, 1, 13, Object.fromEntries(Array.from({ length: 23 }, (_, i) => [i + 8, Web.so((i + 8) / 10, 1)]))] },
+      so: { z1: ["$Z_1$ (đĩa dẫn)", "răng", 9, 30, 1, 18], z2: ["$Z_2$ (đĩa bị dẫn)", "răng", 18, 60, 1, 36], n: ["$n_1$", "vòng/phút", 100, 1200, 20, 400], p: ["Bước xích $p_t$", "mm", 0, 5, 1, 2, PT.map(goc)], N: ["Công suất $N$", "kW", 1, 20, .5, 5], a: ["Khoảng cách trục $A$", "mm", 400, 1500, 10, 800], k: ["Điều kiện làm việc $K$", "", 8, 30, 1, 13, Object.fromEntries(Array.from({ length: 23 }, (_, i) => [i + 8, Web.so((i + 8) / 10, 1)]))] },
       // Hai đĩa không được chạm nhau: A không nhỏ hơn A_min theo (11.3), (11.4)
       chan(v) { const m = Math.ceil(aMin(PT[v.p], v.z1, v.z2) / 10) * 10; if (v.a < m) v.a = Math.min(1500, m); },
       tinh(v) { const p = PT[v.p], V = v.z1 * v.n * p / 60000, X = (v.z1 + v.z2) / 2 + 2 * v.a / p + ((v.z2 - v.z1) / (2 * PI)) ** 2 * p / v.a; const n0 = NC.reduce((a, b) => Math.abs(b - v.n) < Math.abs(a - v.n) ? b : a), j = NC.indexOf(n0), Kz = 25 / v.z1, Kn = n0 / v.n, Nt = v.N * v.k / 10 * Kz * Kn, h = BUOC.find(b => b[2][j] >= Nt); const Xc = 2 * Math.round(X / 2), D1 = Dc(p, v.z1), Vmax = PI * D1 * v.n / 60000; return { p, V, X, Xc, Ac: aTu(Xc, p, v.z1, v.z2), Am: aMin(p, v.z1, v.z2), D1, D2: Dc(p, v.z2), i: v.z2 / v.z1, P: 1000 * v.N / V, n0, j, Kz, Kn, Nt, h, dl: 1 - Math.cos(PI / v.z1), Vmax, Vmin: Vmax * Math.cos(PI / v.z1) }; },
@@ -95,7 +95,7 @@
             const g = vong(1, v.z1, v.z2, Nm), p = Math.min(330 / (g.C + g.R1 + g.R2 + 1), 208 / (2 * Math.max(g.R1, g.R2) + 1)), W = (g.C + g.R1 + g.R2) * p, x = 180 - W / 2 + g.R1 * p, k = bo(V, x, cy, p, v.z1, v.z2, Nm, t * v.n / 400 * 3);
             // mũi tên chiều quay: cả hai đĩa quay cùng chiều kim đồng hồ
             const q1 = g.R1 * p * .45, q2 = g.R2 * p * .45, chieu = (cx, q, c, mm) => V.cung(cx, cy, q, -2.4, -.7, { s: c, w: 2.4, m: mm });
-            return k.s + chieu(x, Math.max(10, q1), S1, m.dan) + chieu(x + k.C, Math.max(10, q2), S2, m.bd) + (b === 0 ? T(x, cy + Math.max(g.R1, g.R2) * p + 30 > 262 ? 262 : cy + g.R1 * p + 34, `${v.n} vg/ph`, { b: 1, c: S1, z: 14 }) + T(x + k.C, 262, `${vs(v.n / r.i, 0)} vg/ph`, { b: 1, c: S2, z: 14 }) : b === 2 ? T(180, 262, `V = ${vs(r.V, 2)} m/s, lực kéo P = ${vs(r.P, 0)} N`, { b: 1, c: r.V > 15 ? M.luc : M.ink }) : V.L(`M${x} ${cy}V246M${V.f(x + k.C)} ${cy}V246`, { w: .9, s: M.phu }) + V.do(x, 240, x + k.C, 240, `A = ${v.a} mm`, m, { b: 1, z: 14 }) + T(180, 264, `cần ${vs(r.X)} mắt, lấy ${r.Xc} mắt (hình vẽ ít mắt hơn)`, { z: 13 }));
+            return k.s + chieu(x, Math.max(10, q1), S1, m.dan) + chieu(x + k.C, Math.max(10, q2), S2, m.bd) + (b === 0 ? T(x, cy + Math.max(g.R1, g.R2) * p + 30 > 262 ? 262 : cy + g.R1 * p + 34, `${v.n} vòng/phút`, { b: 1, c: S1, z: 14 }) + T(x + k.C, 262, `${vs(v.n / r.i, 0)} vòng/phút`, { b: 1, c: S2, z: 14 }) : b === 2 ? T(180, 262, `V = ${vs(r.V, 2)} m/s, lực kéo P = ${vs(r.P, 0)} N`, { b: 1, c: r.V > 15 ? M.luc : M.ink }) : V.L(`M${x} ${cy}V246M${V.f(x + k.C)} ${cy}V246`, { w: .9, s: M.phu }) + V.do(x, 240, x + k.C, 240, `A = ${v.a} mm`, m, { b: 1, z: 14 }) + T(180, 264, `cần ${vs(r.X)} mắt, lấy ${r.Xc} mắt (hình vẽ ít mắt hơn)`, { z: 13 }));
           }
           if (b === 1) {
             const z = v.z1, R = 92, p = 2 * R * Math.sin(PI / z), x = 180, y = 116, a0 = t * .35;
@@ -108,7 +108,7 @@
             return `<clipPath id="${cl}"><rect x="0" y="0" width="360" height="206"/></clipPath><g clip-path="url(#${cl})">` + dia(V, x, y, p, z, top, { f: F1, s: S1 }) + xich(V, pts.filter(P => P[0] < 380), Math.min(p, 34) * .8, 0) + "</g>" + V.cung(x, y, 22, -2.4, -.7, { s: S1, w: 2.4, m: m.dan }) + V.L(`M200 ${V.f(y - R)}H350M200 ${V.f(y - R * Math.cos(q / 2))}H350`, { s: M.phu, w: 1.2, d: "5 3" }) + T(340, y - R - 24 < 14 ? 20 : y - R - 24, "nhánh xích nhấp nhô", { a: "end", c: M.phu, z: 14 }) + V.L(`M${gx} ${gy}H${gx + gw}`, { w: 1.2 }) + V.L("M" + Array.from({ length: 121 }, (_, i) => V.S([gx + gw * i / 120, gy - gh * f(t * om - S * (1 - i / 120))])).join("L"), { s: M.vt, w: 2.4 }) + T(gx, 220, `vận tốc xích dao động ${vs(r.dl * 100, 1)}%`, { a: "start", b: 1, c: M.vt, z: 14 });
           }
           const c = NC[r.j], ds = [[0, "12,7"], [3, "15,875"], [5, "19,05"], [6, "25,4"], [7, "31,75"], [8, "38,1"]].map(([i, s]) => [s, Math.max(...BUOC.filter(b => b[0] === BUOC[i][0]).map(b => b[2][r.j])), BUOC[i][0]]), mx = Math.max(...ds.map(d => d[1]), r.Nt), k = 215 / mx;
-          return T(180, 20, `Công suất cho phép [N] khi quay ${c} vg/ph`, { b: 1, z: 14 }) + ds.map(([s, N, p], i) => { const y = 34 + i * 32, ok = N >= r.Nt, ch = r.h && r.h[0] === p; return T(66, y + 17, s, { a: "end", b: ch ? 1 : 0, z: 14 }) + V.R(74, y, Math.max(2, N * k), 22, { f: ch ? "#8fd0ab" : ok ? "#dcefe4" : "#f3d9d6", s: ok ? M.green : M.red, w: 1.2, r: 3 }) + T(352, y + 17, N ? vs(N, 1) : "không dùng", { a: "end", z: 13 }); }).join("") + V.L(`M${V.f(74 + r.Nt * k)} 28V228`, { s: M.gia, w: 2.4, d: "7 4" }) + T(Math.min(290, Math.max(80, 74 + r.Nt * k)), 246, `Nt = ${vs(r.Nt, 2)} kW`, { b: 1, c: M.gia }) + T(180, 266, r.h ? `chọn pt = ${goc(r.h[0])} mm` : "phải dùng xích nhiều dãy", { b: 1, c: r.h ? M.green : M.red });
+          return T(180, 20, `Công suất cho phép [N] khi quay ${c} vòng/phút`, { b: 1, z: 14 }) + ds.map(([s, N, p], i) => { const y = 34 + i * 32, ok = N >= r.Nt, ch = r.h && r.h[0] === p; return T(66, y + 17, s, { a: "end", b: ch ? 1 : 0, z: 14 }) + V.R(74, y, Math.max(2, N * k), 22, { f: ch ? "#8fd0ab" : ok ? "#dcefe4" : "#f3d9d6", s: ok ? M.green : M.red, w: 1.2, r: 3 }) + T(352, y + 17, N ? vs(N, 1) : "không dùng", { a: "end", z: 13 }); }).join("") + V.L(`M${V.f(74 + r.Nt * k)} 28V228`, { s: M.gia, w: 2.4, d: "7 4" }) + T(Math.min(290, Math.max(80, 74 + r.Nt * k)), 246, `Nt = ${vs(r.Nt, 2)} kW`, { b: 1, c: M.gia }) + T(180, 266, r.h ? `chọn pt = ${goc(r.h[0])} mm` : "phải dùng xích nhiều dãy", { b: 1, c: r.h ? M.green : M.red });
         }, { tuDo: 1 });
       },
       buoc: [
@@ -118,7 +118,7 @@ Mỗi răng đi qua kéo đúng một mắt xích. Hai đĩa trong cùng thời 
 
 $$Z_1n_1=Z_2n_2\qquad i=\frac{n_1}{n_2}=\frac{Z_2}{Z_1}$$
 
-Đây là tỉ số truyền **trung bình**. Hai đĩa quay **cùng chiều** (mũi tên trên hình), giống bộ truyền đai thường.`, hoi: ["Nhông trước xe máy 14 răng, dĩa sau 42 răng. Nhông quay 3 vòng thì bánh sau quay mấy vòng?", ["1 vòng", 1, "Đúng. $i=42/14=3$."], ["9 vòng", 0, "Đĩa lớn nhiều răng hơn nên quay chậm hơn."]], so: (v, r) => [`i=\\frac{${v.z2}}{${v.z1}}${kq(r.i)}`, `n_2=\\frac{n_1 Z_1}{Z_2}=\\frac{${v.n}\\cdot ${v.z1}}{${v.z2}}${kq(v.n / r.i, 0)}\\;\\text{vg/ph}`] },
+Đây là tỉ số truyền **trung bình**. Hai đĩa quay **cùng chiều** (mũi tên trên hình), giống bộ truyền đai thường.`, hoi: ["Nhông trước xe máy 14 răng, dĩa sau 42 răng. Nhông quay 3 vòng thì bánh sau quay mấy vòng?", ["1 vòng", 1, "Đúng. $i=42/14=3$."], ["9 vòng", 0, "Đĩa lớn nhiều răng hơn nên quay chậm hơn."]], so: (v, r) => [`i=\\frac{${v.z2}}{${v.z1}}${kq(r.i)}`, `n_2=\\frac{n_1 Z_1}{Z_2}=\\frac{${v.n}\\cdot ${v.z1}}{${v.z2}}${kq(v.n / r.i, 0)}\\;\\text{vòng/phút}`] },
         { ten: "Đường kính đĩa", keo: ["p", "z1"], bai: String.raw`**Bước xích** $p_t$ là khoảng cách giữa hai tâm chốt liền nhau. Mắt xích cứng nên không uốn cong theo vòng tròn được, nó nằm thành **đa giác** (đường màu tím), tâm các chốt nằm trên vòng chia (nét đứt).
 
 Vì vậy đường kính đĩa tính bằng sin, không phải $p_tZ/\pi$:
@@ -429,10 +429,10 @@ $$R=K_t\,P=\frac{6\cdot10^7\,K_t\,N}{Z\,p_t\,n}\tag{11.18}$$
 
 - $R$: lực tác dụng lên trục, N.
 - $K_t$: hệ số xét đến tác dụng của trọng lượng xích lên trục. Bộ truyền nằm ngang hoặc nghiêng dưới 40°: $K_t=1{,}15$. Thẳng đứng hoặc nghiêng trên 40°: $K_t=1{,}05$. (Không nhầm với hệ số tải trọng $K_t$ ở mục 11.4.)
-- $N$: công suất, kW; $p_t$: bước xích, mm; $n$: số vòng quay đĩa xích, vg/ph.
+- $N$: công suất, kW; $p_t$: bước xích, mm; $n$: số vòng quay đĩa xích, vòng/phút.
 
 ::vd Ví dụ 11.1. Số mắt xích và đường kính đĩa
-Bộ truyền xích ống con lăn có $p_t=12{,}7$ mm, $A=500$ mm, $Z_1=21$, $n_1=1000$ vg/ph, $n_2=500$ vg/ph. Xác định số mắt xích và đường kính vòng chia đĩa bị dẫn.
+Bộ truyền xích ống con lăn có $p_t=12{,}7$ mm, $A=500$ mm, $Z_1=21$, $n_1=1000$ vòng/phút, $n_2=500$ vòng/phút. Xác định số mắt xích và đường kính vòng chia đĩa bị dẫn.
 
 $$i=\frac{n_1}{n_2}=\frac{Z_2}{Z_1}=2\;\Rightarrow\;Z_2=\frac{21\cdot1000}{500}=42\;\text{răng}$$
 
@@ -444,11 +444,11 @@ $$D_2=\frac{p_t}{\sin\dfrac{\pi}{Z_2}}=\frac{12{,}7}{\sin\dfrac{180^\circ}{42}}\
 ::
 
 ::vd Ví dụ 11.2. Chọn bước xích
-Bộ truyền xích con lăn một dãy truyền $N=4{,}2$ kW, $n_1=200$ vg/ph, $n_2=50$ vg/ph, $Z_1=25$. Tải trọng tĩnh, $A=40p_t$, đặt nằm ngang, bôi trơn nhỏ giọt, làm việc 1 ca, trục điều chỉnh được. Xác định $p_t$ và $X$.
+Bộ truyền xích con lăn một dãy truyền $N=4{,}2$ kW, $n_1=200$ vòng/phút, $n_2=50$ vòng/phút, $Z_1=25$. Tải trọng tĩnh, $A=40p_t$, đặt nằm ngang, bôi trơn nhỏ giọt, làm việc 1 ca, trục điều chỉnh được. Xác định $p_t$ và $X$.
 
 **Bước xích.** Các hệ số $K_t=K_A=K_\alpha=K_b=K_c=K_\text{dc}=1$; $K_Z=\dfrac{25}{25}=1$; $K_n=\dfrac{200}{200}=1$ nên $N_t=N=4{,}2$ kW.
 
-Tra bảng 11.2, cột 200 vg/ph: 15,875 mm chỉ chịu được 2,8 kW, 19,05 mm chịu được 5 kW. Chọn $p_t=19{,}05$ mm.
+Tra bảng 11.2, cột 200 vòng/phút: 15,875 mm chỉ chịu được 2,8 kW, 19,05 mm chịu được 5 kW. Chọn $p_t=19{,}05$ mm.
 
 **Số mắt xích.** $Z_2=\dfrac{200}{50}\cdot25=100$ răng; $A=40\cdot19{,}05=762$ mm.
 
@@ -465,17 +465,17 @@ Chọn $X=146$.
 4. Các phương pháp bôi trơn, hiệu suất của bộ truyền xích?
 5. Trình bày các bước tính toán thiết kế bộ truyền xích.`,
     bai: [
-      { ten: "Bài 11.1", loai: "Số mắt xích, đường kính đĩa", de: String.raw`Bộ truyền xích ống con lăn có $p_t=12{,}7$ mm, $A=500$ mm, $Z_1=21$ răng, $n_1=1000$ vg/ph, $n_2=500$ vg/ph. Xác định số mắt xích $X$ và đường kính vòng chia đĩa bị dẫn.`,
+      { ten: "Bài 11.1", loai: "Số mắt xích, đường kính đĩa", de: String.raw`Bộ truyền xích ống con lăn có $p_t=12{,}7$ mm, $A=500$ mm, $Z_1=21$ răng, $n_1=1000$ vòng/phút, $n_2=500$ vòng/phút. Xác định số mắt xích $X$ và đường kính vòng chia đĩa bị dẫn.`,
         cau: [["$Z_2$", "răng", 42, 0, "Tỉ số tốc độ bằng tỉ số răng.", "Z_2=\\frac{21\\cdot1000}{500}=42", [[10.5, "Em chia ngược. Đĩa bị dẫn quay chậm hơn nên nhiều răng hơn."]]], ["$X$ (số chẵn)", "mắt", 110, 0, "Tính theo (11.6) rồi lấy số chẵn gần nhất.", "X\\approx 31{,}5+78{,}74+0{,}28\\approx 110{,}5\\;\\Rightarrow\\;\\text{chọn }110", [[110.52, "Số mắt xích phải là số nguyên chẵn: 110,5 làm tròn về số chẵn gần nhất là 110."], [111, "111 là số lẻ, khó nối xích."]], [], 1e-4], ["$D_2$", "mm", 169.94, 1, "Đa giác nội tiếp vòng chia nên dùng sin.", "D_2=\\frac{12{,}7}{\\sin(180^\\circ/42)}\\approx 169{,}9", [[9.73e3, "Máy tính đang ở chế độ độ mà em nhập $\\pi/42$. Đổi thành $180^\\circ/42$."], [85.2, "Đó là $D_1$."]]]] },
-      { ten: "Bài 11.2", loai: "Chọn bước xích", de: String.raw`Bộ truyền xích con lăn một dãy truyền $N=4{,}2$ kW; $n_1=200$ vg/ph; $n_2=50$ vg/ph; $Z_1=25$. Tải trọng tĩnh; $A=40p_t$; nằm ngang; bôi trơn nhỏ giọt; làm việc 1 ca; trục điều chỉnh được. Xác định $p_t$ và $X$.`,
-        cau: [["$K$", "", 1, 0, "Cả sáu hệ số đều bằng 1 theo điều kiện của đề.", "K=1\\cdot1\\cdot1\\cdot1\\cdot1\\cdot1=1", []], ["$N_t$", "kW", 4.2, 1, "$K_Z=25/25=1$, $K_n=200/200=1$.", "N_t=4{,}2\\cdot1\\cdot1\\cdot1=4{,}2", []], ["$p_t$", "mm", 19.05, 2, "Tra bảng 11.2, cột 200 vg/ph, lấy cỡ nhỏ nhất có $[N]\\ge4{,}2$.", "[N]=5\\ge4{,}2\\;\\Rightarrow\\;p_t=19{,}05", [[15.875, "Cỡ này chỉ chịu được 2,8 kW ở 200 vg/ph."], [25.4, "Chịu được nhưng thừa. Lấy cỡ nhỏ nhất đủ bền."]]], ["$X$ (số chẵn)", "mắt", 146, 0, "$Z_2=100$, $A=762$ mm.", "X\\approx 62{,}5+80+3{,}56\\approx 146{,}06\\;\\Rightarrow\\;\\text{chọn }146", [[146.06, "Số mắt xích phải là số nguyên chẵn: chọn 146."], [147, "147 là số lẻ, khó nối xích."]], [], 1e-4]] },
-      { ten: "Bài 11.3", loai: "Chọn số răng và bước xích", de: String.raw`Bộ truyền xích ống con lăn truyền $N=5{,}2$ kW; $n_1=420$ vg/ph; $n_2=210$ vg/ph. Tải trọng va đập nhẹ (lấy $K_t=1{,}2$); $A=40p_t$; bộ truyền thẳng đứng; bôi trơn liên tục; làm việc 2 ca; đĩa xích điều chỉnh được. Chọn $Z_1$ theo bảng 11.1 (lấy $Z_1=27$), tính $Z_2$ và tìm $p_t$.`,
-        cau: [["$Z_2$", "răng", 54, 0, "$i=420/210=2$.", "Z_2=2\\cdot27=54", []], ["$K$", "", 1.5, 2, "Nhân sáu hệ số: va đập 1,2; $A=40p_t$: 1; thẳng đứng 1,25; liên tục 0,8; hai ca 1,25; điều chỉnh được 1.", "K=1{,}2\\cdot1\\cdot1{,}25\\cdot0{,}8\\cdot1{,}25\\cdot1=1{,}5", [[1.2, "Em quên hệ số nghiêng 1,25 của bộ truyền thẳng đứng."], [1.875, "Bôi trơn liên tục thì $K_b=0{,}8$."]]], ["$N_t$", "kW", 6.88, 2, "$n_{01}=400$ là giá trị trong bảng gần 420 nhất.", "N_t=5{,}2\\cdot1{,}5\\cdot\\frac{25}{27}\\cdot\\frac{400}{420}\\approx 6{,}88", [[7.8, "Em quên $K_Z$ và $K_n$."]]], ["$p_t$", "mm", 19.05, 2, "Cột 400 vg/ph.", "[N]=8{,}7\\ge6{,}88\\;\\Rightarrow\\;p_t=19{,}05", [[15.875, "Cỡ này chỉ chịu được 5,1 kW ở 400 vg/ph."]]]] },
-      { ten: "Bài 11.4", loai: "Từ số mắt tìm khoảng cách trục", de: String.raw`Bộ truyền xích ống con lăn truyền $N=6{,}3$ kW; $n_1=480$ vg/ph; $i=3$; $p_t=25{,}4$ mm; dây xích có 140 mắt. Bảng 11.1 cho $Z_1=25\div27$, ở đây lấy $Z_1=25$. Tính $Z_2$, vận tốc xích, các đường kính, chiều dài xích và khoảng cách trục.`,
+      { ten: "Bài 11.2", loai: "Chọn bước xích", de: String.raw`Bộ truyền xích con lăn một dãy truyền $N=4{,}2$ kW; $n_1=200$ vòng/phút; $n_2=50$ vòng/phút; $Z_1=25$. Tải trọng tĩnh; $A=40p_t$; nằm ngang; bôi trơn nhỏ giọt; làm việc 1 ca; trục điều chỉnh được. Xác định $p_t$ và $X$.`,
+        cau: [["$K$", "", 1, 0, "Cả sáu hệ số đều bằng 1 theo điều kiện của đề.", "K=1\\cdot1\\cdot1\\cdot1\\cdot1\\cdot1=1", []], ["$N_t$", "kW", 4.2, 1, "$K_Z=25/25=1$, $K_n=200/200=1$.", "N_t=4{,}2\\cdot1\\cdot1\\cdot1=4{,}2", []], ["$p_t$", "mm", 19.05, 2, "Tra bảng 11.2, cột 200 vòng/phút, lấy cỡ nhỏ nhất có $[N]\\ge4{,}2$.", "[N]=5\\ge4{,}2\\;\\Rightarrow\\;p_t=19{,}05", [[15.875, "Cỡ này chỉ chịu được 2,8 kW ở 200 vòng/phút."], [25.4, "Chịu được nhưng thừa. Lấy cỡ nhỏ nhất đủ bền."]]], ["$X$ (số chẵn)", "mắt", 146, 0, "$Z_2=100$, $A=762$ mm.", "X\\approx 62{,}5+80+3{,}56\\approx 146{,}06\\;\\Rightarrow\\;\\text{chọn }146", [[146.06, "Số mắt xích phải là số nguyên chẵn: chọn 146."], [147, "147 là số lẻ, khó nối xích."]], [], 1e-4]] },
+      { ten: "Bài 11.3", loai: "Chọn số răng và bước xích", de: String.raw`Bộ truyền xích ống con lăn truyền $N=5{,}2$ kW; $n_1=420$ vòng/phút; $n_2=210$ vòng/phút. Tải trọng va đập nhẹ (lấy $K_t=1{,}2$); $A=40p_t$; bộ truyền thẳng đứng; bôi trơn liên tục; làm việc 2 ca; đĩa xích điều chỉnh được. Chọn $Z_1$ theo bảng 11.1 (lấy $Z_1=27$), tính $Z_2$ và tìm $p_t$.`,
+        cau: [["$Z_2$", "răng", 54, 0, "$i=420/210=2$.", "Z_2=2\\cdot27=54", []], ["$K$", "", 1.5, 2, "Nhân sáu hệ số: va đập 1,2; $A=40p_t$: 1; thẳng đứng 1,25; liên tục 0,8; hai ca 1,25; điều chỉnh được 1.", "K=1{,}2\\cdot1\\cdot1{,}25\\cdot0{,}8\\cdot1{,}25\\cdot1=1{,}5", [[1.2, "Em quên hệ số nghiêng 1,25 của bộ truyền thẳng đứng."], [1.875, "Bôi trơn liên tục thì $K_b=0{,}8$."]]], ["$N_t$", "kW", 6.88, 2, "$n_{01}=400$ là giá trị trong bảng gần 420 nhất.", "N_t=5{,}2\\cdot1{,}5\\cdot\\frac{25}{27}\\cdot\\frac{400}{420}\\approx 6{,}88", [[7.8, "Em quên $K_Z$ và $K_n$."]]], ["$p_t$", "mm", 19.05, 2, "Cột 400 vòng/phút.", "[N]=8{,}7\\ge6{,}88\\;\\Rightarrow\\;p_t=19{,}05", [[15.875, "Cỡ này chỉ chịu được 5,1 kW ở 400 vòng/phút."]]]] },
+      { ten: "Bài 11.4", loai: "Từ số mắt tìm khoảng cách trục", de: String.raw`Bộ truyền xích ống con lăn truyền $N=6{,}3$ kW; $n_1=480$ vòng/phút; $i=3$; $p_t=25{,}4$ mm; dây xích có 140 mắt. Bảng 11.1 cho $Z_1=25\div27$, ở đây lấy $Z_1=25$. Tính $Z_2$, vận tốc xích, các đường kính, chiều dài xích và khoảng cách trục.`,
         cau: [["$Z_2$", "răng", 75, 0, "$Z_2=iZ_1$.", "Z_2=3\\cdot25=75", []], ["$V$", "m/s", 5.08, 2, "Mỗi phút đĩa ăn $Z_1n_1$ mắt.", "V=\\frac{25\\cdot480\\cdot25{,}4}{60\\,000}=5{,}08", [[5080, "Em quên chia 1000 để đổi mm ra m."]]], ["$D_1$", "mm", 202.66, 1, "Dùng sin.", "D_1=\\frac{25{,}4}{\\sin7{,}2^\\circ}\\approx 202{,}7", []], ["$D_2$", "mm", 606.56, 1, "Dùng sin.", "D_2=\\frac{25{,}4}{\\sin2{,}4^\\circ}\\approx 606{,}6", []], ["$L$", "mm", 3556, 0, "Số mắt nhân bước.", "L=140\\cdot25{,}4=3556", []],
           ["$A$", "mm", 1124.8, 0, "Rút $A$ từ (11.6). Nhân hai vế với $A$ được phương trình bậc hai, lấy nghiệm lớn.", "A=\\frac{p_t}{4}\\left[90+\\sqrt{90^2-8\\left(\\frac{50}{2\\pi}\\right)^2}\\right]\\approx 1125", [], [[1143, "Em bỏ qua số hạng cuối, kết quả gần đúng, chấp nhận được. Tính đủ là 1125 mm."]]]], ket: "Đường kính đỉnh với $k=0{,}5$: $D_{a1}=213{,}8$ mm, $D_{a2}=618{,}7$ mm." },
       { ten: "Bài 11.5", loai: "Lực tác dụng lên trục", de: String.raw`Bộ truyền xích ống con lăn truyền 6,3 kW; đĩa dẫn 26 răng quay 480 vòng/phút; tỉ số truyền 3; $p_t=25{,}4$ mm. Hai trục cách nhau 1 m, xích nghiêng 60°. Tính $Z_2$, $n_2$, $V$, các đường kính chia, số mắt, chiều dài xích và lực tác dụng lên trục.`,
-        cau: [["$Z_2$", "răng", 78, 0, "$Z_2=iZ_1$.", "Z_2=3\\cdot26=78", []], ["$n_2$", "vg/ph", 160, 0, "Chia cho $i$.", "n_2=\\frac{480}{3}=160", [[1440, "Đĩa bị dẫn nhiều răng hơn nên quay chậm hơn."]]], ["$V$", "m/s", 5.28, 2, "Dùng đĩa nào cũng ra một kết quả.", "V=\\frac{26\\cdot480\\cdot25{,}4}{60\\,000}\\approx 5{,}28", []], ["$D_1$", "mm", 210.72, 1, "Dùng sin.", "D_1=\\frac{25{,}4}{\\sin(180^\\circ/26)}\\approx 210{,}7", []], ["$D_2$", "mm", 630.81, 1, "Dùng sin.", "D_2=\\frac{25{,}4}{\\sin(180^\\circ/78)}\\approx 630{,}8", []], ["$X$ (số chẵn)", "mắt", 132, 0, "Đổi 1 m = 1000 mm.", "X\\approx 52+78{,}74+1{,}74\\approx 132{,}5\\;\\Rightarrow\\;\\text{chọn }132", [[132.48, "Số mắt xích phải là số nguyên chẵn: 132,5 làm tròn về số chẵn gần nhất là 132."], [133, "133 là số lẻ."]], [[134, "134 cũng là số chẵn, dư ra thì tăng khoảng cách trục một chút. Gần nhất là 132."]], 1e-4], ["$L$", "mm", 3352.8, 0, "Số mắt nhân bước.", "L=132\\cdot25{,}4=3352{,}8", []], ["$R$", "N", 1252, 0, "Nghiêng 60° lớn hơn 40° nên $K_t=1{,}05$.", "R=\\frac{6\\cdot10^7\\cdot1{,}05\\cdot6{,}3}{26\\cdot25{,}4\\cdot480}\\approx 1252", [[1371.3, "$K_t=1{,}15$ chỉ dùng khi nghiêng dưới 40°."], [1192.5, "Đó là lực vòng $P$, chưa nhân $K_t$."]]]] },
+        cau: [["$Z_2$", "răng", 78, 0, "$Z_2=iZ_1$.", "Z_2=3\\cdot26=78", []], ["$n_2$", "vòng/phút", 160, 0, "Chia cho $i$.", "n_2=\\frac{480}{3}=160", [[1440, "Đĩa bị dẫn nhiều răng hơn nên quay chậm hơn."]]], ["$V$", "m/s", 5.28, 2, "Dùng đĩa nào cũng ra một kết quả.", "V=\\frac{26\\cdot480\\cdot25{,}4}{60\\,000}\\approx 5{,}28", []], ["$D_1$", "mm", 210.72, 1, "Dùng sin.", "D_1=\\frac{25{,}4}{\\sin(180^\\circ/26)}\\approx 210{,}7", []], ["$D_2$", "mm", 630.81, 1, "Dùng sin.", "D_2=\\frac{25{,}4}{\\sin(180^\\circ/78)}\\approx 630{,}8", []], ["$X$ (số chẵn)", "mắt", 132, 0, "Đổi 1 m = 1000 mm.", "X\\approx 52+78{,}74+1{,}74\\approx 132{,}5\\;\\Rightarrow\\;\\text{chọn }132", [[132.48, "Số mắt xích phải là số nguyên chẵn: 132,5 làm tròn về số chẵn gần nhất là 132."], [133, "133 là số lẻ."]], [[134, "134 cũng là số chẵn, dư ra thì tăng khoảng cách trục một chút. Gần nhất là 132."]], 1e-4], ["$L$", "mm", 3352.8, 0, "Số mắt nhân bước.", "L=132\\cdot25{,}4=3352{,}8", []], ["$R$", "N", 1252, 0, "Nghiêng 60° lớn hơn 40° nên $K_t=1{,}05$.", "R=\\frac{6\\cdot10^7\\cdot1{,}05\\cdot6{,}3}{26\\cdot25{,}4\\cdot480}\\approx 1252", [[1371.3, "$K_t=1{,}15$ chỉ dùng khi nghiêng dưới 40°."], [1192.5, "Đó là lực vòng $P$, chưa nhân $K_t$."]]]] },
     ],
     tn: String.raw`? Nguyên lý hoạt động của bộ truyền xích là:
 + Ăn khớp gián tiếp | Đúng. Hai đĩa ăn khớp với nhau qua dây xích trung gian.
@@ -527,16 +527,16 @@ Chọn $X=146$.
 - Hình 2 | Đó là xích răng.
 - Hình 3 | Đó là xích kéo.
 + Hình 4 | Đúng. Xích trục mắt tròn, dùng ở tời, pa lăng.
-? Bộ truyền xích nằm ngang có $Z_2=18$; $i=0{,}5$; $n_2=1000$ vg/ph; $p_t=19{,}05$ mm; $A=700$ mm. Số răng đĩa dẫn là:
+? Bộ truyền xích nằm ngang có $Z_2=18$; $i=0{,}5$; $n_2=1000$ vòng/phút; $p_t=19{,}05$ mm; $A=700$ mm. Số răng đĩa dẫn là:
 - 9 | $Z_1=Z_2/i$. Em đã nhân.
 + 36 | Đúng. $18/0{,}5=36$. Tỉ số nhỏ hơn 1 là bộ truyền tăng tốc.
 - 18 | Đó là $Z_2$.
 - 42 | Tính lại $Z_2/i$.
 ? Cùng bộ truyền trên ($i=0{,}5$, $n_2=1000$). Tốc độ đĩa dẫn là:
-- 100 vg/ph | $n_1=i\,n_2$.
-- 200 vg/ph | $n_1=i\,n_2$.
-+ 500 vg/ph | Đúng. $0{,}5\cdot1000=500$.
-- 1000 vg/ph | Đó là $n_2$.
+- 100 vòng/phút | $n_1=i\,n_2$.
+- 200 vòng/phút | $n_1=i\,n_2$.
++ 500 vòng/phút | Đúng. $0{,}5\cdot1000=500$.
+- 1000 vòng/phút | Đó là $n_2$.
 ? Cùng bộ truyền trên ($Z_2=18$, $n_2=1000$, $p_t=19{,}05$). Vận tốc xích là:
 - 1,5 m/s | Tính lại $Znp_t/60\,000$.
 - 3 m/s | Tính lại $Znp_t/60\,000$.

@@ -36,7 +36,7 @@
   const tongBuoc = c => c === 8 ? $$("#buoc > button").length || doc("dai:tong", 0) : doc("c" + c + ":tong", 0);
   const NHOM = [
     ["#ds-1", [[1, "Cấu tạo cơ cấu", "Một cơ cấu có mấy bậc tự do?"], [2, "Động học cơ cấu", "Các khâu chuyển động nhanh, chậm ra sao?"], [3, "Động học hệ bánh răng", "Qua nhiều cặp bánh răng, trục cuối quay bao nhiêu?"]]],
-    ["#ds-2", [[4, "Mối ghép đinh tán", "Đinh bị cắt hay tấm bị dập trước?"], [5, "Mối ghép hàn", "Đường hàn cần dài bao nhiêu?"], [6, "Mối ghép then và trục then", "Then giữ bánh răng trên trục thế nào?"], [7, "Mối ghép ren", "Siết bu lông bao nhiêu là đủ?"]]],
+    ["#ds-2", [[4, "Mối ghép đinh tán", "Điều kiện bền nào chi phối mối ghép?"], [5, "Mối ghép hàn", "Đường hàn cần dài bao nhiêu?"], [6, "Mối ghép then và trục then", "Then giữ bánh răng trên trục thế nào?"], [7, "Mối ghép ren", "Siết bu lông bao nhiêu là đủ?"]]],
     ["#ds-3", [[8, "Truyền động đai", "Vì sao đai bị trượt, và khi nào?"], [9, "Truyền động bánh răng", "Răng hỏng vì gãy hay vì tróc rỗ?"], [10, "Trục vít – bánh vít", "Vì sao giảm tốc được rất nhiều?"], [11, "Truyền động xích", "Khi nào chọn xích thay cho đai?"]]],
     ["#ds-4", [[12, "Trục", "Trục cần đường kính bao nhiêu?"], [13, "Ổ trục", "Chọn ổ lăn chạy được bao nhiêu giờ?"], [14, "Khớp nối", "Nối hai trục lệch nhau bằng gì?"]]]
   ];

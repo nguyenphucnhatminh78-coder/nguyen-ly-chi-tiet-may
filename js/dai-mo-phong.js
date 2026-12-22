@@ -6,7 +6,7 @@
   const MK = Ve.M, PI = Math.PI, DO = 180 / PI;   // đổi radian ra độ: 180/π, không dùng 57 trong hình học
   const TT = {   // tên, đơn vị, nhỏ nhất, lớn nhất, bước, giá trị đầu
     D1: ["$D_1$, bánh dẫn", "mm", 80, 400, 5, 160], D2: ["$D_2$, bánh bị dẫn", "mm", 80, 800, 5, 400], A: ["$A$, khoảng cách trục", "mm", 200, 2000, 10, 700],
-    n1: ["$n_1$, số vòng quay bánh dẫn", "vg/ph", 200, 3000, 10, 1450], N: ["$N$, công suất truyền", "kW", 0.2, 12, 0.1, 3], S0: ["$S_0$, lực căng ban đầu", "N", 100, 1000, 10, 450]
+    n1: ["$n_1$, số vòng quay bánh dẫn", "vòng/phút", 200, 3000, 10, 1450], N: ["$N$, công suất truyền", "kW", 0.2, 12, 0.1, 3], S0: ["$S_0$, lực căng ban đầu", "N", 100, 1000, 10, 450]
   };
   const v = Object.assign(Object.fromEntries(Object.entries(TT).map(([k, t]) => [k, t[5]])), doc("dai:so", {}));
   for (const k in TT) if (!(v[k] >= TT[k][2] && v[k] <= TT[k][3])) v[k] = TT[k][5];
@@ -33,15 +33,15 @@
       <p>Bánh dẫn (bên trái) nối với động cơ. Nó quay, <b>ma sát</b> kéo dây đai chạy theo, rồi dây đai lại nhờ ma sát kéo bánh bị dẫn quay.</p>
       <p>Bánh dẫn quay theo chiều kim đồng hồ, kéo dây về phía mình ở nhánh dưới, nên nhánh dưới là <b>nhánh căng</b>. Nhánh trên được nhả ra, là <b>nhánh chùng</b>.</p>
       <div class="f" data-x="v_1=\\frac{\\pi\\cdot D_1\\cdot n_1}{60\\cdot 1000}\\;(\\mathrm{m/s})"></div>
-      <p class="small">$D_1$ tính bằng mm, $n_1$ bằng vg/ph. Số 60 đổi phút ra giây, số 1000 đổi mm ra m.</p>`,
+      <p class="small">$D_1$ tính bằng mm, $n_1$ bằng vòng/phút. Số 60 đổi phút ra giây, số 1000 đổi mm ra m.</p>`,
       hoi: ["Muốn đai chạy nhanh gấp đôi mà giữ nguyên bánh đai, em làm gì?", [["Tăng $n_1$ gấp đôi", 1, "Đúng. $v_1$ tỉ lệ thuận với $n_1$."], ["Tăng khoảng cách trục $A$", 0, "$A$ không có trong công thức $v_1$. Trục xa hơn thì dây dài hơn, nhưng vẫn chạy nhanh như cũ."], ["Căng đai hơn", 0, "Căng đai làm tăng ma sát, không đổi tốc độ của bánh dẫn."]]],
       so: r => [`v_1=\\frac{\\pi\\cdot ${s(v.D1)}\\cdot ${s(v.n1)}}{60\\cdot 1000}${kq(r.v1)}\\ \\mathrm{m/s}`] },
     { ten: "Tỉ số truyền i", keo: ["D1", "D2", "n1"], bai: `
       <p>Cùng một đoạn dây đi qua hai bánh. Bánh lớn có chu vi dài hơn nên quay được ít vòng hơn: <b>bánh lớn quay chậm</b>.</p>
       <div class="f" data-x="i=\\frac{n_1}{n_2}=\\frac{D_2}{D_1\\,(1-\\xi)}"></div>
       <p>$\\xi$ là hệ số trượt, thường 0,01–0,02. Khi truyền tải, đai co giãn nên có trượt đàn hồi: bánh bị dẫn quay chậm hơn một chút so với tính theo đường kính. Đề ghi "bỏ qua trượt" thì lấy $\\xi=0$. Mô phỏng này lấy $\\xi=0{,}02$.</p>`,
-      hoi: ["Bánh bị dẫn to gấp 3 bánh dẫn, bỏ qua trượt. Bánh bị dẫn quay thế nào?", [["Nhanh gấp 3 lần", 0, "Ngược lại. Một vòng của bánh lớn cần đoạn dây dài gấp 3, nên bánh lớn quay chậm hơn."], ["Chậm đi 3 lần", 1, "Đúng. $i=D_2/D_1=3$ nên $n_2=n_1/3$."], ["Bằng nhau, vì chung một dây", 0, "Hai bánh có chung tốc độ dây (m/s), không chung số vòng quay (vg/ph)."]]],
-      so: r => [`i=\\frac{${s(v.D2)}}{${s(v.D1)}\\,(1-0{,}02)}${kq(r.i, 3)}`, `n_2=\\frac{n_1\\,D_1\\,(1-\\xi)}{D_2}=\\frac{${s(v.n1)}\\cdot ${s(v.D1)}\\cdot 0{,}98}{${s(v.D2)}}${kq(r.n2, 1)}\\ \\mathrm{vg/ph}`] },
+      hoi: ["Bánh bị dẫn to gấp 3 bánh dẫn, bỏ qua trượt. Bánh bị dẫn quay thế nào?", [["Nhanh gấp 3 lần", 0, "Ngược lại. Một vòng của bánh lớn cần đoạn dây dài gấp 3, nên bánh lớn quay chậm hơn."], ["Chậm đi 3 lần", 1, "Đúng. $i=D_2/D_1=3$ nên $n_2=n_1/3$."], ["Bằng nhau, vì chung một dây", 0, "Hai bánh có chung tốc độ dây (m/s), không chung số vòng quay (vòng/phút)."]]],
+      so: r => [`i=\\frac{${s(v.D2)}}{${s(v.D1)}\\,(1-0{,}02)}${kq(r.i, 3)}`, `n_2=\\frac{n_1\\,D_1\\,(1-\\xi)}{D_2}=\\frac{${s(v.n1)}\\cdot ${s(v.D1)}\\cdot 0{,}98}{${s(v.D2)}}${kq(r.n2, 1)}\\ \\mathrm{vòng/phút}`] },
     { ten: "Góc ôm α₁", keo: ["D1", "D2", "A"], bai: `
       <p>Góc ôm là phần bánh dẫn được dây đai ôm lấy (cung có ghi $\\alpha_1$ trên hình). Ôm càng nhiều thì ma sát càng lớn, đai càng khó trượt.</p>
       <p>Giáo trình dùng công thức gần đúng (8.1):</p>
@@ -153,7 +153,7 @@
       if (!mat) bang1 = mau(MK.gia, `α₁ ${bangChu(r.a1x)} ${so(r.a1x, 1)}° (đo trên hình) · theo (8.1) ≈ ${so(r.a1, 1)}°`, W / 2, 20, "", W);
     }
     if (b === 1) {
-      const t1 = `${so(v.n1, 0)} vg/ph`, t2 = `${so(r.n2, 0)} vg/ph`, quanh = (x, q) => [[x, y - q - 16], [x, y + q + 28], [x, y - q - 34], [x, y + q + 46]];
+      const t1 = `${so(v.n1, 0)} vòng/phút`, t2 = `${so(r.n2, 0)} vòng/phút`, quanh = (x, q) => [[x, y - q - 16], [x, y + q + 28], [x, y - q - 34], [x, y + q + 46]];
       const p1 = datNhan(t1, 14, quanh(x1, r1), vc, W, Ht), p2 = datNhan(t2, 14, quanh(x2, r2), vc, W, Ht);
       if (p1 && p2) them += mau(MK.dan, t1, p1[0], p1[1]) + mau(MK.bd, t2, p2[0], p2[1]);
       else bang1 = `<text x="${(W / 2).toFixed(1)}" y="20" text-anchor="middle"><tspan style="fill:${MK.dan}">n₁ = ${t1}</tspan><tspan style="fill:${MK.phu}"> · </tspan><tspan style="fill:${MK.bd}">n₂ ≈ ${t2}</tspan></text>`;   // hết chỗ cạnh bánh thì ghi ở dải trên

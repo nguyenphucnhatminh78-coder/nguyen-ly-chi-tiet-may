@@ -9,7 +9,7 @@
     const D1 = 125, i = 2.5, n1 = 980, D2 = i * D1, A = (D2 - D1) * 57 / 20, Ax = (D2 - D1) / (2 * Math.sin(10 / DO)), L = dai(D1, D2, A), v = vt(D1, n1), u = v / (L / 1000);
     return {
       ten: "Bài tập 8.1", loai: "Kiểm tra tuổi thọ đai dẹt",
-      de: "Bộ truyền đai dẹt có đường kính bánh đai nhỏ $D_1=125$ mm, tỉ số truyền $i=2{,}5$, số vòng quay bánh dẫn $n_1=980$ vg/ph. Góc ôm trên bánh đai nhỏ $\\alpha_1=160^\\circ$, bỏ qua trượt. Cho $[u]=5$.",
+      de: "Bộ truyền đai dẹt có đường kính bánh đai nhỏ $D_1=125$ mm, tỉ số truyền $i=2{,}5$, số vòng quay bánh dẫn $n_1=980$ vòng/phút. Góc ôm trên bánh đai nhỏ $\\alpha_1=160^\\circ$, bỏ qua trượt. Cho $[u]=5$.",
       cau: [
         ["Đường kính bánh bị dẫn $D_2$", "mm", D2, 1, ["Bỏ qua trượt nên dùng $i=D_2/D_1$, suy ra $D_2$. Chưa có $D_2$ thì chưa tính được $A$ và $L$.", "D_2=i\\cdot D_1=2{,}5\\cdot 125=312{,}5\\ \\mathrm{mm}"], [[D1 / i, "Em đã chia thay vì nhân. Bánh bị dẫn phải lớn hơn bánh dẫn khi i > 1."]]],
         ["Khoảng cách trục $A$", "mm", A, 1, ["Đề cho góc ôm nên đi ngược công thức góc ôm để tìm $A$.", `\\alpha_1\\approx 180^\\circ-\\frac{D_2-D_1}{A}\\cdot 57^\\circ\\;\\Rightarrow\\;A\\approx\\frac{(D_2-D_1)\\cdot 57^\\circ}{180^\\circ-\\alpha_1}=\\frac{187{,}5\\cdot 57}{20}${kq(A, 1)}\\ \\mathrm{mm}`], [[(D2 - D1) * 57 / 160, "Mẫu số là 180° − α₁ = 20°, không phải 160°."], [(D2 - D1) / 20, "Em quên nhân 57°."]], [[Ax, `Đúng theo hình học chính xác: $A=\\frac{D_2-D_1}{2\\sin 10^\\circ}\\approx ${s(Ax, 1)}$ mm. Giáo trình dùng công thức gần đúng (8.1) nên đáp số là ${s(A, 1)} mm.`]]],
@@ -24,7 +24,7 @@
     const D = 200, n = 1200, F = 400, S0 = 4000, v = vt(D, n), P = 4000 / v, S1 = S0 + P / 2, S2 = S0 - P / 2, u = v / 1.5;
     return {
       ten: "Bài tập 8.2", loai: "Lực căng và ứng suất kéo",
-      de: "Bộ truyền đai dẹt truyền công suất $N_1=4$ kW. Bánh dẫn có $D_1=200$ mm, $n_1=1200$ vg/ph. Tiết diện đai rộng $b=40$ mm, dày $\\delta=10$ mm. Ứng suất căng ban đầu $\\sigma_0=10\\ \\mathrm{N/mm^2}$. Chiều dài đai $L=1500$ mm.",
+      de: "Bộ truyền đai dẹt truyền công suất $N_1=4$ kW. Bánh dẫn có $D_1=200$ mm, $n_1=1200$ vòng/phút. Tiết diện đai rộng $b=40$ mm, dày $\\delta=10$ mm. Ứng suất căng ban đầu $\\sigma_0=10\\ \\mathrm{N/mm^2}$. Chiều dài đai $L=1500$ mm.",
       cau: [
         ["Lực vòng $P$", "N", P, 1, ["Biết công suất và vận tốc thì ra lực. $N$ là kW nên nhân 1000 để đổi ra W.", `v_1=\\frac{\\pi\\cdot 200\\cdot 1200}{60\\cdot 1000}${kq(v)}\\ \\mathrm{m/s}\\qquad P=\\frac{1000\\cdot 4}{v_1}${kq(P, 1)}\\ \\mathrm{N}`], [[P / 1000, "Em quên nhân 1000 để đổi kW ra W."], [P / 2, "Đây là P/2. Ô này hỏi cả lực vòng P."]]],
         ["Lực nhánh căng $S_1$", "N", S1, 1, ["Tìm lực căng ban đầu từ ứng suất ban đầu, rồi cộng $P/2$ cho nhánh căng.", `S_0=\\sigma_0\\cdot b\\cdot\\delta=10\\cdot 40\\cdot 10=4000\\ \\mathrm{N}\\qquad S_1=S_0+\\frac{P}{2}${kq(S1, 1)}\\ \\mathrm{N}`], [[S0 + P, "Em cộng cả P. Mỗi nhánh chỉ thay đổi P/2."]], [], .002],
@@ -40,10 +40,10 @@
     const D1 = 200, D2 = 600, A = 500, n1 = 900, F = 81, S0 = 800, i = D2 / D1 / .98, n2 = n1 / i, L = dai(D1, D2, A), v = vt(D1, n1), P = 3200 / v, a1 = 180 - 400 / 500 * 57, a1x = 180 - 2 * Math.asin(400 / 1000) * DO, S1 = S0 + P / 2, S2 = S0 - P / 2, u = v / (L / 1000);
     return {
       ten: "Bài tập 8.3", loai: "Bài tổng hợp đai thang",
-      de: "Bộ truyền đai thang truyền công suất $N_1=3{,}2$ kW, $n_1=900$ vg/ph. Đường kính bánh đai $D_1=200$ mm, $D_2=600$ mm, hệ số trượt $\\xi=0{,}02$, khoảng cách trục $A=500$ mm, $S_0=800$ N, tiết diện dây đai $F=81\\ \\mathrm{mm^2}$.",
+      de: "Bộ truyền đai thang truyền công suất $N_1=3{,}2$ kW, $n_1=900$ vòng/phút. Đường kính bánh đai $D_1=200$ mm, $D_2=600$ mm, hệ số trượt $\\xi=0{,}02$, khoảng cách trục $A=500$ mm, $S_0=800$ N, tiết diện dây đai $F=81\\ \\mathrm{mm^2}$.",
       cau: [
         ["Tỉ số truyền $i$", "", i, 2, ["Đề cho $\\xi$ nên phải kể trượt.", `i=\\frac{D_2}{D_1(1-\\xi)}=\\frac{600}{200\\cdot 0{,}98}${kq(i)}`], [[1 / i, "Em chia ngược. i = n₁/n₂ nên lấy bánh bị dẫn chia bánh dẫn."]], [[3, "Đúng nếu bỏ qua trượt. Đề cho ξ = 0,02 nên kể trượt thì i = 3,06."]], .008],
-        ["Số vòng quay bánh bị dẫn $n_2$", "vg/ph", n2, 0, ["Kể trượt thì bánh bị dẫn quay chậm hơn 2%.", "n_2=\\frac{n_1 D_1(1-\\xi)}{D_2}=\\frac{900\\cdot 200\\cdot 0{,}98}{600}=294\\ \\text{vg/ph}"], [[900 * i, "Bánh lớn phải quay chậm hơn: chia cho i, không nhân."]], [[300, "Đúng nếu bỏ qua trượt. Kể ξ = 0,02 thì n₂ = 294 vg/ph."]], .008],
+        ["Số vòng quay bánh bị dẫn $n_2$", "vòng/phút", n2, 0, ["Kể trượt thì bánh bị dẫn quay chậm hơn 2%.", "n_2=\\frac{n_1 D_1(1-\\xi)}{D_2}=\\frac{900\\cdot 200\\cdot 0{,}98}{600}=294\\ \\text{vòng/phút}"], [[900 * i, "Bánh lớn phải quay chậm hơn: chia cho i, không nhân."]], [[300, "Đúng nếu bỏ qua trượt. Kể ξ = 0,02 thì n₂ = 294 vòng/phút."]], .008],
         ["Chiều dài đai $L$", "mm", L, 0, ["Dùng công thức (8.2), kích thước để mm.", `L\\approx 2\\cdot 500+\\frac{\\pi}{2}\\cdot 800+\\frac{400^2}{4\\cdot 500}\\approx 1000+1256{,}6+80${kq(L, 1)}\\ \\mathrm{mm}`], [[1000 + PI * 800 + 80, "Em quên chia 2 ở số hạng π/2·(D₁ + D₂)."], [L / 1000, "Số đúng nhưng đang là mét; ô này cần mm."]]],
         ["Vận tốc đai $v_1$", "m/s", v, 2, ["Bánh dẫn: dùng $D_1$ và $n_1$.", `v_1=\\frac{\\pi\\cdot 200\\cdot 900}{60\\cdot 1000}${kq(v)}\\ \\mathrm{m/s}`], [[v * 3, "Em đã dùng D₂."], [v * 60, "Em quên chia 60."]]],
         ["Góc ôm bánh dẫn $\\alpha_1$", "°", a1, 1, ["Bánh nhỏ có góc ôm nhỏ hơn 180° nên dùng dấu trừ.", "\\alpha_1\\approx 180^\\circ-\\frac{600-200}{500}\\cdot 57^\\circ=134{,}4^\\circ"], [[360 - a1, "Đây là α₂. Bánh dẫn nhỏ dùng dấu trừ."], [180 - 400 / 500, "Em quên nhân 57°."]], [[a1x, `Đúng theo hình học chính xác: $\\alpha_1=180^\\circ-2\\arcsin 0{,}4\\approx ${s(a1x, 1)}^\\circ$. Giáo trình dùng công thức gần đúng (8.1) nên đáp số là 134,4°.`]]],

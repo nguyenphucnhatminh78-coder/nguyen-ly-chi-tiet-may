@@ -95,7 +95,7 @@
     },
     hoc: {
       ten: "Trục vít thu nhỏ", dong: true,
-      so: { m: ["Môđun $m$ (và $q$)", "", 0, 5, 1, 2, ["2 (q = 13)", "3 (q = 12)", "4 (q = 11)", "5 (q = 10)", "6 (q = 9)", "8 (q = 8)"]], z1: ["$Z_1$ (đầu mối ren)", "", 1, 4, 1, 2], z2: ["$Z_2$", "răng", 26, 60, 1, 40], n: ["$n_1$", "v/ph", 300, 3000, 50, 1450], f: ["Hệ số ma sát $f$", "", 0, 10, 1, 3, Array.from({ length: 11 }, (_, i) => Web.so((i + 2) / 100, 2))], tay: ["Hướng ren", "", 0, 1, 1, 1, ["ren trái", "ren phải"]], q: ["Mặt trước trục vít", "", 0, 1, 1, 1, ["đi lên", "đi xuống"]], tr: ["Trục vít nằm", "", 0, 1, 1, 0, ["dưới bánh vít", "trên bánh vít"]] },
+      so: { m: ["Môđun $m$ (và $q$)", "", 0, 5, 1, 2, ["2 (q = 13)", "3 (q = 12)", "4 (q = 11)", "5 (q = 10)", "6 (q = 9)", "8 (q = 8)"]], z1: ["$Z_1$ (đầu mối ren)", "", 1, 4, 1, 2], z2: ["$Z_2$", "răng", 26, 60, 1, 40], n: ["$n_1$", "vòng/phút", 300, 3000, 50, 1450], f: ["Hệ số ma sát $f$", "", 0, 10, 1, 3, Array.from({ length: 11 }, (_, i) => Web.so((i + 2) / 100, 2))], tay: ["Hướng ren", "", 0, 1, 1, 1, ["ren trái", "ren phải"]], q: ["Mặt trước trục vít", "", 0, 1, 1, 1, ["đi lên", "đi xuống"]], tr: ["Trục vít nằm", "", 0, 1, 1, 0, ["dưới bánh vít", "trên bánh vít"]] },
       tinh(v) {
         const [m, q] = MQ[v.m], lam = Math.atan(v.z1 / q), f = (v.f + 2) / 100, ro = Math.atan(f), d1 = m * q, d = m * v.z2, v1 = Math.PI * d1 * v.n / 60000;
         // eta: trục vít dẫn; eta2: bánh vít dẫn ngược (chỉ kể ma sát ăn khớp). lam <= ro thì eta2 <= 0: không dẫn ngược được (tự hãm)

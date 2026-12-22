@@ -6,7 +6,7 @@
     // Dấu "=" chỉ khi số hiển thị đúng bằng giá trị thật; đã làm tròn thì dùng "≈". kk: số nguyên có cách nghìn; k1: số có k chữ số lẻ, cách nghìn
     eq = (x, k = 0) => Math.abs(x - Math.round(x * 10 ** k) / 10 ** k) <= 1e-9 * Math.max(1, Math.abs(x)) ? "=" : "\\approx",
     k1 = (x, k = 1) => { const [a, b] = Web.so(x, k).split(","); return a.replace(/\B(?=(\d{3})+$)/g, "\\,") + (b ? "{,}" + b : ""); },
-    g = (x, n = 4) => k1(x, Math.min(4, Math.max(0, n - 1 - Math.floor(Math.log10(Math.abs(x) || 1))))), /* g: giữ ít nhất 4 chữ số có nghĩa */ kk = x => String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g, "\\,"), kt = x => String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g, " ");
+    g = (x, n = 5) => k1(x, Math.min(4, Math.max(0, n - 1 - Math.floor(Math.log10(Math.abs(x) || 1))))), /* g: giữ ít nhất 5 chữ số có nghĩa để phép thế số đọc lại được */ kk = x => String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g, "\\,"), kt = x => String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g, " ");
   const TC = [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 28, 30, 32, 34, 36, 38, 40, 42, 45, 48, 50, 52, 55, 60, 63, 65, 70, 80, 85, 95, 100, 105, 110, 120, 125, 130, 140, 150, 160], chon = d => TC.find(x => x >= d) || 160;
   // ---- bút vẽ mặt cắt ----
   function truc(V, m, x, y, s, o = {}) { // s: [[bán kính, dài], ...]
@@ -96,7 +96,7 @@
     },
     hoc: {
       ten: "Trục thu nhỏ", dong: true,
-      so: { kieu: ["Loại trục", "", 0, 2, 1, 2, ["tâm, đứng yên", "tâm, quay", "truyền"]], N: ["Công suất $N$", "kW", 1, 20, .5, 7.5], n: ["Tốc độ $n$", "v/ph", 60, 1460, 20, 240], C: ["Hệ số $C$", "", 100, 170, 5, 120], d: ["Đường kính bánh răng", "mm", 100, 500, 10, 400], a: ["Đoạn $AB$", "mm", 40, 200, 5, 100], b: ["Đoạn $BC$", "mm", 30, 200, 5, 50], vl: ["Vật liệu", "", 0, 3, 1, 0, VL.map(v => v[0])], D: ["Đường kính trục", "mm", 25, 70, 1, 40], ks: ["Chỗ tập trung ứng suất", "", 0, 3, 1, 2, ["trục trơn", "góc lượn to", "rãnh then", "góc lượn nhỏ"]] },
+      so: { kieu: ["Loại trục", "", 0, 2, 1, 2, ["tâm, đứng yên", "tâm, quay", "truyền"]], N: ["Công suất $N$", "kW", 1, 20, .5, 7.5], n: ["Tốc độ $n$", "vòng/phút", 60, 1460, 20, 240], C: ["Hệ số $C$", "", 100, 170, 5, 120], d: ["Đường kính bánh răng", "mm", 100, 500, 10, 400], a: ["Đoạn $AB$", "mm", 40, 200, 5, 100], b: ["Đoạn $BC$", "mm", 30, 200, 5, 50], vl: ["Vật liệu", "", 0, 3, 1, 0, VL.map(v => v[0])], D: ["Đường kính trục", "mm", 25, 70, 1, 40], ks: ["Chỗ tập trung ứng suất", "", 0, 3, 1, 2, ["trục trơn", "góc lượn to", "rãnh then", "góc lượn nhỏ"]] },
       tinh(v) { const M = 9550000 * v.N / v.n, P = 2 * M / v.d, Pr = P * Math.tan(20 * PI / 180), l = v.a + v.b, YA = Pr * v.b / l, YC = Pr * v.a / l, XA = P * v.b / l, XC = P * v.a / l, Mx = YA * v.a, My = XA * v.a, Mt = Math.sqrt(Mx * Mx + My * My + .75 * M * M), s = VL[v.vl][2], dB = can3(Mt / (.1 * s)), ks = [1, 1.37, 1.5, 2.42][v.ks], Mu = Math.hypot(Mx, My), sb = Mu / (.1 * v.D ** 3), eps = EPS(v.D); return { Mu, eps, M, P, Pr, YA, YC, XA, XC, Mx, My, Mt, s, dB, dT: dB * 1.07, dC: chon(dB * 1.07), so: v.C * can3(v.N / v.n), ks, sb, ns: 240 / (ks / eps * sb) }; },
       ve(v, r, b, t, V) {
         const { T, M } = V, vs = (x, k = 0) => k ? Web.so(x, k) : kt(x), w = 2 * PI * Math.min(v.n, 600) / 600 * t * .5;

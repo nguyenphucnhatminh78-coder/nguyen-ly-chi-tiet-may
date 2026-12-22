@@ -53,7 +53,7 @@
     },
     hoc: {
       ten: "Khớp nối thu nhỏ", dong: true,
-      so: { N: ["Công suất $N$", "kW", 1, 20, .5, 5], n: ["Tốc độ $n$", "v/ph", 100, 3000, 20, 960], K: ["Hệ số tải trọng $K$", "", 12, 40, 1, 14, Object.fromEntries(Array.from({ length: 29 }, (_, i) => [i + 12, goc((i + 12) / 10)]))], w: ["Kiểu lệch", "", 0, 2, 1, 2, ["dọc trục", "hướng tâm", "góc"]], e: ["Độ lệch", "phần", 0, 10, 1, 6], l: ["Loại nối trục", "", 0, 2, 1, 0, ["chặt", "bù", "đàn hồi"]], c: ["Rung của động cơ", "phần", 0, 10, 1, 7], a: ["Hai trục bị lệch?", "", 0, 1, 1, 1, ["không", "có"]], b: ["Có va đập, rung?", "", 0, 1, 1, 0, ["không", "có"]], d: ["Đường kính trục $d$", "mm", 24, 50, 2, 32], lt: ["Chiều dài then $l$", "mm", 15, 70, 5, 40] },
+      so: { N: ["Công suất $N$", "kW", 1, 20, .5, 5], n: ["Tốc độ $n$", "vòng/phút", 100, 3000, 20, 960], K: ["Hệ số tải trọng $K$", "", 12, 40, 1, 14, Object.fromEntries(Array.from({ length: 29 }, (_, i) => [i + 12, goc((i + 12) / 10)]))], w: ["Kiểu lệch", "", 0, 2, 1, 2, ["dọc trục", "hướng tâm", "góc"]], e: ["Độ lệch", "phần", 0, 10, 1, 6], l: ["Loại nối trục", "", 0, 2, 1, 0, ["chặt", "bù", "đàn hồi"]], c: ["Rung của động cơ", "phần", 0, 10, 1, 7], a: ["Hai trục bị lệch?", "", 0, 1, 1, 1, ["không", "có"]], b: ["Có va đập, rung?", "", 0, 1, 1, 0, ["không", "có"]], d: ["Đường kính trục $d$", "mm", 24, 50, 2, 32], lt: ["Chiều dài then $l$", "mm", 15, 70, 5, 40] },
       tinh(v) { const Mz = M0 * v.N / v.n, Mt = Mz * v.K / 10, [b, h] = THEN(v.d), tau = 2 * Mt / v.d / b / v.lt, sig = 4 * Mt / v.d / h / v.lt; return { Mz, Mt, b, h, tau, sig, ok: tau <= 100 && sig <= 120, xau: v.l === 0 && v.e > 0, chon: v.b ? 2 : v.a ? 1 : 0 }; },
       ve(v, r, b, t, V) {
         const { T, M } = V, w = t * v.n / 600;
