@@ -391,7 +391,11 @@
     var truoc = s.slice(0, toks[0].s);
     if (toks[0].t === "num" && /(Hình|hình|Bảng|bảng|Mục|mục|Chương|chương|công thức|Công thức)\s*\(?\s*$/.test(truoc)) return false;
     var solo = toks.filter(function (k) { return k.t !== "ws"; });
-    if (solo.length === 1 && solo[0].t === "id" && (solo[0].lone || /^[A-H]{2}$/.test(solo[0].v))) return false;
+    if (solo.length === 1 && solo[0].t === "id" && solo[0].lone) return false;
+    // Tên đoạn AB, CD… đứng riêng vẫn viết như trong công thức; trừ khi nằm trong mã hiệu ("7220 A DB C3")
+    if (solo.length === 1 && solo[0].t === "id" && /^(DB|DF|DT)$/.test(solo[0].v)) return false; // cách lắp ổ lăn (chương 13)
+    if (solo.length === 1 && solo[0].t === "id" && /^[A-H]{2}$/.test(solo[0].v) &&
+      (/(\d|(^|[^\p{L}])[A-Z])\s*$/u.test(s.slice(0, solo[0].s)) || /^\s*[A-Z][A-Z0-9]?(?![\p{L}])/u.test(s.slice(solo[0].e)))) return false;
     if (n === 1 && toks[0].t === "id" && toks[0].lone) {
       var c = toks[0].v, after = s.charAt(toks[0].e), before = s.slice(0, toks[0].s);
       if (/[a-z]/.test(c) && (after === "." || after === ")") && /(^|[.:;(\n]\s*)$/.test(before)) return false;   // "a. ", "b)": ý của câu hỏi

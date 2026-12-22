@@ -348,3 +348,5 @@ html .sim.to { position: fixed; inset: 0; z-index: 100; max-height: none; top: 0
 .sym .katex, .math-run .katex { font-size: 1.1em; font-weight: 400; line-height: 1; }
 .math-run .katex .base { margin-right: 0; }
 h1 .sym .katex, h2 .sym .katex, h3 .sym .katex, h4 .sym .katex, .math-run.is-bold .katex { font-weight: 700; }
+b .math-run .katex, strong .math-run .katex, b .sym .katex, strong .sym .katex { font-weight: 700; }
+td .math-run, th .math-run { white-space: nowrap; }
