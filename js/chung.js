@@ -126,7 +126,8 @@ window.Web = (() => {
   let henKeo = 0;
   const henNhac = () => { cancelAnimationFrame(henKeo); henKeo = requestAnimationFrame(nhacKeo); };
   addEventListener("resize", henNhac);
-  new MutationObserver(m => { if (m.some(x => [...x.addedNodes].some(n => n.nodeType === 1 && !n.classList.contains("keo-ngang")))) henNhac(); }).observe(document.body, { childList: true, subtree: true });
+  // Bảng mới vẽ, hoặc thẻ (Giáo trình, Tra cứu…) vừa hiện ra: đo lại
+  new MutationObserver(m => { if (m.some(x => x.type === "attributes" || [...x.addedNodes].some(n => n.nodeType === 1 && !n.classList.contains("keo-ngang")))) henNhac(); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
 
   /* Chiều cao thanh bước đang hiện, dùng cho bố cục trình chiếu */
   function doBuoc() {
