@@ -216,7 +216,7 @@ footer p + p { margin-top: 6px; }
   .sim .mp svg text { font-size: 14px; }
   .hero .wrap, .lab { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .hero { padding: 28px 0; }
-  .sim { position: static; }
+  .sim { position: static; max-height: none; overflow: visible; }
   .lab { gap: 14px; }
 }
 @media (max-width: 640px) {
