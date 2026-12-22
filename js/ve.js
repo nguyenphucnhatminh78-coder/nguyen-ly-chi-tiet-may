@@ -1,8 +1,12 @@
 /* Bút vẽ dùng chung cho hình SVG của mọi chương. Mỗi hàm trả về một chuỗi SVG. */
 "use strict";
 window.Ve = (() => {
-  // Màu theo quy ước chung: lực xanh dương, phản lực đỏ, góc và mômen xanh lá
-  const M = { ink: "#2b3442", blue: "#005ac8", red: "#cd1e1e", green: "#008246", steel: "#dfe5ee", mid: "#9aa7ba", dark: "#3b4454", org: "#e88b3a", gold: "#d9a441", soft: "#eaf1fd" };
+  /* Màu kỹ thuật dùng thống nhất trong mọi hình (mỗi hình chỉ dùng những màu cần thiết):
+     gia giá cố định, đường bao · dan khâu dẫn · bd khâu bị dẫn · tg khâu trung gian · luc lực tác dụng · phan phản lực
+     vt vận tốc · gtoc gia tốc · phu đường phụ, kích thước. Các tên cũ (blue, red, green…) giữ lại cho hình chưa chuyển. */
+  const M = { ink: "#2b3442", blue: "#005ac8", red: "#cd1e1e", green: "#008246", steel: "#dfe5ee", mid: "#9aa7ba", dark: "#3b4454", org: "#e88b3a", gold: "#d9a441", soft: "#eaf1fd",
+    gia: "#334155", dan: "#D97706", bd: "#2563EB", tg: "#6366F1", luc: "#C62828", phan: "#0369A1", vt: "#047857", gtoc: "#7C3AED", phu: "#64748B" };
+  const MAU = ["ink", "blue", "red", "green", "org", "gia", "dan", "bd", "tg", "luc", "phan", "vt", "gtoc", "phu"];
   let dem = 0;
   const f = x => (+x).toFixed(1).replace(/\.0$/, "");
   const T = (x, y, s, o = {}) => `<text x="${f(x)}" y="${f(y)}" text-anchor="${o.a || "middle"}" fill="${o.c || M.ink}"${o.i ? ' font-style="italic"' : ""}${o.b ? ' font-weight="700"' : ""}${o.z ? ` style="font-size:${o.z}px"` : ""}${o.r ? ` transform="rotate(${o.r} ${f(x)} ${f(y)})"` : ""}>${s}</text>`;
@@ -21,13 +25,13 @@ window.Ve = (() => {
   // Khung hình: sẵn đầu mũi tên, nét gạch mặt cắt và các màu kim loại; mỗi hình một mã riêng để không đụng nhau
   function khung(w, h, ten, ve, o = {}) {
     const id = "v" + ++dem, m = { id };
-    for (const c of ["ink", "blue", "red", "green", "org"]) m[c] = ` marker-end="url(#${id}${c})"`;
+    for (const c of MAU) m[c] = ` marker-end="url(#${id}${c})"`;
     m.hai = ` marker-start="url(#${id}ink)" marker-end="url(#${id}ink)"`;
     for (const k of ["gach", "gachx", "gacho", "thep", "thepd", "vang", "xanh", "cam", "gang"]) m[k] = `url(#${id}${k})`;
     const gr = (k, d, ...c) => `<linearGradient id="${id}${k}" ${d ? 'x2="1" y2="0"' : 'x2="0" y2="1"'}>${c.map((q, i) => `<stop offset="${i / (c.length - 1)}" stop-color="${q}"/>`).join("")}</linearGradient>`;
     const ga = (k, n, v, g = 45) => `<pattern id="${id}${k}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(${g})"><rect width="6" height="6" fill="${n}"/><path d="M0 0V6" stroke="${v}" stroke-width="1.3"/></pattern>`;
     const than = ve(m), rong = w > 440;
-    return `<svg viewBox="${o.x || 0} ${o.y || 0} ${w} ${h}"${o.tuDo ? "" : ` style="width:min(100%,${Math.round(w * 1.12)}px);min-width:${rong ? Math.round(w * .86) : 0}px"`}${rong && !o.tuDo ? ' class="rong"' : ""} role="img" aria-label="${ten}"><defs>${["ink", "blue", "red", "green", "org"].map(c => `<marker id="${id}${c}" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M10 4L0 0L2.500 4L0 8Z" fill="${M[c]}"/></marker>`).join("")}${ga("gach", "#e9f0fb", "#6f8fc4")}${ga("gachx", "#e5e9f0", "#8b97a9", -45)}${ga("gacho", "#fdf0e2", "#d99a5b", -45)}${gr("thep", 0, "#aab4c3", "#f7f9fc", "#c9d1dd", "#8e99aa")}${gr("thepd", 1, "#aab4c3", "#f7f9fc", "#c9d1dd", "#8e99aa")}${gr("vang", 0, "#c98f2f", "#ffe3a3", "#dba745", "#9c6a1c")}${gr("xanh", 0, "#1f4fae", "#7fa8f5", "#2f66cf", "#173c88")}${gr("cam", 0, "#c96a17", "#ffc08a", "#e88b3a", "#a85510")}${gr("gang", 0, "#6b7686", "#aab4c2", "#7c8798", "#525c6b")}</defs>${than}</svg>`;
+    return `<svg viewBox="${o.x || 0} ${o.y || 0} ${w} ${h}"${o.tuDo ? "" : ` style="width:min(100%,${Math.round(w * 1.12)}px);min-width:${rong ? Math.round(w * .86) : 0}px"`}${rong && !o.tuDo ? ' class="rong"' : ""} role="img" aria-label="${ten}"><defs>${MAU.map(c => `<marker id="${id}${c}" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M10 4L0 0L2.500 4L0 8Z" fill="${M[c]}"/></marker>`).join("")}${ga("gach", "#e9f0fb", "#6f8fc4")}${ga("gachx", "#e5e9f0", "#8b97a9", -45)}${ga("gacho", "#fdf0e2", "#d99a5b", -45)}${gr("thep", 0, "#aab4c3", "#f7f9fc", "#c9d1dd", "#8e99aa")}${gr("thepd", 1, "#aab4c3", "#f7f9fc", "#c9d1dd", "#8e99aa")}${gr("vang", 0, "#c98f2f", "#ffe3a3", "#dba745", "#9c6a1c")}${gr("xanh", 0, "#1f4fae", "#7fa8f5", "#2f66cf", "#173c88")}${gr("cam", 0, "#c96a17", "#ffc08a", "#e88b3a", "#a85510")}${gr("gang", 0, "#6b7686", "#aab4c2", "#7c8798", "#525c6b")}</defs>${than}</svg>`;
   }
   const anh = (ten, x, y, w, h) => `<image href="${ten}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
   // Dây dẫn từ một điểm trên hình ra chữ chú thích

@@ -2,7 +2,7 @@
    Tệp chương chỉ được tải khi mở chương đó. Địa chỉ: #c4, #c4-giao-trinh, #c4-lam-bai, #c4-tra-cuu. */
 "use strict";
 window.Chuong = (() => {
-  const { $, $$, so, tex, chu, luu, doc, itChuyenDong } = Web;
+  const { $, $$, so, tex, chu, luu, doc, itChuyenDong, NUT_PHONG, theoSim, theoBuoc } = Web;
   const DS = {}, DUOI = { "": "hoc", "-giao-trinh": "gt", "-lam-bai": "lam", "-tra-cuu": "tra" };
   let dang = null, tam = null;   // chương đang dựng; hàm dừng hình chuyển động của chương trước
 
@@ -51,10 +51,12 @@ window.Chuong = (() => {
     for (const k in H.so) v[k] = cu[k] >= H.so[k][2] && cu[k] <= H.so[k][3] ? cu[k] : H.so[k][5];
     let b = Math.min(doc(K + ":dang", 0), B.length - 1), t = 0, chay = !!H.dong && !itChuyenDong, khung = 0, truoc = 0, song = true;
     const xong = doc(K + ":buoc", {});
+    luu(K + ":tong", B.length);   // trang chủ đọc để hiện "Đã học n/tổng bước"
     o.innerHTML = `<div class="wrap"><div class="steps" aria-label="Các bước của bài học"></div><div class="lab">
-      <div class="box sim"><div class="simhead"><h3>${H.ten}</h3><div class="acts" style="margin:0;gap:8px">${H.dong ? '<button type="button" data-chay></button>' : ""}<button type="button" data-lai>Số ban đầu</button></div></div>
+      <div class="box sim"><div class="simhead"><h3>${H.ten}</h3><div class="acts" style="margin:0;gap:8px">${H.dong ? '<button type="button" data-chay></button>' : ""}<button type="button" data-lai>Số ban đầu</button>${NUT_PHONG}</div></div>
       <div class="mp"></div><div class="thanh"></div><div class="live"></div></div><div class="box lesson"></div></div></div>`;
     const q = s => o.querySelector(s), mp = q(".mp"), bai = q(".lesson"), st = q(".steps");
+    theoSim(q(".sim")); theoBuoc(st);
     const veHinh = r => { mp.innerHTML = H.ve(v, r, b, t, Ve); };
     const ve = () => {
       const r = H.tinh(v), g = B[b].so(v, r), ds = Array.isArray(g) ? { ct: g } : g;
@@ -73,9 +75,10 @@ window.Chuong = (() => {
     }
     function mo(k, cuon) {
       b = k; luu(K + ":dang", b); const x = B[b], n = B.length;
-      st.innerHTML = B.map((y, i) => `<button type="button" class="${xong[i] ? "done" : ""}"${i === b ? ' aria-current="step"' : ""}><i>${i + 1}</i>${y.ten}</button>`).join("");
+      st.innerHTML = B.map((y, i) => `<button type="button" class="${xong[i] ? "done" : ""}"${i === b ? ' aria-current="step"' : ""}${xong[i] ? ' title="Đã trả lời đúng câu Em thử đoán"' : ""}><i>${i + 1}</i>${y.ten}</button>`).join("");
       [...st.children].forEach((e, i) => { e.onclick = () => mo(i); });
-      st.scrollLeft = st.children[b].offsetLeft - st.offsetLeft - 40;
+      // Trên điện thoại thanh bước cuộn ngang: đưa bước đang học vào giữa
+      if (st.scrollWidth > st.clientWidth) { const e = st.children[b]; st.scrollLeft = e.offsetLeft - st.offsetLeft - (st.clientWidth - e.offsetWidth) / 2; }
       bai.innerHTML = `<h2>${x.ten}</h2>${md(c, x.bai)}<div class="ask"><b>Em thử đoán: ${chu(x.hoi[0])}</b><div class="opt">${x.hoi.slice(1).map(y => `<button type="button"><span>${chu(y[0])}</span></button>`).join("")}</div><p class="fb" aria-live="polite"></p></div>
         <div class="navs"><button type="button" data-lui${b ? "" : " disabled"}>← Trước</button><span class="small">Bước ${b + 1} / ${n}</span>${b < n - 1 ? '<button type="button" class="main" data-toi>Tiếp →</button>' : `<a class="btn main" href="#${K}-lam-bai">Làm bài →</a>`}</div>`;
       const nut = [...q(".lesson .opt").children], fb = q(".lesson .fb");
@@ -83,10 +86,12 @@ window.Chuong = (() => {
         const [, dung, loi] = x.hoi[i + 1];
         nut.forEach(y => y.classList.remove("dung", "sai")); e.classList.add(dung ? "dung" : "sai");
         fb.className = "fb " + (dung ? "dung" : "sai"); fb.innerHTML = chu(loi);
-        if (dung) { xong[b] = 1; luu(K + ":buoc", xong); st.children[b].classList.add("done"); }
+        if (dung) { xong[b] = 1; luu(K + ":buoc", xong); st.children[b].classList.add("done"); st.children[b].title = "Đã trả lời đúng câu Em thử đoán"; }
       }; });
       q("[data-lui]").onclick = () => mo(b - 1, 1); if (b < n - 1) q("[data-toi]").onclick = () => mo(b + 1, 1);
-      thanh(); ve(); if (cuon) st.scrollIntoView({ block: "center" });
+      thanh(); ve();
+      // Bấm Trước/Tiếp ở cuối bài: cuộn lên để thanh bước nằm ngay dưới thanh tab (scroll-margin-top trong web.css)
+      if (cuon) st.scrollIntoView({ block: "start", behavior: itChuyenDong ? "auto" : "smooth" });
     }
     const nc = q("[data-chay]"), gn = () => { if (nc) nc.textContent = chay ? "Dừng" : "Chạy"; };
     if (nc) nc.onclick = () => { chay = !chay; gn(); tiep(); };
@@ -163,7 +168,7 @@ window.Chuong = (() => {
     dang = c; muc = 0;
     const o = $("#trang-chuong"), K = c.ma;
     o.innerHTML = `<div class="chap"><div class="wrap"><p class="small">Chương ${c.so}</p><h1>${c.ten}</h1><p class="cq">${c.hoi}</p></div></div>
-      <div class="tabs"><div class="wrap" role="tablist" aria-label="Các phần của chương">${[["hoc", "Học"], ["gt", "Giáo trình"], ["lam", "Làm bài"], ["tra", "Tra cứu"]].map(([k, t]) => `<button type="button" role="tab" data-tab="${k}">${t}</button>`).join("")}</div></div>
+      <div class="tabs"><div class="wrap" role="tablist" aria-label="Các phần của chương" data-ten="Chương ${c.so} · ${c.ten.replace(/"/g, "&quot;")}">${[["hoc", "Học"], ["gt", "Giáo trình"], ["lam", "Làm bài"], ["tra", "Tra cứu"]].map(([k, t]) => `<button type="button" role="tab" data-tab="${k}">${t}</button>`).join("")}</div></div>
       ${["hoc", "gt", "lam", "tra"].map(k => `<section class="panel" role="tabpanel" data-p="${k}" hidden></section>`).join("")}`;
     const p = k => $(`[data-p="${k}"]`, o);
     p("gt").innerHTML = `<div class="wrap book"><div class="toc"></div><article class="box doc">${md(c, c.gt)}</article></div>`;

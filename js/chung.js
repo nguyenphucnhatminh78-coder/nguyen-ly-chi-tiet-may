@@ -7,7 +7,10 @@ window.Web = (() => {
   // Số kiểu Việt Nam: dấu phẩy thập phân, bỏ số 0 thừa ở cuối
   const so = (x, d = 2) => (Math.round(x * 10 ** d) / 10 ** d).toFixed(d).replace(/\.?0+$/, m => m[0] === "." ? "" : m).replace("-", "−").replace(".", ",");
   const soTex = (x, d) => so(x, d).replace("−", "-").replace(",", "{,}");
-  const tex = (s, khoi) => katex.renderToString(s, { throwOnError: false, strict: "ignore", displayMode: !!khoi });
+  // KaTeX tách chữ có dấu (ố = o + ˆ + ´, ắ, ề, ẫ…) thành chữ gốc + dấu toán học, dấu đặt lệch và chồng sai.
+  // Đổi mỗi chữ Latin có dấu thành {\char"XXXX} để KaTeX giữ nguyên chữ dựng sẵn, phông Be Vietnam Pro hiện đúng dấu.
+  const giuDau = s => s.replace(/[\u00C0-\u024F\u1E00-\u1EFF]/g, c => `{\\char"${c.codePointAt(0).toString(16).toUpperCase()}}`);
+  const tex = (s, khoi) => katex.renderToString(giuDau(s), { throwOnError: false, strict: "ignore", displayMode: !!khoi });
   // Trong chuỗi chữ, phần nằm giữa hai dấu $ là công thức
   const chu = s => s.replace(/\$([^$]+)\$([.,;:)?]*)/g, (_, t, d) => { const h = tex(t.replace(/&lt;/g, "<").replace(/&gt;/g, ">")); return d ? `<span class="lien">${h}${d}</span>` : h; });
 
@@ -36,11 +39,57 @@ window.Web = (() => {
       });
       document.title = "Truyền động đai · Nguyên lý - Chi tiết máy";
     } else if (!ch) document.title = "Nguyên lý - Chi tiết máy";
+    if (phong) phongTo(phong, false);
     nghe.forEach(f => f(tab || (ch ? "chuong" : "chu")));
+    doBuoc();
     if (ch) return;
     const den = !tab && h && h !== "trang-chu" && document.getElementById(h);
     if (den) den.scrollIntoView(); else scrollTo(0, 0);
   }
+
+  /* ---- Khung hình mô phỏng (.sim) ----
+     Khung hình đứng yên khi cuộn bài (sticky). Hình được thu lại vừa chiều cao màn hình để tiêu đề, thanh trượt và kết quả
+     cùng nằm trong một vùng nhìn; trình chiếu tính từ đỉnh khung (không phải cuộn); phóng to thì khung phủ cả màn hình. */
+  const NUT_PHONG = '<button type="button" data-phong aria-label="Phóng to hình mô phỏng" title="Phóng to hình (phím F)"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>';
+  let phong = null;
+  function vua(sim) {
+    const svg = sim.querySelector(".mp svg, #mo-phong svg");
+    if (!svg || (sim.offsetParent === null && !sim.classList.contains("to"))) return;
+    const cs = getComputedStyle(sim), r = sim.getBoundingClientRect();
+    let max;
+    if (sim.classList.contains("to")) max = innerHeight - (svg.getBoundingClientRect().top - r.top + sim.scrollTop) - 20;
+    else if (cs.position === "sticky") {
+      const dinh = document.documentElement.classList.contains("chieu") ? Math.max(parseFloat(cs.top), r.top + scrollY) : parseFloat(cs.top);
+      max = innerHeight - dinh - 14 - (sim.scrollHeight - svg.getBoundingClientRect().height);
+    } else { sim.style.removeProperty("--svg-max"); return; }
+    const v = Math.round(Math.max(sim.classList.contains("to") ? 260 : 200, max)) + "px";
+    if (sim.style.getPropertyValue("--svg-max") !== v) sim.style.setProperty("--svg-max", v);
+  }
+  // Theo dõi cả khung lẫn các phần bên trong (thanh trượt, kết quả đổi chiều cao khi đổi bước, kéo thanh trượt)
+  const quanSat = new ResizeObserver(ds => new Set(ds.map(d => d.target.closest(".sim"))).forEach(vua));
+  function theoSim(sim) {
+    quanSat.observe(sim); [...sim.children].forEach(e => quanSat.observe(e));
+    sim.addEventListener("click", e => { const b = e.target.closest("[data-phong]"); if (b) phongTo(sim, !sim.classList.contains("to")); });
+  }
+  function phongTo(sim, on) {
+    if (phong && phong !== sim) phongTo(phong, false);
+    sim.classList.toggle("to", on); document.documentElement.classList.toggle("co-phong", on);
+    phong = on ? sim : null;
+    const b = sim.querySelector("[data-phong]");
+    if (b) { b.setAttribute("aria-label", on ? "Thu nhỏ hình (Esc)" : "Phóng to hình mô phỏng"); b.title = on ? "Thu nhỏ hình (Esc)" : "Phóng to hình (phím F)"; b.setAttribute("aria-pressed", on); }
+    sim.setAttribute("role", on ? "dialog" : "region"); sim.setAttribute("aria-label", "Hình mô phỏng");
+    dispatchEvent(new Event("resize"));
+    requestAnimationFrame(() => vua(sim));
+  }
+  addEventListener("resize", () => $$(".sim").forEach(vua));
+
+  /* Chiều cao thanh bước đang hiện, dùng cho bố cục trình chiếu */
+  function doBuoc() {
+    const st = $$(".steps").find(e => e.offsetParent !== null);
+    document.documentElement.style.setProperty("--steps-h", (st ? st.offsetHeight : 0) + "px");
+  }
+  const quanBuoc = new ResizeObserver(doBuoc);
+  const theoBuoc = st => quanBuoc.observe(st);
 
   document.addEventListener("DOMContentLoaded", () => {
     $$("[data-t]").forEach(e => { e.innerHTML = tex((e.classList.contains("f") ? "" : "\\displaystyle ") + e.dataset.t, e.classList.contains("f")); });
@@ -55,16 +104,54 @@ window.Web = (() => {
         if (j !== undefined) { tabs[j % tabs.length].click(); tabs[j % tabs.length].focus(); }
       };
     });
-    const nut = $("#nut-chieu"), chieu = on => {
-      document.documentElement.classList.toggle("chieu", on);
+    const goc = document.documentElement, nut = $("#nut-chieu"), dangChieu = () => goc.classList.contains("chieu"), chieu = on => {
+      goc.classList.toggle("chieu", on);
       nut.textContent = on ? "Thoát trình chiếu" : "Trình chiếu";
+      nut.setAttribute("aria-pressed", on);
+      doBuoc();
       dispatchEvent(new Event("resize"));
+      $$(".sim").forEach(vua);
     };
-    nut.onclick = () => chieu(!document.documentElement.classList.contains("chieu"));
-    addEventListener("keydown", e => { if (e.key === "Escape") chieu(false); });
+    nut.onclick = () => chieu(!dangChieu());
+
+    /* Phím tắt khi học (dùng cho cả chương 8 và các chương khác, chọn phần tử đang hiện):
+       ← → chuyển bước · Space chạy/dừng mô phỏng · F phóng to hình · Esc đóng hình phóng to rồi thoát trình chiếu.
+       Không bắt phím khi em đang gõ trong ô nhập, thanh trượt, ô chọn. */
+    const hien = s => $$(s).find(e => e.offsetParent !== null || e.classList.contains("to"));
+    addEventListener("keydown", e => {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      const t = e.target instanceof Element ? e.target : document.body;
+      if (e.key === "Escape") { if (phong) phongTo(phong, false); else if (dangChieu()) chieu(false); return; }
+      if (t.closest("input, textarea, select, [contenteditable]:not([contenteditable=false])")) return;
+      const st = hien(".steps"), sim = hien(".sim");
+      if (!st || !sim) return;   // chỉ ở tab Học
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        if (t.closest("[role=tab]")) return;   // mũi tên trên thanh tab dùng để đổi tab
+        const ds = [...st.querySelectorAll(":scope > button")], i = ds.findIndex(b => b.hasAttribute("aria-current")), j = i + (e.key === "ArrowRight" ? 1 : -1);
+        if (i >= 0 && ds[j]) { e.preventDefault(); ds[j].click(); }
+      } else if (e.key === " " || e.key === "Spacebar") {
+        // Ngoài trình chiếu, Space trên một nút vẫn bấm nút đó như bình thường
+        if (!dangChieu() && !phong && t !== document.body && t.closest("button, a, [tabindex]")) return;
+        const c = sim.querySelector("[data-chay], #mp-chay");
+        if (!c) return;
+        e.preventDefault(); if (t !== document.body && t.blur) t.blur(); c.click();
+      } else if ((e.key === "f" || e.key === "F") && !t.closest("button, a")) {
+        e.preventDefault(); phongTo(sim, !sim.classList.contains("to"));
+      }
+    });
+
+    /* Chương 8 (phần #trang-dai viết sẵn trong index.html): gắn nút phóng to, theo dõi cỡ khung hình và thanh bước */
+    const sd = $("#trang-dai .sim");
+    if (sd && !$("[data-phong]", sd)) $(".simhead .acts", sd).insertAdjacentHTML("beforeend", NUT_PHONG);
+    if (sd) theoSim(sd);
+    $$(".steps").forEach(theoBuoc);
+    const td = $("#trang-dai .tabs .wrap"), h1 = $("#trang-dai .chap h1");
+    if (td && h1) td.dataset.ten = `Chương 8 · ${h1.textContent}`;
     addEventListener("hashchange", mo);
+    // #trang-chu là cả trang chủ: trình duyệt tự cuộn tới phần tử cùng tên khi tải trang, đưa về đầu trang
+    addEventListener("load", () => { if (location.hash === "#trang-chu") scrollTo(0, 0); });
     mo();
   });
 
-  return { $, $$, so, soTex, tex, chu, luu, doc, khiMo: f => nghe.push(f), itChuyenDong };
+  return { $, $$, so, soTex, tex, chu, luu, doc, khiMo: f => nghe.push(f), itChuyenDong, NUT_PHONG, theoSim, theoBuoc, vua, phongTo };
 })();

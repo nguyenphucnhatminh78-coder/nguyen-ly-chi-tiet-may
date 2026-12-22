@@ -2,8 +2,9 @@
 "use strict";
 (() => {
   const PI = Math.PI, D = PI / 180;
-  // Mỗi khâu một màu; khâu cố định màu đen
-  const X = { d: "#1d63d1", c: "#dd7414", v: "#7a4fc0", r: "#0b7f4f", t: "#0b8597", n: "#a8780a", k: "#2b3442" };
+  /* Màu kỹ thuật thống nhất (js/ve.js): khâu dẫn cam, khâu bị dẫn xanh dương, khâu trung gian chàm, giá xám đậm.
+     Cần C có màu riêng (hồng đậm) để không lẫn với khâu dẫn. Mũi tên chiều quay dùng màu vận tốc (xanh lục). */
+  const X = { d: "#D97706", v: "#6366F1", r: "#2563EB", t: "#6366F1", n: "#6366F1", c: "#BE185D", k: "#334155" };
   const Z = (V, s) => { const [, a, b] = s.match(/^(.)('?)/) && s.match(/^([^']+)('?)$/); return V.sub("Z" + (b ? "′" : ""), a); };
   const chuZ = (V, x, y, s, o = {}) => V.T(x, y, Z(V, s), { i: 1, b: 1, ...o });
 
@@ -31,10 +32,10 @@
       z: (x, y, s, o) => chuZ(V, x, y, s, o), l: (x, y, s, o) => V.T(x, y, s, { b: 1, ...o }),
     };
   };
-  const CR = [X.d, X.v, X.r, X.t, X.c];
-  /* Hệ thường: cap = [{x, a, b, d: 1 xuống / -1 lên, tr: ăn khớp trong}], tên bánh trong n */
+  /* Hệ thường: cap = [{x, a, b, d: 1 xuống / -1 lên, tr: ăn khớp trong}], tên bánh trong n.
+     Màu theo vai trò: trục đầu vào là khâu dẫn, trục cuối là khâu bị dẫn, các trục giữa là khâu trung gian; o.cr ghi đè */
   function he(V, m, y0, x0, x1, cap, o = {}) {
-    const g = lu(V, m); let y = y0, xs = x0, s = "", nh = "";
+    const g = lu(V, m), CR = o.cr || cap.map((_, i) => i ? X.v : X.d).concat(X.r); let y = y0, xs = x0, s = "", nh = "";
     const LM = ["I", "II", "III", "IV", "V", "VI"];
     cap.forEach((c, i) => {
       const c1 = CR[i], c2 = CR[i + 1], y2 = c.tr ? y + c.d * (c.a - c.b) : y + c.d * (c.a + c.b), xd = c.x + 26;
@@ -54,7 +55,9 @@
   const br = (V, x, y, z, mo, a, f, o = {}) => V.G(x, y, a / D, V.L(V.rang(z, mo) + (o.lo ? "" : ""), { f, w: 1.1, s: "#2b3442" }) + (o.r === 0 ? "" : V.C(0, 0, Math.max(5, z * mo * .16), { f: "#fff", w: 1.4 })) + (o.v === 0 ? "" : V.L(`M${V.f(z * mo * .2)} 0H${V.f(z * mo / 2 - mo * 1.6)}`, { s: "#fff", w: 3 })));
   const vanh = (V, x, y, z, mo, a, f, o = {}) => { const r = z * mo / 2, R = r + mo * 2 + (o.day || 9); return V.G(x, y, a / D, `<path d="M${-R} 0A${R} ${R} 0 1 0 ${R} 0A${R} ${R} 0 1 0 ${-R} 0Z${V.rang(z, mo, { ha: 1.25, hf: 1 })}" fill="${f}" fill-rule="evenodd" stroke="#2b3442" stroke-width="1.1"/>` + (o.v === 0 ? "" : V.L(`M${V.f(r + mo * 1.6)} 0H${V.f(R - 2)}`, { s: "#fff", w: 3 }))); };
   const tamC = (V, x, y) => V.C(x, y, 3, { f: X.k, w: 1 });
-  const F = { d: "#8fb4f0", v: "#c3aeea", r: "#8fd0b1", c: "#f6bd84", n: "#efd28a", k: "#c7cfda" };
+  const F = { d: "#FCD9A8", v: "#CDD0FB", v2: "#A9ADF7", r: "#BCD1FA", c: "#F5C2D9", k: "#CBD3DE" };
+  // Mũi tên chiều quay: màu vận tốc
+  const qv = (V, x, y, r, a, b, m, o = {}) => V.quay(x, y, r, a, b, m, { s: V.M.vt, m: m.vt, ...o });
   const can = (V, p, q, w = 9) => { const a = V.goc(p, q), n = [Math.sin(a) * w, -Math.cos(a) * w]; return V.L(`M${V.S([p[0] + n[0], p[1] + n[1]])}L${V.S([q[0] + n[0], q[1] + n[1]])}A${w} ${w} 0 0 1 ${V.S([q[0] - n[0], q[1] - n[1]])}L${V.S([p[0] - n[0], p[1] - n[1]])}A${w} ${w} 0 0 1 ${V.S([p[0] + n[0], p[1] + n[1]])}Z`, { f: X.c, w: 1.4 }) + V.C(...p, 4, { f: "#fff" }) + V.C(...q, 4, { f: "#fff" }); };
 
   /* ---- Hình giáo trình ---- */
@@ -71,25 +74,25 @@
       if (u) { q2 = kn(p1, z, V.goc(I, B2), zz); qO = kn(q2, zz, V.goc(B2, O), z); q3 = kn(qO, z, V.goc(O, B3), zz); qp = kn(q3, zz, V.goc(B3, Bp), zz); }
       else { qp = kn(p1, z, V.goc(I, Bp), zz); q3 = kn(qp, zz, V.goc(Bp, B3), zz); qO = kn(q3, zz, V.goc(B3, O), z); q2 = kn(qO, z, V.goc(O, B2), zz); }
       return V.L("M" + [B2, Bp, B3, tay].map(V.S).join("L") + "Z", { f: "#e4e9f1", s: "#aab4c3", w: 26 }) + V.L("M" + [B2, Bp, B3, tay].map(V.S).join("L") + "Z", { f: "#e4e9f1", s: "#e4e9f1", w: 23 })
-        + br(V, ...I, z, mo, p1, F.d, { v: 0 }) + br(V, ...O, z, mo, qO, F.r, { v: 0 }) + br(V, ...B2, zz, mo, q2, F.v, { v: 0 }) + br(V, ...Bp, zz, mo, qp, F.c, { v: 0 }) + br(V, ...B3, zz, mo, q3, F.k, { v: 0 })
-        + V.quay(...I, 15, -2.6, -.5, m) + (u ? V.quay(...O, 15, -2.6, -.5, m) : V.quay(...O, 15, -.5, -2.6, m))
-        + V.T(I[0], I[1] - 36, "1 (trục I)", { b: 1, c: X.d }) + V.T(O[0] + 34, O[1] + 26, "trục II", { b: 1, c: X.r, a: "start" }) + V.T(B2[0] + 24, B2[1] + 5, "2", { b: 1, c: X.v, a: "start" }) + V.T(Bp[0] - 24, Bp[1] - 8, "2′", { b: 1, c: X.c, a: "end" }) + V.T(tay[0] + (u ? -20 : 20), tay[1] + 4, "A", { b: 1, a: u ? "end" : "start" }) + V.T(cx, 292, ten + (u ? " II quay cùng chiều I" : " II quay ngược chiều I"));
+        + br(V, ...I, z, mo, p1, F.d, { v: 0 }) + br(V, ...O, z, mo, qO, F.r, { v: 0 }) + br(V, ...B2, zz, mo, q2, F.v, { v: 0 }) + br(V, ...Bp, zz, mo, qp, F.v, { v: 0 }) + br(V, ...B3, zz, mo, q3, F.v, { v: 0 })
+        + qv(V, ...I, 15, -2.6, -.5, m) + (u ? qv(V, ...O, 15, -2.6, -.5, m) : qv(V, ...O, 15, -.5, -2.6, m))
+        + V.T(I[0], I[1] - 36, "1 (trục I)", { b: 1, c: X.d }) + V.T(O[0] + 34, O[1] + 26, "trục II", { b: 1, c: X.r, a: "start" }) + V.T(B2[0] + 24, B2[1] + 5, "2", { b: 1, c: X.v, a: "start" }) + V.T(Bp[0] - 24, Bp[1] - 8, "2′", { b: 1, c: X.v, a: "end" }) + V.T(tay[0] + (u ? -20 : 20), tay[1] + 4, "A", { b: 1, a: u ? "end" : "start" }) + V.T(cx, 292, ten + (u ? " II quay cùng chiều I" : " II quay ngược chiều I"));
     }).join(""));
   }
   const h34a = V => V.khung(500, 300, "Hệ bánh răng thường, có cặp bánh côn", m => {
     const g = lu(V, m);
-    return g.by(60, 205, 45, 160, X.d) + g.N("M60 205V275", X.d) + g.od(60, 248) + g.bx(105, 160, 45, 60, X.v) + g.t(105, 180, 160, X.v) + g.o(142, 160) + g.g(180, 160, 20, X.v) + g.g(180, 102, 38, X.r) + g.t(180, 260, 102, X.r) + g.o(220, 102) + g.g(260, 102, 20, X.r)
-      + g.v(260, 286, 160, 78, X.t) + g.t(286, 380, 160, X.t) + g.o(320, 160) + g.g(380, 160, 28, X.t) + g.g(380, 104, 28, X.c) + g.t(380, 450, 104, X.c) + g.o(418, 104) + g.g(380, 206, 18, X.n) + g.t(380, 450, 206, X.n) + g.o(418, 206) + g.g(380, 244, 20, X.d) + g.t(380, 450, 244, X.d) + g.o(418, 244)
-      + g.z(10, 184, "1", { c: X.d }) + g.z(92, 106, "2", { c: X.v }) + g.z(180, 198, "2'", { c: X.v }) + g.z(180, 55, "3", { c: X.r }) + g.z(260, 140, "3'", { c: X.r }) + g.z(248, 246, "4", { c: X.t, a: "end" }) + g.z(368, 146, "4'", { c: X.t, a: "end" }) + g.z(380, 66, "7", { c: X.c }) + g.z(366, 210, "5", { c: X.n, a: "end" }) + g.z(380, 282, "6", { c: X.d })
-      + g.l(82, 280, "I", { c: X.d }) + g.l(142, 140, "II", { c: X.v }) + g.l(220, 82, "III", { c: X.r }) + g.l(320, 140, "IV", { c: X.t }) + g.l(466, 109, "VII", { c: X.c }) + g.l(466, 211, "V", { c: X.n }) + g.l(466, 249, "VI", { c: X.d });
+    return g.by(60, 205, 45, 160, X.d) + g.N("M60 205V275", X.d) + g.od(60, 248) + g.bx(105, 160, 45, 60, X.v) + g.t(105, 180, 160, X.v) + g.o(142, 160) + g.g(180, 160, 20, X.v) + g.g(180, 102, 38, X.v) + g.t(180, 260, 102, X.v) + g.o(220, 102) + g.g(260, 102, 20, X.v)
+      + g.v(260, 286, 160, 78, X.v) + g.t(286, 380, 160, X.v) + g.o(320, 160) + g.g(380, 160, 28, X.v) + g.g(380, 104, 28, X.r) + g.t(380, 450, 104, X.r) + g.o(418, 104) + g.g(380, 206, 18, X.r) + g.t(380, 450, 206, X.r) + g.o(418, 206) + g.g(380, 244, 20, X.r) + g.t(380, 450, 244, X.r) + g.o(418, 244)
+      + g.z(10, 184, "1", { c: X.d }) + g.z(92, 106, "2", { c: X.v }) + g.z(180, 198, "2'", { c: X.v }) + g.z(180, 55, "3", { c: X.v }) + g.z(260, 140, "3'", { c: X.v }) + g.z(248, 246, "4", { c: X.v, a: "end" }) + g.z(368, 146, "4'", { c: X.v, a: "end" }) + g.z(380, 66, "7", { c: X.r }) + g.z(366, 210, "5", { c: X.r, a: "end" }) + g.z(380, 282, "6", { c: X.r })
+      + g.l(82, 280, "I", { c: X.d }) + g.l(142, 140, "II", { c: X.v }) + g.l(220, 82, "III", { c: X.v }) + g.l(320, 140, "IV", { c: X.v }) + g.l(466, 109, "VII", { c: X.r }) + g.l(466, 211, "V", { c: X.r }) + g.l(466, 249, "VI", { c: X.r });
   }, { x: -4 });
   function chinhvisai(V, m, O1, mo, z1, z2, o = {}) {   // hai bánh ngoài và cần C, nhìn chính diện
     const A = mo * (z1 + z2) / 2, O2 = [O1[0], O1[1] - A], p2 = kn(0, z1, -PI / 2, z2);
     return br(V, ...O1, z1, mo, 0, F.d, { v: 0 }) + br(V, ...O2, z2, mo, p2, F.v, { v: 0 }) + can(V, O1, O2, 8) + V.gd(...O1)
-      + V.quay(...O1, z1 * mo / 2 + 11, 2.7, 3.5, m, { s: X.d, m: m.blue }) + V.quay(...O2, z2 * mo / 2 + 11, -2.1, -1.05, m, { s: X.v, m: m.ink }) + V.quay(...O1, z1 * mo * .33, -1.2, -.2, m, { s: X.c, m: m.org });
+      + qv(V, ...O1, z1 * mo / 2 + 11, 2.7, 3.5, m) + qv(V, ...O2, z2 * mo / 2 + 11, -2.1, -1.05, m) + qv(V, ...O1, z1 * mo * .33, -1.2, -.2, m);
   }
   const benvisai = (V, m, x, y, r1, r2) => { const g = lu(V, m), A = r1 + r2; return g.t(x, x + 62, y, X.d) + g.o(x + 36, y) + g.g(x, y, r1, X.d) + g.g(x, y - A, r2, X.v) + g.t(x - 26, x, y - A, X.v) + g.k(x - 20, y - A, X.c, 6, 16) + g.N(`M${x - 20} ${y - A + 6}V${y}H${x - 78}`, X.c) + g.o(x - 52, y); };
-  const h34b = V => V.khung(430, 270, "Hệ bánh răng vi sai phẳng", m => chinhvisai(V, m, [100, 180], 5, 24, 15) + V.T(165, 40, "ω₂", { c: X.v, b: 1, i: 1 }) + V.T(12, 190, "ω₁", { c: X.d, b: 1, i: 1 }) + V.T(176, 158, "ω<tspan dy='4' font-size='75%'>C</tspan>", { c: X.c, b: 1, i: 1 }) + benvisai(V, m, 330, 180, 60, 37) + chuZ(V, 330, 260, "1", { c: X.d }) + chuZ(V, 330, 36, "2", { c: X.v }) + V.T(296, 130, "C", { c: X.c, b: 1, a: "end" }), { x: -8 });
+  const h34b = V => V.khung(430, 270, "Hệ bánh răng vi sai phẳng", m => chinhvisai(V, m, [100, 180], 5, 24, 15) + V.T(165, 40, "ω₂", { c: V.M.vt, b: 1, i: 1 }) + V.T(12, 190, "ω₁", { c: V.M.vt, b: 1, i: 1 }) + V.T(176, 158, "ω<tspan dy='4' font-size='75%'>C</tspan>", { c: V.M.vt, b: 1, i: 1 }) + benvisai(V, m, 330, 180, 60, 37) + chuZ(V, 330, 260, "1", { c: X.d }) + chuZ(V, 330, 36, "2", { c: X.v }) + V.T(296, 130, "C", { c: X.c, b: 1, a: "end" }), { x: -8 });
   const h34c = V => V.khung(330, 230, "Hệ bánh răng vi sai không gian", m => {
     const g = lu(V, m), y = 150;
     return g.t(30, 98, y, X.d) + g.o(62, y) + g.bx(98, y, 78, 150, X.d) + g.by(150, y - 78, 52, y, X.v, 6) + g.by(150, y - 30, 30, y, X.v, 6) + g.N(`M144 ${y - 78}V${y - 30}M156 ${y - 78}V${y - 30}`, X.v, 2.6) + g.N(`M150 ${y - 96}V${y}H300`, X.c) + g.bx(180, y, 30, 150, X.r, 6) + g.ong(180, 225, y, X.r) + g.o(212, y, 7) + g.o(276, y)
@@ -108,19 +111,19 @@
   }, { x: -6 });
   const h37 = V => V.khung(520, 300, "Hệ bánh răng thường phẳng", m => {
     const g = lu(V, m);
-    return he(V, m, 80, 26, 330, [{ x: 100, a: 24, b: 42, d: 1, n: ["1", "2"] }, { x: 175, a: 18, b: 60, d: 1, tr: 1, n: ["2'", "3"] }, { x: 285, a: 24, b: 40, d: 1, n: ["3'", "4"] }]).replace(/$/, "") + V.L("M332 168H362", { d: "3 5", w: 3, s: X.c }) + V.L("M372 236H402", { d: "3 5", w: 3, s: X.k }) + g.t(402, 440, 236, X.k) + g.g(440, 236, 20, X.k) + g.g(440, 180, 36, X.d) + g.t(440, 505, 180, X.d) + g.o(476, 180) + V.T(440, 276, V.sub("Z", "n−1"), { i: 1, b: 1 }) + V.T(440, 136, V.sub("Z", "n"), { i: 1, b: 1, c: X.d }) + g.l(476, 160, "N", { c: X.d });
+    return he(V, m, 80, 26, 330, [{ x: 100, a: 24, b: 42, d: 1, n: ["1", "2"] }, { x: 175, a: 18, b: 60, d: 1, tr: 1, n: ["2'", "3"] }, { x: 285, a: 24, b: 40, d: 1, n: ["3'", "4"] }], { cr: [X.d, X.v, X.v, X.v] }).replace(/$/, "") + V.L("M332 168H362", { d: "3 5", w: 3, s: X.v }) + V.L("M372 236H402", { d: "3 5", w: 3, s: X.v }) + g.t(402, 440, 236, X.v) + g.g(440, 236, 20, X.v) + g.g(440, 180, 36, X.r) + g.t(440, 505, 180, X.r) + g.o(476, 180) + V.T(440, 276, V.sub("Z", "n−1"), { i: 1, b: 1, c: X.v }) + V.T(440, 136, V.sub("Z", "n"), { i: 1, b: 1, c: X.r }) + g.l(476, 160, "N", { c: X.r });
   });
-  const cham = (V, x, y, ra) => V.C(x, y, 7, { f: "#fff", s: V.M.green, w: 2 }) + (ra ? V.C(x, y, 2.4, { f: V.M.green, s: V.M.green }) : V.L(`M${x - 4} ${y - 4}l8 8M${x + 4} ${y - 4}l-8 8`, { s: V.M.green, w: 2 }));
+  const cham = (V, x, y, ra) => V.C(x, y, 7, { f: "#fff", s: V.M.vt, w: 2 }) + (ra ? V.C(x, y, 2.4, { f: V.M.vt, s: V.M.vt }) : V.L(`M${x - 4} ${y - 4}l8 8M${x + 4} ${y - 4}l-8 8`, { s: V.M.vt, w: 2 }));
   const h38 = V => V.khung(400, 270, "Hệ bánh răng thường không gian", m => {
     const g = lu(V, m);
     return g.by(80, 165, 60, 105, X.d) + g.N("M80 165V245", X.d) + g.od(80, 210) + g.bx(140, 105, 60, 80, X.v) + g.t(140, 225, 105, X.v) + g.o(182, 105) + g.g(225, 105, 50, X.v) + g.g(225, 193, 38, X.r) + g.t(225, 320, 193, X.r) + g.o(276, 193)
       + g.z(12, 150, "1", { c: X.d }) + g.z(124, 42, "2", { c: X.v }) + g.z(248, 60, "2'", { c: X.v }) + g.z(225, 252, "3", { c: X.r })
       + cham(V, 32, 184, 1) + cham(V, 124, 184, 0) + cham(V, 158, 146, 0) + cham(V, 158, 60, 1) + cham(V, 243, 86, 1) + cham(V, 243, 138, 0) + cham(V, 207, 172, 0) + cham(V, 207, 224, 1)
-      + V.T(300, 70, "⊙ ra phía em", { a: "start", c: V.M.green }) + V.T(300, 92, "⊗ vào trong", { a: "start", c: V.M.green });
+      + V.T(300, 70, "⊙ ra phía em", { a: "start", c: V.M.vt }) + V.T(300, 92, "⊗ vào trong", { a: "start", c: V.M.vt });
   }, { x: 0 });
-  const h39 = V => V.khung(380, 206, "Hệ hai cặp bánh răng", m => he(V, m, 60, 30, 340, [{ x: 130, a: 16, b: 46, d: 1, n: ["1", "2"] }, { x: 230, a: 16, b: 32, d: -1, n: ["2'", "3"] }]) + V.quay(36, 60, 15, -.9, .9, m, {}) + V.T(24, 34, "n<tspan dy='4' font-size='75%'>I</tspan>", { i: 1, b: 1, c: V.M.green }), { y: -6 });
+  const h39 = V => V.khung(380, 206, "Hệ hai cặp bánh răng", m => he(V, m, 60, 30, 340, [{ x: 130, a: 16, b: 46, d: 1, n: ["1", "2"] }, { x: 230, a: 16, b: 32, d: -1, n: ["2'", "3"] }]) + qv(V, 36, 60, 15, -.9, .9, m) + V.T(24, 34, "n<tspan dy='4' font-size='75%'>I</tspan>", { i: 1, b: 1, c: V.M.vt }), { y: -6 });
   const h310 = V => V.khung(520, 268, "Hệ bốn cặp bánh răng", m => he(V, m, 70, 26, 490, [{ x: 110, a: 18, b: 46, d: 1, n: ["1", "2"] }, { x: 205, a: 18, b: 32, d: -1, n: ["2'", "3"] }, { x: 285, a: 17, b: 64, d: -1, tr: 1, n: ["3'", "4"] }, { x: 400, a: 26, b: 38, d: 1, n: ["4'", "5"] }]), { y: -6 });
-  const h311 = V => V.khung(430, 270, "Hệ vi sai bánh răng 1, 2 và cần C", m => chinhvisai(V, m, [100, 180], 5, 24, 15) + V.T(165, 40, "ω₂", { c: X.v, b: 1, i: 1 }) + V.T(12, 190, "ω₁", { c: X.d, b: 1, i: 1 }) + V.T(176, 158, "ω<tspan dy='4' font-size='75%'>C</tspan>", { c: X.c, b: 1, i: 1 }) + V.T(146, 88, "O₂", { i: 1, a: "start" }) + V.T(168, 190, "O₁", { i: 1, a: "start" }) + benvisai(V, m, 330, 180, 60, 37) + V.T(330, 258, "1", { c: X.d, b: 1 }) + V.T(330, 36, "2", { c: X.v, b: 1 }) + V.T(296, 130, "C", { c: X.c, b: 1, a: "end" }) + V.T(400, 186, "O₁", { i: 1, a: "start" }) + V.T(246, 186, "O<tspan dy='4' font-size='75%'>C</tspan>", { i: 1, a: "end" }), { x: -8 });
+  const h311 = V => V.khung(430, 270, "Hệ vi sai bánh răng 1, 2 và cần C", m => chinhvisai(V, m, [100, 180], 5, 24, 15) + V.T(165, 40, "ω₂", { c: V.M.vt, b: 1, i: 1 }) + V.T(12, 190, "ω₁", { c: V.M.vt, b: 1, i: 1 }) + V.T(176, 158, "ω<tspan dy='4' font-size='75%'>C</tspan>", { c: V.M.vt, b: 1, i: 1 }) + V.T(146, 88, "O₂", { i: 1, a: "start" }) + V.T(168, 190, "O₁", { i: 1, a: "start" }) + benvisai(V, m, 330, 180, 60, 37) + V.T(330, 258, "1", { c: X.d, b: 1 }) + V.T(330, 36, "2", { c: X.v, b: 1 }) + V.T(296, 130, "C", { c: X.c, b: 1, a: "end" }) + V.T(400, 186, "O₁", { i: 1, a: "start" }) + V.T(246, 186, "O<tspan dy='4' font-size='75%'>C</tspan>", { i: 1, a: "end" }), { x: -8 });
   const h312 = V => V.khung(620, 300, "Hệ vi sai có khối hai bánh vệ tinh", m => {
     const g = lu(V, m), y = 190, p = y - 86;
     return g.t(20, 100, y, X.d) + g.o(56, y) + g.g(100, y, 52, X.d) + g.g(100, p, 34, X.v) + g.t(100, 190, p, X.v) + g.g(190, p, 45, X.v) + g.k(140, p, X.c) + g.N(`M140 ${p + 6}V${y}H290`, X.c) + g.g(190, y, 41, X.r, 6) + g.ong(190, 240, y, X.r) + g.o(222, y, 7) + g.o(272, y)
@@ -132,10 +135,10 @@
     return br(V, ...O[0], 24, mo, p1, F.k, { v: 0 }) + br(V, ...O[1], 12, mo, p2, F.v, { v: 0 }) + br(V, ...O[2], 18, mo, p3, F.r, { v: 0 }) + can(V, O[0], O[2], 8) + V.C(...O[1], 4, { f: "#fff" }) + V.gd(...O[0]) + V.G(105, 284, 0, V.gachgia(46)) + V.T(170, 236, "1", { b: 1, a: "start" }) + V.T(140, 162, "2", { b: 1, c: X.v, a: "start" }) + V.T(152, 100, "3", { b: 1, c: X.r, a: "start" }) + V.T(128, 202, "C", { b: 1, c: X.c, a: "start" })
       + V.anh(A3 + "babanh.webp", 170, 10, 320, 320) + nhan3(V, [[372, 262, 420, 280, "1 đứng yên", "k"], [366, 146, 420, 140, "2", "v"], [376, 46, 420, 34, "3", "r"], [346, 196, 420, 208, "C", "c"]]);
   });
-  const vsoto = (V, m, x, y) => { const g = lu(V, m), Q = x + 0; return g.bx(Q - 40, y, 52, Q, X.d) + g.t(Q - 130, Q - 40, y, X.d) + g.o(Q - 78, y) + V.R(Q - 142, y - 20, 12, 40, { r: 4, f: F.d, s: X.d, w: 2 }) + g.bx(Q + 40, y, 52, Q, X.r) + g.t(Q + 40, Q + 130, y, X.r) + g.o(Q + 100, y) + V.R(Q + 130, y - 20, 12, 40, { r: 4, f: F.r, s: X.r, w: 2 }) + g.by(Q, y - 52, 40, y, X.v, 0) + g.N(`M${Q} ${y - 52}v-10`, X.v) + g.N(`M${Q - 6} ${y - 76}v18M${Q + 6} ${y - 76}v18`, X.c, 2.6) + g.N(`M${Q + 6} ${y - 72}H${Q + 68}`, X.c) + g.bx(Q + 68, y, 92, Q + 34, X.c, 5) + g.by(Q + 34, y + 92, 34, y, X.t) + g.N(`M${Q + 34} ${y + 92}v52`, X.t) + g.od(Q + 34, y + 124, 5, 26); };
-  const h314 = V => V.khung(660, 300, "Bộ vi sai ô tô", m => vsoto(V, m, 150, 122) + V.T(96, 184, "1", { b: 1, c: X.d }) + V.T(190, 184, "3", { b: 1, c: X.r, a: "end" }) + V.T(86, 58, "2", { b: 1, c: X.v }) + V.T(170, 40, "C", { b: 1, c: X.c }) + V.T(234, 60, "4", { b: 1, c: X.c }) + V.T(140, 226, "5", { b: 1, c: X.t }) + V.anh(A3 + "visaioto.webp", 290, 20, 370, 267) + nhan3(V, [[440, 150, 400, 220, "1", "d", "end"], [528, 124, 560, 28, "3", "r"], [480, 122, 420, 86, "2", "v", "end"], [470, 72, 420, 40, "C (cam)", "c", "end"], [590, 100, 620, 70, "4", "k"], [600, 230, 630, 270, "5", "t"]]));
+  const vsoto = (V, m, x, y) => { const g = lu(V, m), Q = x + 0; return g.bx(Q - 40, y, 52, Q, X.r) + g.t(Q - 130, Q - 40, y, X.r) + g.o(Q - 78, y) + V.R(Q - 142, y - 20, 12, 40, { r: 4, f: F.r, s: X.r, w: 2 }) + g.bx(Q + 40, y, 52, Q, X.r) + g.t(Q + 40, Q + 130, y, X.r) + g.o(Q + 100, y) + V.R(Q + 130, y - 20, 12, 40, { r: 4, f: F.r, s: X.r, w: 2 }) + g.by(Q, y - 52, 40, y, X.v, 0) + g.N(`M${Q} ${y - 52}v-10`, X.v) + g.N(`M${Q - 6} ${y - 76}v18M${Q + 6} ${y - 76}v18`, X.c, 2.6) + g.N(`M${Q + 6} ${y - 72}H${Q + 68}`, X.c) + g.bx(Q + 68, y, 92, Q + 34, X.c, 5) + g.by(Q + 34, y + 92, 34, y, X.d) + g.N(`M${Q + 34} ${y + 92}v52`, X.d) + g.od(Q + 34, y + 124, 5, 26); };
+  const h314 = V => V.khung(660, 300, "Bộ vi sai ô tô", m => vsoto(V, m, 150, 122) + V.T(96, 184, "1", { b: 1, c: X.r }) + V.T(190, 184, "3", { b: 1, c: X.r, a: "end" }) + V.T(86, 58, "2", { b: 1, c: X.v }) + V.T(170, 40, "C", { b: 1, c: X.c }) + V.T(234, 60, "4", { b: 1, c: X.c }) + V.T(140, 226, "5", { b: 1, c: X.d }) + V.anh(A3 + "visaioto.webp", 290, 20, 370, 267) + nhan3(V, [[440, 150, 400, 220, "1", "r", "end"], [528, 124, 560, 28, "3", "r"], [480, 122, 420, 86, "2", "v", "end"], [470, 72, 420, 40, "C (cam)", "c", "end"], [590, 100, 620, 70, "4", "k"], [600, 230, 630, 270, "5", "d"]]));
   const h315 = V => V.khung(430, 220, "Hệ bánh răng bài 3.1", m => he(V, m, 60, 26, 400, [{ x: 105, a: 20, b: 38, d: 1, n: ["1", "2"] }, { x: 185, a: 16, b: 54, d: 1, tr: 1, n: ["2'", "3"] }, { x: 300, a: 24, b: 38, d: 1, n: ["3'", "4"] }]));
-  const h316 = V => V.khung(430, 250, "Hệ bánh răng bài 3.2", m => { const g = lu(V, m); return he(V, m, 90, 26, 212, [{ x: 105, a: 38, b: 20, d: 1, n: ["1", "2"] }]).replace(/$/, "") + `<rect x="180" y="124" width="60" height="50" fill="#fff"/>` + g.t(105, 185, 148, X.v) + g.g(185, 148, 18, X.v) + g.v(185, 211, 104, 62, X.r) + g.t(211, 300, 104, X.r) + g.o(255, 104) + g.g(300, 104, 26, X.r) + g.g(300, 60, 18, X.t) + g.t(300, 390, 60, X.t) + g.o(350, 60) + g.g(300, 16, 26, X.c) + g.t(300, 390, 16, X.c) + g.o(350, 16) + g.z(187, 122, "2'", { c: X.v }) + g.z(173, 48, "3", { c: X.r, a: "end" }) + g.z(300, 148, "3'", { c: X.r }) + g.z(286, 66, "4", { c: X.t, a: "end" }) + g.z(286, 14, "5", { c: X.c, a: "end" }) + g.l(255, 85, "III", { c: X.r }) + g.l(400, 65, "IV", { c: X.t, a: "start" }) + g.l(400, 21, "V", { c: X.c, a: "start" }); }, { y: -20 });
+  const h316 = V => V.khung(430, 250, "Hệ bánh răng bài 3.2", m => { const g = lu(V, m); return he(V, m, 90, 26, 212, [{ x: 105, a: 38, b: 20, d: 1, n: ["1", "2"] }], { cr: [X.d, X.v] }).replace(/$/, "") + `<rect x="180" y="124" width="60" height="50" fill="#fff"/>` + g.t(105, 185, 148, X.v) + g.g(185, 148, 18, X.v) + g.v(185, 211, 104, 62, X.v) + g.t(211, 300, 104, X.v) + g.o(255, 104) + g.g(300, 104, 26, X.v) + g.g(300, 60, 18, X.r) + g.t(300, 390, 60, X.r) + g.o(350, 60) + g.g(300, 16, 26, X.r) + g.t(300, 390, 16, X.r) + g.o(350, 16) + g.z(187, 122, "2'", { c: X.v }) + g.z(173, 48, "3", { c: X.v, a: "end" }) + g.z(300, 148, "3'", { c: X.v }) + g.z(286, 66, "4", { c: X.r, a: "end" }) + g.z(286, 14, "5", { c: X.r, a: "end" }) + g.l(255, 85, "III", { c: X.v }) + g.l(400, 65, "IV", { c: X.r, a: "start" }) + g.l(400, 21, "V", { c: X.r, a: "start" }); }, { y: -20 });
   const h317 = V => V.khung(380, 260, "Hệ bánh răng bài 3.3", m => {
     const g = lu(V, m), y = 175, p = y - 78;
     return g.t(36, 85, y, X.k) + g.gan(58, y) + g.g(85, y, 39, X.k) + g.g(85, p, 39, X.v) + g.t(85, 310, p, X.v) + g.g(150, p, 45, X.t, 6) + g.ong(142, 158, p, X.t) + g.g(150, y, 33, X.r) + g.g(210, p, 31, X.v) + g.g(210, y, 47, X.r) + g.t(150, 256, y, X.r) + g.o(238, y) + g.k(285, p, X.c) + g.N(`M285 ${p + 6}V${y}H355`, X.c) + g.o(328, y)
@@ -143,13 +146,13 @@
   });
   const h318 = V => V.khung(380, 280, "Hệ bánh răng bài 3.4", m => {
     const g = lu(V, m), y = 150, p = 110;
-    return g.t(30, 100, y, X.d) + g.o(62, y) + g.g(100, y, 14, X.d) + g.g(100, p, 26, X.v) + g.t(36, 100, p, X.v) + g.o(62, p) + g.v(100, 128, y, 66, X.r) + g.t(128, 215, y, X.r) + g.o(158, y) + g.g(215, y, 16, X.r) + g.g(215, p, 24, X.t) + g.t(140, 215, p, X.t) + g.o(158, p) + g.v(215, 243, y, 64, X.c) + g.t(243, 330, y, X.c) + g.o(290, y) + V.L("M330 132q12 9 0 18t0 18", { s: X.c, w: 2.4 })
-      + g.z(100, y + 32, "1", { c: X.d }) + g.z(94, p - 9, "2", { c: X.v, a: "end" }) + g.z(88, y + 74, "3", { c: X.r, a: "end" }) + g.z(215, y + 34, "3'", { c: X.r }) + g.z(209, p - 9, "4", { c: X.t, a: "end" }) + g.z(203, y + 72, "5", { c: X.c, a: "end" }) + g.l(346, 155, "Tải", { a: "start", c: X.c }) + V.T(24, 186, "n₁", { i: 1, b: 1, c: V.M.green });
+    return g.t(30, 100, y, X.d) + g.o(62, y) + g.g(100, y, 14, X.d) + g.g(100, p, 26, X.v) + g.t(36, 100, p, X.v) + g.o(62, p) + g.v(100, 128, y, 66, X.v) + g.t(128, 215, y, X.v) + g.o(158, y) + g.g(215, y, 16, X.v) + g.g(215, p, 24, X.v) + g.t(140, 215, p, X.v) + g.o(158, p) + g.v(215, 243, y, 64, X.r) + g.t(243, 330, y, X.r) + g.o(290, y) + V.L("M330 132q12 9 0 18t0 18", { s: X.r, w: 2.4 })
+      + g.z(100, y + 32, "1", { c: X.d }) + g.z(94, p - 9, "2", { c: X.v, a: "end" }) + g.z(88, y + 74, "3", { c: X.v, a: "end" }) + g.z(215, y + 34, "3'", { c: X.v }) + g.z(209, p - 9, "4", { c: X.v, a: "end" }) + g.z(203, y + 72, "5", { c: X.r, a: "end" }) + g.l(346, 155, "Tải", { a: "start", c: X.r }) + V.T(24, 186, "n₁", { i: 1, b: 1, c: V.M.vt });
   }, { y: 50 });
   const h319 = V => V.khung(370, 270, "Hệ bánh răng bài 3.5", m => {
     const g = lu(V, m), y = 150, p = y - 66;
-    return g.t(30, 100, y, X.d) + g.o(62, y) + g.g(100, y, 22, X.d) + g.g(100, p, 44, X.v) + g.t(100, 200, p, X.v) + g.g(200, p, 28, X.v) + g.k(150, p, X.c) + g.N(`M150 ${p + 6}V${y}H270`, X.c) + g.g(200, y, 38, X.r, 6) + g.ong(200, 244, y, X.r) + g.o(226, y, 7, 26) + g.g(270, y, 20, X.c) + g.g(270, y + 60, 40, X.t) + g.t(270, 345, y + 60, X.t) + g.o(312, y + 60)
-      + g.z(100, y + 40, "1", { c: X.d }) + g.z(100, p - 52, "2", { c: X.v }) + g.z(200, p - 36, "2'", { c: X.v }) + g.z(200, y + 56, "3", { c: X.r }) + g.z(270, y - 28, "4", { c: X.c }) + g.z(254, y + 88, "5", { c: X.t, a: "end" }) + g.l(142, 128, "C", { c: X.c, a: "end" });
+    return g.t(30, 100, y, X.d) + g.o(62, y) + g.g(100, y, 22, X.d) + g.g(100, p, 44, X.v) + g.t(100, 200, p, X.v) + g.g(200, p, 28, X.v) + g.k(150, p, X.c) + g.N(`M150 ${p + 6}V${y}H270`, X.c) + g.g(200, y, 38, X.r, 6) + g.ong(200, 244, y, X.r) + g.o(226, y, 7, 26) + g.g(270, y, 20, X.c) + g.g(270, y + 60, 40, X.r) + g.t(270, 345, y + 60, X.r) + g.o(312, y + 60)
+      + g.z(100, y + 40, "1", { c: X.d }) + g.z(100, p - 52, "2", { c: X.v }) + g.z(200, p - 36, "2'", { c: X.v }) + g.z(200, y + 56, "3", { c: X.r }) + g.z(270, y - 28, "4", { c: X.c }) + g.z(254, y + 88, "5", { c: X.r, a: "end" }) + g.l(142, 128, "C", { c: X.c, a: "end" });
   });
   const h320 = V => V.khung(390, 290, "Hệ bánh răng bài 3.6", m => {
     const g = lu(V, m), y = 116, p = y - 48;
@@ -178,6 +181,10 @@
   });
 
   const n1 = (x, k = 2) => (Math.abs(x) < 5e-10 ? "0" : x.toFixed(k).replace(/\.?0+$/, "").replace("-", "-")).replace(".", "{,}");
+  // "=" khi số hiển thị đúng bằng giá trị thật, "≈" khi đã làm tròn
+  const bang = (x, k = 2) => Math.abs(x - +x.toFixed(k)) < 1e-9 ? "=" : "\\approx";
+  const nb = (x, k = 2) => bang(x, k) + n1(x, k);
+  const ng = x => x < 0 ? `(${x})` : `${x}`;   // số âm thay vào công thức thì để trong ngoặc
   const chieu = x => Math.abs(x) < 1e-9 ? "đứng yên" : x > 0 ? "cùng chiều kim đồng hồ" : "ngược chiều kim đồng hồ";
 
   Chuong({
@@ -185,20 +192,28 @@
     hinh: { "3.1": h31, "3.2": h32, "3.3a": h33a, "3.3b,c": h33b, "3.4a": h34a, "3.4b": h34b, "3.4c": h34c, "3.5": h35, "3.6": h36, "3.7": h37, "3.8": h38, "3.9": h39, "3.10": h310, "3.11": h311, "3.12": h312, "3.13": h313, "3.14": h314, "3.15": h315, "3.16": h316, "3.17": h317, "3.18": h318, "3.19": h319, "3.20": h320, "3.21": h321, "3.22a": h322a, "3.22b": h322b, "3.23": h323, k: [A3 + "k.webp", 440, 440, 240, "Bánh răng ăn khớp với trục có ren"], n: [A3 + "n.webp", 440, 440, 240, "Cặp bánh răng hình elip"] },
     hoc: {
       ten: "Quay thử bánh răng", dong: true,
-      so: { z1: ["$Z_1$", "răng", 12, 30, 1, 16], z2: ["$Z_2$", "răng", 16, 40, 1, 32], zp: ["$Z'_2$", "răng", 12, 24, 1, 14], z3: ["$Z_3$", "răng", 16, 40, 1, 28], n: ["$n_1$", "v/ph", -60, 60, 5, 40], k: ["Kiểu ăn khớp", "", 0, 1, 1, 0, ["ngoài", "trong"]], c: ["$n_C$ của cần", "v/ph", -30, 30, 5, 15], o: ["Em đứng ở đâu", "", 0, 1, 1, 0, ["dưới đất", "trên cần C"]], g: ["Giữ chặt", "", 0, 2, 1, 0, ["vành răng", "bánh trung tâm", "cần C"]], x: ["Bánh trái $n_1$", "v/ph", 200, 600, 20, 400] },
+      so: { z1: ["$Z_1$", "răng", 12, 30, 1, 16], z2: ["$Z_2$", "răng", 16, 40, 1, 32], zp: ["$Z'_2$", "răng", 12, 24, 1, 14], z3: ["$Z_3$", "răng", 16, 40, 1, 28], n: ["$n_1$", "vòng/phút", -60, 60, 5, 40], k: ["Kiểu ăn khớp", "", 0, 1, 1, 0, ["ngoài", "trong"]], c: ["$n_C$ của cần", "vòng/phút", -30, 30, 5, 15], o: ["Em đứng ở đâu", "", 0, 1, 1, 0, ["dưới đất", "trên cần C"]], g: ["Giữ chặt", "", 0, 2, 1, 0, ["vành răng", "bánh trung tâm", "cần C"]], x: ["Bánh trái $n_1$", "vòng/phút", 200, 600, 20, 400] },
       tinh: v => ({ i: v.z2 / v.z1 * (v.k ? 1 : -1), i3: v.z2 * v.z3 / (v.z1 * v.zp), nv: v.c - (v.n - v.c) * v.z1 / v.z2 }),
-      chan(v, k) { if (v.k && v.z2 < v.z1 + 9) { if (k === "z1") v.z1 = Math.min(v.z1, 30), v.z2 = Math.min(40, v.z1 + 9), v.z1 = Math.min(v.z1, v.z2 - 9); else v.z2 = v.z1 + 9 > 40 ? 40 : v.z1 + 9, v.z1 = Math.min(v.z1, v.z2 - 9); } },
+      /* Ăn khớp trong, bánh răng tiêu chuẩn alpha = 20°, h_a = m: vành phải nhiều hơn bánh nhỏ ít nhất 9 răng và đỉnh răng vành không lấn vào
+         chân răng bánh nhỏ (giao thoa thân khai): sin²α·Z1(2Z2 − Z1)/4 ≥ Z2 − 1. Thanh trượt tự chọn cặp số răng hợp lệ gần nhất, giữ số em vừa kéo. */
+      chan(v, k) {
+        const s2 = Math.sin(20 * D) ** 2, ok = (a, b) => b - a >= 9 && s2 * a * (2 * b - a) / 4 >= b - 1;
+        if (!v.k || ok(v.z1, v.z2)) return;
+        let tot = null, gia = 1e9;
+        for (let a = 12; a <= 30; a++) for (let b = 16; b <= 40; b++) if (ok(a, b)) { const g = (k === "z1" ? 1000 * Math.abs(a - v.z1) : k === "z2" ? 1000 * Math.abs(b - v.z2) : 0) + Math.abs(a - v.z1) + Math.abs(b - v.z2); if (g < gia) gia = g, tot = [a, b]; }
+        [v.z1, v.z2] = tot;
+      },
       ve(v, r, b, t, V) {
         const { T } = V, w = n => n * t * .05 + .001;   // góc quay (rad), chậm lại để dễ nhìn
         return V.khung(360, 270, "Mô phỏng hệ bánh răng", m => {
-          const tn = (x, y, s, n, c) => T(x, y, `${s} = ${String(+n.toFixed(1)).replace(".", ",")}`, { b: 1, c });
+          const tn = (x, y, s, n, c) => T(x, y, `${s} ${Math.abs(n - +n.toFixed(1)) < 1e-9 ? "=" : "≈"} ${String(+n.toFixed(1) || 0).replace(".", ",").replace("-", "−")}`, { b: 1, c });
           if (b === 2) {
             const mo = Math.min(4.6, 640 / (v.z1 + v.z2 + v.zp + v.z3 + 4)), a1 = mo * (v.z1 + v.z2) / 2, a2 = mo * (v.zp + v.z3) / 2, tong = mo * (v.z1 + v.z3) / 2 + a1 + a2, sc = Math.min(1, 344 / tong), mm = mo * sc, x1 = 180 - tong * sc / 2 + mm * v.z1 / 2, x2 = x1 + a1 * sc, x3 = x2 + a2 * sc, y = 128, w1 = w(v.n), p2 = kn(w1, v.z1, 0, v.z2), p3 = kn(p2, v.zp, 0, v.z3);
-            return br(V, x1, y, v.z1, mm, w1, F.d) + br(V, x2, y, v.z2, mm, p2, F.v) + br(V, x3, y, v.z3, mm, p3, F.r) + br(V, x2, y, v.zp, mm, p2, "#9f80dd") + tamC(V, x1, y) + tamC(V, x2, y) + tamC(V, x3, y) + tn(60, 262, "n₁", v.n, X.d) + tn(180, 262, "n₂", -v.n * v.z1 / v.z2, X.v) + tn(300, 262, "n₃", v.n / r.i3, X.r) + T(x2, 22, "2 và 2′ liền trục", { c: X.v });
+            return br(V, x1, y, v.z1, mm, w1, F.d) + br(V, x2, y, v.z2, mm, p2, F.v) + br(V, x3, y, v.z3, mm, p3, F.r) + br(V, x2, y, v.zp, mm, p2, F.v2) + tamC(V, x1, y) + tamC(V, x2, y) + tamC(V, x3, y) + tn(60, 262, "n₁", v.n, X.d) + tn(180, 262, "n₂", -v.n * v.z1 / v.z2, X.v) + tn(300, 262, "n₃", v.n / r.i3, X.r) + T(Math.min(Math.max(x2, 80), 280), 22, "2 và 2′ liền trục", { c: X.v });
           }
           if (b === 3) {
             const mo = Math.min(4.4, 104 / (v.z1 / 2 + v.z2)), O = [180, 128], A = mo * (v.z1 + v.z2) / 2, wc = w(v.c) - PI / 2, w1 = w(v.n), q = v.o ? -w(v.c) : 0, P = V.P(...O, A, wc), p2 = kn(w1, v.z1, wc, v.z2);
-            return V.G(...O, q / D, `<g transform="translate(-180 -128)">${br(V, ...O, v.z1, mo, w1, F.d)}${br(V, ...P, v.z2, mo, p2, F.v)}${can(V, O, P, 8)}</g>`) + tamC(V, ...O) + (v.o ? tn(60, 262, "n₁ − n_C", v.n - v.c, X.d) + tn(180, 262, "cần", 0, X.c) + tn(300, 262, "n₂ − n_C", r.nv - v.c, X.v) : tn(60, 262, "n₁", v.n, X.d) + tn(180, 262, "n_C", v.c, X.c) + tn(300, 262, "n₂", r.nv, X.v)).replace(/n_C/g, "n<tspan dy='4' font-size='75%'>C</tspan><tspan dy='-4' font-size='1'> </tspan>");
+            return V.G(...O, q / D, `<g transform="translate(-180 -128)">${br(V, ...O, v.z1, mo, w1, F.d)}${br(V, ...P, v.z2, mo, p2, F.v)}${can(V, O, P, 8)}</g>`) + tamC(V, ...O) + (v.o ? tn(68, 262, "n₁ − n_C", v.n - v.c, X.d) + tn(180, 262, "cần", 0, X.c) + tn(292, 262, "n₂ − n_C", r.nv - v.c, X.v) : tn(68, 262, "n₁", v.n, X.d) + tn(180, 262, "n_C", v.c, X.c) + tn(292, 262, "n₂", r.nv, X.v)).replace(/n_C/g, "n<tspan dy='4' font-size='75%'>C</tspan><tspan dy='-4' font-size='1'> </tspan>");
           }
           if (b === 4) {
             const Zs = 18, Zp = 15, Zr = 48, mo = 4.1, O = [180, 126], A = mo * 16.5, [ns, nc, nr] = [[40, 40 * 18 / 66, 0], [0, 40 * 48 / 66, 40], [40, 0, -40 * 18 / 48]][v.g], ws = w(ns), wc = w(nc) - PI / 2, bh = [0, 1, 2].map(i => { const a = wc + i * 2 * PI / 3; return [V.P(...O, A, a), kn(ws, Zs, a, Zp), a]; }), pr = knt(bh[0][1], Zp, bh[0][2], Zr), kh = i => v.g === i;
@@ -206,12 +221,12 @@
           }
           if (b === 5) {
             const n3 = 800 - v.x, xe = (x, n, c, s) => { const h = 44, dd = (t * n * .12) % 14; return V.R(x - 15, 96 - h, 30, 2 * h, { r: 7, f: "#3b4454", w: 1.5 }) + Array.from({ length: 6 }, (_, i) => { const y = 96 - h + 6 + ((i * 14 + dd) % 80); return V.L(`M${x - 11} ${V.f(y)}h22`, { s: "#8593a8", w: 3 }); }).join("") + V.L(`M${x} ${212}V${212 - n * .085}`, { s: c, w: 7, m: "" }) + T(x, 232, `${s} = ${n}`, { b: 1, c }); }, g = lu(V, m);
-            return V.L("M52 96H140M220 96H308", { s: "#9aa7ba", w: 9 }) + xe(40, v.x, X.d, "n₁") + xe(320, n3, X.r, "n₃") + V.anh(A3 + "visaioto.webp", 92, 30, 176, 127) + V.L("M180 212V178", { s: X.c, w: 7 }) + T(180, 232, "n₄ = 400", { b: 1, c: X.c }) + T(180, 258, v.x === n3 ? "Xe chạy thẳng" : v.x > n3 ? "Xe rẽ phải: bánh trái đi đường dài hơn" : "Xe rẽ trái: bánh phải đi đường dài hơn");
+            return V.L("M52 96H140M220 96H308", { s: "#9aa7ba", w: 9 }) + xe(40, v.x, X.r, "n₁") + xe(320, n3, X.r, "n₃") + V.anh(A3 + "visaioto.webp", 92, 30, 176, 127) + V.L("M180 212V178", { s: X.c, w: 7 }) + T(180, 232, "n₄ = 400", { b: 1, c: X.c }) + T(180, 258, v.x === n3 ? "Xe chạy thẳng" : v.x > n3 ? "Xe rẽ phải: bánh trái đi đường dài hơn" : "Xe rẽ trái: bánh phải đi đường dài hơn");
           }
           const tr = b === 1 && v.k, y = 128;
-          if (tr) { const mo = 200 / (v.z2 + 9), e = mo * (v.z2 - v.z1) / 2, w1 = w(v.n), pr = knt(w1, v.z1, 0, v.z2); return vanh(V, 180, y, v.z2, mo, pr, F.v) + br(V, 180 + e, y, v.z1, mo, w1, F.d) + tamC(V, 180, y) + tamC(V, 180 + e, y) + tn(90, 262, "n₁", v.n, X.d) + tn(270, 262, "n₂", v.n / r.i, X.v); }
+          if (tr) { const mo = 200 / (v.z2 + 9), e = mo * (v.z2 - v.z1) / 2, w1 = w(v.n), pr = knt(w1, v.z1, 0, v.z2), hl = v.z2 - v.z1 >= 9 && Math.sin(20 * D) ** 2 * v.z1 * (2 * v.z2 - v.z1) / 4 >= v.z2 - 1; return (hl ? "" : T(180, 16, "⚠ Cặp số răng này bị giao thoa, kéo lại Z₁ hoặc Z₂", { b: 1, c: V.M.luc })) + vanh(V, 180, y, v.z2, mo, pr, F.r) + br(V, 180 + e, y, v.z1, mo, w1, F.d) + tamC(V, 180, y) + tamC(V, 180 + e, y) + tn(90, 262, "n₁", v.n, X.d) + tn(270, 262, "n₂", v.n / r.i, X.r); }
           const mo = Math.min(5.6, 330 / (v.z1 + v.z2 + 3), 210 / (v.z2 + 3)), W = mo * (v.z1 + v.z2), x1 = 180 - W / 2 + mo * v.z1 / 2, x2 = 180 + W / 2 - mo * v.z2 / 2, w1 = w(v.n), p2 = kn(w1, v.z1, 0, v.z2);
-          return br(V, x1, y, v.z1, mo, w1, F.d) + br(V, x2, y, v.z2, mo, p2, F.v) + tamC(V, x1, y) + tamC(V, x2, y) + tn(90, 262, "n₁", v.n, X.d) + tn(270, 262, "n₂", -v.n * v.z1 / v.z2, X.v);
+          return br(V, x1, y, v.z1, mo, w1, F.d) + br(V, x2, y, v.z2, mo, p2, F.r) + tamC(V, x1, y) + tamC(V, x2, y) + tn(90, 262, "n₁", v.n, X.d) + tn(270, 262, "n₂", -v.n * v.z1 / v.z2, X.r);
         }, { tuDo: 1 });
       },
       buoc: [
@@ -221,43 +236,45 @@ $$i_{12}=\frac{n_1}{n_2}=\frac{Z_2}{Z_1}\;\text{(về độ lớn)}$$
 
 $i_{12}$ là **tỉ số truyền**: trục 1 quay $i_{12}$ vòng thì trục 2 quay 1 vòng.
 
-Nhìn vạch trắng trên hai bánh để đếm số vòng.`, hoi: ["$Z_1=20$, $Z_2=60$. Bánh 1 quay 300 vòng/phút, bánh 2 quay bao nhiêu?", ["900 vòng/phút", 0, "Bánh to phải quay chậm hơn. Em đã nhân thay vì chia."], ["100 vòng/phút", 1, "Đúng. $i=60/20=3$, nên $n_2=300/3=100$."]], so: (v, r) => ({ ct: [`i_{12}=\\frac{${v.z2}}{${v.z1}}=${n1(Math.abs(r.i))}`, `|n_2|=\\frac{${Math.abs(v.n)}}{${n1(Math.abs(r.i))}}=${n1(Math.abs(v.n) * v.z1 / v.z2)}\\;\\text{vòng/phút}`] }) },
+Nhìn vạch trắng trên hai bánh để đếm số vòng.`, hoi: ["$Z_1=20$, $Z_2=60$. Bánh 1 quay 300 vòng/phút, bánh 2 quay bao nhiêu?", ["900 vòng/phút", 0, "Bánh to phải quay chậm hơn. Em đã nhân thay vì chia."], ["100 vòng/phút", 1, "Đúng. $i=60/20=3$, nên $n_2=300/3=100$."]], so: (v, r) => ({ ct: [`i_{12}=\\frac{${v.z2}}{${v.z1}}${nb(Math.abs(r.i))}`, `|n_2|=\\frac{|n_1|}{i_{12}}=\\frac{${Math.abs(v.n)}\\cdot ${v.z1}}{${v.z2}}${nb(Math.abs(v.n) * v.z1 / v.z2)}\\;\\text{vòng/phút}`] }) },
         { ten: "Dấu cộng, dấu trừ", keo: ["k", "z1", "z2", "n"], bai: String.raw`Tỉ số truyền còn cho biết **chiều quay**:
 
 - **Ăn khớp ngoài** (răng cả hai bánh ở ngoài): hai bánh quay **ngược** chiều, lấy dấu **trừ**.
 - **Ăn khớp trong** (một bánh nằm trong vành): hai bánh quay **cùng** chiều, lấy dấu **cộng**.
 
+Ăn khớp trong chỉ chạy êm khi vành nhiều răng hơn bánh nhỏ đủ nhiều, nếu không đỉnh răng vành sẽ cạ vào chân răng bánh nhỏ. Vì vậy khi chọn "trong", thanh trượt tự chỉnh số răng về cặp lắp được.
+
 $$i_{12}=\frac{n_1}{n_2}=\pm\frac{Z_2}{Z_1}$$
 
-Đổi kiểu ăn khớp để thấy bánh 2 đổi chiều.`, hoi: ["Vành răng trong ăn khớp với bánh nhỏ. Hai bánh quay thế nào?", ["Cùng chiều", 1, "Đúng. Ăn khớp trong, dấu cộng."], ["Ngược chiều", 0, "Đó là ăn khớp ngoài."]], so: (v, r) => ({ ct: [`i_{12}=${v.k ? "+" : "-"}\\frac{${v.z2}}{${v.z1}}=${n1(r.i)}`, `n_2=\\frac{${v.n}}{${n1(r.i)}}=${n1(v.n / r.i)}\\;\\text{vòng/phút}`], loi: v.n ? (v.k ? "Cùng dấu với $n_1$: quay cùng chiều." : "Trái dấu với $n_1$: quay ngược chiều.") : "" }) },
-        { ten: "Nối nhiều cặp", keo: ["z1", "z2", "zp", "z3"], bai: String.raw`Muốn giảm tốc nhiều, em nối các cặp với nhau. Bánh 2 và bánh 2′ gắn **chung một trục** nên cùng tốc độ. Tỉ số truyền chung là **tích** của từng cặp:
+Đổi kiểu ăn khớp để thấy bánh 2 đổi chiều.`, hoi: ["Vành răng trong ăn khớp với bánh nhỏ. Hai bánh quay thế nào?", ["Cùng chiều", 1, "Đúng. Ăn khớp trong, dấu cộng."], ["Ngược chiều", 0, "Đó là ăn khớp ngoài."]], so: (v, r) => ({ ct: [`i_{12}=${v.k ? "+" : "-"}\\frac{${v.z2}}{${v.z1}}${nb(r.i)}`, `n_2=\\frac{n_1}{i_{12}}=${v.k ? "" : "-"}${ng(v.n)}\\cdot\\frac{${v.z1}}{${v.z2}}${nb(v.n / r.i)}\\;\\text{vòng/phút}`], loi: v.n ? (v.k ? "Cùng dấu với $n_1$: quay cùng chiều." : "Trái dấu với $n_1$: quay ngược chiều.") : "" }) },
+        { ten: "Nối nhiều cặp", keo: ["z1", "z2", "zp", "z3"], bai: String.raw`Muốn giảm tốc nhiều, em nối các cặp với nhau. Bánh 2 và bánh 2′ gắn **chung một trục** nên cùng tốc độ. Trong hình nhìn dọc trục, bánh 2′ và bánh 3 nằm ở mặt phẳng phía trước bánh 1 và bánh 2, nên trông như chồng lên nhau. Tỉ số truyền chung là **tích** của từng cặp:
 
 $$i_{1n}=(-1)^k\,\frac{\text{tích răng các bánh bị dẫn}}{\text{tích răng các bánh dẫn}}$$
 
 $k$ là số cặp ăn khớp **ngoài**. Mỗi cặp ngoài đổi chiều một lần.
 
-Cách nhớ: đi từ trục vào, bánh nào **nhận** chuyển động thì nằm trên tử, bánh nào **truyền** đi thì nằm dưới mẫu.`, hoi: ["Trong hình, bánh 2′ nằm trên tử hay dưới mẫu?", ["Trên tử", 0, "Bánh 2′ truyền chuyển động cho bánh 3, nó là bánh dẫn."], ["Dưới mẫu", 1, "Đúng. 2′ dẫn bánh 3 nên nằm dưới mẫu."]], so: (v, r) => [`i_{13}=(-1)^2\\cdot\\frac{${v.z2}\\cdot ${v.z3}}{${v.z1}\\cdot ${v.zp}}=${n1(r.i3)}`, `n_3=\\frac{${v.n}}{${n1(r.i3)}}=${n1(v.n / r.i3)}\\;\\text{vòng/phút}`] },
+Cách nhớ: đi từ trục vào, bánh nào **nhận** chuyển động thì nằm trên tử, bánh nào **truyền** đi thì nằm dưới mẫu.`, hoi: ["Giữ nguyên các bánh khác, tăng số răng $Z'_2$. Trục 3 quay nhanh lên hay chậm đi?", ["Chậm đi", 0, "Bánh 2′ truyền chuyển động cho bánh 3, nó là bánh dẫn nên $Z'_2$ nằm dưới mẫu của $i_{13}$. Tăng $Z'_2$ thì $i_{13}$ giảm."], ["Nhanh lên", 1, "Đúng. $Z'_2$ là bánh dẫn, nằm dưới mẫu: $i_{13}$ giảm nên $n_3=n_1/i_{13}$ tăng. Em kéo thanh $Z'_2$ để kiểm tra."]], so: (v, r) => [`i_{13}=(-1)^2\\cdot\\frac{${v.z2}\\cdot ${v.z3}}{${v.z1}\\cdot ${v.zp}}${nb(r.i3)}`, `n_3=\\frac{n_1}{i_{13}}=${ng(v.n)}\\cdot\\frac{${v.z1}\\cdot ${v.zp}}{${v.z2}\\cdot ${v.z3}}${nb(v.n / r.i3)}\\;\\text{vòng/phút}`] },
         { ten: "Đứng trên cần C", keo: ["o", "n", "c", "z1", "z2"], bai: String.raw`Bây giờ tâm bánh 2 **chạy vòng tròn** quanh bánh 1, do cần C mang đi. Đây là **hệ vi sai**. Công thức cũ không dùng thẳng được, vì nó chỉ đúng khi các tâm đứng yên.
 
 Mẹo: em tưởng tượng mình **đứng trên cần C**. Lúc đó cần đứng yên, tâm bánh 2 cũng đứng yên. Mọi tốc độ em thấy đều bị trừ đi $n_C$:
 
 $$\frac{n_1-n_C}{n_2-n_C}=-\frac{Z_2}{Z_1}$$
 
-Chuyển sang "trên cần C" để thấy hệ trở lại thành cặp bánh răng thường.`, hoi: ["Đứng trên cần C, em thấy bánh 1 quay với tốc độ nào?", ["$n_1$", 0, "Đó là tốc độ thấy từ mặt đất."], ["$n_1-n_C$", 1, "Đúng. Lấy tốc độ thật trừ tốc độ của người quan sát."]], so: (v, r) => [`\\frac{${v.n}-(${v.c})}{n_2-(${v.c})}=-\\frac{${v.z2}}{${v.z1}}`, `n_2=${v.c}-(${v.n - v.c})\\cdot\\frac{${v.z1}}{${v.z2}}=${n1(r.nv)}\\;\\text{vòng/phút}`] },
+Chuyển sang "trên cần C" để thấy hệ trở lại thành cặp bánh răng thường.`, hoi: ["Đứng trên cần C, em thấy bánh 1 quay với tốc độ nào?", ["$n_1$", 0, "Đó là tốc độ thấy từ mặt đất."], ["$n_1-n_C$", 1, "Đúng. Lấy tốc độ thật trừ tốc độ của người quan sát."]], so: (v, r) => [`\\frac{${v.n}-${ng(v.c)}}{n_2-${ng(v.c)}}=-\\frac{${v.z2}}{${v.z1}}`, `n_2=n_C-(n_1-n_C)\\,\\frac{Z_1}{Z_2}=${v.c}-${ng(v.n - v.c)}\\cdot\\frac{${v.z1}}{${v.z2}}${nb(r.nv)}\\;\\text{vòng/phút}`] },
         { ten: "Hộp số hành tinh", keo: ["g"], bai: String.raw`Bánh trung tâm 1 ở giữa ($Z_1=18$), ba bánh vệ tinh 2, vành răng 3 ở ngoài ($Z_3=48$), cần C nối tâm các vệ tinh. Vẫn một công thức:
 
 $$\frac{n_1-n_C}{n_3-n_C}=-\frac{Z_3}{Z_1}$$
 
-Giữ chặt một khâu là có một "số" khác nhau. Hộp số tự động của ô tô làm đúng việc này: phanh khâu nào thì ra số đó.
+Giữ chặt một khâu là có một tỉ số truyền khác. Hộp số tự động của ô tô dùng nguyên lý này: phanh khâu nào thì được tỉ số truyền tương ứng.
 
-Vệ tinh $Z_2$ không có mặt trong công thức vì nó vừa bị dẫn vừa dẫn, triệt tiêu nhau.`, hoi: ["Giữ chặt cần C thì vành răng 3 quay thế nào?", ["Ngược chiều bánh 1", 1, "Đúng. Đó là cách làm số lùi."], ["Cùng chiều bánh 1", 0, "Khi cần đứng yên, 1 và 2 ngoài, 2 và 3 trong: chỉ đổi chiều một lần."]], so: v => [["\\frac{40-n_C}{0-n_C}=-\\frac{48}{18}\\;\\Rightarrow\\; n_C=\\frac{40}{1+48/18}=10{,}91"], ["\\frac{0-n_C}{40-n_C}=-\\frac{48}{18}\\;\\Rightarrow\\; n_C=\\frac{40}{1+18/48}=29{,}09"], ["\\frac{40-0}{n_3-0}=-\\frac{48}{18}\\;\\Rightarrow\\; n_3=-40\\cdot\\frac{18}{48}=-15"]][v.g] },
+Vệ tinh $Z_2$ không có mặt trong công thức vì nó vừa bị dẫn vừa dẫn, triệt tiêu nhau.`, hoi: ["Giữ chặt cần C thì vành răng 3 quay thế nào?", ["Ngược chiều bánh 1", 1, "Đúng. Đó là cách làm số lùi."], ["Cùng chiều bánh 1", 0, "Khi cần đứng yên, 1 và 2 ngoài, 2 và 3 trong: chỉ đổi chiều một lần."]], so: v => [["\\frac{40-n_C}{0-n_C}=-\\frac{48}{18}\\;\\Rightarrow\\; n_C=\\frac{40}{1+48/18}\\approx10{,}91\\;\\text{vòng/phút}"], ["\\frac{0-n_C}{40-n_C}=-\\frac{48}{18}\\;\\Rightarrow\\; n_C=\\frac{40}{1+18/48}\\approx29{,}09\\;\\text{vòng/phút}"], ["\\frac{40-0}{n_3-0}=-\\frac{48}{18}\\;\\Rightarrow\\; n_3=-40\\cdot\\frac{18}{48}=-15\\;\\text{vòng/phút}"]][v.g] },
         { ten: "Vi sai ô tô", keo: ["x"], bai: String.raw`Khi xe rẽ, bánh ngoài phải đi đường dài hơn nên quay nhanh hơn bánh trong. Nếu hai bánh gắn cứng một trục, lốp sẽ bị trượt lết.
 
 Bộ **vi sai** cho phép hai bánh quay khác nhau. Hai bánh 1 và 3 bằng nhau ($Z_1=Z_3$):
 
 $$n_4=n_C=\frac{n_1+n_3}{2}$$
 
-Bánh này nhanh thêm bao nhiêu thì bánh kia chậm đi bấy nhiêu.`, hoi: ["$n_4=400$. Một bánh xe bị nhấc khỏi mặt đường quay 800, bánh kia quay bao nhiêu?", ["400", 0, "Trung bình của 800 và 400 là 600, không phải 400."], ["0", 1, "Đúng. $(800+0)/2=400$. Đó là lý do xe sa lầy một bánh thì quay tít mà không đi được."]], so: v => [`n_3=2n_4-n_1=2\\cdot400-${v.x}=${800 - v.x}\\;\\text{vòng/phút}`] },
+Khi $n_4$ giữ nguyên, bánh này nhanh thêm bao nhiêu thì bánh kia chậm đi bấy nhiêu.`, hoi: ["$n_4=400$. Một bánh xe bị nhấc khỏi mặt đường quay 800, bánh kia quay bao nhiêu?", ["400", 0, "Trung bình của 800 và 400 là 600, không phải 400."], ["0", 1, "Đúng. $(800+0)/2=400$. Vì vậy với bộ vi sai thường, khi một bánh mất bám (sa lầy), bánh đó quay nhanh còn bánh kia có thể đứng yên, xe khó thoát lầy."]], so: v => [`n_3=2n_4-n_1=2\\cdot400-${v.x}=${800 - v.x}\\;\\text{vòng/phút}`] },
       ],
     },
     gt: String.raw`## 3.1. Khái niệm và phân loại cơ cấu bánh răng
@@ -322,7 +339,7 @@ Bản in ghi dấu ngược lại ở riêng công thức này. Trang web dùng 
 
 **Hệ thống bánh răng** là một hệ thống bao gồm nhiều bánh răng lần lượt ăn khớp với nhau, tạo thành một chuỗi.
 
-[3.2] Hệ thống bánh răng. Trên: mô hình ba cặp đầu. Dưới: lược đồ, mỗi trục một màu
+[3.2] Hệ thống bánh răng. Trên: mô hình ba cặp đầu. Dưới: lược đồ; trục dẫn màu cam, các trục trung gian màu chàm, trục bị dẫn màu xanh dương
 
 Hệ thống bánh răng được sử dụng cho nhiều công dụng khác nhau.
 
@@ -473,7 +490,7 @@ Trục IV cùng chiều quay với trục I.
 
 $$i_{15}=(-1)^3\,\frac{60}{20}\cdot\frac{40}{20}\cdot\frac{80}{20}\cdot\frac{60}{40}=-36$$
 
-$$n_5=\frac{n_1}{i_{15}}=\frac{1200}{-36}=-33{,}33\;\text{vòng/phút}$$
+$$n_5=\frac{n_1}{i_{15}}=\frac{1200}{-36}\approx-33{,}33\;\text{vòng/phút}$$
 
 Dấu trừ: trục V ngược chiều quay với trục I.
 ::
@@ -560,11 +577,11 @@ $$\frac{\omega_1-\omega_C}{\omega_3-\omega_C}=-1\;\Rightarrow\;\omega_4=\omega_C
           ["$n_\\text{IV}$ (có dấu)", "vòng/phút", 50, 0, "$i=n_1/n_4$ nên $n_4=n_1/i$.", "n_\\text{IV}=\\frac{500}{10}=50\\;\\text{vòng/phút}", [[5000, "Em nhân thay vì chia. Hệ này giảm tốc."], [-50, "Kiểm tra lại số cặp ăn khớp ngoài."]]]], ket: "Trục IV quay cùng chiều trục I, chậm hơn 10 lần." },
       { ten: "Bài 3.2", loai: "Hệ thường, hai trục ra", hinh: "3.16", de: String.raw`Cho hệ bánh răng như hình. Trục I quay $n_\text{I}=1000$ vòng/phút. $Z_1=40$; $Z'_2=18$; $Z'_3=30$; $Z_2=Z_4=20$; $Z_3=80$; $Z_5=30$. Tính bậc tự do, tốc độ trục IV và trục V.`,
         cau: [["Bậc tự do $W$", "", 1, 0, "Năm trục quay, bốn chỗ ăn khớp.", "W=3\\cdot5-(2\\cdot5+4)=1", []],
-          ["$n_\\text{IV}$ (có dấu)", "vòng/phút", 675, 0, "Cặp 1–2 và 3′–4 ăn khớp ngoài, 2′–3 ăn khớp trong: $k=2$.", "i_{14}=\\frac{20}{40}\\cdot\\frac{80}{18}\\cdot\\frac{20}{30}=1{,}481;\\quad n_\\text{IV}=\\frac{1000}{1{,}481}=675", [[-675, "Đếm lại cặp ngoài: 1–2 và 3′–4 là hai cặp, dấu cộng."], [450, "Đây là độ lớn tốc độ của trục V. Em đã đi qua cả bánh 5."]]],
-          ["$n_\\text{V}$ (có dấu)", "vòng/phút", -450, 0, "Bánh 4 vừa bị dẫn vừa dẫn bánh 5 nên $Z_4$ triệt tiêu. Thêm một cặp ngoài: $k=3$.", "i_{15}=-\\frac{20}{40}\\cdot\\frac{80}{18}\\cdot\\frac{30}{30}=-2{,}222;\\quad n_\\text{V}=\\frac{1000}{-2{,}222}=-450", [[450, "Đúng độ lớn. Có ba cặp ăn khớp ngoài nên trục V quay ngược chiều trục I: dấu trừ."], [675, "Đây là tốc độ trục IV."]]]], ket: "Bánh $Z_5$ lớn hơn $Z_4$ nên trục V phải chậm hơn trục IV. Kiểm tra: 675·20/30 = 450." },
+          ["$n_\\text{IV}$ (có dấu)", "vòng/phút", 675, 0, "Cặp 1–2 và 3′–4 ăn khớp ngoài, 2′–3 ăn khớp trong: $k=2$.", "i_{14}=\\frac{20}{40}\\cdot\\frac{80}{18}\\cdot\\frac{20}{30}=\\frac{40}{27}\\approx1{,}481;\\quad n_\\text{IV}=\\frac{1000}{40/27}=675", [[-675, "Đếm lại cặp ngoài: 1–2 và 3′–4 là hai cặp, dấu cộng."], [450, "Đây là độ lớn tốc độ của trục V. Em đã đi qua cả bánh 5."]]],
+          ["$n_\\text{V}$ (có dấu)", "vòng/phút", -450, 0, "Bánh 4 vừa bị dẫn vừa dẫn bánh 5 nên $Z_4$ triệt tiêu. Thêm một cặp ngoài: $k=3$.", "i_{15}=-\\frac{20}{40}\\cdot\\frac{80}{18}\\cdot\\frac{20}{30}\\cdot\\frac{30}{20}=-\\frac{20}{9}\\approx-2{,}222;\\quad n_\\text{V}=\\frac{1000}{-20/9}=-450", [[450, "Đúng độ lớn. Có ba cặp ăn khớp ngoài nên trục V quay ngược chiều trục I: dấu trừ."], [675, "Đây là tốc độ trục IV."]]]], ket: "Bánh $Z_5$ lớn hơn $Z_4$ nên trục V phải chậm hơn trục IV. Kiểm tra: 675·20/30 = 450." },
       { ten: "Bài 3.3", loai: "Hệ hành tinh, bánh 1 cố định", hinh: "3.17", de: String.raw`Cho hệ bánh răng như hình, trục mang bánh 1 gắn chặt vào giá. $Z_1=Z_2=30$; $Z'_2=Z'_3=20$; $Z_3=Z_4=30$. Bánh $Z_4$ quay lồng không trên trục của khối 2–2′. Tính bậc tự do, tỉ số truyền $i_{43}^C$ (nhìn từ cần C) và $i_{3C}=n_3/n_C$.`,
         cau: [["Bậc tự do $W$", "", 1, 0, "Khâu động: khối 2–2′, khối 3–3′, bánh 4, cần C, tức $n=4$, $p_5=4$. Ba chỗ ăn khớp 1–2, 2′–3, 3′–4.", "W=3\\cdot4-(2\\cdot4+3)=1", [[2, "Bánh 1 gắn chặt vào giá, không phải khâu động."]]],
-          ["$i_{43}^C$ (có dấu)", "", -2 / 3, 3, "Đứng trên cần C, tâm bánh 3′ và bánh 4 đều đứng yên. Một cặp ngoài, dấu trừ.", "i_{43}^C=\\frac{n_4-n_C}{n_3-n_C}=-\\frac{Z'_3}{Z_4}=-\\frac{20}{30}=-0{,}667", [[2 / 3, "Cặp 3′–4 ăn khớp ngoài: dấu trừ."], [-1.5, "Đó là $i_{34}^C$. Đề hỏi $n_4$ trên tử."]]],
+          ["$i_{43}^C$ (có dấu)", "", -2 / 3, 3, "Đứng trên cần C, tâm bánh 3′ và bánh 4 đều đứng yên. Một cặp ngoài, dấu trừ.", "i_{43}^C=\\frac{n_4-n_C}{n_3-n_C}=-\\frac{Z'_3}{Z_4}=-\\frac{20}{30}\\approx-0{,}667", [[2 / 3, "Cặp 3′–4 ăn khớp ngoài: dấu trừ."], [-1.5, "Đó là $i_{34}^C$. Đề hỏi $n_4$ trên tử."]]],
           ["$i_{3C}$ (có dấu)", "", 1 / 3, 3, "Nhìn từ cần C, đi từ 1 sang 3 qua hai cặp ngoài. Thay $n_1=0$ rồi rút $n_3/n_C$.", "\\frac{n_3-n_C}{0-n_C}=\\frac{Z_1}{Z_2}\\cdot\\frac{Z'_2}{Z_3}=\\frac{30}{30}\\cdot\\frac{20}{30}=\\frac23\\;\\Rightarrow\\;\\frac{n_3}{n_C}=1-\\frac23=\\frac13", [[2 / 3, "Đây mới là $i_{31}^C$. Còn phải lấy 1 trừ đi."], [-1 / 3, "Kiểm tra lại dấu khi chia cho $-n_C$."], [3, "Đó là $n_C/n_3$."]]]] },
       { ten: "Bài 3.4", loai: "Hệ thường có bánh trung gian", hinh: "3.18", de: String.raw`Cho hệ bánh răng như hình. $Z_1=20$; $Z_2=40$; $Z_3=80$; $Z'_3=20$; $Z_4=30$; $Z_5=90$. Bánh 1 quay $n_1=1800$ vòng/phút. Tính bậc tự do và tốc độ quay của tải.`,
         cau: [["Bậc tự do $W$", "", 1, 0, "Năm khâu động: 1, 2, khối 3–3′, 4, 5. Bốn chỗ ăn khớp.", "W=3\\cdot5-(2\\cdot5+4)=1", []],

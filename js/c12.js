@@ -2,7 +2,11 @@
 "use strict";
 (() => {
   const PI = Math.PI, A = "hinh/c12/", can3 = x => Math.cbrt(x);
-  const goc = x => String(x).replace(".", ","), d2 = (x, k = 2) => Web.so(x, k).replace(",", "{,}"), kk = x => String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g, "\\,"), kt = x => String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g, " ");
+  const goc = x => String(x).replace(".", ","), d2 = (x, k = 2) => Web.so(x, k).replace(",", "{,}"),
+    // Dấu "=" chỉ khi số hiển thị đúng bằng giá trị thật; đã làm tròn thì dùng "≈". kk: số nguyên có cách nghìn; k1: số có k chữ số lẻ, cách nghìn
+    eq = (x, k = 0) => Math.abs(x - Math.round(x * 10 ** k) / 10 ** k) <= 1e-9 * Math.max(1, Math.abs(x)) ? "=" : "\\approx",
+    k1 = (x, k = 1) => { const [a, b] = Web.so(x, k).split(","); return a.replace(/\B(?=(\d{3})+$)/g, "\\,") + (b ? "{,}" + b : ""); },
+    g = (x, n = 4) => k1(x, Math.min(4, Math.max(0, n - 1 - Math.floor(Math.log10(Math.abs(x) || 1))))), /* g: giữ ít nhất 4 chữ số có nghĩa */ kk = x => String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g, "\\,"), kt = x => String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g, " ");
   const TC = [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 28, 30, 32, 34, 36, 38, 40, 42, 45, 48, 50, 52, 55, 60, 63, 65, 70, 80, 85, 95, 100, 105, 110, 120, 125, 130, 140, 150, 160], chon = d => TC.find(x => x >= d) || 160;
   // ---- bút vẽ mặt cắt ----
   function truc(V, m, x, y, s, o = {}) { // s: [[bán kính, dài], ...]
@@ -37,8 +41,8 @@
   const h6 = V => V.khung(760, 236, "Trục gãy", () => [["gay1", 175, "a) gãy do mỏi"], ["gay2", 151, "b) gãy do xoắn"], ["gay3", 167, "c) gãy tại chỗ chuyển bậc"]].map(([k, h, t], i) => V.anh(A + k + ".webp", i * 254, 186 - h, 252, h) + V.T(i * 254 + 126, 218, t)).join(""));
   const h7 = V => V.khung(720, 340, "Các biện pháp giảm ứng suất tập trung", m => {
     const y = 180; // a) góc lượn, chi tiết vát mép; b) then lắp trong rãnh phay đĩa
-    return V.L(`M40 ${y - 78}H150V${y - 64}Q150 ${y - 50} 164 ${y - 50}H290V${y + 50}H164Q150 ${y + 50} 150 ${y + 64}V${y + 78}H40Z`, { f: m.thep, w: 1.7 }) + [-1, 1].map(s => V.L(`M152 ${y + s * 118}H226V${y + s * 51}H170L152 ${y + s * 69}Z`, { f: m.gacho, w: 1.5 })).join("") + V.L(`M24 ${y}H306`, { w: 1, d: "12 3 2 3" }) + V.nhan(154, y - 55, 92, 62, "góc lượn r", "middle", { b: 1, c: V.M.green }) + V.nhan(161, y - 61, 270, 32, "mép vát 45°", "middle") + V.do(262, y - 50, 262, y + 50, "d", m, { dx: 14, dy: 5, i: 1, b: 1 }) + V.T(160, 334, "a) lượn tròn chỗ chuyển bậc")
-      + V.L(`M390 ${y - 40}H690V${y + 60}H390Z`, { f: m.thep, w: 1.7 }) + V.L(`M452 ${y - 40}Q474 ${y - 22} 500 ${y - 22}H600Q626 ${y - 22} 648 ${y - 40}Z`, { f: "#fff", w: 1.5 }) + V.R(500, y - 54, 100, 32, { f: m.vang, w: 1.5 }) + V.L(`M490 ${y - 120}H610V${y - 54}H600V${y - 54}H500V${y - 54}H490Z`, { f: m.gacho, w: 1.5 }) + V.L(`M490 ${y - 54}V${y - 41}M610 ${y - 54}V${y - 41}`, { w: 1.5 }) + V.L(`M376 ${y + 10}H704`, { w: 1, d: "12 3 2 3" }) + V.nhan(632, y - 34, 662, 84, "rãnh cạn dần", "middle", { b: 1, c: V.M.green }) + V.nhan(550, y - 38, 440, 84, "then", "middle") + V.C(648, y - 122 + 0, 0, {}) + V.T(540, 334, "b) phay rãnh then bằng dao phay đĩa");
+    return V.L(`M40 ${y - 78}H150V${y - 64}Q150 ${y - 50} 164 ${y - 50}H290V${y + 50}H164Q150 ${y + 50} 150 ${y + 64}V${y + 78}H40Z`, { f: m.thep, w: 1.7 }) + [-1, 1].map(s => V.L(`M152 ${y + s * 118}H226V${y + s * 51}H170L152 ${y + s * 69}Z`, { f: m.gacho, w: 1.5 })).join("") + V.L(`M24 ${y}H306`, { w: 1, d: "12 3 2 3" }) + V.nhan(154, y - 55, 92, 62, "góc lượn r", "middle", { b: 1, c: V.M.phu }) + V.nhan(161, y - 61, 270, 32, "mép vát 45°", "middle") + V.do(262, y - 50, 262, y + 50, "d", m, { dx: 14, dy: 5, i: 1, b: 1 }) + V.T(160, 334, "a) lượn tròn chỗ chuyển bậc")
+      + V.L(`M390 ${y - 40}H690V${y + 60}H390Z`, { f: m.thep, w: 1.7 }) + V.L(`M452 ${y - 40}Q474 ${y - 22} 500 ${y - 22}H600Q626 ${y - 22} 648 ${y - 40}Z`, { f: "#fff", w: 1.5 }) + V.R(500, y - 54, 100, 32, { f: m.vang, w: 1.5 }) + V.L(`M490 ${y - 120}H610V${y - 54}H600V${y - 54}H500V${y - 54}H490Z`, { f: m.gacho, w: 1.5 }) + V.L(`M490 ${y - 54}V${y - 41}M610 ${y - 54}V${y - 41}`, { w: 1.5 }) + V.L(`M376 ${y + 10}H704`, { w: 1, d: "12 3 2 3" }) + V.nhan(632, y - 34, 662, 84, "rãnh cạn dần", "middle", { b: 1, c: V.M.phu }) + V.nhan(550, y - 38, 440, 84, "then", "middle") + V.C(648, y - 122 + 0, 0, {}) + V.T(540, 334, "b) phay rãnh then bằng dao phay đĩa");
   });
   const h8 = V => V.khung(560, 330, "Chu kỳ ứng suất", m => {
     const x0 = 70, y0 = 280, ym = 170, a = 72, w = 210, F = x => ym - a * Math.sin(2 * PI * x / w), X = t => x0 + t;
@@ -47,25 +51,25 @@
   });
   const h9 = V => V.khung(700, 260, "Góc lượn và rãnh then", m => {
     const y = 125, tr = (x, n) => V.C(x, y, 62, { f: m.gach, w: 1.7 }) + V.R(x - 13, y - 64, 26, 28, { f: "#fff", s: "none" }) + V.L(`M${x - 13} ${V.f(y - Math.sqrt(62 * 62 - 169))}V${y - 38}H${x + 13}V${V.f(y - Math.sqrt(62 * 62 - 169))}`, { w: 1.7 }) + (n > 1 ? V.R(x - 13, y + 36, 26, 28, { f: "#fff", s: "none" }) + V.L(`M${x - 13} ${V.f(y + Math.sqrt(62 * 62 - 169))}V${y + 38}H${x + 13}V${V.f(y + Math.sqrt(62 * 62 - 169))}`, { w: 1.7 }) : "") + V.do(x - 13, y - 78, x + 13, y - 78, "b", m, { i: 1, b: 1 }) + V.L(`M${x - 13} ${y - 86}v24M${x + 13} ${y - 86}v24`, { w: .8 }) + V.do(...V.P(x, y, 62, PI * .82), ...V.P(x, y, 62, -PI * .18), "", m) + V.T(x + 22, y + 14, "d", { b: 1, i: 1, h: 1 });
-    return V.L(`M30 ${y - 70}H110V${y - 60}Q110 ${y - 44} 126 ${y - 44}H210V${y + 44}H126Q110 ${y + 44} 110 ${y + 60}V${y + 70}H30Z`, { f: m.thep, w: 1.7 }) + V.L(`M16 ${y}H226`, { w: 1, d: "12 3 2 3" }) + V.nhan(115, y - 49, 150, 40, "r", "middle", { b: 1, i: 1, c: V.M.green }) + V.do(56, y - 70, 56, y + 70, "D", m, { dx: 14, dy: -14, i: 1, b: 1 }) + V.do(180, y - 44, 180, y + 44, "d", m, { dx: 13, dy: -12, i: 1, b: 1 }) + V.T(120, 246, "a) góc lượn") + tr(340, 1) + V.T(340, 246, "b) một rãnh then") + tr(560, 2) + V.do(560 + 34, y - 62, 560 + 34, y - 38, "t", m, { dx: 14, dy: 5, i: 1, b: 1 }) + V.L(`M560 ${y - 62}h40M573 ${y - 38}h27`, { w: .8 }) + V.T(560, 246, "c) hai rãnh then");
+    return V.L(`M30 ${y - 70}H110V${y - 60}Q110 ${y - 44} 126 ${y - 44}H210V${y + 44}H126Q110 ${y + 44} 110 ${y + 60}V${y + 70}H30Z`, { f: m.thep, w: 1.7 }) + V.L(`M16 ${y}H226`, { w: 1, d: "12 3 2 3" }) + V.nhan(115, y - 49, 150, 40, "r", "middle", { b: 1, i: 1, c: V.M.phu }) + V.do(56, y - 70, 56, y + 70, "D", m, { dx: 14, dy: -14, i: 1, b: 1 }) + V.do(180, y - 44, 180, y + 44, "d", m, { dx: 13, dy: -12, i: 1, b: 1 }) + V.T(120, 246, "a) góc lượn") + tr(340, 1) + V.T(340, 246, "b) một rãnh then") + tr(560, 2) + V.do(560 + 34, y - 62, 560 + 34, y - 38, "t", m, { dx: 14, dy: 5, i: 1, b: 1 }) + V.L(`M560 ${y - 62}h40M573 ${y - 38}h27`, { w: .8 }) + V.T(560, 246, "c) hai rãnh then");
   });
   function sdo(V, m, x, y, k, o = {}) { // sơ đồ A-B-C-D, k px/mm
     const X = [0, 100, 150, 190].map(a => x + a * k), [a, b, c, d] = X;
-    return V.L(`M${a - 18} ${y}H${d + 22}`, { w: 2 }) + V.L(`M${b - 12} ${y - 52}a13 52 0 0 0 0 104h24a13 52 0 0 0 0 -104Z`, { f: "#fbe3c4", s: V.M.org, w: 1.7 }) + V.L(`M${b + 12} ${y - 52}a13 52 0 0 1 0 104`, { s: V.M.org, w: 1.2, d: "4 3" }) + V.L(`M${d - 7} ${y - 26}a7 26 0 0 0 0 52h14a7 26 0 0 0 0 -52Z`, { f: "#dfe9f8", s: V.M.blue, w: 1.7 }) + goi(V, a, y) + goi(V, c, y) + [["A", a], ["C", c]].map(([t, q]) => V.T(q, y + 36, t, { b: 1 })).join("") + V.T(b, y + 74, "B", { b: 1 }) + V.T(d, y + 48, "D", { b: 1 }) + V.luc(b, y - 48, PI / 2, 44, "blue", m) + V.T(b + 8, y - 18, V.sub("P", "r"), { a: "start", b: 1, i: 1, c: V.M.blue }) + V.luc(b, y - 48, PI * .78, 62, "red", m) + V.T(b - 52, y + 12, "P", { a: "end", b: 1, i: 1, c: V.M.red }) + V.do(a, y - 78, b, y - 78, "100", m) + V.do(b, y - 78, c, y - 78, "50", m) + V.L([a, b, c].map(q => `M${q} ${y - 86}v${q === b ? 34 : 66}`).join(""), { w: .8 });
+    return V.L(`M${a - 18} ${y}H${d + 22}`, { w: 2 }) + V.L(`M${b - 12} ${y - 52}a13 52 0 0 0 0 104h24a13 52 0 0 0 0 -104Z`, { f: "#fbe3c4", s: V.M.org, w: 1.7 }) + V.L(`M${b + 12} ${y - 52}a13 52 0 0 1 0 104`, { s: V.M.org, w: 1.2, d: "4 3" }) + V.L(`M${d - 7} ${y - 26}a7 26 0 0 0 0 52h14a7 26 0 0 0 0 -52Z`, { f: "#dfe9f8", s: V.M.blue, w: 1.7 }) + goi(V, a, y) + goi(V, c, y) + [["A", a], ["C", c]].map(([t, q]) => V.T(q, y + 36, t, { b: 1 })).join("") + V.T(b, y + 74, "B", { b: 1 }) + V.T(d, y + 48, "D", { b: 1 }) + V.luc(b, y - 48, PI / 2, 44, "luc", m) + V.T(b + 8, y - 18, V.sub("P", "r"), { a: "start", b: 1, i: 1, c: V.M.luc }) + V.luc(b, y - 48, PI * .78, 62, "luc", m) + V.T(b - 52, y + 12, "P", { a: "end", b: 1, i: 1, c: V.M.luc }) + V.do(a, y - 78, b, y - 78, "100", m) + V.do(b, y - 78, c, y - 78, "50", m) + V.L([a, b, c].map(q => `M${q} ${y - 86}v${q === b ? 34 : 66}`).join(""), { w: .8 });
   }
   const h10a = V => V.khung(560, 230, "Sơ đồ trục và lực", m => sdo(V, m, 70, 130, 2.1));
   const h10b = V => V.khung(640, 860, "Sơ đồ tính và biểu đồ nội lực", m => {
     const x = 110, k = 2.1, a = x, b = x + 210, c = x + 315, d = x + 399; const nen = (y, t) => V.L(`M${a} ${y}H${d}`, { w: 2.2 }) + ["A", "B", "C", "D"].map((s, i) => V.T([a, b, c, d][i] + 9, y + 20, s, { a: "start", b: 1, z: 14 })).join("") + V.T(a - 24, y - 66, t, { a: "start", b: 1, c: V.M.ink });
     const mu = (X, y, dai, xuong, t, c1) => V.luc(X, xuong ? y - dai : y - 0 - dai * 0 + 0, xuong ? PI / 2 : -PI / 2, dai, c1, m) + V.T(X + 8, y - dai + 12, t, { a: "start", b: 1, i: 1, c: V.M[c1] });
     return sdo(V, m, x, 120, k)
-      + nen(300, "Uốn trong mặt phẳng đứng") + mu(a, 300, 40, 0, V.sub("Y", "A") + " = 180 N", "green") + mu(b, 300, 58, 1, V.sub("P", "r") + " = 540 N", "blue") + mu(c, 300, 48, 0, V.sub("Y", "C") + " = 360 N", "green") + bd(V, x, 400, [[0, 0], [210, 18000], [315, 0]], 46 / 18000, V.M.blue, { keo: 96 }) + V.T(b, 346, "18 000", { b: 1, c: V.M.blue }) + V.T(a - 18, 396, V.sub("M", "x"), { a: "end", b: 1, i: 1 }) + V.T(b, 386, "+", { b: 1, z: 20, h: 1 })
-      + nen(500, "Uốn trong mặt phẳng ngang") + mu(a, 500, 40, 1, V.sub("X", "A") + " = 500 N", "green") + mu(b, 500, 58, 0, "P = 1500 N", "red") + mu(c, 500, 48, 1, V.sub("X", "C") + " = 1000 N", "green") + bd(V, x, 550, [[0, 0], [210, -50000], [315, 0]], 62 / 50000, V.M.red, { f: "rgba(205,30,30,.09)", keo: 96 }) + V.T(b, 632, "50 000", { b: 1, c: V.M.red }) + V.T(a - 18, 556, V.sub("M", "y"), { a: "end", b: 1, i: 1 }) + V.T(b, 584, "−", { b: 1, z: 20, h: 1 })
+      + nen(300, "Uốn trong mặt phẳng đứng") + mu(a, 300, 40, 0, V.sub("Y", "A") + " = 180 N", "phan") + mu(b, 300, 58, 1, V.sub("P", "r") + " = 540 N", "luc") + mu(c, 300, 48, 0, V.sub("Y", "C") + " = 360 N", "phan") + bd(V, x, 400, [[0, 0], [210, 18000], [315, 0]], 46 / 18000, V.M.bd, { f: "rgba(37,99,235,.10)", keo: 96 }) + V.T(b, 346, "18 000", { b: 1, c: V.M.bd }) + V.T(a - 18, 396, V.sub("M", "x"), { a: "end", b: 1, i: 1 }) + V.T(b, 386, "+", { b: 1, z: 20, h: 1 })
+      + nen(500, "Uốn trong mặt phẳng ngang") + mu(a, 500, 40, 1, V.sub("X", "A") + " = 500 N", "phan") + mu(b, 500, 58, 0, "P = 1500 N", "luc") + mu(c, 500, 48, 1, V.sub("X", "C") + " = 1000 N", "phan") + bd(V, x, 550, [[0, 0], [210, -50000], [315, 0]], 62 / 50000, V.M.tg, { f: "rgba(99,102,241,.10)", keo: 96 }) + V.T(b, 632, "50 000", { b: 1, c: V.M.tg }) + V.T(a - 18, 556, V.sub("M", "y"), { a: "end", b: 1, i: 1 }) + V.T(b, 584, "−", { b: 1, z: 20, h: 1 })
       + nen(726, "Xoắn") + [b, d].map((X, i) => V.L(`M${X} ${726 - 26}V${726 + 26}`, { w: 2.2, s: V.M.org }) + V.L(i ? `M${X - 6} ${752}h30` : `M${X + 6} ${752}h-30`, { s: V.M.org, w: 2.2, m: m.org }) + V.L(i ? `M${X + 6} ${700}h-30` : `M${X - 6} ${700}h30`, { s: V.M.org, w: 2.2, m: m.org }) + V.T(X + (i ? 10 : 34), 704, V.sub("M", "z"), { a: "start", b: 1, i: 1, c: "#b85f0c" })).join("") + bd(V, x, 790, [[210, 0], [210, -3e5], [399, -3e5], [399, 0]], 40 / 3e5, V.M.org, { f: "rgba(230,130,30,.12)", keo: 12 }) + V.L(`M${a - 12} 790H${b}`, { w: 1.6 }) + V.T((b + d) / 2, 850, "300 000", { b: 1, c: "#b85f0c" }) + V.T(a - 18, 796, V.sub("M", "z"), { a: "end", b: 1, i: 1 }) + V.T(a - 50, 856, "đơn vị: N·mm", { a: "start" });
   });
   const h11 = V => V.khung(680, 250, "Kết cấu trục", m => { const y = 120, x = 50, S = [[45, 100], [68, 24], [55, 170], [45, 140], [36, 130]]; let X = x; const D = [["A", 0], ["B", 2], ["C", 3], ["D", 4]].map(([t, i]) => { const c = x + S.slice(0, i).reduce((a, b) => a + b[1], 0) + S[i][1] * (i === 2 ? .85 : i === 4 ? .9 : .5), r = S[i][0]; return V.do(c, y - r, c, y + r, V.sub("d", t), m, { dx: -16, dy: 22, b: 1, i: 1 }); }).join(""); return truc(V, m, x, y, S) + rt(V, x + 142, y, 104, 30) + rt(V, x + 452, y, 112, 22, 1) + D + V.T(x + 50, 220, "ổ lăn") + V.T(x + 210, 220, "bánh răng") + V.T(x + 364, 220, "ổ lăn") + V.T(x + 500, 220, "đầu ra"); });
   const h12 = V => V.khung(640, 440, "Hệ thống truyền động ba trục", m => {
     const Y = [90, 210, 330], g = (x, y, h, s, f) => V.R(x - 24, y - h, 48, 2 * h, { f, s, w: 1.8 }) + V.T(x, y + 6, "×", { b: 1, z: 18 }), ng = (x, y, h, d, s) => V.L([-1, 0, 1].map(i => `M${x - 12} ${y - h / 2 + i * 9 + d * 6}l24 ${-d * 12}`).join(""), { s, w: 1.6 }), b = "#1f5fbf", c = "#c46a10";
-    return Y.map((y, i) => V.L(`M110 ${y}H500`, { w: 2.2 }) + goi(V, 150, y) + goi(V, 460, y) + V.T(600, y + 6, "trục " + ["I", "II", "III"][i], { b: 1 })).join("") + g(240, 90, 28, b, "#dbe8fb") + g(240, 210, 92, b, "#dbe8fb") + g(370, 210, 28, c, "#fbe6cc") + g(370, 330, 92, c, "#fbe6cc") + ng(370, 210, 26, 1, c) + ng(370, 330, 110, -1, c) + V.T(206, 72, V.sub("Z", 1), { a: "end", b: 1, c: b }) + V.T(206, 262, V.sub("Z", 2), { a: "end", b: 1, c: b }) + V.T(404, 192, V.sub("Z", 3), { a: "start", b: 1, c }) + V.T(404, 386, V.sub("Z", 4), { a: "start", b: 1, c }) + V.quay(96, 90, 22, 2.2, 5.2, m) + V.T(62, 70, V.sub("n", "I"), { b: 1, i: 1, c: V.M.green });
+    return Y.map((y, i) => V.L(`M110 ${y}H500`, { w: 2.2 }) + goi(V, 150, y) + goi(V, 460, y) + V.T(600, y + 6, "trục " + ["I", "II", "III"][i], { b: 1 })).join("") + g(240, 90, 28, b, "#dbe8fb") + g(240, 210, 92, b, "#dbe8fb") + g(370, 210, 28, c, "#fbe6cc") + g(370, 330, 92, c, "#fbe6cc") + ng(370, 210, 26, 1, c) + ng(370, 330, 110, -1, c) + V.T(206, 72, V.sub("Z", 1), { a: "end", b: 1, c: b }) + V.T(206, 262, V.sub("Z", 2), { a: "end", b: 1, c: b }) + V.T(404, 192, V.sub("Z", 3), { a: "start", b: 1, c }) + V.T(404, 386, V.sub("Z", 4), { a: "start", b: 1, c }) + V.quay(96, 90, 22, 2.2, 5.2, m, { s: V.M.vt, m: m.vt }) + V.T(62, 70, V.sub("n", "I"), { b: 1, i: 1, c: V.M.vt });
   });
   const h13 = V => V.khung(700, 420, "Trục lắp bánh răng nghiêng", m => {
     const y = 200, k = 1.55, x = 50, S = [[45 * k / 2 + 1, 84], [62 * k / 2, 12], [50 * k / 2 + 3, 118], [45 * k / 2 + 1, 156], [40 * k / 2, 140]], xb = x + 96 + 59, xo1 = xb - 57 * 2.35 - 0, xo2 = xb + 57 * 2.35;
@@ -75,13 +79,16 @@
   const h14 = V => V.khung(620, 330, "Trục vào hộp giảm tốc bánh răng nón", m => {
     const y = 150, a = 150, b = 330, w = 450, r = 80;
     return V.L(`M70 ${y}H${w - 28}`, { w: 2.6 }) + goi(V, a, y) + goi(V, b, y) + V.T(a, y - 26, "A", { b: 1 }) + V.T(b, y - 26, "B", { b: 1 }) + V.L(`M${w - 30} ${y - r - 18}L${w + 30} ${y - r + 18}V${y + r - 18}L${w - 30} ${y + r + 18}Z`, { f: "#fbe6cc", s: V.M.org, w: 1.8 }) + V.L(`M${w - 28} ${y}H${w}`, { w: 2.6 }) + V.T(w, y + 6, "×", { b: 1, z: 18 })
-      + V.luc(w, y - r, PI, 76, "green", m) + V.T(w - 82, y - r - 8, V.sub("P", "a"), { b: 1, i: 1, c: V.M.green }) + V.luc(w, y - r, PI / 2, 56, "blue", m) + V.T(w - 8, y - 32, V.sub("P", "r"), { a: "end", b: 1, i: 1, c: V.M.blue }) + V.luc(w, y - r, -.45, 72, "red", m) + V.T(w + 72, y - r - 34, "P", { a: "start", b: 1, i: 1, c: V.M.red })
+      + V.luc(w, y - r, PI, 76, "luc", m) + V.T(w - 82, y - r - 8, V.sub("P", "a"), { b: 1, i: 1, c: V.M.luc }) + V.luc(w, y - r, PI / 2, 56, "luc", m) + V.T(w - 8, y - 32, V.sub("P", "r"), { a: "end", b: 1, i: 1, c: V.M.luc }) + V.luc(w, y - r, -.45, 72, "luc", m) + V.T(w + 72, y - r - 34, "P", { a: "start", b: 1, i: 1, c: V.M.luc })
       + V.do(w + 74, y - r, w + 74, y + r, V.sub("d", "tb"), m, { dx: 24, dy: 5, i: 1, b: 1 }) + V.L(`M${w} ${y - r}h84M${w} ${y + r}h84`, { w: .8 }) + V.do(a, 286, b, 286, "90", m) + V.do(b, 286, w, 286, "60", m) + V.L(`M${a} ${y + 18}V296M${b} ${y + 18}V296M${w} ${y + r + 6}V296`, { w: .8 }) + V.quay(70, y, 26, 2.0, 4.8, m, { s: V.M.org, m: m.org }) + V.T(40, y - 34, V.sub("M", "z"), { b: 1, i: 1, c: "#b85f0c" });
   });
 
+  // Hệ số kích thước εσ của thép cacbon theo bảng 12.4, nội suy tuyến tính giữa hai cột
+  const EB = [[15, .95], [20, .92], [30, .88], [40, .86], [50, .81], [70, .76], [100, .70], [200, .61]];
+  const EPS = d => { if (d <= EB[0][0]) return EB[0][1]; for (let i = 1; i < EB.length; i++) if (d <= EB[i][0]) { const [a, x] = EB[i - 1], [b, y] = EB[i]; return x + (y - x) * (d - a) / (b - a); } return EB[EB.length - 1][1]; };
   const VL = [["C45 thường", 600, 55, 240], ["CT5", 500, 45, 200], ["40X", 800, 75, 400], ["Gang xám", 400, 25, 0]];
   Chuong({
-    so: 12, ten: "Trục", hoi: "Trục luôn gãy ở rãnh then hoặc chỗ đổi bậc, dù chỗ đó không phải chỗ nhỏ nhất. Vì sao?",
+    so: 12, ten: "Trục", hoi: "Vì sao trục thường bị gãy mỏi tại rãnh then hoặc vị trí thay đổi đường kính, dù đó có thể không phải là tiết diện nhỏ nhất?",
     hinh: {
       "12.1a": [A + "tam.webp", 560, 480, 400, "Ròng rọc quay trên trục tâm cố định, đã cắt một phần"], "12.1b": [A + "quaytam.webp", 720, 480, 520, "Trục bánh xe lửa trên đường ray"], "12.2": [A + "truyen.webp", 720, 480, 520, "Trục truyền mang bánh răng, hai ổ lăn và khớp nối"],
       "12.3": h3, "12.4": h4, "12.4*": no, "12.5": h5, "12.6": h6, "12.7": h7, "12.8": h8, "12.9": h9, "12.10a": h10a, "12.10b": h10b, "12.11": h11, "12.12": h12, "12.13": h13, "12.14": h14,
@@ -90,7 +97,7 @@
     hoc: {
       ten: "Trục thu nhỏ", dong: true,
       so: { kieu: ["Loại trục", "", 0, 2, 1, 2, ["tâm, đứng yên", "tâm, quay", "truyền"]], N: ["Công suất $N$", "kW", 1, 20, .5, 7.5], n: ["Tốc độ $n$", "v/ph", 60, 1460, 20, 240], C: ["Hệ số $C$", "", 100, 170, 5, 120], d: ["Đường kính bánh răng", "mm", 100, 500, 10, 400], a: ["Đoạn $AB$", "mm", 40, 200, 5, 100], b: ["Đoạn $BC$", "mm", 30, 200, 5, 50], vl: ["Vật liệu", "", 0, 3, 1, 0, VL.map(v => v[0])], D: ["Đường kính trục", "mm", 25, 70, 1, 40], ks: ["Chỗ tập trung ứng suất", "", 0, 3, 1, 2, ["trục trơn", "góc lượn to", "rãnh then", "góc lượn nhỏ"]] },
-      tinh(v) { const M = 9550000 * v.N / v.n, P = 2 * M / v.d, Pr = P * Math.tan(20 * PI / 180), l = v.a + v.b, YA = Pr * v.b / l, YC = Pr * v.a / l, XA = P * v.b / l, XC = P * v.a / l, Mx = YA * v.a, My = XA * v.a, Mt = Math.sqrt(Mx * Mx + My * My + .75 * M * M), s = VL[v.vl][2], dB = can3(Mt / (.1 * s)), ks = [1, 1.37, 1.5, 2.42][v.ks], sb = Math.hypot(Mx, My) / (.1 * v.D ** 3), eps = .86; return { M, P, Pr, YA, YC, XA, XC, Mx, My, Mt, s, dB, dT: dB * 1.07, dC: chon(dB * 1.07), so: v.C * can3(v.N / v.n), ks, sb, ns: 240 / (ks / eps * Math.max(sb, .01)) }; },
+      tinh(v) { const M = 9550000 * v.N / v.n, P = 2 * M / v.d, Pr = P * Math.tan(20 * PI / 180), l = v.a + v.b, YA = Pr * v.b / l, YC = Pr * v.a / l, XA = P * v.b / l, XC = P * v.a / l, Mx = YA * v.a, My = XA * v.a, Mt = Math.sqrt(Mx * Mx + My * My + .75 * M * M), s = VL[v.vl][2], dB = can3(Mt / (.1 * s)), ks = [1, 1.37, 1.5, 2.42][v.ks], Mu = Math.hypot(Mx, My), sb = Mu / (.1 * v.D ** 3), eps = EPS(v.D); return { Mu, eps, M, P, Pr, YA, YC, XA, XC, Mx, My, Mt, s, dB, dT: dB * 1.07, dC: chon(dB * 1.07), so: v.C * can3(v.N / v.n), ks, sb, ns: 240 / (ks / eps * sb) }; },
       ve(v, r, b, t, V) {
         const { T, M } = V, vs = (x, k = 0) => k ? Web.so(x, k) : kt(x), w = 2 * PI * Math.min(v.n, 600) / 600 * t * .5;
         const banh = (x, y, h, W, w, mau, vien) => { let s = V.R(x - W / 2, y - h, W, 2 * h, { f: mau, s: vien, w: 1.6, r: 2 }); for (let i = 0; i < 14; i++) { const a = w + i * 2 * PI / 14, c = Math.sin(a); if (Math.cos(a) > 0) s += V.L(`M${x - W / 2} ${V.f(y + h * c)}h${W}`, { s: vien, w: 1 }); } return s; };
@@ -98,7 +105,7 @@
         return V.khung(360, 270, "Mô phỏng trục", m => {
           if (b === 0) {
             const k = v.kieu, y = 118, w2 = 1.6 * t, wt = k ? w2 : 0;
-            return V.R(40, y - 13, k === 2 ? 290 : 250, 26, { f: m.thep, w: 1.5, r: 3 }) + vach(42, k === 2 ? 328 : 288, y, 12, wt) + [78, 250].map(x => V.L(`M${x - 18} ${y + 14}h36v52h-36Z`, { f: m.gach, w: 1.4 }) + (k ? V.R(x - 14, y - 24, 28, 11, { f: "#fff", w: 1.3 }) + V.R(x - 14, y + 13, 28, 11, { f: "#fff", w: 1.3 }) + V.C(x, y - 18.5, 4.5, { f: "#c9d3e2" }) + V.C(x, y + 18.5, 4.5, { f: "#c9d3e2" }) : V.R(x - 18, y - 20, 36, 40, { f: "none", w: 1.4 }))).join("") + banh(164, y, 62, 46, w2, "#fbe3c4", M.org) + (k === 0 ? V.R(141, y - 16, 46, 32, { f: m.vang, w: 1.2 }) + V.R(141, y - 12, 46, 24, { f: m.thep, w: 1 }) : "") + (k === 2 ? banh(312, y, 34, 26, w2, "#dfe9f8", M.blue) + V.quay(330, y, 20, -1.2, 1.3, m, { s: M.org, m: m.org }) : "") + V.luc(164, 10, PI / 2, 44, "blue", m) + T(180, 226, ["Trục đứng yên, bánh quay lỏng trên trục", "Trục quay cùng bánh, không có xoắn", "Mô men đi từ bánh răng ra đầu trục"][k], { b: 1, z: 15 }) + T(180, 252, ["chỉ chịu uốn (chân chống, ròng rọc)", "chỉ chịu uốn (trục bánh xe lửa)", "vừa chịu uốn vừa chịu xoắn"][k], { z: 15 });
+            return V.R(40, y - 13, k === 2 ? 290 : 250, 26, { f: m.thep, w: 1.5, r: 3 }) + vach(42, k === 2 ? 328 : 288, y, 12, wt) + [78, 250].map(x => V.L(`M${x - 18} ${y + 14}h36v52h-36Z`, { f: m.gach, w: 1.4 }) + (k ? V.R(x - 14, y - 24, 28, 11, { f: "#fff", w: 1.3 }) + V.R(x - 14, y + 13, 28, 11, { f: "#fff", w: 1.3 }) + V.C(x, y - 18.5, 4.5, { f: "#c9d3e2" }) + V.C(x, y + 18.5, 4.5, { f: "#c9d3e2" }) : V.R(x - 18, y - 20, 36, 40, { f: "none", w: 1.4 }))).join("") + banh(164, y, 62, 46, w2, "#fbe3c4", M.org) + (k === 0 ? V.R(141, y - 16, 46, 32, { f: m.vang, w: 1.2 }) + V.R(141, y - 12, 46, 24, { f: m.thep, w: 1 }) : "") + (k === 2 ? banh(312, y, 34, 26, w2, "#dfe9f8", M.blue) + V.quay(330, y, 20, -1.2, 1.3, m, { s: M.org, m: m.org }) : "") + V.luc(164, 10, PI / 2, 44, "luc", m) + T(180, 226, ["Trục đứng yên, bánh quay lỏng trên trục", "Trục quay cùng bánh, không có xoắn", "Mômen đi từ bánh răng ra đầu trục"][k], { b: 1, z: 15 }) + T(180, 252, ["chỉ chịu uốn (chân chống, ròng rọc)", "chỉ chịu uốn (trục bánh xe lửa)", "vừa chịu uốn vừa chịu xoắn"][k], { z: 15 });
           }
           if (b === 1) {
             const R = Math.min(78, r.so * .8), y = 116;
@@ -106,77 +113,85 @@
           }
           const L = 230, k = L / (v.a + v.b), xA = 44, xB = xA + v.a * k, xC = xA + L, xD = xC + 56;
           if (b === 2) {
-            const kv = 46 / Math.max(r.P, 1), mt = (y, F, a, c, t1, t2, t3, c1, dn) => V.L(`M${xA - 10} ${y}H${xD}`, { w: 4, s: "#8d9ab0" }) + goi(V, xA, y) + goi(V, xC, y) + V.luc(xB, dn ? y - 8 - Math.max(22, F * kv) : y - 8, dn ? PI / 2 : -PI / 2, Math.max(22, F * kv), c1, m) + [[xA, a], [xC, c]].map(([x, f]) => V.luc(x, dn ? y + 20 + Math.max(20, f * kv) : y + 20, dn ? -PI / 2 : PI / 2, Math.max(20, f * kv), "green", m)).join("") + T(xB > 200 ? xB - 9 : xB + 9, y - 34, t1, { a: xB > 200 ? "end" : "start", b: 1, c: M[c1], z: 14 }) + T(xA + 9, y + 44, t2, { a: "start", b: 1, c: M.green, z: 14 }) + T(xC + 9, y + 44, t3, { a: "start", b: 1, c: M.green, z: 14 });
-            return T(8, 16, "nhìn ngang (đứng)", { a: "start", z: 14 }) + mt(72, r.Pr, r.YA, r.YC, `Pr = ${vs(r.Pr)} N`, `${vs(r.YA)}`, `${vs(r.YC)}`, "blue", 1) + T(8, 152, "nhìn từ trên", { a: "start", z: 14 }) + mt(204, r.P, r.XA, r.XC, `P = ${vs(r.P)} N`, `${vs(r.XA)}`, `${vs(r.XC)}`, "red", 0);
+            const kv = 46 / Math.max(r.P, 1), mt = (y, F, a, c, t1, t2, t3, c1, dn) => V.L(`M${xA - 10} ${y}H${xD}`, { w: 4, s: "#8d9ab0" }) + goi(V, xA, y) + goi(V, xC, y) + V.luc(xB, dn ? y - 8 - Math.max(22, F * kv) : y - 8, dn ? PI / 2 : -PI / 2, Math.max(22, F * kv), c1, m) + [[xA, a], [xC, c]].map(([x, f]) => V.luc(x, dn ? y + 20 + Math.max(20, f * kv) : y + 20, dn ? -PI / 2 : PI / 2, Math.max(20, f * kv), "phan", m)).join("") + T(xB > 200 ? xB - 9 : xB + 9, y - 34, t1, { a: xB > 200 ? "end" : "start", b: 1, c: M[c1], z: 14 }) + T(xA + 9, y + 44, t2, { a: "start", b: 1, c: M.phan, z: 14 }) + T(xC - 9, y + 44, t3, { a: "end", b: 1, c: M.phan, z: 14 });
+            return T(8, 16, "nhìn ngang (đứng)", { a: "start", z: 14 }) + mt(72, r.Pr, r.YA, r.YC, `Pr ≈ ${vs(r.Pr)} N`, `YA ≈ ${vs(r.YA)}`, `YC ≈ ${vs(r.YC)}`, "luc", 1) + T(8, 152, "nhìn từ trên", { a: "start", z: 14 }) + mt(204, r.P, r.XA, r.XC, `P ≈ ${vs(r.P)} N`, `XA ≈ ${vs(r.XA)}`, `XC ≈ ${vs(r.XC)}`, "luc", 0);
           }
           if (b === 3) {
-            const mx = Math.max(r.Mx, r.My), h = q => Math.max(6, 54 * q / mx) / Math.max(q, 1), D = (y, P, q, c, f, l, tx, ty) => bd(V, 0, y, P, h(q), c, { f, keo: xD - P[P.length - 1][0] + 6 }) + T(6, y + 5, l, { a: "start", b: 1, i: 1 }) + T(tx, ty, vs(q), { b: 1, c, z: 14 });
-            const y1 = 82, y2 = 168, y3 = 250, x = Math.max(80, Math.min(xB, 270)), H = q => Math.max(6, 54 * q / mx);
-            return D(y1, [[xA, 0], [xB, r.Mx], [xC, 0]], r.Mx, M.blue, "rgba(0,90,200,.10)", V.sub("M", "x"), x, y1 - H(r.Mx) - 6) + D(y2, [[xA, 0], [xB, r.My], [xC, 0]], r.My, M.red, "rgba(205,30,30,.09)", V.sub("M", "y"), x, y2 - H(r.My) - 6) + bd(V, 0, y3, [[xB, 0], [xB, r.M], [xD, r.M], [xD, 0]], 40 / r.M, "#c46a10", { f: "rgba(230,130,30,.12)", keo: 6 }) + V.L(`M${xA - 12} ${y3}H${xB}`, { w: 1.6 }) + T(6, y3 + 5, V.sub("M", "z"), { a: "start", b: 1, i: 1 }) + T((xB + xD) / 2, y3 - 46, vs(r.M), { b: 1, c: "#b85f0c", z: 14 }) + ["A", "B", "C", "D"].map((s, i) => T([xA, xB, xC, xD][i], 268, s, { b: 1, z: 13 })).join("") + T(352, 14, "Mz vẽ theo tỉ lệ riêng", { a: "end", z: 12 });
+            const mx = Math.max(r.Mx, r.My), h = q => Math.max(6, 46 * q / mx) / Math.max(q, 1), D = (y, P, q, c, f, l, tx, ty) => bd(V, 0, y, P, h(q), c, { f, keo: xD - P[P.length - 1][0] + 6 }) + T(6, y + 5, l, { a: "start", b: 1, i: 1 }) + T(tx, ty, vs(q), { b: 1, c, z: 14 });
+            const y1 = 82, y2 = 124, y3 = 250, x = Math.max(80, Math.min(xB, 270)), H = q => Math.max(6, 46 * q / mx);
+            return D(y1, [[xA, 0], [xB, r.Mx], [xC, 0]], r.Mx, M.bd, "rgba(37,99,235,.10)", V.sub("M", "x"), x, y1 - H(r.Mx) - 6) + D(y2, [[xA, 0], [xB, -r.My], [xC, 0]], r.My, M.tg, "rgba(99,102,241,.10)", V.sub("M", "y"), x, y2 + H(r.My) + 17) + bd(V, 0, y3, [[xB, 0], [xB, r.M], [xD, r.M], [xD, 0]], 40 / r.M, "#c46a10", { f: "rgba(230,130,30,.12)", keo: 6 }) + V.L(`M${xA - 12} ${y3}H${xB}`, { w: 1.6 }) + T(6, y3 + 5, V.sub("M", "z"), { a: "start", b: 1, i: 1 }) + T((xB + xD) / 2, y3 - 46, vs(r.M), { b: 1, c: "#b85f0c", z: 14 }) + ["A", "B", "C", "D"].map((s, i) => T([xA, xB, xC, xD][i], 268, s, { b: 1, z: 13 })).join("") + T(352, 14, "N·mm; Mz vẽ theo tỉ lệ riêng", { a: "end", z: 12 });
           }
           if (b === 4) {
             const q = Math.min(1.1, 74 / r.dC), y = 104, R = r.dC / 2 * q * 1.6, e = Math.min(.92, 1);
-            return truc(V, m, 36, y, [[R * .85, 60], [R * 1.25, 10], [R, 110], [R * .85, 56], [R * .72, 58]]) + rt(V, 118, y, 80, Math.max(10, R * .5)) + V.do(172, y - R, 172, y + R, "", m) + T(214, y - R - 10, "B", { b: 1 }) + T(180, 208, `cần ${vs(r.dB, 1)} mm để chịu lực`, {}) + T(180, 232, `rãnh then: thêm 7% thành ${vs(r.dT, 1)} mm`, {}) + T(180, 258, `chọn tiêu chuẩn ${r.dC} mm`, { b: 1, c: M.green });
+            return truc(V, m, 36, y, [[R * .85, 60], [R * 1.25, 10], [R, 110], [R * .85, 56], [R * .72, 58]]) + rt(V, 118, y, 80, Math.max(10, R * .5)) + V.do(172, y - R, 172, y + R, "", m) + T(214, y - R - 10, "B", { b: 1 }) + T(180, 208, `cần tối thiểu ${vs(r.dB, 2)} mm`, {}) + T(180, 232, `rãnh then: thêm 7% thành ${vs(r.dT, 2)} mm`, {}) + T(180, 258, `chọn tiêu chuẩn ${r.dC} mm`, { b: 1, c: M.green });
           }
           // mỏi
           const x = 78, y = 82, R = Math.min(58, 18 + v.D * .6), a = 1.8 * t, sx = R * Math.cos(a - PI / 2), sy = R * Math.sin(a - PI / 2), am = 40 * Math.min(1, r.sb / 60 + .25), gx = 170, gy = 82;
-          return V.C(x, y, R, { f: m.gach, w: 1.6 }) + (v.ks === 2 ? V.R(x - 8, y - R - 1, 16, 14, { f: "#fff", w: 1.3 }) : "") + V.L(`M${x - R - 14} ${y}h${2 * R + 28}`, { w: 1, d: "8 3 2 3" }) + V.C(x + sx, y + sy, 7, { f: sy > 0 ? M.red : M.blue, w: 1.4 }) + V.L(`M${gx} ${gy}H350M${gx} 30V134`, { w: 1.2 }) + V.L("M" + Array.from({ length: 91 }, (_, i) => V.S([gx + i * 2, gy + am * Math.sin(a - PI / 2 - (90 - i) / 9) * -1])).join("L"), { s: M.blue, w: 2.4 }) + V.C(gx + 180, gy - am * Math.sin(a - PI / 2), 5, { f: sy > 0 ? M.red : M.blue }) + T(gx + 6, 26, "bị kéo", { a: "start", z: 13, c: M.red }) + T(gx + 6, 146, "bị nén", { a: "start", z: 13, c: M.blue }) + T(x, 168, `σ = ±${vs(r.sb, 1)} N/mm²`, { b: 1, z: 14 })
-            + V.R(30, 192, 300, 22, { f: "#eef2f8", w: 1.2, r: 4 }) + V.R(30, 192, V.f(Math.min(300, r.ns * 30)), 22, { f: r.ns < 1.5 ? "#f0b5b0" : r.ns < 2.5 ? "#f5d79a" : "#a9dcbc", w: 1.2, r: 4 }) + V.L("M75 186v34M105 186v34", { s: M.ink, w: 1.6, d: "4 3" }) + T(75, 234, "1,5", { z: 13 }) + T(107, 234, "2,5", { z: 13 }) + T(180, 260, `hệ số an toàn khi uốn: ${r.ns > 99 ? "rất lớn" : vs(r.ns, 1)}`, { b: 1, c: r.ns < 1.5 ? M.red : M.ink });
+          return V.C(x, y, R, { f: m.gach, w: 1.6 }) + (v.ks === 2 ? V.R(x - 8, y - R - 1, 16, 14, { f: "#fff", w: 1.3 }) : "") + V.L(`M${x - R - 14} ${y}h${2 * R + 28}`, { w: 1, d: "8 3 2 3" }) + V.C(x + sx, y + sy, 7, { f: sy > 0 ? M.red : M.blue, w: 1.4 }) + V.L(`M${gx} ${gy}H350M${gx} 30V134`, { w: 1.2 }) + V.L("M" + Array.from({ length: 91 }, (_, i) => V.S([gx + i * 2, gy + am * Math.sin(a - PI / 2 - (90 - i) / 9) * -1])).join("L"), { s: M.blue, w: 2.4 }) + V.C(gx + 180, gy - am * Math.sin(a - PI / 2), 5, { f: sy > 0 ? M.red : M.blue }) + T(gx + 6, 26, "bị kéo", { a: "start", z: 13, c: M.red }) + T(gx + 6, 146, "bị nén", { a: "start", z: 13, c: M.blue }) + T(x, 168, `σ ≈ ±${vs(r.sb, 1)} N/mm²`, { b: 1, z: 14 })
+            + V.R(30, 192, 300, 22, { f: "#eef2f8", w: 1.2, r: 4 }) + V.R(30, 192, V.f(Math.min(300, r.ns * 30)), 22, { f: r.ns < 1.5 ? "#f0b5b0" : r.ns < 2.5 ? "#f5d79a" : "#a9dcbc", w: 1.2, r: 4 }) + V.L("M75 186v34M105 186v34", { s: M.ink, w: 1.6, d: "4 3" }) + T(75, 234, "1,5", { z: 13 }) + T(107, 234, "2,5", { z: 13 }) + T(180, 260, `hệ số an toàn khi uốn: ${r.ns > 99 ? "rất lớn" : "≈ " + vs(r.ns, 1)}`, { b: 1, c: r.ns < 1.5 ? M.red : M.ink });
         }, { tuDo: 1 });
       },
       buoc: [
-        { ten: "Ba loại trục", keo: ["kieu"], bai: String.raw`Trục đỡ các chi tiết quay. Hỏi một câu: **trục có truyền mô men xoắn không?**
+        { ten: "Ba loại trục", keo: ["kieu"], bai: String.raw`Trục đỡ các chi tiết quay. Hỏi một câu: **trục có truyền mômen xoắn không?**
 
 - Không: **trục tâm**. Chỉ chịu **uốn**. Có thể đứng yên hoặc quay cùng bánh.
 - Có: **trục truyền**. Chịu **uốn và xoắn** cùng lúc.
 
-Kéo thanh để xem từng loại.`, hoi: ["Trục trong hộp số ô tô là loại nào?", ["Trục truyền", 1, "Đúng. Nó truyền mô men từ bánh răng này sang bánh răng khác."], ["Trục tâm", 0, "Trục tâm không truyền mô men xoắn."]], so: v => [`\\text{${v.kieu === 2 ? "uốn + xoắn" : "chỉ uốn}\\;(M_z=0)\\text{"}}`] },
+Kéo thanh để xem từng loại.`, hoi: ["Trục trong hộp số ô tô là loại nào?", ["Trục truyền", 1, "Đúng. Nó truyền mômen từ bánh răng này sang bánh răng khác."], ["Trục tâm", 0, "Trục tâm không truyền mômen xoắn."]], so: v => [`\\text{${v.kieu === 2 ? "uốn + xoắn" : "chỉ uốn}\\;(M_z=0)\\text{"}}`] },
         { ten: "Tính sơ bộ", keo: ["N", "n", "C"], bai: String.raw`Lúc đầu chưa biết bánh răng, ổ đặt ở đâu nên chưa tính được uốn. Ta chỉ dựa vào **xoắn** để ước lượng:
 
 $$d\ge C\,\sqrt[3]{\frac Nn}$$
 
 $C=100\div130$ với thép tốt ($[\tau]=30\div35$), $C=150\div170$ khi lấy ứng suất thấp cho an toàn.
 
-Trục quay càng **chậm** càng phải **to**, vì cùng công suất thì mô men lớn hơn.`, hoi: ["Trong hộp giảm tốc, trục nào to nhất?", ["Trục vào, quay nhanh", 0, "Quay nhanh thì mô men nhỏ."], ["Trục ra, quay chậm", 1, "Đúng. $M_z=9\\,550\\,000\\,N/n$, $n$ nhỏ thì $M_z$ lớn."]], so: (v, r) => [`M_z=\\frac{9\\,550\\,000\\cdot ${d2(v.N, 1)}}{${v.n}}=${kk(r.M)}\\;\\text{N·mm}`, `d\\ge ${v.C}\\sqrt[3]{\\frac{${d2(v.N, 1)}}{${v.n}}}=${d2(r.so, 1)}\\;\\text{mm}`] },
-        { ten: "Phản lực", keo: ["a", "b", "d"], bai: String.raw`Lực trên bánh răng có hai phương vuông góc nhau, nên tính **hai lần riêng**:
+Trục quay càng **chậm** càng phải **to**, vì cùng công suất thì mômen lớn hơn.`, hoi: ["Trong hộp giảm tốc, trục nào to nhất?", ["Trục vào, quay nhanh", 0, "Quay nhanh thì mômen nhỏ."], ["Trục ra, quay chậm", 1, "Đúng. $M_z=9\\,550\\,000\\,N/n$, $n$ nhỏ thì $M_z$ lớn."]], so: (v, r) => [`M_z=\\frac{9\\,550\\,000\\cdot ${d2(v.N, 1)}}{${v.n}}${eq(r.M)}${kk(r.M)}\\;\\text{N·mm}`, `d\\ge ${v.C}\\sqrt[3]{\\frac{${d2(v.N, 1)}}{${v.n}}}\\approx${d2(r.so, 2)}\\;\\text{mm}\\;\\Rightarrow\\;\\text{chọn}\\;${chon(r.so)}\\;\\text{mm}`] },
+        { ten: "Phản lực", keo: ["a", "b", "d"], bai: String.raw`Bánh răng trụ răng thẳng đường kính $d$ nhận mômen $M_z$, sinh ra hai lực vuông góc nhau:
+
+$$P=\frac{2M_z}{d}\qquad P_r=P\operatorname{tg}20^\circ$$
+
+Vì hai lực vuông góc nên tính **hai lần riêng**:
 
 - Mặt phẳng đứng: lực hướng tâm $P_r$.
 - Mặt phẳng ngang: lực vòng $P$.
 
-Mỗi lần là một thanh kê trên hai gối, giống Sức bền vật liệu:
+Mỗi lần là một dầm kê trên hai gối A, C. Lấy mômen quanh C rồi cân bằng lực:
 
 $$Y_A=\frac{P_r\cdot BC}{AC}\qquad Y_C=P_r-Y_A$$
 
-Gối **gần** lực hơn thì chịu nhiều hơn.`, hoi: ["Bánh răng đặt chính giữa hai ổ thì sao?", ["Hai ổ chịu bằng nhau", 1, "Đúng. Mỗi ổ chịu một nửa."], ["Ổ bên đầu ra chịu nhiều hơn", 0, "Khoảng cách bằng nhau thì phản lực bằng nhau."]], so: (v, r) => [`Y_A=\\frac{${d2(r.Pr, 0)}\\cdot ${v.b}}{${v.a + v.b}}=${d2(r.YA, 0)}\\;\\text{N},\\quad Y_C=${d2(r.YC, 0)}\\;\\text{N}`, `X_A=\\frac{${d2(r.P, 0)}\\cdot ${v.b}}{${v.a + v.b}}=${d2(r.XA, 0)}\\;\\text{N},\\quad X_C=${d2(r.XC, 0)}\\;\\text{N}`] },
-        { ten: "Biểu đồ mô men", keo: ["a", "b", "d"], bai: String.raw`Vẽ ba biểu đồ, xếp thẳng hàng với trục:
+Gối **gần** lực hơn thì chịu nhiều hơn. Luôn tự kiểm tra lại: $Y_A+Y_C=P_r$ và tổng mômen quanh A bằng 0.`, hoi: ["Bánh răng đặt chính giữa hai ổ thì sao?", ["Hai ổ chịu bằng nhau", 1, "Đúng. Mỗi ổ chịu một nửa."], ["Ổ bên đầu ra chịu nhiều hơn", 0, "Khoảng cách bằng nhau thì phản lực bằng nhau."]], so: (v, r) => [`P=\\frac{2\\cdot ${kk(r.M)}}{${v.d}}\\approx${g(r.P)}\\;\\text{N},\\quad P_r=P\\operatorname{tg}20^\\circ\\approx${g(r.Pr)}\\;\\text{N}`, `Y_A=\\frac{${g(r.Pr)}\\cdot ${v.b}}{${v.a + v.b}}\\approx${g(r.YA)}\\;\\text{N},\\quad Y_C=P_r-Y_A\\approx${g(r.YC)}\\;\\text{N}`, `X_A=\\frac{${g(r.P)}\\cdot ${v.b}}{${v.a + v.b}}\\approx${g(r.XA)}\\;\\text{N},\\quad X_C=P-X_A\\approx${g(r.XC)}\\;\\text{N}`, `\\text{Kiểm tra: }Y_A+Y_C\\approx${g(r.YA)}+${g(r.YC)}\\approx${g(r.YA + r.YC)}\\;(=P_r),\\quad\\Sigma M_A=Y_C\\cdot AC-P_r\\cdot AB=0`] },
+        { ten: "Biểu đồ mômen", keo: ["a", "b", "d"], bai: String.raw`Vẽ ba biểu đồ, xếp thẳng hàng với trục:
 
-- $M_x$, $M_y$: hình **tam giác**, đỉnh ở bánh răng B.
-- $M_z$: hình **chữ nhật**, từ bánh răng B đến đầu ra D.
+- $M_x$, $M_y$: hình **tam giác**, đỉnh ở bánh răng B. Tại B có lực tập trung nên biểu đồ **gãy khúc**; tại gối A, C mômen uốn bằng 0.
+- $M_z$: hình **chữ nhật**, từ bánh răng B đến đầu ra D. Biểu đồ **nhảy bậc** tại B và D, nơi mômen xoắn vào và ra.
 
 $$M_x=Y_A\cdot AB\qquad M_y=X_A\cdot AB$$
 
-Nhìn dọc xuống, chỗ nào cả ba cùng lớn là **mặt cắt nguy hiểm**. Ở đây là B.`, hoi: ["Đoạn từ A đến B có mô men xoắn không?", ["Không", 1, "Đúng. Mô men vào ở B rồi đi ra D, không đi qua A."], ["Có", 0, "Gối A chỉ đỡ, không lấy mô men."]], so: (v, r) => [`M_x=${d2(r.YA, 0)}\\cdot ${v.a}=${kk(r.Mx)}`, `M_y=${d2(r.XA, 0)}\\cdot ${v.a}=${kk(r.My)}`, `M_z=${kk(r.M)}\\;\\text{N·mm}`] },
-        { ten: "Đường kính trục", keo: ["vl", "N", "n"], bai: String.raw`Gộp ba mô men thành một **mô men tương đương** (thuyết bền 4):
+$$M_u=\sqrt{M_x^2+M_y^2}$$
+
+$M_u$ là mômen uốn tổng của hai mặt phẳng. Trên hình, $M_y$ nằm phía dưới đường chuẩn vì lực $P$ (nhìn từ trên) ngược phía với $P_r$; khi gộp chỉ dùng trị số. Tại B cả uốn và xoắn đều lớn nhất nên B là **mặt cắt nguy hiểm** cần tính. Đoạn C–D chỉ còn xoắn nhưng có thể nhỏ hơn hoặc có rãnh then, nên vẫn phải kiểm tra.`, hoi: ["Đoạn từ A đến B có mômen xoắn không?", ["Không", 1, "Đúng. Mômen vào ở B rồi đi ra D, không đi qua A."], ["Có", 0, "Gối A chỉ đỡ, không lấy mômen."]], so: (v, r) => [`M_x=${g(r.YA)}\\cdot ${v.a}\\approx${g(r.Mx)}\\;\\text{N·mm}`, `M_y=${g(r.XA)}\\cdot ${v.a}\\approx${g(r.My)}\\;\\text{N·mm}`, `M_u=\\sqrt{${g(r.Mx)}^2+${g(r.My)}^2}\\approx${g(r.Mu)},\\quad M_z${eq(r.M)}${kk(r.M)}\\;\\text{N·mm}`] },
+        { ten: "Đường kính trục", keo: ["vl", "N", "n"], bai: String.raw`Gộp ba mômen thành một **mômen tương đương** (thuyết bền 4):
 
 $$M_\text{tđ}=\sqrt{M_x^2+M_y^2+0{,}75M_z^2}$$
 
 $$d\ge\sqrt[3]{\frac{M_\text{tđ}}{0{,}1\,[\sigma]_u}}$$
 
-Chỗ có rãnh then: tăng thêm **7%**. Cuối cùng chọn số tiêu chuẩn **lớn hơn**.
+Kết quả là đường kính **nhỏ nhất** phải có. Chỗ có rãnh then: tăng thêm **7%**. Cuối cùng chọn số tiêu chuẩn **không nhỏ hơn** số vừa tính.
 
-Mẹo nhớ hệ số: **uốn 0,1, xoắn 0,2**.`, hoi: ["Tính ra $d=36{,}4$ mm, có rãnh then. Lấy bao nhiêu?", ["38 mm", 0, "$36{,}4\\cdot1{,}07=38{,}9$, lớn hơn 38."], ["40 mm", 1, "Đúng. $38{,}9$ thì chọn 40."]], so: (v, r) => [`M_\\text{tđ}=${kk(r.Mt)}\\;\\text{N·mm}`, `d_B\\ge\\sqrt[3]{\\frac{${kk(r.Mt)}}{0{,}1\\cdot ${r.s}}}=${d2(r.dB, 1)}\\;\\text{mm}`] },
-        { ten: "Vì sao trục gãy mỏi", keo: ["D", "ks"], bai: String.raw`Lực đứng yên nhưng trục **quay**. Một điểm trên mặt trục lúc ở dưới bị **kéo**, lúc ở trên bị **nén**. Mỗi vòng quay là một lần bẻ qua bẻ lại, như bẻ cọng kẽm.
+Mẹo nhớ hệ số: **uốn 0,1, xoắn 0,2**.`, hoi: ["Tính ra $d\\ge36{,}4$ mm, chỗ đó có rãnh then. Lấy bao nhiêu?", ["38 mm", 0, "$36{,}4\\cdot1{,}07\\approx38{,}95$ mm, lớn hơn 38 mm nên 38 mm không đủ."], ["40 mm", 1, "Đúng. Cần ít nhất $38{,}95$ mm, số tiêu chuẩn kế tiếp là 40 mm."]], so: (v, r) => [`M_\\text{tđ}=\\sqrt{M_x^2+M_y^2+0{,}75M_z^2}\\approx${kk(r.Mt)}\\;\\text{N·mm}`, `d_B\\ge\\sqrt[3]{\\frac{${kk(r.Mt)}}{0{,}1\\cdot ${r.s}}}\\approx${d2(r.dB, 3)}\\;\\text{mm}`, `\\text{rãnh then: }${d2(r.dB, 3)}\\cdot1{,}07\\approx${d2(r.dT, 3)}\\;\\Rightarrow\\;\\text{chọn}\\;d_B=${r.dC}\\;\\text{mm}`] },
+        { ten: "Vì sao trục gãy mỏi", keo: ["D", "ks"], bai: String.raw`Lực đứng yên nhưng trục **quay**. Một điểm trên mặt trục lúc ở dưới bị **kéo**, lúc ở trên bị **nén**. Mỗi vòng quay là một lần đổi chiều ứng suất, như bẻ qua bẻ lại cọng kẽm: đó là ứng suất **thay đổi đối xứng**.
 
-Chỗ rãnh then, chỗ đổi bậc, ứng suất **dồn lại** cao hơn gấp $k_\sigma$ lần. Vết nứt bắt đầu từ đó.
+Ở rãnh then, chỗ đổi bậc, dòng ứng suất bị dồn lại nên ứng suất **cục bộ** ở đáy rãnh, góc lượn lớn hơn nhiều so với tính theo công thức $M_u/0{,}1d^3$. Giáo trình kể đến điều này bằng **hệ số tập trung ứng suất** $k_\sigma$. Vì vậy vết nứt mỏi thường bắt đầu ở đó, dù tiết diện ở đó chưa chắc là nhỏ nhất.
 
-$$n_\sigma=\frac{\sigma_{-1}}{\dfrac{k_\sigma}{\varepsilon_\sigma}\,\sigma_\text{bđ}}$$
+$$n_\sigma=\frac{\sigma_{-1}}{\dfrac{k_\sigma}{\varepsilon_\sigma}\,\sigma_\text{bđ}}\qquad\sigma_\text{bđ}=\frac{M_u}{0{,}1d^3}$$
 
-Muốn bền: lượn góc to, bề mặt nhẵn.`, hoi: ["Cách rẻ nhất để trục bậc khó gãy hơn?", ["Lượn góc chuyển bậc to hơn", 1, "Đúng. $k_\\sigma$ giảm từ 2,42 xuống 1,37."], ["Đổi sang thép hợp kim", 0, "Đắt hơn, mà thép hợp kim còn nhạy với ứng suất tập trung hơn."]], so: (v, r) => ({ ct: [`\\sigma_\\text{bđ}=\\frac{M_u}{0{,}1d^3}=${d2(r.sb, 1)}\\;\\text{N/mm}^2`, `n_\\sigma=\\frac{240}{\\frac{${d2(r.ks)}}{0{,}86}\\cdot ${d2(r.sb, 1)}}=${d2(r.ns, 1)}`], xau: r.ns < 1.5 }) },
+Ở đây lấy thép C45: $\sigma_{-1}=240$ N/mm²; $\varepsilon_\sigma$ theo bảng 12.4; $k_\sigma$ theo bảng 12.3 (cột 500 N/mm² như ví dụ 12.1). $n_\sigma$ nhỏ hơn $[n]=1{,}5\div2{,}5$ là **không thỏa** điều kiện bền mỏi.
+
+Muốn bền: lượn góc to, bề mặt nhẵn.`, hoi: ["Cách rẻ nhất để trục bậc khó gãy hơn?", ["Lượn góc chuyển bậc to hơn", 1, "Đúng. $k_\\sigma$ giảm từ 2,42 xuống 1,37."], ["Đổi sang thép hợp kim", 0, "Đắt hơn, mà thép hợp kim còn nhạy với ứng suất tập trung hơn."]], so: (v, r) => ({ ct: [`\\sigma_\\text{bđ}=\\frac{M_u}{0{,}1d^3}=\\frac{${g(r.Mu)}}{0{,}1\\cdot ${v.D}^3}\\approx${g(r.sb)}\\;\\text{N/mm}^2`, `\\varepsilon_\\sigma\\approx${d2(r.eps, 3)}\\;(d=${v.D}\\;\\text{mm}),\\quad k_\\sigma=${d2(r.ks)}`, `n_\\sigma=\\frac{240}{\\frac{${d2(r.ks)}}{${d2(r.eps, 3)}}\\cdot ${g(r.sb)}}\\approx${g(r.ns)}${r.ns < 1.5 ? "<1{,}5:\\;\\text{không thỏa}" : ""}`], xau: r.ns < 1.5 }) },
       ],
     },
     gt: String.raw`## 12.1. Khái niệm chung
 
-**Trục** là một chi tiết máy có nhiệm vụ truyền tải từ một vị trí này đến một vị trí khác. Tải được truyền đến trục là các lực tiếp tuyến, lực pháp tuyến và mô men xoắn được tạo ra khi trục đỡ các chi tiết máy quay trên nó.
+**Trục** là một chi tiết máy có nhiệm vụ truyền tải từ một vị trí này đến một vị trí khác. Tải được truyền đến trục là các lực tiếp tuyến, lực pháp tuyến và mômen xoắn được tạo ra khi trục đỡ các chi tiết máy quay trên nó.
 
 ### 12.1.1. Phân loại
 
@@ -184,12 +199,12 @@ Trục có thể phân loại theo nhiều cách.
 
 #### a. Theo đặc điểm chịu tải trọng: trục tâm và trục truyền
 
-**Trục tâm** là trục chỉ đỡ các chi tiết quay trên nó, không truyền mô men xoắn. Trục tâm có thể quay hay không quay theo chi tiết, ví dụ: trục xe goòng, trục mang các bánh của các toa xe của tàu hỏa… Điều kiện làm việc của các trục này là chịu **uốn**.
+**Trục tâm** là trục chỉ đỡ các chi tiết quay trên nó, không truyền mômen xoắn. Trục tâm có thể quay hay không quay theo chi tiết, ví dụ: trục xe goòng, trục mang các bánh của các toa xe của tàu hỏa… Điều kiện làm việc của các trục này là chịu **uốn**.
 
 [12.1a] Trục tâm không quay (ròng rọc đã cắt một phần để thấy trục)
 [12.1b] Trục tâm quay (bộ bánh xe lửa)
 
-**Trục truyền**: ngoài tác dụng đỡ các chi tiết quay, còn truyền mô men xoắn. Ví dụ: trục truyền lực, trục truyền trong hộp giảm tốc, trục mang tay quay… Điều kiện làm việc của các loại trục này chủ yếu chịu **uốn và xoắn đồng thời**, ngoài ra trục còn chịu lực đẩy dọc trục.
+**Trục truyền**: ngoài tác dụng đỡ các chi tiết quay, còn truyền mômen xoắn. Ví dụ: trục truyền lực, trục truyền trong hộp giảm tốc, trục mang tay quay… Điều kiện làm việc của các loại trục này chủ yếu chịu **uốn và xoắn đồng thời**, ngoài ra trục còn chịu lực đẩy dọc trục.
 
 [12.2] Trục truyền
 
@@ -248,7 +263,7 @@ Phôi chế tạo bằng phương pháp gia công áp lực. Trường hợp kh�
 
 ### 12.3.1. Trục gãy
 
-Trục thường bị gãy do **mỏi** dưới tác dụng của mô men xoắn hoặc tại nơi có bề mặt chuyển tiếp gây **tập trung ứng suất** (hình 12.6). Ứng suất phát sinh trong trục là ứng suất biến đổi tuần hoàn, vì vậy sau một thời gian làm việc xuất hiện vết nứt vì mỏi từ chỗ tập trung ứng suất như rãnh then, lỗ khoan, chỗ lắp ghép có độ dôi, tiết diện chuyển tiếp… Vết nứt này phát triển dần dần, tới một lúc nào đó làm cho trục gãy.
+Trục thường bị gãy do **mỏi** dưới tác dụng của mômen xoắn hoặc tại nơi có bề mặt chuyển tiếp gây **tập trung ứng suất** (hình 12.6). Ứng suất phát sinh trong trục là ứng suất biến đổi tuần hoàn, vì vậy sau một thời gian làm việc xuất hiện vết nứt vì mỏi từ chỗ tập trung ứng suất như rãnh then, lỗ khoan, chỗ lắp ghép có độ dôi, tiết diện chuyển tiếp… Vết nứt này phát triển dần dần, tới một lúc nào đó làm cho trục gãy.
 
 [12.6] Các kiểu trục gãy
 
@@ -287,7 +302,7 @@ $$d\ge\sqrt[3]{\frac{16M_z}{\pi[\tau]}}\approx\sqrt[3]{\frac{M_z}{0{,}2[\tau]}}\
 
 $$d\ge C\sqrt[3]{\frac Nn}\tag{12.2}$$
 
-- $d$: đường kính đoạn trục bị xoắn (mm); $M_z$: mô men xoắn trục (N·mm).
+- $d$: đường kính đoạn trục bị xoắn (mm); $M_z$: mômen xoắn trục (N·mm).
 - $N$: công suất của trục (kW); $n$: tốc độ quay của trục (vòng/phút).
 - $[\tau]$: ứng suất tiếp cho phép (N/mm²).
 - $C$: hệ số tính toán phụ thuộc vào $[\tau]$. Nếu $[\tau]=30\div35$ N/mm², chọn $C=130\div100$. Nếu $[\tau]=10\div20$ N/mm², chọn $C=170\div150$.
@@ -300,7 +315,7 @@ Khi đã biết sơ đồ tính toán trục thì dùng phương pháp tính g�
 
 1. Vẽ sơ đồ tính trục, xác định các lực tác dụng lên trục. Phân tích các lực thành hai thành phần nằm trên mặt phẳng đứng và mặt phẳng nằm ngang. Xác định các phản lực ở các ổ trục.
 2. Vẽ các biểu đồ nội lực: uốn trong mặt phẳng đứng, uốn trong mặt phẳng ngang và xoắn.
-3. Tìm mô men tương đương ở các tiết diện cần tính đường kính trục theo thuyết bền 3 hay thuyết bền 4.
+3. Tìm mômen tương đương ở các tiết diện cần tính đường kính trục theo thuyết bền 3 hay thuyết bền 4.
 
 Theo thuyết bền 3:
 
@@ -310,7 +325,7 @@ Theo thuyết bền 4:
 
 $$M_\text{tđ}=\sqrt{M_x^2+M_y^2+0{,}75M_z^2}\tag{12.4}$$
 
-Trong đó $M_\text{tđ}$ là mô men tương đương; $M_x$, $M_y$ là mô men uốn trong mặt phẳng đứng và mặt phẳng ngang; $M_z$ là mô men xoắn trục (N·mm). Tính đường kính trục theo công thức:
+Trong đó $M_\text{tđ}$ là mômen tương đương; $M_x$, $M_y$ là mômen uốn trong mặt phẳng đứng và mặt phẳng ngang; $M_z$ là mômen xoắn trục (N·mm). Tính đường kính trục theo công thức:
 
 $$d\ge\sqrt[3]{\frac{M_\text{tđ}}{0{,}1[\sigma]_u}}\tag{12.5}$$
 
@@ -366,7 +381,7 @@ $\sigma_\text{max}$, $\sigma_\text{min}$, $\tau_\text{max}$, $\tau_\text{min}$ l
 | Quay một chiều không liên tục (xoắn mạch động) | $\tau_\text{max}=\dfrac{M_z}{W_0}$; $\tau_\text{bđ}=\tau_\text{tb}=\dfrac{M_z}{2W_0}$ |
 | Quay hai chiều (xoắn đổi chiều) | $\tau_\text{max,min}=\pm\dfrac{M_z}{W_0}$; $\tau_\text{tb}=0$; $\tau_\text{bđ}=\dfrac{M_z}{W_0}$ |
 
-$W_x$, $W_0$ là mô men chống uốn và chống xoắn của tiết diện. Nếu tiết diện có khoét rãnh then thì $W_x$ và $W_0$ tra theo bảng 12.2.
+$W_x$, $W_0$ là mômen chống uốn và chống xoắn của tiết diện. Nếu tiết diện có khoét rãnh then thì $W_x$ và $W_0$ tra theo bảng 12.2.
 
 **Bảng 12.2. Trị số $W_x$ và $W_0$ của mặt cắt có một rãnh then (mm³)**
 
@@ -419,11 +434,11 @@ $[n]$ là hệ số an toàn cho phép, thường chọn $[n]=1{,}5\div2{,}5$, �
 ### 12.4.4. Ví dụ tính trục
 
 ::vd Ví dụ 12.1. Tính trục mang bánh răng
-Xác định kích thước của trục theo sơ đồ hình 12.10a. Trục chịu mô men xoắn $M_z=300\,000$ N·mm, lực tác dụng lên cặp bánh răng trụ răng thẳng là lực vòng $P=1500$ N, lực hướng tâm $P_r=540$ N. Vật liệu trục là thép C45 có $[\sigma]_u=55$ N/mm². Khi làm việc trục quay một chiều.
+Xác định kích thước của trục theo sơ đồ hình 12.10a. Trục chịu mômen xoắn $M_z=300\,000$ N·mm, lực tác dụng lên cặp bánh răng trụ răng thẳng là lực vòng $P=1500$ N, lực hướng tâm $P_r=540$ N. Vật liệu trục là thép C45 có $[\sigma]_u=55$ N/mm². Khi làm việc trục quay một chiều.
 
 [12.10a] Sơ đồ trục và lực (kích thước mm)
 
-**Bước 1. Phản lực.** Tách ra hai mặt phẳng, mỗi mặt phẳng lấy mô men quanh C.
+**Bước 1. Phản lực.** Tách ra hai mặt phẳng, mỗi mặt phẳng lấy mômen quanh C.
 
 Mặt phẳng đứng:
 
@@ -439,19 +454,19 @@ $$M_x=180\cdot100=18\,000;\qquad M_y=500\cdot100=50\,000\;\text{N·mm}$$
 
 [12.10b] Sơ đồ tính và biểu đồ nội lực
 
-**Bước 3. Đường kính tại B (lắp bánh răng).** Tại B cả ba mô men đều có mặt.
+**Bước 3. Đường kính tại B (lắp bánh răng).** Tại B cả ba mômen đều có mặt.
 
-$$M_\text{tđ}=\sqrt{18\,000^2+50\,000^2+0{,}75\cdot300\,000^2}=265\,187\;\text{N·mm}$$
+$$M_\text{tđ}=\sqrt{18\,000^2+50\,000^2+0{,}75\cdot300\,000^2}\approx265\,187\;\text{N·mm}$$
 
-$$d_B\ge\sqrt[3]{\frac{265\,187}{0{,}1\cdot55}}=36{,}4\;\text{mm}$$
+$$d_B\ge\sqrt[3]{\frac{265\,187}{0{,}1\cdot55}}\approx36{,}4\;\text{mm}$$
 
-Tại B có rãnh then nên tăng 7%: $36{,}4\cdot1{,}07=38{,}95$ mm. Chọn theo tiêu chuẩn $d_B=40$ mm.
+Tại B có rãnh then nên tăng 7%: $36{,}4\cdot1{,}07\approx38{,}95$ mm. Chọn theo tiêu chuẩn $d_B=40$ mm.
 
-**Bước 4. Các đoạn còn lại.** Tại C và D không có uốn nhưng vẫn còn mô men xoắn $M_z=300\,000$ N·mm:
+**Bước 4. Các đoạn còn lại.** Tại C và D không có uốn nhưng vẫn còn mômen xoắn $M_z=300\,000$ N·mm:
 
-$$M_\text{tđ}=\sqrt{0{,}75}\cdot300\,000=259\,808\;\text{N·mm};\qquad d\ge\sqrt[3]{\frac{259\,808}{0{,}1\cdot55}}=36{,}1\;\text{mm}$$
+$$M_\text{tđ}=\sqrt{0{,}75}\cdot300\,000\approx259\,808\;\text{N·mm};\qquad d\ge\sqrt[3]{\frac{259\,808}{0{,}1\cdot55}}\approx36{,}1\;\text{mm}$$
 
-Đầu trục D có rãnh then: $36{,}1\cdot1{,}07=38{,}7$ mm, chọn $d_D=40$ mm. Trục phải to dần từ D vào B để lắp được chi tiết, nên lấy $d_C=45$ mm (đường kính trong ổ lăn tiêu chuẩn), $d_B=50$ mm, $d_A=45$ mm để hai ổ giống nhau.
+Đầu trục D có rãnh then: $36{,}1\cdot1{,}07\approx38{,}7$ mm, chọn $d_D=40$ mm. Trục phải to dần từ D vào B để lắp được chi tiết, nên lấy $d_C=45$ mm (đường kính trong ổ lăn tiêu chuẩn), $d_B=50$ mm, $d_A=45$ mm để hai ổ giống nhau.
 
 [12.11] Kết cấu trục
 
@@ -459,15 +474,15 @@ $$M_\text{tđ}=\sqrt{0{,}75}\cdot300\,000=259\,808\;\text{N·mm};\qquad d\ge\sqr
 
 Trục quay nên ứng suất uốn thay đổi đối xứng; trục quay một chiều nên ứng suất xoắn thay đổi mạch động:
 
-$$\sigma_\text{bđ}=\frac{\sqrt{18\,000^2+50\,000^2}}{5510}=9{,}6\;\text{N/mm}^2;\qquad\sigma_\text{tb}=0$$
+$$\sigma_\text{bđ}=\frac{\sqrt{18\,000^2+50\,000^2}}{5510}\approx9{,}6\;\text{N/mm}^2;\qquad\sigma_\text{tb}=0$$
 
-$$\tau_\text{bđ}=\tau_\text{tb}=\frac{300\,000}{2\cdot11\,790}=12{,}7\;\text{N/mm}^2$$
+$$\tau_\text{bđ}=\tau_\text{tb}=\frac{300\,000}{2\cdot11\,790}\approx12{,}7\;\text{N/mm}^2$$
 
 Thép C45 có $\sigma_b=600$ N/mm²: $\sigma_{-1}=0{,}4\cdot600=240$; $\tau_{-1}=0{,}25\cdot600=150$ N/mm². Tra bảng 12.3 và 12.4: $k_\sigma=1{,}5$; $k_\tau=1{,}4$; $\varepsilon_\sigma=0{,}86$; $\varepsilon_\tau=0{,}73$.
 
-$$n_\sigma=\frac{240}{\dfrac{1{,}5}{0{,}86}\cdot9{,}6}=14{,}3;\qquad n_\tau=\frac{150}{\dfrac{1{,}4}{0{,}73}\cdot12{,}7+0{,}1\cdot12{,}7}=5{,}8$$
+$$n_\sigma=\frac{240}{\dfrac{1{,}5}{0{,}86}\cdot9{,}6}\approx14{,}3;\qquad n_\tau=\frac{150}{\dfrac{1{,}4}{0{,}73}\cdot12{,}7+0{,}1\cdot12{,}7}\approx5{,}8$$
 
-$$n=\frac{14{,}3\cdot5{,}8}{\sqrt{14{,}3^2+5{,}8^2}}=5{,}4>[n]=1{,}5\div2{,}5$$
+$$n=\frac{14{,}3\cdot5{,}8}{\sqrt{14{,}3^2+5{,}8^2}}\approx5{,}4>[n]=1{,}5\div2{,}5$$
 
 Vậy trục đảm bảo an toàn.
 ::
@@ -481,14 +496,14 @@ Vậy trục đảm bảo an toàn.
 5. Vật liệu chế tạo trục cần có những yêu cầu gì? Tại sao?
 6. Trình bày các phương pháp tính toán thiết kế trục, tại sao cần kiểm nghiệm theo hệ số an toàn? Kiểm nghiệm theo hệ số an toàn áp dụng cho các trường hợp nào?`,
     bai: [
-      { ten: "Ví dụ 12.1", loai: "Tính trục mang bánh răng", hinh: "12.10a", de: String.raw`Trục chịu $M_z=300\,000$ N·mm từ bánh răng B đến đầu ra D; $P=1500$ N; $P_r=540$ N; $AB=100$ mm; $BC=50$ mm; $[\sigma]_u=55$ N/mm². Tính phản lực, mô men và đường kính tại B. (Tự làm lại ví dụ trong giáo trình.)`,
-        cau: [["$Y_A$", "N", 180, 0, "Lấy mô men quanh C trong mặt phẳng đứng.", "Y_A=\\frac{540\\cdot50}{150}=180", [[360, "Đó là $Y_C$. Gối A ở xa bánh răng hơn nên chịu ít hơn."]]], ["$X_A$", "N", 500, 0, "Lấy mô men quanh C trong mặt phẳng ngang.", "X_A=\\frac{1500\\cdot50}{150}=500", [[1000, "Đó là $X_C$."]]], ["$M_x$ tại B", "N·mm", 18000, 0, "Phản lực nhân cánh tay đòn.", "M_x=180\\cdot100=18\\,000", []], ["$M_y$ tại B", "N·mm", 50000, 0, "Phản lực nhân cánh tay đòn.", "M_y=500\\cdot100=50\\,000", []], ["$M_\\text{tđ}$ tại B", "N·mm", 265187, 0, "Thuyết bền 4, có hệ số 0,75.", "\\sqrt{18\\,000^2+50\\,000^2+0{,}75\\cdot300\\,000^2}=265\\,187", [[304671, "Em dùng thuyết bền 3 (không có 0,75). Kết quả vẫn an toàn hơn, nhưng ví dụ dùng thuyết bền 4."], [368000, "Phải bình phương, cộng, rồi khai căn."]]], ["$d_B$ (chưa tăng 7%)", "mm", 36.4, 1, "Hệ số uốn là 0,1.", "d_B=\\sqrt[3]{\\frac{265\\,187}{0{,}1\\cdot55}}=36{,}4", [[28.9, "Em dùng 0,2. Số 0,2 là của xoắn, uốn dùng 0,1."], [219.6, "Em khai căn bậc hai. Phải khai căn bậc ba."]]]], ket: "Tăng 7% vì có rãnh then: 38,95 mm, chọn 40 mm." },
-      { ten: "Bài 12.1", loai: "Lực trên hệ ba trục", hinh: "12.12", de: String.raw`Cặp bánh răng trụ răng thẳng $Z_1=18$, $Z_2=72$, $m=3$ mm. Cặp bánh răng trụ răng nghiêng $Z_3=20$, $Z_4=100$, $m_n=3$ mm, $\beta=9^\circ26'$. Trục I truyền $N_I=4{,}8$ kW, $n_I=1460$ vg/ph. Bỏ qua mất mát, góc ăn khớp 20°. Xác định tốc độ các trục và lực tác dụng lên các bánh răng.`,
-        cau: [["$n_\\text{II}$", "vg/ph", 365, 0, "Chia cho tỉ số răng.", "n_\\text{II}=\\frac{1460\\cdot18}{72}=365", []], ["$n_\\text{III}$", "vg/ph", 73, 0, "Chia tiếp cho $Z_4/Z_3=5$.", "n_\\text{III}=\\frac{365\\cdot20}{100}=73", []], ["$M_\\text{I}$", "N·mm", 31397, 0, "$M=9\\,550\\,000N/n$.", "M_\\text{I}=\\frac{9\\,550\\,000\\cdot4{,}8}{1460}=31\\,397", []], ["$P_1$ (lực vòng cặp thẳng)", "N", 1162.9, 0, "$d_1=mZ_1=54$ mm.", "P_1=\\frac{2\\cdot31\\,397}{54}=1163", [[581.4, "Quên nhân 2."]]], ["$P_{r1}$", "N", 423.2, 0, "Răng thẳng: $P_r=P\\,\\text{tg}\\,20^\\circ$.", "P_{r1}=1163\\cdot\\text{tg}20^\\circ=423", []], ["$M_\\text{II}$", "N·mm", 125589, 0, "Trục II quay chậm hơn 4 lần nên mô men lớn hơn 4 lần.", "M_\\text{II}=\\frac{9\\,550\\,000\\cdot4{,}8}{365}=125\\,589", []], ["$P_3$ (lực vòng cặp nghiêng)", "N", 4129.7, 0, "$d_3=\\dfrac{m_nZ_3}{\\cos\\beta}=60{,}8$ mm.", "P_3=\\frac{2\\cdot125\\,589}{60{,}82}=4130", [[4186.3, "Đường kính răng nghiêng phải chia cho $\\cos\\beta$."]]], ["$P_{r3}$", "N", 1523.7, 0, "Răng nghiêng: chia thêm $\\cos\\beta$.", "P_{r3}=\\frac{4130\\cdot\\text{tg}20^\\circ}{\\cos9^\\circ26'}=1524", []], ["$P_{a3}$", "N", 686.1, 0, "Lực dọc trục.", "P_{a3}=4130\\cdot\\text{tg}9^\\circ26'=686", []]] },
-      { ten: "Bài 12.2", loai: "Kiểm tra an toàn", hinh: "12.13", de: String.raw`Trục thép C45 ($\sigma_{-1}=240$, $\tau_{-1}=150$ N/mm²) mang bánh răng trụ răng nghiêng $Z=27$, $m_n=4$ mm, $\beta=12^\circ10'$, truyền 10 kW, quay **hai chiều** với $n=1460$ vg/ph. Kiểm tra an toàn tại mặt cắt 1–1 (⌀50, lắp bánh răng) và 2–2 (⌀40, đầu trục). Lấy $k_\sigma=1{,}5$; $k_\tau=1{,}4$; $W_x$, $W_0$, $\varepsilon$ tra bảng.`,
-        cau: [["$M_z$", "N·mm", 65411, 0, "$M=9\\,550\\,000N/n$.", "M_z=\\frac{9\\,550\\,000\\cdot10}{1460}=65\\,411", []], ["$P$", "N", 1184.1, 0, "$d=\\dfrac{4\\cdot27}{\\cos12^\\circ10'}=110{,}5$ mm.", "P=\\frac{2\\cdot65\\,411}{110{,}5}=1184", []], ["$P_r$", "N", 440.9, 0, "Răng nghiêng chia $\\cos\\beta$.", "P_r=\\frac{1184\\,\\text{tg}20^\\circ}{\\cos12^\\circ10'}=441", []], ["$P_a$", "N", 255.3, 0, "Lực dọc trục.", "P_a=1184\\,\\text{tg}12^\\circ10'=255", []], ["$M_u$ tại 1–1", "N·mm", 39034, 0, "Ngang: $592\\cdot57=33\\,747$. Đứng: $220{,}4\\cdot57+\\dfrac{255{,}3\\cdot110{,}5}{4}=19\\,616$, có thêm phần của lực dọc trục.", "M_u=\\sqrt{33\\,747^2+19\\,616^2}=39\\,034", [[35912, "Em quên mô men do lực dọc trục $P_a$ gây ra."]]], ["$n$ tại 1–1", "", 21.1, 1, "Quay hai chiều: $\\tau_\\text{bđ}=M_z/W_0$, $\\tau_\\text{tb}=0$.", "n_\\sigma=\\frac{240}{\\frac{1{,}5}{0{,}81}\\cdot3{,}67}=35{,}4;\\;n_\\tau=\\frac{150}{\\frac{1{,}4}{0{,}7}\\cdot2{,}86}=26{,}3;\\;n=21{,}1", [], [], .02], ["$n$ tại 2–2", "", 14.1, 1, "Ở đầu trục chỉ có xoắn nên $n=n_\\tau$.", "\\tau_\\text{bđ}=\\frac{65\\,411}{11\\,790}=5{,}55;\\;n=\\frac{150}{\\frac{1{,}4}{0{,}73}\\cdot5{,}55}=14{,}1", [[28.2, "Quay hai chiều thì không chia đôi ứng suất xoắn."], [26.8, "Quay hai chiều thì không chia đôi ứng suất xoắn."]], [], .02]], ket: "Cả hai mặt cắt đều lớn hơn $[n]=1{,}5\\div2{,}5$ rất nhiều, trục an toàn." },
-      { ten: "Bài 12.3", loai: "Trục bánh răng nón", hinh: "12.14", de: String.raw`Trục vào của hộp giảm tốc bánh răng nón răng thẳng truyền $N=9$ kW, $n=960$ vg/ph. Đường kính trung bình bánh nón $d_\text{tb}=91$ mm; $P=2000$ N; $P_r=690$ N; $P_a=280$ N. Vật liệu C45, $[\sigma]_u=55$ N/mm². Tính gần đúng đường kính trục tại ổ B và tại bánh răng (thuyết bền 4).`,
-        cau: [["$M_z$", "N·mm", 89531, 0, "$M=9\\,550\\,000N/n$.", "M_z=\\frac{9\\,550\\,000\\cdot9}{960}=89\\,531", []], ["$M_y$ tại B (do $P$)", "N·mm", 120000, 0, "Bánh răng nằm ngoài ổ, cánh tay đòn 60 mm.", "M_y=2000\\cdot60=120\\,000", [[180000, "Cánh tay đòn tính từ B là 60 mm, không phải 90."]]], ["$M_x$ tại B (do $P_r$, $P_a$)", "N·mm", 28660, 0, "$P_a$ đặt cách tâm $d_\\text{tb}/2$ nên gây mô men ngược chiều với $P_r$.", "M_x=690\\cdot60-280\\cdot\\frac{91}{2}=28\\,660", [[41400, "Em quên mô men của $P_a$."], [54140, "$P_a$ gây mô men ngược chiều $P_r$, phải trừ."]]], ["$M_\\text{tđ}$ tại B", "N·mm", 145716, 0, "Thuyết bền 4.", "\\sqrt{28\\,660^2+120\\,000^2+0{,}75\\cdot89\\,531^2}=145\\,716", []], ["$d_B$", "mm", 29.8, 1, "Hệ số uốn 0,1, khai căn bậc ba.", "d_B=\\sqrt[3]{\\frac{145\\,716}{0{,}1\\cdot55}}=29{,}8", [[23.7, "Uốn dùng 0,1, không phải 0,2."]]], ["$d$ tại bánh răng", "mm", 24.3, 1, "Tại đây chỉ còn $M_x=280\\cdot45{,}5=12\\,740$ và $M_z$.", "d=\\sqrt[3]{\\frac{78\\,576}{0{,}1\\cdot55}}=24{,}3", []]], ket: "Chọn ổ B và A cùng 30 mm (tiêu chuẩn ổ lăn). Chỗ lắp bánh răng có rãnh then: 24,3 · 1,07 = 26 mm, chọn 26 mm." },
+      { ten: "Ví dụ 12.1", loai: "Tính trục mang bánh răng", hinh: "12.10a", de: String.raw`Trục chịu $M_z=300\,000$ N·mm từ bánh răng B đến đầu ra D; $P=1500$ N; $P_r=540$ N; $AB=100$ mm; $BC=50$ mm; $[\sigma]_u=55$ N/mm². Tính phản lực, mômen và đường kính tại B. (Tự làm lại ví dụ trong giáo trình.)`,
+        cau: [["$Y_A$", "N", 180, 0, "Lấy mômen quanh C trong mặt phẳng đứng.", "Y_A=\\frac{540\\cdot50}{150}=180", [[360, "Đó là $Y_C$. Gối A ở xa bánh răng hơn nên chịu ít hơn."]]], ["$X_A$", "N", 500, 0, "Lấy mômen quanh C trong mặt phẳng ngang.", "X_A=\\frac{1500\\cdot50}{150}=500", [[1000, "Đó là $X_C$."]]], ["$M_x$ tại B", "N·mm", 18000, 0, "Phản lực nhân cánh tay đòn.", "M_x=180\\cdot100=18\\,000", []], ["$M_y$ tại B", "N·mm", 50000, 0, "Phản lực nhân cánh tay đòn.", "M_y=500\\cdot100=50\\,000", []], ["$M_\\text{tđ}$ tại B", "N·mm", Math.sqrt(18000 ** 2 + 50000 ** 2 + .75 * 300000 ** 2), 0, "Thuyết bền 4, có hệ số 0,75.", "\\sqrt{18\\,000^2+50\\,000^2+0{,}75\\cdot300\\,000^2}\\approx265\\,187", [[304671, "Em dùng thuyết bền 3 (không có 0,75). Kết quả vẫn an toàn hơn, nhưng ví dụ dùng thuyết bền 4."], [368000, "Phải bình phương, cộng, rồi khai căn."]]], ["$d_B$ nhỏ nhất (chưa tăng 7%)", "mm", Math.cbrt(Math.sqrt(18000 ** 2 + 50000 ** 2 + .75 * 300000 ** 2) / 5.5), 2, "Hệ số uốn là 0,1. Đây là đường kính nhỏ nhất phải có.", "d_B\\ge\\sqrt[3]{\\frac{265\\,187}{0{,}1\\cdot55}}\\approx36{,}397\\;\\text{mm}", [[Math.cbrt(Math.sqrt(18000 ** 2 + 50000 ** 2 + .75 * 300000 ** 2) / 11), "Em dùng 0,2. Số 0,2 là của xoắn, uốn dùng 0,1."], [Math.sqrt(Math.sqrt(18000 ** 2 + 50000 ** 2 + .75 * 300000 ** 2) / 5.5), "Em khai căn bậc hai. Phải khai căn bậc ba."]], [], .01, { gh: "min" }]], ket: "Tăng 7% vì có rãnh then: $36{,}397\\cdot1{,}07\\approx38{,}945$ mm, chọn theo tiêu chuẩn $d_B=40$ mm (không nhỏ hơn số tính được)." },
+      { ten: "Bài 12.1", loai: "Lực trên hệ ba trục", hinh: "12.12", de: String.raw`Cặp bánh răng trụ răng thẳng $Z_1=18$, $Z_2=72$, $m=3$ mm. Cặp bánh răng trụ răng nghiêng $Z_3=20$, $Z_4=100$, $m_n=3$ mm, $\beta=9^\circ26'$. Trục I truyền $N_I=4{,}8$ kW, $n_I=1460$ vòng/phút. Bỏ qua mất mát, góc ăn khớp 20°. Xác định tốc độ các trục và lực tác dụng lên các bánh răng.`,
+        cau: [["$n_\\text{II}$", "vòng/phút", 365, 0, "Chia cho tỉ số răng.", "n_\\text{II}=\\frac{1460\\cdot18}{72}=365", []], ["$n_\\text{III}$", "vòng/phút", 73, 0, "Chia tiếp cho $Z_4/Z_3=5$.", "n_\\text{III}=\\frac{365\\cdot20}{100}=73", []], ["$M_\\text{I}$", "N·mm", 31397, 0, "$M=9\\,550\\,000N/n$.", "M_\\text{I}=\\frac{9\\,550\\,000\\cdot4{,}8}{1460}\\approx31\\,397", []], ["$P_1$ (lực vòng cặp thẳng)", "N", 1162.9, 0, "$d_1=mZ_1=54$ mm.", "P_1=\\frac{2\\cdot31\\,397}{54}\\approx1163", [[581.4, "Quên nhân 2."]]], ["$P_{r1}$", "N", 423.2, 0, "Răng thẳng: $P_r=P\\,\\operatorname{tg}20^\\circ$.", "P_{r1}=1163\\cdot\\operatorname{tg}20^\\circ\\approx423", []], ["$M_\\text{II}$", "N·mm", 125589, 0, "Trục II quay chậm hơn 4 lần nên mômen lớn hơn 4 lần.", "M_\\text{II}=\\frac{9\\,550\\,000\\cdot4{,}8}{365}\\approx125\\,589", []], ["$P_3$ (lực vòng cặp nghiêng)", "N", 4129.7, 0, "$d_3=\\dfrac{m_nZ_3}{\\cos\\beta}=60{,}8$ mm.", "P_3=\\frac{2\\cdot125\\,589}{60{,}82}\\approx4130", [[4186.3, "Đường kính răng nghiêng phải chia cho $\\cos\\beta$."]]], ["$P_{r3}$", "N", 1523.7, 0, "Răng nghiêng: chia thêm $\\cos\\beta$.", "P_{r3}=\\frac{4130\\cdot\\operatorname{tg}20^\\circ}{\\cos9^\\circ26'}\\approx1524", []], ["$P_{a3}$", "N", 686.1, 0, "Lực dọc trục.", "P_{a3}=4130\\cdot\\operatorname{tg}9^\\circ26'\\approx686", []]] },
+      { ten: "Bài 12.2", loai: "Kiểm tra an toàn", hinh: "12.13", de: String.raw`Trục thép C45 ($\sigma_{-1}=240$, $\tau_{-1}=150$ N/mm²) mang bánh răng trụ răng nghiêng $Z=27$, $m_n=4$ mm, $\beta=12^\circ10'$, truyền 10 kW, quay **hai chiều** với $n=1460$ vòng/phút. Kiểm tra an toàn tại mặt cắt 1–1 (⌀50, lắp bánh răng) và 2–2 (⌀40, đầu trục). Lấy $k_\sigma=1{,}5$; $k_\tau=1{,}4$; $W_x$, $W_0$, $\varepsilon$ tra bảng.`,
+        cau: [["$M_z$", "N·mm", 65411, 0, "$M=9\\,550\\,000N/n$.", "M_z=\\frac{9\\,550\\,000\\cdot10}{1460}\\approx65\\,411", []], ["$P$", "N", 1184.1, 0, "$d=\\dfrac{4\\cdot27}{\\cos12^\\circ10'}=110{,}5$ mm.", "P=\\frac{2\\cdot65\\,411}{110{,}5}\\approx1184", []], ["$P_r$", "N", 440.9, 0, "Răng nghiêng chia $\\cos\\beta$.", "P_r=\\frac{1184\\,\\operatorname{tg}20^\\circ}{\\cos12^\\circ10'}\\approx441", []], ["$P_a$", "N", 255.3, 0, "Lực dọc trục.", "P_a=1184\\,\\operatorname{tg}12^\\circ10'\\approx255", []], ["$M_u$ tại 1–1", "N·mm", 39034, 0, "Ngang: $592\\cdot57=33\\,747$. Đứng: $220{,}4\\cdot57+\\dfrac{255{,}3\\cdot110{,}5}{4}=19\\,616$, có thêm phần của lực dọc trục.", "M_u=\\sqrt{33\\,747^2+19\\,616^2}\\approx39\\,034", [[35912, "Em quên mômen do lực dọc trục $P_a$ gây ra."]]], ["$n$ tại 1–1", "", 21.1, 1, "Quay hai chiều: $\\tau_\\text{bđ}=M_z/W_0$, $\\tau_\\text{tb}=0$.", "n_\\sigma=\\frac{240}{\\frac{1{,}5}{0{,}81}\\cdot3{,}67}\\approx35{,}4;\\;n_\\tau=\\frac{150}{\\frac{1{,}4}{0{,}7}\\cdot2{,}86}\\approx26{,}3;\\;n\\approx21{,}1", [], [], .02], ["$n$ tại 2–2", "", 14.1, 1, "Ở đầu trục chỉ có xoắn nên $n=n_\\tau$.", "\\tau_\\text{bđ}=\\frac{65\\,411}{11\\,790}\\approx5{,}55;\\;n=\\frac{150}{\\frac{1{,}4}{0{,}73}\\cdot5{,}55}\\approx14{,}1", [[28.2, "Quay hai chiều thì không chia đôi ứng suất xoắn."], [26.8, "Quay hai chiều thì không chia đôi ứng suất xoắn."]], [], .02]], ket: "Cả hai mặt cắt có $n$ lớn hơn $[n]=1{,}5\\div2{,}5$ nhiều: thỏa điều kiện hệ số an toàn." },
+      { ten: "Bài 12.3", loai: "Trục bánh răng nón", hinh: "12.14", de: String.raw`Trục vào của hộp giảm tốc bánh răng nón răng thẳng truyền $N=9$ kW, $n=960$ vòng/phút. Đường kính trung bình bánh nón $d_\text{tb}=91$ mm; $P=2000$ N; $P_r=690$ N; $P_a=280$ N. Vật liệu C45, $[\sigma]_u=55$ N/mm². Tính gần đúng đường kính trục tại ổ B và tại bánh răng (thuyết bền 4).`,
+        cau: [["$M_z$", "N·mm", 89531, 0, "$M=9\\,550\\,000N/n$.", "M_z=\\frac{9\\,550\\,000\\cdot9}{960}\\approx89\\,531", []], ["$M_y$ tại B (do $P$)", "N·mm", 120000, 0, "Bánh răng nằm ngoài ổ, cánh tay đòn 60 mm.", "M_y=2000\\cdot60=120\\,000", [[180000, "Cánh tay đòn tính từ B là 60 mm, không phải 90."]]], ["$M_x$ tại B (do $P_r$, $P_a$)", "N·mm", 28660, 0, "$P_a$ đặt cách tâm $d_\\text{tb}/2$ nên gây mômen ngược chiều với $P_r$.", "M_x=690\\cdot60-280\\cdot\\frac{91}{2}=28\\,660", [[41400, "Em quên mômen của $P_a$."], [54140, "$P_a$ gây mômen ngược chiều $P_r$, phải trừ."]]], ["$M_\\text{tđ}$ tại B", "N·mm", 145716, 0, "Thuyết bền 4.", "\\sqrt{28\\,660^2+120\\,000^2+0{,}75\\cdot89\\,531^2}\\approx145\\,716", []], ["$d_B$ nhỏ nhất", "mm", Math.cbrt(Math.sqrt(28660 ** 2 + 120000 ** 2 + .75 * (9550000 * 9 / 960) ** 2) / 5.5), 2, "Hệ số uốn 0,1, khai căn bậc ba. Đây là đường kính nhỏ nhất.", "d_B\\ge\\sqrt[3]{\\frac{145\\,716}{0{,}1\\cdot55}}\\approx29{,}811", [[Math.cbrt(Math.sqrt(28660 ** 2 + 120000 ** 2 + .75 * (9550000 * 9 / 960) ** 2) / 11), "Uốn dùng 0,1, không phải 0,2."]], [], .01, { gh: "min" }], ["$d$ nhỏ nhất tại bánh răng", "mm", Math.cbrt(Math.sqrt(12740 ** 2 + .75 * (9550000 * 9 / 960) ** 2) / 5.5), 2, "Tại đây chỉ còn mômen uốn do $P_a$: $M_x=280\\cdot45{,}5=12\\,740$ N·mm, và $M_z$.", "M_\\text{tđ}=\\sqrt{12\\,740^2+0{,}75\\cdot89\\,531^2}\\approx78\\,576;\\;d\\ge\\sqrt[3]{\\frac{78\\,576}{0{,}1\\cdot55}}\\approx24{,}265", [], [], .01, { gh: "min" }]], ket: "Ổ A và B chọn cùng 30 mm (đường kính trong ổ lăn tiêu chuẩn, không nhỏ hơn 29,811 mm). Chỗ lắp bánh răng có rãnh then: $24{,}265\\cdot1{,}07\\approx25{,}96$ mm, chọn 26 mm." },
     ],
     tn: String.raw`? Theo dạng đường tâm trục thì trục được chia thành:
 + Trục thẳng và trục khuỷu | Đúng. Trục khuỷu có đường tâm gấp khúc.
@@ -513,7 +528,7 @@ Vậy trục đảm bảo an toàn.
 ? Công thức tính gần đúng đường kính trục là:
 - $d\ge\sqrt[3]{\dfrac{M_\text{tđ}}{0{,}1[\tau]}}$ | Dùng $M_\text{tđ}$ thì đi với $[\sigma]_u$.
 + $d\ge\sqrt[3]{\dfrac{M_\text{tđ}}{0{,}1[\sigma]_u}}$ | Đúng. Gộp cả uốn và xoắn vào $M_\text{tđ}$.
-- $d\ge\sqrt[3]{\dfrac{M_z}{0{,}1[\sigma]_u}}$ | Thiếu mô men uốn.
+- $d\ge\sqrt[3]{\dfrac{M_z}{0{,}1[\sigma]_u}}$ | Thiếu mômen uốn.
 - $d\ge\sqrt[3]{\dfrac{M_z}{0{,}1[\tau]}}$ | Xoắn phải dùng 0,2, và đây là tính sơ bộ.
 ? Công thức tính sơ bộ đường kính trục của đoạn bị xoắn là:
 - $d\ge\sqrt[3]{\dfrac{M_z}{0{,}1[\sigma]_u}}$ | Xoắn dùng 0,2 và $[\tau]$.
@@ -539,15 +554,15 @@ Vậy trục đảm bảo an toàn.
 + Không phù hợp với tình hình phân bố tải trọng trên suốt chiều dài trục | Đúng. Chỗ chịu ít vẫn to bằng chỗ chịu nhiều.
 - Khó chế tạo | Trục trơn dễ chế tạo nhất.
 - Khó lắp ghép | Lắp ghép cũng không thuận tiện, nhưng nhược điểm chính là không hợp với phân bố tải trọng.
-- Truyền mô men xoắn nhỏ | Mô men phụ thuộc đường kính và vật liệu.
+- Truyền mômen xoắn nhỏ | Mômen phụ thuộc đường kính và vật liệu.
 ? {gay} Mặt gãy có các vân hình cung quây quanh góc rãnh then. Trục này gãy vì:
 - Quá tải đột ngột | Quá tải đột ngột thì cả mặt gãy sần sùi.
 + Mỏi | Đúng. Mỗi vân là một giai đoạn vết nứt lan ra, bắt đầu từ góc rãnh then.
 - Mòn | Mòn làm nhỏ ngõng trục, không tạo mặt gãy.
 - Trục quá cứng | Vân hình cung là dấu của mỏi.
-? Trục bánh xe lửa quay cùng bánh xe, không truyền mô men. Đó là:
+? Trục bánh xe lửa quay cùng bánh xe, không truyền mômen. Đó là:
 + Trục tâm quay | Đúng. Chỉ chịu uốn.
-- Trục truyền | Trục truyền phải truyền mô men xoắn.
+- Trục truyền | Trục truyền phải truyền mômen xoắn.
 - Trục khuỷu | Trục khuỷu có đường tâm gấp khúc.
 - Trục tâm không quay | Trục này quay cùng bánh.
 ? Trục quay một chiều. Ứng suất uốn trong trục thay đổi theo chu kỳ:
@@ -556,11 +571,11 @@ Vậy trục đảm bảo an toàn.
 - Không thay đổi | Trục quay nên điểm trên mặt trục đổi vị trí liên tục.
 - Bất kỳ | Có quy luật rõ ràng.`,
     tra: {
-      ct: String.raw`Mô men xoắn | M_z=\frac{9\,550\,000\,N}{n} | N·mm; $N$: kW; $n$: vg/ph
+      ct: String.raw`Mômen xoắn | M_z=\frac{9\,550\,000\,N}{n} | N·mm; $N$: kW; $n$: vòng/phút
 Đường kính sơ bộ | d\ge C\sqrt[3]{\frac Nn} | mm, $C=100\div130$ hoặc $150\div170$
 Đường kính theo xoắn | d\ge\sqrt[3]{\frac{M_z}{0{,}2[\tau]}} | mm
-Mô men tương đương (thuyết bền 4) | M_\text{tđ}=\sqrt{M_x^2+M_y^2+0{,}75M_z^2} | N·mm
-Mô men tương đương (thuyết bền 3) | M_\text{tđ}=\sqrt{M_x^2+M_y^2+M_z^2} | N·mm
+Mômen tương đương (thuyết bền 4) | M_\text{tđ}=\sqrt{M_x^2+M_y^2+0{,}75M_z^2} | N·mm
+Mômen tương đương (thuyết bền 3) | M_\text{tđ}=\sqrt{M_x^2+M_y^2+M_z^2} | N·mm
 Đường kính gần đúng | d\ge\sqrt[3]{\frac{M_\text{tđ}}{0{,}1[\sigma]_u}} | mm, có rãnh then tăng 7%
 Hệ số an toàn | n=\frac{n_\sigma n_\tau}{\sqrt{n_\sigma^2+n_\tau^2}}\ge[n] | không đơn vị, $[n]=1{,}5\div2{,}5$
 Hệ số an toàn khi uốn | n_\sigma=\frac{\sigma_{-1}}{\frac{k_\sigma}{\varepsilon_\sigma}\sigma_\text{bđ}+\psi_\sigma\sigma_\text{tb}} | không đơn vị
@@ -587,7 +602,7 @@ Hệ số an toàn khi xoắn | n_\tau=\frac{\tau_{-1}}{\frac{k_\tau}{\varepsilo
 Lẫn 0,1 với 0,2 | Uốn (và $M_\text{tđ}$) dùng 0,1. Xoắn thuần túy dùng 0,2.
 Quên 0,75 trước $M_z^2$ | 0,75 nhân với bình phương của $M_z$, không nhân với $M_z$ rồi mới bình phương.
 Quên cộng 7% ở chỗ có rãnh then | Tính ra $d$, nhân 1,07, rồi mới chọn số tiêu chuẩn.
-Bỏ qua mô men của lực dọc trục $P_a$ | $P_a$ đặt ở vành bánh răng nên gây thêm mô men uốn $P_a\cdot d/2$.
+Bỏ qua mômen của lực dọc trục $P_a$ | $P_a$ đặt ở vành bánh răng nên gây thêm mômen uốn $P_a\cdot d/2$.
 Lấy đường kính chỗ lắp ổ là 36 hay 42 mm | Ổ lăn chỉ có các cỡ 30, 35, 40, 45…
 Quay hai chiều mà vẫn chia đôi $\tau$ | Chỉ chia 2 khi trục quay một chiều.`,
     },
