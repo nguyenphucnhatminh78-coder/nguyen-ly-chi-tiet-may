@@ -1,0 +1,372 @@
+/* Chương 5. Mối ghép hàn */
+"use strict";
+{
+  const { soTex: s } = Web;
+  const A = (f, alt) => ["hinh/c5/" + f + ".webp", 640, 427, 330, alt], B = (f, alt) => ["hinh/c5/" + f + ".webp", 640, 440, 330, alt];
+  const uon = (x0, x1, y, V, m) => V.L(`M${x0} ${y + 30}Q${x0 - 22} ${y + 8} ${x0 + 4} ${y - 8}`, { s: V.M.green, w: 2.4, m: m.green }) + V.L(`M${x1} ${y + 30}Q${x1 + 22} ${y + 8} ${x1 - 4} ${y - 8}`, { s: V.M.green, w: 2.4, m: m.green }) + V.T(x0 - 26, y + 2, V.sub ? "Mᵤ" : "Mu", { c: V.M.green, b: 1 }) + V.T(x1 + 26, y + 2, "Mᵤ", { c: V.M.green, b: 1 });
+  const keo = (x0, y0, x1, y1, V, m) => V.L(`M${x0} ${y0}h-42`, { s: V.M.blue, w: 2.8, m: m.blue }) + V.L(`M${x1} ${y1}h42`, { s: V.M.blue, w: 2.8, m: m.blue }) + V.T(x0 - 26, y0 + 18, "P", { c: V.M.blue, b: 1 }) + V.T(x1 + 26, y1 + 18, "P", { c: V.M.blue, b: 1 });
+  const MH = "#f08a2c";
+  const vay = (x, y, w, h, V, doc) => { let r = V.R(x, y, w, h, { f: MH }), n = Math.round((doc ? h : w) / 8); for (let i = 1; i < n; i++) r += doc ? V.L(`M${x} ${y + i * h / n - 2}q${w / 2} 5 ${w} 0`, { w: .9 }) : V.L(`M${x + i * w / n - 2} ${y}q5 ${h / 2} 0 ${h}`, { w: .9 }); return r; };
+  const giap = V => V.khung(430, 270, "Mối hàn giáp mối chịu kéo và uốn", m => {
+    const { R, L, T, dan } = V;
+    return R(80, 50, 132, 24, { f: m.gach }) + R(218, 50, 132, 24, { f: m.gachx }) + L("M206 50C206 40 224 40 224 50L219 74C219 80 211 80 211 74Z", { f: MH }) + keo(76, 62, 354, 62, V, m) + uon(74, 356, 14, V, m)
+      + L("M300 30V48M300 94V76", { w: 1, m: m.ink }) + T(310, 42, "δ", { i: 1 })
+      + L("M80 130H350Q342 155 350 185T350 240H80Q88 215 80 185T80 130Z", { f: "#d3e2fa" }) + vay(207, 130, 16, 110, V, 1) + L("M120 130V240", { w: 1, m: m.hai }) + T(130, 190, "b", { i: 1 });
+  });
+  const ngang = V => V.khung(430, 290, "Mối hàn chồng ngang, hai đường hàn vuông góc với lực", m => {
+    const { R, L, T } = V;
+    return R(80, 62, 190, 24, { f: m.gach }) + R(170, 38, 190, 24, { f: m.gachx }) + L("M170 38V62H146Z", { f: MH }) + L("M270 62V86L294 62Z", { f: MH }) + keo(76, 74, 364, 50, V, m)
+      + L("M268 60L291 83", { s: V.M.red, w: 2, d: "4 3" }) + T(262, 56, "n", { c: V.M.red, i: 1 }) + T(300, 94, "n", { c: V.M.red, i: 1 }) + T(116, 56, "δ", { i: 1 }) + L("M104 44V61M104 104V87", { w: 1, m: m.ink })
+      + L("M80 150H360Q352 175 360 205T360 260H80Q88 235 80 205T80 150Z", { f: "#d3e2fa" }) + vay(148, 150, 20, 110, V, 1) + vay(270, 150, 20, 110, V, 1) + L("M168 178H270", { w: 1, m: m.hai }) + T(219, 172, "l_d > 4δ".replace("_d", ""), { i: 1 }) + L("M116 150V260", { w: 1, m: m.hai }) + T(126, 210, "lₙ", { a: "start", i: 1 }) + uon(74, 366, 124, V, m);
+  });
+  const hop = (V, coD) => V.khung(430, 300, coD ? "Mối hàn hỗn hợp: hai đường dọc và một đường ngang" : "Mối hàn chồng dọc: hai đường hàn song song với lực", m => {
+    const { R, L, T } = V;
+    return R(80, 62, 190, 24, { f: m.gach }) + R(170, 38, 190, 24, { f: m.gachx }) + (coD ? L("M170 38V62H146Z", { f: MH }) : "") + keo(76, 74, 364, 50, V, m) + T(322, 32, "δ", { i: 1 }) + L("M310 20V37M310 80V63", { w: 1, m: m.ink })
+      + R(80, 140, 200, 140, { f: "#e6ebf4" }) + R(170, 162, 190, 96, { f: "#d3e2fa" }) + vay(170, 144, 110, 18, V) + vay(170, 258, 110, 18, V) + (coD ? vay(152, 162, 18, 96, V, 1) : "") + L("M170 212H280", { w: 1, m: m.hai }) + T(226, 206, "l", { i: 1 }) + T(233, 210, "d", { i: 1, s: 10 }) + L("M322 162V258", { w: 1, m: m.hai }) + T(332, 214, "lₙ", { a: "start", i: 1 }) + uon(74, 366, 122, V, m);
+  });
+  const TC = 96;
+
+  Chuong({
+    so: 5, ten: "Mối ghép hàn", hoi: "Đường hàn đứt ở chỗ nào?",
+    hinh: {
+      "5.1": A("ho-quang", "Thợ hàn hồ quang bằng que hàn"), "5.2": A("khi", "Hàn ống đồng bằng ngọn lửa khí"), "5.3": A("tig", "Hàn TIG"), "5.4": A("mig", "Hàn MIG/MAG"),
+      "5.5": ["hinh/c5/diem.webp", 592, 395, 330, "Máy hàn điểm ép hai tấm thép"], "5.6": A("ma-sat", "Hai chi tiết quay ép vào nhau, chỗ tiếp xúc nóng đỏ"), "5.7": A("chac", "Mối hàn chắc ở chân cột thép"), "5.8": A("kin", "Hàn kín đường ống"),
+      "5.9": B("chong", "Hàn chồng, dựng 3D"), "5.10": B("giap", "Hàn giáp mí, dựng 3D"), "5.11": B("chuT", "Hàn góc chữ T, dựng 3D"), "5.12": B("chuL", "Hàn góc chữ L, dựng 3D"),
+      "5.13": giap, "5.14": V => hop(V, 0), "5.15": ngang, "5.16": V => hop(V, 1),
+      "5.17": V => V.khung(430, 230, "Mặt cắt mối hàn góc: tiết diện nguy hiểm n–n là đường phân giác", m => {
+        const { R, L, T } = V;
+        return R(50, 140, 330, 60, { f: m.gach }) + R(50, 60, 190, 80, { f: m.gachx }) + L("M240 60L320 140H240Z", { f: MH }) + L("M234 146L286 94", { s: V.M.red, w: 3 }) + T(222, 158, "n", { c: V.M.red, b: 1 }) + T(296, 92, "n", { c: V.M.red, b: 1 }) + L("M224 60V140", { w: 1, m: m.hai }) + T(212, 105, "δ", { i: 1 }) + L("M240 132H320", { w: 1, m: m.hai }) + T(276, 126, "δ", { i: 1 }) + V.nhan(270, 110, 335, 50, "k = 0,7δ", "start", { c: V.M.red });
+      }),
+      "bon": V => V.khung(420, 310, "Bốn mối ghép hàn a, b, c, d", m => [["chuT", 0, 0, "a"], ["chong", 210, 0, "b"], ["chuL", 0, 155, "c"], ["giap", 210, 155, "d"]].map(([f, x, y, t]) => V.anh(`hinh/c5/${f}.webp`, x, y, 205, 141) + V.T(x + 16, y + 20, t + ".", { b: 1 })).join("")),
+      "bon2": V => V.khung(420, 310, "Bốn mối ghép a, b, c, d", m => [["hinh/c4/h5.webp", 0, 0, "a"], ["hinh/c5/chong.webp", 210, 0, "b"], ["hinh/chuong/c6.webp", 0, 155, "c"], ["hinh/chuong/c7.webp", 210, 155, "d"]].map(([f, x, y, t]) => V.anh(f, x + 14, y, 185, 141) + V.T(x + 10, y + 20, t + ".", { b: 1 })).join(""))
+    },
+
+    hoc: {
+      ten: "Mối hàn",
+      so: { P: ["$P$, lực kéo", "kN", 20, 500, 5, 200], de: ["$\\delta$, bề dày tấm", "mm", 4, 20, 1, 10], b: ["$b=l_n$, bề rộng", "mm", 60, 300, 10, 150], ld: ["$l_d$, chiều dài hàn dọc", "mm", 40, 300, 10, 120], M: ["$M_u$, moment uốn", "kN·m", 0, 6, .1, 1] },
+      tinh: v => { const P = v.P * 1e3, M = v.M * 1e6, k = .7 * v.de; return { k, sk: P / (v.b * v.de), su: 6 * M / (v.b * v.de ** 2), td: P / (2 * k * v.ld), tn: P / (2 * k * v.b), hP: P / (k * (2 * v.ld + v.b)), hM: M / (k * (v.ld * v.b + v.b * v.b / 6)) }; },
+      ve(v, r, b, t, V) {
+        const { R, L, T, M } = V;
+        if (b === 0) return V.khung(360, 230, "Kim loại nóng chảy nối liền hai tấm", m => R(30, 110, 145, 46, { f: m.thep }) + R(185, 110, 145, 46, { f: m.thep }) + L("M160 110Q180 88 200 110L188 156Q180 164 172 156Z", { f: MH }) + L("M226 24L188 88", { s: "#8a5a2b", w: 11 }) + L("M226 24L186 91", { s: "#c9ced6", w: 5 }) + L("M186 91L180 104", { s: "#7ab6ff", w: 6 }) + V.C(182, 100, 13, { f: "#bfe0ff", s: "none", o: .7 }) + V.nhan(208, 54, 262, 48, "que hàn") + V.nhan(184, 98, 262, 82, "hồ quang") + V.nhan(180, 140, 120, 196, "vũng kim loại nóng chảy", "middle"), { tuDo: 1 });
+        if (b === 2) return V.khung(360, 230, "Mặt cắt mối hàn góc", m => { const d = v.de * 5, x = 150, y = 170; return R(20, y, 320, Math.min(50, d), { f: m.gach }) + R(20, y - d, x - 20, d, { f: m.gachx }) + L(`M${x} ${y - d}L${x + d} ${y}H${x}Z`, { f: MH }) + L(`M${x - 4} ${y + 4}L${x + d / 2} ${y - d / 2}`, { s: M.red, w: 4 }) + T(x + d / 2 + 10, y - d / 2 - 6, "k = 0,7δ", { c: M.red, a: "start", b: 1 }) + L(`M${x - 14} ${y - d}V${y}`, { w: 1, m: m.hai }) + T(x - 26, y - d / 2 + 4, "δ", { i: 1 }); }, { tuDo: 1 });
+        const hong = b === 1 ? r.sk > 160 : b === 3 ? r.td > TC : b === 4 ? r.tn > TC : r.hP + r.hM > TC, mau = hong ? M.red : MH, H = v.b * .5, y0 = 100, ld = v.ld * .5, x0 = 180 - ld / 2, x1 = 180 + ld / 2, dy = Math.max(5, v.de * .9), w = Math.max(5, v.de * .8);
+        const vl = (x, y, a, h) => R(x, y, a, h, { f: mau, w: 1.2 });
+        return V.khung(360, Math.max(200, y0 + H + 34), "Mối hàn nhìn cạnh và nhìn từ trên", m => {
+          const mui = (y, y2) => L(`M46 ${y}H12`, { s: M.blue, w: 3, m: m.blue }) + L(`M314 ${y2}H348`, { s: M.blue, w: 3, m: m.blue });
+          let g = "";
+          if (b === 1) g = R(50, 40, 126, dy, { f: m.thep }) + R(184, 40, 126, dy, { f: m.thep }) + vl(175, 37, 10, dy + 6) + mui(40 + dy / 2, 40 + dy / 2) + R(50, y0, 260, H, { f: "#cfe0fb" }) + vl(174, y0, 12, H) + mui(y0 + H / 2, y0 + H / 2) + L(`M80 ${y0}V${y0 + H}`, { w: 1, m: m.hai }) + T(92, y0 + H / 2 + 4, "b", { i: 1 });
+          else {
+            const doc_ = b === 3 || b === 5, ng = b === 4 || b === 5, to = b === 3 || b === 5 ? 14 : 0;
+            g = R(50, 40, x1 - 50, dy, { f: m.thep }) + R(x0, 40 - dy, 310 - x0, dy, { f: m.xanh }) + (ng ? L(`M${x0} ${40 - dy}V40h${-dy}Z`, { f: mau }) : "") + (b === 4 ? L(`M${x1} 40V${40 + dy}L${x1 + dy} 40Z`, { f: mau }) : "") + mui(40 + dy / 2, 40 - dy / 2)
+              + R(50, y0 - to, x1 - 50, H + 2 * to, { f: "#e1e6ef" }) + R(x0, y0, 310 - x0, H, { f: "#cfe0fb" }) + (doc_ ? vl(x0, y0 - w, ld, w) + vl(x0, y0 + H, ld, w) : "") + (ng ? vl(x0 - w, y0, w, H) : "") + (b === 4 ? vl(x1, y0, w, H) : "") + mui(y0 + H / 2, y0 + H / 2)
+              + (doc_ ? L(`M${x0} ${y0 + H + 24}H${x1}`, { w: 1, m: m.hai }) + T(x1 + 8, y0 + H + 28, "l", { a: "start", i: 1 }) + T(x1 + 13, y0 + H + 32, "d", { a: "start", i: 1 }) : "") + (ng ? L(`M296 ${y0}V${y0 + H}`, { w: 1, m: m.hai }) + T(284, y0 + H / 2 + 4, "lₙ", { i: 1 }) : "");
+          }
+          return g + (hong ? T(180, y0 + H / 2 + 5, "ĐỨT", { c: M.red, b: 1 }) : "");
+        }, { tuDo: 1 });
+      },
+      buoc: [
+        { ten: "Hàn là gì?", keo: [], bai: `**Hàn** là làm nóng chỗ nối cho kim loại chảy hoặc dẻo ra rồi dính liền thành một khối. Muốn tháo phải cắt, nên đây là mối ghép **không tháo được**.
+
+- **Hàn nóng chảy:** kim loại chảy ra và tự hòa vào nhau, không cần ép. Ví dụ hàn hồ quang, hàn khí, TIG, MIG.
+- **Hàn nóng dẻo:** nung cho dẻo rồi **ép** lại. Ví dụ hàn điểm, hàn ma sát.`,
+          hoi: ["Vỏ xe ô tô được ghép bằng máy kẹp hai tấm tôn, cho dòng điện chạy qua rồi ép. Đó là loại hàn nào?", ["Hàn nóng chảy", 0, "Có lực ép nên không phải hàn nóng chảy."], ["Hàn nóng dẻo (hàn điểm)", 1, "Đúng. Kim loại chỉ dẻo ra rồi được ép dính lại."]], so: () => ["\\text{Không cần đinh, không cần khoan lỗ.}"] },
+        { ten: "Hàn giáp mối", keo: ["P", "de", "b"], bai: `Hai tấm đặt đối đầu nhau, đường hàn lấp kín khe giữa. Lực kéo đi thẳng qua đường hàn nên mối hàn chịu **kéo** như chính tấm thép.
+
+Tiết diện chịu lực là $b\\cdot\\delta$:
+
+$$\\sigma_k=\\frac{P}{b\\,\\delta}\\le[\\sigma_k]$$
+
+Thép CT3: $[\\sigma_k]=160\\ \\mathrm{N/mm^2}$.`,
+          hoi: ["Cùng lực kéo, tấm dày gấp đôi thì ứng suất kéo thế nào?", ["Giảm một nửa", 1, "Đúng. $\\delta$ ở mẫu số."], ["Giảm 4 lần", 0, "Chỉ khi uốn thì $\\delta$ mới có bình phương."], ["Không đổi", 0, "Tiết diện lớn hơn thì ứng suất nhỏ đi."]],
+          so: (v, r) => ({ ct: [`\\sigma_k=\\frac{${v.P * 1000}}{${v.b}\\cdot ${v.de}}=${s(r.sk, 1)}\\ \\mathrm{N/mm^2}`], xau: r.sk > 160, loi: r.sk > 160 ? "Vượt 160: đứt." : "Đạt: nhỏ hơn 160 N/mm²." }) },
+        { ten: "Chỗ mỏng nhất: 0,7δ", keo: ["de"], bai: `Khi hàn chồng, đường hàn có mặt cắt hình **tam giác vuông cân** cạnh $\\delta$. Nó đứt theo chỗ mỏng nhất, tức là đường phân giác n–n kẻ từ góc vuông:
+
+$$k=\\delta\\cos 45^\\circ\\approx 0{,}7\\,\\delta$$
+
+Trên mặt n–n ta coi mối hàn chịu **cắt**. Vì vậy mọi công thức hàn chồng đều có $0{,}7\\delta$ và dùng $[\\tau_c]$.`,
+          hoi: ["Tấm dày 10 mm, hàn chồng. Bề dày tính toán của đường hàn là bao nhiêu?", ["10 mm", 0, "Đó là cạnh của tam giác, không phải chỗ mỏng nhất."], ["7 mm", 1, "Đúng. 0,7 · 10 = 7 mm."], ["14 mm", 0, "Đó gần bằng cạnh huyền của tam giác."]], so: (v, r) => [`k=0{,}7\\cdot ${v.de}=${s(r.k, 1)}\\ \\mathrm{mm}`] },
+        { ten: "Hàn dọc", keo: ["P", "ld", "de"], bai: `**Hàn dọc:** đường hàn **song song** với lực. Thường có 2 đường ở hai bên, nên tiết diện chịu cắt là $2\\cdot 0{,}7\\delta\\cdot l_d$:
+
+$$\\tau_c=\\frac{P}{2\\cdot 0{,}7\\,\\delta\\,l_d}\\le[\\tau_c]$$
+
+Ở đây lấy $[\\tau_c]=96\\ \\mathrm{N/mm^2}$. Ứng suất phân bố không đều theo chiều dài, nên hạn chế $l_d\\le 50\\delta$.`,
+          hoi: ["Mối hàn dọc bị quá tải. Cách sửa dễ nhất?", ["Hàn dài hơn", 1, "Đúng. Tăng $l_d$ thì $\\tau_c$ giảm theo, miễn là không quá $50\\delta$."], ["Mài mỏng đường hàn", 0, "Đường hàn mỏng hơn thì càng yếu."]],
+          so: (v, r) => ({ ct: [`\\tau_c=\\frac{${v.P * 1000}}{2\\cdot 0{,}7\\cdot ${v.de}\\cdot ${v.ld}}=${s(r.td, 1)}\\ \\mathrm{N/mm^2}`], xau: r.td > TC, loi: r.td > TC ? "Vượt 96: đường hàn bị cắt đứt." : "Đạt: nhỏ hơn 96 N/mm²." }) },
+        { ten: "Hàn ngang", keo: ["P", "b", "de"], bai: `**Hàn ngang:** đường hàn **vuông góc** với lực. Cũng có 2 đường, ở hai đầu chỗ chồng:
+
+$$\\tau_c=\\frac{P}{2\\cdot 0{,}7\\,\\delta\\,l_n}\\le[\\tau_c]$$
+
+Chiều dài $l_n$ không thể dài hơn bề rộng tấm $b$. Đây là điểm yếu của hàn ngang.`,
+          hoi: ["Hàn ngang hết bề rộng tấm mà vẫn không đủ bền. Nên làm gì?", ["Hàn thêm hai đường dọc", 1, "Đúng. Đó là mối hàn hỗn hợp, học ở bước sau."], ["Hàn ngang dài hơn bề rộng tấm", 0, "Không có chỗ để hàn: tấm chỉ rộng bằng $b$."]],
+          so: (v, r) => ({ ct: [`\\tau_c=\\frac{${v.P * 1000}}{2\\cdot 0{,}7\\cdot ${v.de}\\cdot ${v.b}}=${s(r.tn, 1)}\\ \\mathrm{N/mm^2}`], xau: r.tn > TC, loi: r.tn > TC ? "Vượt 96: đường hàn bị cắt đứt." : "Đạt: nhỏ hơn 96 N/mm²." }) },
+        { ten: "Hàn hỗn hợp", keo: ["P", "M", "ld", "b", "de"], bai: `Kết hợp 2 đường dọc và 1 đường ngang thì tổng chiều dài hàn là $2l_d+l_n$. Có thêm moment uốn $M_u$ thì cộng hai phần ứng suất:
+
+$$\\tau_c=\\frac{P}{0{,}7\\delta(2l_d+l_n)}+\\frac{M_u}{0{,}7\\delta\\left(l_d l_n+\\frac{l_n^2}{6}\\right)}\\le[\\tau_c]$$
+
+Em chỉnh $l_d$ để mối hàn vừa đủ bền, không thừa.`,
+          hoi: ["Chỉ có lực kéo. $l_n=100$, hai đường dọc mỗi đường 150 mm. Tổng chiều dài hàn?", ["250 mm", 0, "Có hai đường dọc, phải tính cả hai."], ["400 mm", 1, "Đúng. 2 · 150 + 100 = 400 mm."]],
+          so: (v, r) => { const x = r.hP + r.hM; return { ct: [`\\text{kéo: }${s(r.hP, 1)}\\ \\mathrm{N/mm^2}`, `\\text{uốn: }${s(r.hM, 1)}\\ \\mathrm{N/mm^2}`, `\\tau_c=${s(x, 1)}\\ \\mathrm{N/mm^2}`], xau: x > TC, loi: x > TC ? "Vượt 96: phải hàn dài hơn." : "Đạt: nhỏ hơn 96 N/mm²." }; } }
+      ]
+    },
+
+    gt: String.raw`
+## 5.1 Khái niệm chung
+
+### 5.1.1 Định nghĩa và phân loại
+
+#### a) Định nghĩa
+
+Hàn là quá trình ghép hai hoặc nhiều tấm (thường là kim loại hoặc nhựa nhiệt dẻo) bằng nhiệt, áp suất hoặc cả hai để làm nóng chảy và kết dính chúng lại với nhau.
+
+**Mối ghép hàn là mối ghép cố định không tháo được.**
+
+#### b) Phân loại
+
+**Theo hình thức công nghệ** chia làm 2 nhóm chính:
+
+- **Hàn ở trạng thái nóng chảy:** nung kim loại đến trạng thái nóng chảy để chúng tự liên kết với nhau, không cần lực ép. Ví dụ: hàn hồ quang điện, hàn khí (O₂–C₂H₂), MIG, TIG.
+
+[5.1] Hàn hồ quang
+[5.2] Hàn khí O₂–C₂H₂
+
+[5.3] Hàn TIG (điện cực không nóng chảy + khí argon/heli)
+[5.4] Hàn MIG/MAG (điện cực nóng chảy + khí argon, heli hoặc CO₂)
+
+- **Hàn ở trạng thái nóng dẻo:** nung kim loại đến trạng thái nóng dẻo, sau đó dùng lực ép cho chúng liên kết với nhau. Ví dụ: hàn điểm, hàn ma sát.
+
+[5.5] Hàn điểm
+[5.6] Hàn ma sát
+
+**Theo công dụng** chia làm hàn chắc và hàn kín.
+
+[5.7] Hàn chắc
+[5.8] Hàn kín
+
+**Theo hình dáng mối ghép** chia làm 3 trường hợp: hàn chồng, hàn giáp mí và hàn góc.
+
+[5.9] Hàn chồng
+[5.10] Hàn giáp mí
+
+[5.11] Hàn góc T
+[5.12] Hàn góc L
+
+### 5.1.2 Ưu và khuyết điểm
+
+#### a) Ưu điểm
+
+- Kết cấu hàn nhẹ hơn mối ghép đinh tán: giảm được khoảng 15–30% kim loại so với đinh tán, tiết kiệm khoảng 30–50% so với đúc.
+- Đảm bảo sức bền đều, vật liệu được sử dụng hợp lý.
+- Có thể phục hồi một phần chi tiết bị mòn hoặc bị gãy.
+
+#### b) Khuyết điểm
+
+- Khó kiểm tra khuyết tật bên trong nếu không có thiết bị chuyên dùng.
+- Chất lượng phụ thuộc tay nghề của công nhân. Hiện nay máy hàn tự động có thể khắc phục phần nào, nên mối ghép hàn được dùng rất rộng rãi trong chế tạo máy, đóng tàu, sản xuất nồi hơi, công trình xây dựng…
+
+## 5.2 Vật liệu và ứng suất cho phép
+
+### 5.2.1 Vật liệu
+
+Hàn được dùng cho nhiều loại vật liệu: thép thông thường, thép không gỉ, nhôm, magiê, niken, đồng và các hợp kim đặc biệt. Mỗi phương pháp như hàn que, hàn MIG, hàn TIG, hàn laser hợp với một số vật liệu, với kỹ thuật và vật liệu hỗ trợ khác nhau.
+
+### 5.2.2 Ứng suất cho phép
+
+Ứng suất cho phép của mối hàn phụ thuộc nhiều yếu tố:
+
+- Tính chất của vật liệu làm que hàn.
+- Phương pháp hàn.
+- Tính chất của tải trọng tác dụng lên mối ghép.
+- Trình độ và kỹ thuật hàn.
+
+## 5.3 Tính toán mối ghép hàn
+
+Tính toán nhằm bảo đảm ứng suất lớn nhất trong mối hàn nhỏ hơn ứng suất cho phép. Có 2 cách:
+
+- **Thiết kế kết cấu:** căn cứ tải trọng, vật liệu que hàn và vật liệu hàn để xác định chiều dài mối hàn, từ đó thiết kế kết cấu.
+- **Kiểm tra ứng suất:** căn cứ kết cấu, kích thước mối hàn, vật liệu và tải trọng để kiểm tra ứng suất.
+
+### 5.3.1 Mối hàn giáp mối
+
+[5.13] Mối hàn giáp mối
+
+Mối hàn chịu kéo:
+
+$$\sigma_k=\frac{P}{F}=\frac{P}{\delta\,b}\le[\sigma_k]\tag{5.1}$$
+
+Mối hàn chịu uốn:
+
+$$\sigma_u=\frac{M_u}{W_u}=\frac{6M_u}{b\,\delta^2}\le[\sigma_u]\tag{5.2}$$
+
+Mối hàn chịu kéo và uốn đồng thời:
+
+$$\sigma_{td}=\sigma_k+\sigma_u=\frac{P}{\delta\,b}+\frac{6M_u}{b\,\delta^2}\le[\sigma_k]\tag{5.3}$$
+
+### 5.3.2 Mối hàn chồng
+
+Tùy phương của đường hàn so với phương của lực, mối hàn chồng chia làm 4 loại: hàn dọc, hàn ngang, hàn xiên và hàn hỗn hợp.
+
+Mặt cắt đường hàn là tam giác vuông cân cạnh $\delta$. Tiết diện nguy hiểm n–n nằm trên đường phân giác của góc vuông (hình 5.17), bề dày $k=\delta\cos 45^\circ=0{,}7\delta$.
+
+[5.17] Tiết diện nguy hiểm của đường hàn góc
+
+#### a) Mối hàn dọc
+
+Đường hàn song song với phương của lực tác dụng.
+
+[5.14] Mối hàn dọc
+
+**Chịu kéo.** Ứng suất được tính theo ứng suất cắt trên tiết diện n–n. Ứng suất phân bố không đều dọc đường hàn nên thường hạn chế chiều dài $l_d\le 50\delta$.
+
+$$\tau_c=\frac{P}{2F_c}=\frac{P}{2k\,l_d}=\frac{P}{2\cdot 0{,}7\,\delta\,l_d}\le[\tau_c]\tag{5.4}$$
+
+**Chịu uốn.** Ứng suất cắt phân bố dọc hai đường hàn tạo thành ngẫu lực có cánh tay đòn $l_n$, cân bằng với moment ngoại lực:
+
+$$M_u=\tau_c F_d\,l_n\;\Rightarrow\;\tau_c=\frac{M_u}{0{,}7\,\delta\,l_d\,l_n}\le[\tau_c]\tag{5.5}$$
+
+**Chịu kéo và uốn đồng thời:**
+
+$$\tau_c=\frac{P}{2\cdot 0{,}7\,\delta\,l_d}+\frac{M_u}{0{,}7\,\delta\,l_d\,l_n}\le[\tau_c]\tag{5.6}$$
+
+#### b) Mối hàn ngang
+
+Đường hàn vuông góc với phương của lực tác dụng.
+
+[5.15] Mối hàn ngang
+
+**Chịu kéo.** Cũng tính theo ứng suất cắt trên tiết diện n–n:
+
+$$\tau_c=\frac{P}{2k\,l_n}=\frac{P}{2\cdot 0{,}7\,\delta\,l_n}\le[\tau_c]\tag{5.7}$$
+
+**Chịu uốn.** Ứng suất cắt phân bố giống ứng suất pháp trên mặt cắt ngang của dầm chịu uốn:
+
+$$\tau_c=\frac{M_u}{W_u}=\frac{6M_u}{0{,}7\,\delta\,l_n^2}\le[\tau_c]\tag{5.8}$$
+
+**Chịu kéo và uốn đồng thời:**
+
+$$\tau_c=\frac{P}{2\cdot 0{,}7\,\delta\,l_n}+\frac{6M_u}{0{,}7\,\delta\,l_n^2}\le[\tau_c]\tag{5.9}$$
+
+#### c) Mối hàn hỗn hợp
+
+Dùng cả đường dọc và đường ngang (hình 5.16). Với hai đường dọc và một đường ngang, cộng khả năng chịu lực của từng phần:
+
+[5.16] Mối hàn hỗn hợp
+
+$$\tau_c=\frac{P}{0{,}7\,\delta(2l_d+l_n)}+\frac{M_u}{0{,}7\,\delta\left(l_d\,l_n+\frac{l_n^2}{6}\right)}\le[\tau_c]\tag{5.10}$$
+
+## 5.4 Câu hỏi ôn tập
+
+1. So sánh ưu và khuyết điểm của mối ghép hàn so với mối ghép đinh tán, từ đó nêu phạm vi sử dụng của chúng.
+2. Các cách phân loại mối ghép hàn.
+3. Kể các biện pháp khắc phục khi mối ghép hàn không đảm bảo bền.
+4. Vật liệu thường dùng trong mối ghép hàn.
+`,
+
+    bai: [
+      { ten: "Bài tập 5.1", loai: "Lực kéo lớn nhất", hinh: "5.13", de: "Hai tấm thép CT3 tiết diện $b\\times\\delta=200\\times 12\\ \\mathrm{mm^2}$ nối bằng hàn giáp mối, chịu lực kéo $P$ (không có moment uốn). $[\\sigma_k]=160\\ \\mathrm{N/mm^2}$. Tính lực kéo lớn nhất.",
+        cau: [["Lực kéo lớn nhất $P$", "kN", 384, 1, "Hàn giáp mối chịu kéo nên dùng công thức (5.1), tiết diện là cả $b\\cdot\\delta$, không nhân 0,7.", "P\\le b\\,\\delta[\\sigma_k]=200\\cdot 12\\cdot 160=384000\\ \\mathrm{N}=384\\ \\mathrm{kN}", [[384 * .7, "0,7 chỉ dùng cho hàn chồng. Hàn giáp mối dùng cả bề dày."], [384000, "Số đúng nhưng đang là N; ô này cần kN."]]]] },
+      { ten: "Bài tập 5.2", loai: "Mối hàn hỗn hợp chịu kéo và uốn", hinh: "5.16", de: "Mối hàn gồm hai đường dọc $l_d=180$ mm và một đường ngang $l_n=200$ mm. Tấm thép CT3 dày $\\delta=10$ mm, $P=336$ kN, $M_u=2{,}88$ kN·m, $[\\tau_c]=96\\ \\mathrm{N/mm^2}$. Kiểm tra bền.",
+        cau: [
+          ["Ứng suất do lực kéo", "N/mm²", 336000 / (7 * 560), 1, "Lực kéo chia cho toàn bộ chiều dài hàn $2l_d+l_n=560$ mm.", "\\tau_P=\\frac{P}{0{,}7\\delta(2l_d+l_n)}=\\frac{336000}{0{,}7\\cdot 10\\cdot 560}=85{,}7\\ \\mathrm{N/mm^2}", [[336000 / (7 * 380), "Có hai đường dọc: 2·180 + 200 = 560 mm."], [60, "Em quên nhân 0,7: đường hàn góc đứt ở tiết diện 0,7δ."]]],
+          ["Ứng suất do moment uốn", "N/mm²", 2.88e6 / (7 * (36000 + 40000 / 6)), 2, "Đổi $2{,}88$ kN·m $=2{,}88\\cdot 10^6$ N·mm. Hai đường dọc tạo ngẫu lực với cánh tay đòn $l_n$, đường ngang chịu uốn như dầm.", "\\tau_M=\\frac{2880000}{0{,}7\\cdot 10\\left(180\\cdot 200+\\frac{200^2}{6}\\right)}=9{,}64\\ \\mathrm{N/mm^2}", [[2.88e6 / (7 * 36000), "Em quên phần đường hàn ngang: cộng thêm lₙ²/6."]]],
+          ["Ứng suất tổng", "N/mm²", 336000 / (7 * 560) + 2.88e6 / (7 * (36000 + 40000 / 6)), 1, "Kéo và uốn xảy ra đồng thời nên cộng lại.", "\\tau_c=85{,}7+9{,}6=95{,}4\\ \\mathrm{N/mm^2}\\le 96"]
+        ], ket: "$95{,}4<96\\ \\mathrm{N/mm^2}$: mối hàn đủ bền và gần như không thừa." },
+      { ten: "Bài tập 5.3", loai: "Kiểm tra mối hàn ngang", hinh: "5.15", de: "Hai tấm thép CT2 tiết diện $b\\times\\delta=200\\times 10$ mm hàn chồng bằng hai đường hàn ngang, hàn tay, que hàn Э42, chỉ chịu lực kéo $P=300$ kN. Thép CT2 có $[\\sigma_k]=140\\ \\mathrm{N/mm^2}$; hàn tay que Э42 lấy $[\\tau_c]=0{,}6[\\sigma_k]$.",
+        cau: [
+          ["Ứng suất cắt cho phép $[\\tau_c]$", "N/mm²", 84, 1, "Mối hàn yếu hơn thép tấm nên phải nhân hệ số 0,6.", "[\\tau_c]=0{,}6\\cdot 140=84\\ \\mathrm{N/mm^2}"],
+          ["Ứng suất cắt trong mối hàn", "N/mm²", 300000 / 2800, 1, "Hai đường hàn, mỗi đường dài bằng bề rộng tấm: $l_n=b=200$ mm.", "\\tau_c=\\frac{300000}{2\\cdot 0{,}7\\cdot 10\\cdot 200}=107{,}1\\ \\mathrm{N/mm^2}", [[300000 / 1400, "Hình có hai đường hàn, phải chia cho 2."], [75, "Em quên nhân 0,7 cho bề dày đường hàn."]]]
+        ], ket: "$107{,}1>84$: mối hàn **không** đủ bền. Cách sửa: hàn thêm hai đường dọc.".replace(/\*\*/g, "") }
+    ],
+
+    tn: `
+? Theo điều kiện làm việc, có các phương pháp hàn nào sau đây?
+- Hàn ở trạng thái nóng chảy và hàn ở trạng thái nóng dẻo | Đây là phân loại theo trạng thái vật liệu.
++ Hàn chắc và hàn kín | Hàn chắc để chịu lực, hàn kín để không rò rỉ.
+- Hàn giáp mối, hàn chồng và hàn góc | Đây là phân loại theo vị trí tấm ghép.
+- Hàn khô và hàn ướt | Giáo trình không phân loại theo cách này.
+? Theo trạng thái vật liệu hàn, có các phương pháp hàn nào sau đây?
++ Hàn ở trạng thái nóng chảy và hàn ở trạng thái nóng dẻo | Kim loại chảy ra thì không cần ép, chỉ dẻo thì phải ép.
+- Hàn chắc và hàn kín | Đây là phân loại theo điều kiện làm việc.
+- Hàn giáp mối, hàn chồng và hàn góc | Đây là phân loại theo vị trí tấm ghép.
+- Hàn khô và hàn ướt | Giáo trình không phân loại theo cách này.
+? Theo vị trí của tấm ghép hàn, có các phương pháp hàn nào sau đây?
+- Hàn ở trạng thái nóng chảy và hàn ở trạng thái nóng dẻo | Đây là phân loại theo trạng thái vật liệu.
+- Hàn chắc và hàn kín | Đây là phân loại theo điều kiện làm việc.
++ Hàn giáp mối, hàn chồng và hàn góc | Phân loại theo cách đặt hai tấm với nhau.
+- Hàn khô và hàn ướt | Giáo trình không phân loại theo cách này.
+? {5.1} Phương pháp hàn trên hình có tên gọi là gì?
++ Hàn hồ quang | Kìm kẹp que hàn, hồ quang cháy ở đầu que.
+- Hàn gió đá | Hàn gió đá dùng mỏ đốt khí, không có que kẹp trong kìm điện.
+- Hàn TIG | TIG dùng điện cực vonfram không chảy.
+- Hàn MIG/MAG | MIG/MAG dùng súng đẩy dây hàn liên tục.
+? {5.2} Phương pháp hàn trên hình có tên gọi là gì?
+- Hàn hồ quang | Không có hồ quang điện, chỉ có ngọn lửa.
++ Hàn gió đá | Mỏ hàn phun ngọn lửa O₂–C₂H₂.
+- Hàn TIG | TIG dùng hồ quang và khí bảo vệ, không có ngọn lửa.
+- Hàn MIG/MAG | MIG/MAG dùng súng đẩy dây hàn.
+? {5.3} Phương pháp hàn trên hình có tên gọi là gì?
+- Hàn hồ quang | Không thấy que hàn thuốc bọc.
+- Hàn gió đá | Không có ngọn lửa khí.
++ Hàn TIG | Một tay cầm mỏ có điện cực không chảy, tay kia đưa que phụ.
+- Hàn MIG/MAG | MIG/MAG tự đẩy dây, không cần tay đưa que phụ.
+? {5.4} Phương pháp hàn trên hình có tên gọi là gì?
+- Hàn hồ quang | Không thấy que hàn thuốc bọc.
+- Hàn gió đá | Không có ngọn lửa khí.
+- Hàn TIG | TIG cần tay kia đưa que phụ.
++ Hàn MIG/MAG | Súng hàn tự đẩy dây ra, dây vừa dẫn điện vừa chảy.
+? Mối ghép hàn có khuyết điểm nào?
+- Không đảm bảo sức bền đều | Ngược lại, hàn đảm bảo sức bền đều.
+- Khó tự động hóa | Ngược lại, hàn dễ tự động hóa.
++ Khó kiểm tra được khuyết tật | Khuyết tật nằm bên trong, cần thiết bị chuyên dùng.
+- Tốn nhiều vật liệu | Ngược lại, hàn tiết kiệm 15–30% so với đinh tán.
+? Mối ghép hàn có ưu điểm nào?
+- Phục hồi được các chi tiết bị hỏng (1) | Đúng nhưng chưa đủ.
+- Ít tốn vật liệu (2) | Đúng nhưng chưa đủ.
+- Dễ tự động hóa (3) | Đúng nhưng chưa đủ.
++ Cả (1), (2), (3) đều đúng | Cả ba đều là ưu điểm của mối ghép hàn.
+? {bon} Hình nào là mối hàn giáp mí?
+- Hình a | Hai tấm vuông góc: hàn góc chữ T.
+- Hình b | Hai tấm chồng lên nhau: hàn chồng.
+- Hình c | Hai tấm vuông góc ở mép: hàn góc chữ L.
++ Hình d | Hai tấm nằm ngang bằng, đối đầu nhau.
+? {bon} Hình nào là mối hàn chồng mí?
+- Hình a | Hàn góc chữ T.
++ Hình b | Tấm này đặt chồng lên tấm kia.
+- Hình c | Hàn góc chữ L.
+- Hình d | Hàn giáp mí.
+? {bon} Hình nào là mối hàn góc?
+- Chỉ hình b | Hình b là hàn chồng.
+- Chỉ hình d | Hình d là hàn giáp mí.
++ Hình a và hình c | Hai tấm vuông góc với nhau: chữ T và chữ L.
+- Hình b và hình d | Hai hình này các tấm song song với nhau.
+? Mối hàn thường thích hợp cho loại thép nào?
+- Vừa carbon | Đúng nhưng thiếu thép ít carbon.
++ Ít và vừa carbon | Càng ít carbon càng dễ hàn, ít nứt.
+- Cao carbon | Nhiều carbon thì mối hàn giòn, dễ nứt.
+- Cao và vừa carbon | Thép cao carbon khó hàn.
+? {bon2} Hình nào là mối ghép hàn?
+- Hình a | Mối ghép đinh tán.
++ Hình b | Có đường hàn vảy cá ở mép tấm.
+- Hình c | Mối ghép then.
+- Hình d | Mối ghép ren.
+`,
+
+    tra: {
+      ct: String.raw`
+Giáp mối, kéo | \sigma_k=\frac{P}{b\,\delta}\le[\sigma_k] | P: N; b, δ: mm → N/mm²
+Giáp mối, uốn | \sigma_u=\frac{6M_u}{b\,\delta^2}\le[\sigma_u] | Mᵤ: N·mm
+Giáp mối, kéo + uốn | \sigma_{td}=\frac{P}{b\,\delta}+\frac{6M_u}{b\,\delta^2}\le[\sigma_k] | N/mm²
+Hàn dọc, kéo | \tau_c=\frac{P}{2\cdot 0{,}7\,\delta\,l_d}\le[\tau_c] | hai đường hàn
+Hàn dọc, uốn | \tau_c=\frac{M_u}{0{,}7\,\delta\,l_d\,l_n}\le[\tau_c] | lₙ: cánh tay đòn
+Hàn ngang, kéo | \tau_c=\frac{P}{2\cdot 0{,}7\,\delta\,l_n}\le[\tau_c] | hai đường hàn
+Hàn ngang, uốn | \tau_c=\frac{6M_u}{0{,}7\,\delta\,l_n^2}\le[\tau_c] | Mᵤ: N·mm
+Hàn hỗn hợp | \tau_c=\frac{P}{0{,}7\delta(2l_d+l_n)}+\frac{M_u}{0{,}7\delta(l_dl_n+l_n^2/6)}\le[\tau_c] | 2 đường dọc, 1 đường ngang`,
+      loi: `
+Quên 0,7 khi hàn chồng | Đường hàn góc đứt ở chỗ mỏng nhất: 0,7δ.
+Nhân 0,7 cho hàn giáp mối | Hàn giáp mối lấp đầy cả bề dày, dùng nguyên δ.
+Quên số đường hàn | Hàn dọc và hàn ngang thường có 2 đường. Nhìn hình rồi đếm.
+Lẫn lộn dọc và ngang | Dọc: đường hàn song song với lực. Ngang: vuông góc với lực.
+Dùng [σ] cho hàn chồng | Hàn chồng tính theo cắt nên so với [τ].
+Moment chưa đổi đơn vị | 1 kN·m = 1 000 000 N·mm.`
+    }
+  });
+}

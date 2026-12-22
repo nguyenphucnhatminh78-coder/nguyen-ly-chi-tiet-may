@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nguyên lý - Chi tiết máy</title>
+<meta name="description" content="Website học tập tương tác môn Nguyên lý - Chi tiết máy.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/web.css">
+</head>
+<body>
+<a class="skip" href="#noi-dung">Bỏ qua menu</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#trang-chu"><img src="favicon.svg" alt="" width="30" height="30">Nguyên lý - Chi tiết máy</a>
+  <nav aria-label="Điều hướng chính"><a href="#trang-chu">Trang chủ</a><a href="#phan-1">Nguyên lý máy</a><a href="#phan-2">Chi tiết máy</a></nav>
+  <button type="button" id="nut-chieu">Trình chiếu</button>
+</div></header>
+
+<main id="noi-dung">
+<div id="trang-chu">
+  <section class="hero"><div class="wrap">
+    <div>
+      <h1>Nhìn máy chạy, hiểu từng chi tiết.</h1>
+      <p class="lead">Từ cách một cơ cấu chuyển động đến cách tính từng mối ghép, bộ truyền, trục và ổ.</p>
+      <div class="acts"><a class="btn main" href="#c1">Học từ Chương 1</a><a class="btn ghost" href="#phan-1">Xem 14 chương</a></div>
+      <p class="small">Tiến độ lưu trên máy này, không gửi đi đâu.</p>
+    </div>
+    <figure class="machine">
+      <p class="q">Động cơ quay 1440 vòng mỗi phút. Con trượt chỉ cần 240. Tốc độ giảm ở đâu?</p>
+      <div class="pane"><div id="may"><video id="may-phim" src="hinh/may.mp4" poster="hinh/may.jpg" width="1040" height="478" muted loop playsinline preload="auto" aria-label="Máy gồm động cơ, bộ truyền đai, cặp bánh răng và cơ cấu tay quay con trượt đang chạy"></video><div id="may-roi"></div>
+        <span data-g="dai" style="left:12%;top:4%">động cơ</span><span data-g="dai" style="left:27%;top:11%">đai</span><span data-g="rang" style="left:77%;top:5%">bánh răng</span><span data-g="co" style="left:85%;top:13%">con trượt</span><span data-g="truc" class="sang" style="left:51%;top:78%">trục, ổ trục</span></div></div>
+      <div class="seg" id="may-nut" role="group" aria-label="Xem từng phần của máy"><button type="button" data-g="ca" aria-pressed="true">Cả máy</button><button type="button" data-g="dai" aria-pressed="false">Đai</button><button type="button" data-g="rang" aria-pressed="false">Bánh răng</button><button type="button" data-g="co" aria-pressed="false">Tay quay</button><button type="button" data-g="truc" aria-pressed="false">Trục, ổ</button></div>
+      <figcaption><span id="may-loi" aria-live="polite">Động cơ quay 1440 vg/ph, con trượt chỉ đi về 240 lần mỗi phút. Bấm từng phần để xem tốc độ giảm ở đâu.</span> <span class="small">Hình chạy chậm lại, đúng tỉ số truyền.</span></figcaption>
+      <button type="button" id="may-chay" class="ghost">Dừng máy</button>
+    </figure>
+  </div></section>
+  <section class="part" id="phan-1"><div class="wrap"><h2>Phần I. Nguyên lý máy</h2><p>Máy chuyển động thế nào: đếm khâu, đếm khớp, tính vận tốc, tính tỉ số truyền.</p><ul class="cards" id="ds-1"></ul></div></section>
+  <section class="part" id="phan-2" style="padding-bottom:48px"><div class="wrap"><h2>Phần II. Chi tiết máy</h2><p>Từng chi tiết chịu lực ra sao, và cần kích thước bao nhiêu thì đủ bền.</p>
+    <h3>Mối ghép</h3><ul class="cards" id="ds-2"></ul><h3>Truyền động</h3><ul class="cards" id="ds-3"></ul><h3>Đỡ và nối trục</h3><ul class="cards" id="ds-4"></ul></div></section>
+</div>
+
+<div id="trang-chuong" hidden></div>
+
+<div id="trang-dai" hidden>
+  <div class="chap"><div class="wrap"><p class="small">Chương 8</p><h1>Truyền động đai</h1><p class="cq">Vì sao đai bị trượt, và khi nào?</p></div></div>
+  <div class="tabs"><div class="wrap" role="tablist" aria-label="Các phần của chương">
+    <button type="button" role="tab" data-tab="hoc" aria-controls="tab-hoc">Học</button><button type="button" role="tab" data-tab="gt" aria-controls="tab-gt">Giáo trình</button><button type="button" role="tab" data-tab="lam" aria-controls="tab-lam">Làm bài</button><button type="button" role="tab" data-tab="tra" aria-controls="tab-tra">Tra cứu</button>
+  </div></div>
+
+  <section class="panel" id="tab-hoc" role="tabpanel" aria-label="Học"><div class="wrap">
+    <div class="steps" id="buoc" aria-label="Các bước của bài học"></div>
+    <div class="lab">
+      <div class="box sim"><div class="simhead"><h3>Bộ truyền đai</h3><div class="acts" style="margin:0;gap:8px"><button type="button" id="mp-chay">Dừng</button><button type="button" id="mp-lai">Số ban đầu</button></div></div>
+        <div id="mo-phong"></div><div id="thanh-truot"></div><p class="small" id="cham" hidden>Hai trục đã gần nhất có thể với hai bánh này.</p><div class="live" id="ket-qua" aria-live="off"></div></div>
+      <div class="box lesson" id="bai"></div>
+    </div>
+  </div></section>
+
+  <section class="panel" id="tab-gt" role="tabpanel" aria-label="Giáo trình" hidden><div class="wrap book">
+    <div class="toc" id="muc-luc"><a data-m="m81">8.1 Khái niệm chung</a><a data-m="m82">8.2 Đai dẹt, đai thang</a><a data-m="m83">8.3 Vấn đề cơ bản</a><a data-m="m84">8.4 Tính toán</a><a data-m="m85">8.5 Kết cấu bánh đai</a><a data-m="m86">8.6 Trình tự, ví dụ</a><a data-m="m87">8.7 Ôn tập</a></div>
+    <article class="box doc" data-c>
+<h2 id="m81">8.1 Khái niệm chung</h2>
+<h3>8.1.1 Phương pháp truyền động</h3>
+<p><b>Cấu tạo.</b> Bộ truyền đai gồm 3 bộ phận chính: bánh đai dẫn (1), bánh đai bị dẫn (2) và dây đai, còn gọi là dây curoa (3) (hình 8.1).</p>
+<figure><img src="hinh/dai/8-1.jpg" width="782" height="787" loading="lazy" alt="Ảnh bộ truyền đai thang: bánh dẫn nhỏ số 1, bánh bị dẫn lớn số 2, dây đai số 3" style="width:360px"><figcaption><b>Hình 8.1.</b> Bộ truyền đai</figcaption></figure>
+<p><b>Nguyên lý làm việc.</b> Bộ truyền đai làm việc dựa vào ma sát. Khi bánh đai dẫn quay, dây đai ma sát với các bánh đai để tạo ra chuyển động quay của bộ truyền.</p>
+<h3>8.1.2 Phân loại</h3>
+<p>Theo tiết diện mặt cắt ngang của dây đai, chia ra 5 loại sau.</p>
+<h4>a) Đai dẹt</h4>
+<p>Đây là loại đai đơn giản nhất, có tiết diện hình chữ nhật, kích thước tiêu chuẩn, được chế tạo thành cuộn, khi sử dụng thường được cắt và nối lại (hình 8.2a). Dây đai thường làm từ da, len, vải, vải cao su; ngày nay trong công nghiệp thường dùng vật liệu tổng hợp có độ bền cao như polyamide hoặc aramid. Lớp lõi ở giữa lớp vỏ trên và dưới giúp tăng độ bền cho dây đai. Lớp dưới tiếp xúc với bánh đai có thể phủ cao su đặc biệt để tăng ma sát và khả năng chống mài mòn; lớp trên có chức năng bảo vệ phần lõi phía trong (hình 8.2b).</p>
+<div class="two"><figure><img src="hinh/dai/8-2a.jpg" width="682" height="508" loading="lazy" alt="Ảnh bốn cuộn đai dẹt nhiều màu" style="width:380px"><figcaption><b>Hình 8.2a.</b> Đai dẹt</figcaption></figure><figure><div data-h="8.2b"></div><figcaption><b>Hình 8.2b.</b> Các lớp của đai dẹt</figcaption></figure></div>
+<p>Đai dẹt có thể làm việc trên cả 2 mặt, đặc biệt phù hợp cho hệ thống dùng cùng lúc nhiều bộ truyền đai hoặc truyền động đai chéo, cho phép chạy với tốc độ cao, truyền được mômen xoắn và công suất lớn. Để đai không trượt khỏi bánh và không bị lệch, bánh đai có phần đỉnh lồi nhẹ ở chính giữa (hình 8.2c); tùy bề rộng bánh đai mà chiều cao phần lồi lấy trong khoảng 0,3–1,2 mm.</p>
+<figure><div data-h="8.2c"></div><figcaption><b>Hình 8.2c.</b> Bánh đai có vành lồi (phần lồi vẽ phóng đại)</figcaption></figure>
+<p>Đai dẹt ít gây tiếng ồn, hiệu suất có thể đạt tới 98%, ít cần bảo dưỡng. Đai mỏng nên uốn cong dễ, cho phép dùng bánh đai đường kính nhỏ. Nhược điểm là lực căng lớn ép vào ổ trục. Đai dẹt được dùng nhiều trong công nghiệp in giấy, đóng gói, dệt, hệ thống băng tải.</p>
+<h4>b) Đai thang</h4>
+<p>Tiết diện mặt cắt ngang là hình thang (hình 8.3a, c), tạo ra lực ma sát lớn ở hai mặt bên rãnh, do đó chỉ cần một lực căng ban đầu nhỏ là đủ ma sát cho bộ truyền làm việc, nhờ vậy lực tác dụng lên ổ trục giảm đáng kể. Góc rãnh α (hình 8.3b) của bánh đai thang thường là 38° hoặc 32° nên dây đai chỉ tiếp xúc với bánh đai ở hai mặt bên chứ không chạm đáy rãnh.</p>
+<div class="two"><figure><div data-h="8.3a"></div><figcaption><b>Hình 8.3a.</b> Cấu tạo đai thang</figcaption></figure><figure><div data-h="8.3b"></div><figcaption><b>Hình 8.3b.</b> Đai thang trong rãnh bánh đai</figcaption></figure></div>
+<ul><li>Hệ số ma sát giữa dây đai và bánh đai tăng lên $f'=\frac{f}{\sin\varphi}$ so với đai dẹt; lực ma sát của đai thang thường cao hơn 3–3,5 lần, do đó truyền được mômen xoắn lớn hơn.</li>
+<li>Chiều cao $h$ của đai thang lớn hơn nhiều so với bề dày $\delta$ của đai dẹt nên ứng suất uốn sinh ra lớn hơn.</li>
+<li>Đai thang gồm 4 phần chính (hình 8.3c): lớp sợi (1) tẩm cao su, chịu tải chủ yếu, bố trí gần trọng tâm mặt cắt; lớp vải cao su (2) ở trên lớp (1) để chịu kéo; lớp vải cao su (3) ở dưới lớp (1) chịu nén; lớp vải (4) bọc xung quanh để bảo vệ đai.</li>
+<li>Bộ truyền nhỏ dùng đai thang có răng khá dẻo và dễ uốn.</li><li>Đai thang chế tạo thành một vòng liền nên làm việc ổn định.</li></ul>
+<figure><div data-h="8.3c"></div><figcaption><b>Hình 8.3c.</b> Các lớp vật liệu trong đai thang</figcaption></figure>
+<p>Đai thang được thiết kế cho các dải đường kính bánh đai nhất định, chọn theo tiêu chuẩn. Dây dày hơn đai dẹt nên cần bánh đai lớn hơn để uốn, vì vậy hiệu suất thấp hơn đai dẹt (khoảng 95%). Có thể xếp hai hoặc nhiều dây song song để tăng khả năng tải. Đây là loại đai được dùng rộng rãi nhất, đặc biệt trong tự động hóa và máy công nghiệp.</p>
+<h4>c) Đai lược</h4>
+<p>Mặt cắt ngang hình chiếc lược, kết hợp ưu điểm của đai dẹt và đai thang (hình 8.4a): linh hoạt, truyền được công suất lớn và giảm tải trọng lên ổ trục. Ví dụ trên ô tô, động cơ qua một dây đai lược không chỉ dẫn động máy phát mà còn dẫn động bơm phụ trợ, máy nén điều hòa, quạt và bơm nước.</p>
+<div class="two"><figure><img src="hinh/dai/8-4a.jpg" width="564" height="564" loading="lazy" alt="Ảnh mặt cắt đai lược có nhiều gân dọc" style="width:280px"><figcaption><b>Hình 8.4a.</b> Tiết diện đai lược</figcaption></figure><figure><img src="hinh/dai/8-4b.jpg" width="778" height="480" loading="lazy" alt="Ảnh dây đai lược ký hiệu 5PK1230" style="width:400px"><figcaption><b>Hình 8.4b.</b> Dây đai lược</figcaption></figure></div>
+<h4>d) Đai tròn</h4>
+<p>Tiết diện hình tròn (hình 8.5). Loại đai đặc biệt này thường dùng để truyền chuyển động, ít khi dùng để truyền tải. Do có dạng đối xứng, đai tròn dễ dẫn theo nhiều hướng khác nhau. Thường dùng trong băng chuyền thực phẩm, máy in giấy.</p>
+<figure><img src="hinh/dai/8-5.jpg" width="530" height="247" loading="lazy" alt="Ảnh đai tròn màu xanh vắt qua ba bánh đai" style="width:520px"><figcaption><b>Hình 8.5.</b> Đai tròn</figcaption></figure>
+<h4>e) Đai răng</h4>
+<p>Đai răng làm việc nhờ sự ăn khớp giữa răng trên dây đai với bánh đai nên không trượt. Tỉ số truyền lớn, thường $i\le 12$ (tối đa $i=30$), đạt vị trí chính xác. Đai dẹt và đai thang làm việc nhờ ma sát nên có trượt, làm giảm hiệu suất và độ chính xác. Hình 8.6 là đai răng trong máy in 3D.</p>
+<figure><img src="hinh/dai/8-6.jpg" width="592" height="444" loading="lazy" alt="Ảnh đai răng và bánh răng đai trong máy in 3D" style="width:420px"><figcaption><b>Hình 8.6.</b> Đai răng</figcaption></figure>
+<h3>8.1.3 Ưu và khuyết điểm</h3>
+<div class="two" style="align-items:start"><div><h4>Ưu điểm</h4><ul><li>Làm việc êm nhờ độ đàn hồi của đai, do đó có thể truyền chuyển động với vận tốc lớn.</li><li>Đề phòng quá tải cho động cơ: khi quá tải thì đai trượt trơn.</li><li>Kết cấu đơn giản, dễ chế tạo, dễ sử dụng, giá rẻ.</li><li>Giảm dao động lớn của cơ cấu khi tải trọng thay đổi.</li><li>Truyền được giữa hai trục khá xa nhau (A tới 15 m).</li></ul></div>
+<div><h4>Khuyết điểm</h4><ul><li>Tỉ số truyền không ổn định do trượt đai.</li><li>Lực tác dụng lên ổ lớn làm ổ mau mòn.</li><li>Kích thước bộ truyền lớn hơn các bộ truyền khác.</li><li>Tuổi thọ thấp (1000–5000 giờ), nhất là bộ truyền nhỏ chạy tốc độ cao.</li></ul></div></div>
+<h3>8.1.4 Các kiểu truyền động đai</h3>
+<ul><li><b>Truyền động thường:</b> dùng giữa 2 trục song song, quay cùng chiều. Để làm việc tốt nên bố trí nhánh chùng ở phía trên.</li><li><b>Truyền động chéo:</b> dùng giữa 2 trục song song nhưng quay ngược chiều. Góc ôm α tăng nhưng đai nhanh mòn tại chỗ cọ xát.</li><li><b>Truyền động nửa chéo:</b> dùng giữa 2 trục chéo nhau, góc chéo thường 90°. Góc hợp bởi nhánh đai ra với mặt trung tâm bánh đai ấy không quá 25°. Bộ truyền chỉ làm việc một chiều.</li><li><b>Truyền động góc:</b> dùng giữa 2 trục cắt nhau, thường 90°, cần 2 bánh đai phụ để đổi hướng dây đai.</li></ul>
+<figure><div data-h="8.7"></div><figcaption><b>Hình 8.7.</b> Các kiểu truyền động đai</figcaption></figure>
+<h3>8.1.5 Phương pháp điều chỉnh sức căng đai</h3>
+<p><b>Thay đổi khoảng cách 2 trục:</b> quay đế động cơ theo tâm (hình 8.8a) hoặc trượt tịnh tiến (hình 8.8b).</p>
+<div class="two"><figure><div data-h="8.8a"></div><figcaption><b>Hình 8.8a.</b> Căng đai bằng cách quay quanh tâm</figcaption></figure><figure><div data-h="8.8b"></div><figcaption><b>Hình 8.8b.</b> Căng đai bằng cách trượt tịnh tiến</figcaption></figure></div>
+<p><b>Không thay đổi khoảng cách 2 trục:</b> thường áp dụng cho đai dẹt, gồm 2 cách: cắt bỏ bớt phần chùng rồi nối lại, hoặc dùng bánh căng phụ đặt trên nhánh chùng (hình 8.9).</p>
+<figure><div data-h="8.9"></div><figcaption><b>Hình 8.9.</b> Căng đai bằng bánh đai phụ</figcaption></figure>
+
+<h2 id="m82">8.2 Đặc điểm của đai dẹt và đai thang</h2>
+<h3>8.2.1 Đai dẹt</h3>
+<h4>Vật liệu</h4>
+<ul><li><b>Đai da:</b> khả năng tải, độ bền, tính đàn hồi cao, chịu va đập tốt; giá cao, không dùng nơi có axit hay ẩm ướt.</li><li><b>Đai vải:</b> có loại khâu dày và loại khâu nhiều lớp. Đai vải mềm, làm việc được với bánh đai nhỏ, vận tốc lớn, công suất nhỏ, giá rẻ. Khả năng tải và tuổi thọ thấp, không dùng nơi ẩm ướt, nhiệt độ thay đổi.</li><li><b>Đai vải cao su:</b> làm từ các lớp vải cao su lưu hóa, xếp thành từng lớp (hình 8.10a), cuộn vòng kín (hình 8.10b) hoặc cuộn xoắn ốc (hình 8.10c). Truyền tải tương đối ổn định, bền, ít ảnh hưởng bởi nhiệt độ và độ ẩm nên được dùng rộng rãi; không chịu được va đập và tuổi thọ thấp hơn đai da.</li><li><b>Đai len:</b> dệt từ sợi len, tẩm hỗn hợp oxit và dầu gai. Đàn hồi cao, dùng được khi tải không ổn định, có va đập, bánh đai nhỏ; khả năng tải kém và giá đắt.</li><li><b>Đai vật liệu mới:</b> thường làm từ vật liệu cao phân tử, nhiều ưu điểm, đang được nghiên cứu và phát triển sản xuất.</li></ul>
+<figure><div data-h="8.10"></div><figcaption><b>Hình 8.10.</b> Cách sắp xếp các lớp vải trong đai dẹt</figcaption></figure>
+<h4>Các phương pháp nối đai dẹt</h4>
+<p>Yêu cầu khi nối: mối nối phải bền tương đương tiết diện nguyên, hoặc đủ bền trong thời gian làm việc nhất định; trọng lượng, bề dày và độ cứng của mối nối càng ít khác phần đai nguyên càng tốt để tránh tải trọng động; nối và phục hồi được nhanh.</p>
+<p><b>a) Dán:</b> thường dùng cho đai da và đai vải cao su. Chỗ nối giống phần nguyên nên làm việc được 2 mặt với vận tốc cao; khả năng tải kém và phụ thuộc chất lượng keo (hình 8.11a).</p>
+<figure><div data-h="8.11a"></div><figcaption><b>Hình 8.11a.</b> Dán dây đai</figcaption></figure>
+<p><b>b) Khâu:</b> dùng rộng rãi, làm việc được 2 mặt với vận tốc cao; khả năng tải kém, phụ thuộc dây khâu và chất lượng mối nối (hình 8.11b).</p>
+<figure><div data-h="8.11b"></div><figcaption><b>Hình 8.11b.</b> Khâu dây đai</figcaption></figure>
+<p><b>c) Vật nối:</b> dùng bulông đai ốc, bản lề, miếng kẹp và đinh tán, móc xương cá, miếng kẹp và vít. Chắc chắn, khả năng tải cao; nhưng trọng lượng, bề dày, độ cứng khác phần đai nguyên nên chỉ dùng với vận tốc thấp ($v&lt;10$ m/s), làm việc 1 mặt và kích thước lớn (hình 8.12).</p>
+<figure><div data-h="8.12"></div><figcaption><b>Hình 8.12.</b> Nối đai bằng vật nối</figcaption></figure>
+<h4>Cách đọc ký hiệu đai dẹt</h4>
+<p>Ký hiệu thường ghi theo trình tự: “Loại vật liệu hoặc mã đai – bề dày – quy chuẩn lớp ghép – chiều dài × bề rộng”.</p>
+<div class="two"><figure><img src="hinh/dai/doc-dai-1.jpg" width="800" height="600" loading="lazy" alt="Ảnh đai dẹt màu xanh in ký hiệu trên lưng đai" style="width:360px"><figcaption><b>RER35/30r - TC 8110×80.</b> RER35: cao su chịu dầu, chống mài mòn tốt; 30r: dày 3 mm, dán thêm cao su đỏ dày 7 mm; TC: có lớp vải bọc ngoài; dài 8110 mm, rộng 80 mm.</figcaption></figure><figure><img src="hinh/dai/doc-dai-2.jpg" width="589" height="687" loading="lazy" alt="Ảnh các đai dẹt in ký hiệu TNR 180/40 1020x40" style="width:260px"><figcaption><b>TNR 180/40 1020×40.</b> TNR: mã loại đai; 180/40: dày δ = 18 mm; dài L = 1020 mm, rộng 40 mm.</figcaption></figure></div>
+<h3>8.2.2 Đai thang</h3>
+<p><b>Bảng 8.1.</b> Kích thước mặt cắt, đường kính bánh đai các loại đai thang, ISO 1081-95. Z đến E là đai thang thường; SPZ đến SPC là đai thang hẹp.</p>
+<div class="scroll"><table class="num"><thead><tr><th>Ký hiệu</th><th>b<sub>p</sub> (mm)</th><th>b<sub>0</sub> (mm)</th><th>h (mm)</th><th>y<sub>0</sub> (mm)</th><th>A (mm²)</th><th>Chiều dài đai (mm)</th><th>T<sub>r</sub> (N·m)</th><th>d<sub>min</sub> (mm)</th></tr></thead><tbody><tr><td>Z</td><td>8,5</td><td>10</td><td>6</td><td>2,1</td><td>47</td><td>400–2500</td><td>&lt;25</td><td>63 (50)</td></tr><tr><td>A</td><td>11</td><td>13</td><td>8</td><td>2,8</td><td>81</td><td>560–4000</td><td>11–70</td><td>90 (75)</td></tr><tr><td>B</td><td>14</td><td>17</td><td>10,5</td><td>4</td><td>138</td><td>800–6300</td><td>40–190</td><td>125</td></tr><tr><td>C</td><td>19</td><td>22</td><td>13,5</td><td>4,8</td><td>230</td><td>1800–10600</td><td>110–550</td><td>200</td></tr><tr><td>D</td><td>27</td><td>32</td><td>19</td><td>6,9</td><td>476</td><td>3150–15000</td><td>450–2000</td><td>315 (355)</td></tr><tr><td>E</td><td>32</td><td>38</td><td>23,5</td><td>8,3</td><td>692</td><td>4500–18000</td><td>1100–4500</td><td>500 (500)</td></tr><tr><td>SPZ</td><td>8,5</td><td>10</td><td>8</td><td>2</td><td>56</td><td>630–3550</td><td>&lt;500</td><td>63</td></tr><tr><td>SPA</td><td>11</td><td>13</td><td>10</td><td>2,8</td><td>93</td><td>800–4500</td><td>90–400</td><td>90</td></tr><tr><td>SPB</td><td>14</td><td>17</td><td>13</td><td>3,5</td><td>159</td><td>1250–8000</td><td>300–2000</td><td>140</td></tr><tr><td>SPC</td><td>19</td><td>22</td><td>18</td><td>4,8</td><td>278</td><td>2000–8000</td><td>2000</td><td>224</td></tr></tbody></table></div>
+<ul><li>Đai thường có tỉ số $b_p/h\approx 1{,}4$; đai hẹp $b_p/h\approx 1{,}05$–$1{,}1$; đai rộng $b_p/h\approx 2$–$4{,}5$.</li><li>Theo ISO 4183-1995 có 7 loại tiết diện đai thường, từ nhỏ đến lớn: Y, Z, A, B, C, D, E.</li><li>Chiều dài $L$ theo dãy tiêu chuẩn (mm): 400, 450, 500, 560, 630, 710, 800, 900, 1000, 1120, 1250, 1400, 1600, 1800, 2000, 2240, 2500, 2800, 3150, 3550, 4000, 5000, 5600, 6300, 7100, 8000, 9000, 10000, 11200, 12500, 14000, 16000, 18000…</li></ul>
+<p>Ký hiệu trên dây tùy hãng, cơ bản gồm 2 phần “chữ + số”. Phần chữ ghi tên hãng, loại bản đai và một số tính chất. Phần số có thể ghi bề rộng đáy lớn của hình thang và chiều dài đai theo inch hoặc mm.</p>
+<div class="two"><figure><img src="hinh/dai/8-13a.jpg" width="545" height="491" loading="lazy" alt="Ảnh đai thang Bando V Belt B-66" style="width:330px"><figcaption><b>Hình 8.13a.</b> <b>Bando V Belt B-66:</b> bản đai B, dài 66 inch = 66 × 25,4 = 1676,4 mm</figcaption></figure><figure><img src="hinh/dai/8-13b.jpg" width="693" height="509" loading="lazy" alt="Ảnh các đai thang Bando SPB 2280 LW" style="width:380px"><figcaption><b>Hình 8.13b.</b> <b>Bando SPB 2280 Lw:</b> đai thang có răng SPB, chiều dài làm việc L = 2280 mm</figcaption></figure></div>
+
+<h2 id="m83">8.3 Những vấn đề cơ bản</h2>
+<h3>8.3.1 Các thông số hình học (hình 8.14)</h3>
+<ul><li>$D_1$ và $D_2$: đường kính bánh đai dẫn và bị dẫn.</li><li>$A$: khoảng cách giữa 2 trục.</li><li>$\alpha_1$, $\alpha_2$: góc ôm trên bánh dẫn và bánh bị dẫn, $\alpha_1=\pi-2\beta$, $\alpha_2=\pi+2\beta$.</li><li>$\gamma=2\beta$: góc giữa 2 nhánh đai.</li></ul>
+<figure><div data-h="8.14"></div><figcaption><b>Hình 8.14.</b> Thông số hình học của bộ truyền đai</figcaption></figure>
+<p>Ta có $\sin\beta=\frac{D_2-D_1}{2A}$. Góc $\beta$ thường rất nhỏ nên $\sin\beta\approx\beta$ và $\cos\beta\approx 1-\frac{\beta^2}{2}$. Do đó:</p>
+<div class="f" data-t="\alpha_1=180^\circ-\frac{D_2-D_1}{A}\cdot 57^\circ\qquad \alpha_2=180^\circ+\frac{D_2-D_1}{A}\cdot 57^\circ\tag{8.1}"></div>
+<p>Chiều dài dây đai $L=\overline{AB}+\overset{\frown}{BC}+\overline{CD}+\overset{\frown}{DA}$:</p>
+<div class="f" data-t="L=2A+\frac{\pi}{2}(D_1+D_2)+\frac{(D_2-D_1)^2}{4A}\tag{8.2}"></div>
+<p>Khi đã chọn $L$ tiêu chuẩn, tính lại khoảng cách trục:</p>
+<div class="f" data-t="A=\frac{2L-\pi(D_1+D_2)+\sqrt{\left[2L-\pi(D_1+D_2)\right]^2-8(D_2-D_1)^2}}{8}\tag{8.3}"></div>
+<h3>8.3.2 Lực tác dụng lên đai (hình 8.15)</h3>
+<p>Bộ truyền cần lực căng ban đầu để tạo ma sát giữa dây đai và bánh đai. Gọi $S_0$ là lực căng ban đầu khi bộ truyền chưa làm việc. Khi truyền mômen xoắn, lực trên nhánh căng tăng thêm một lượng và lực trên nhánh chùng giảm đi một lượng tương ứng. Gọi $S_1$ là lực trên nhánh căng, $S_2$ là lực trên nhánh chùng:</p>
+<div class="f" data-t="S_1-S_2=P=\frac{2M_z}{D}"></div>
+<figure><div data-h="8.15"></div><figcaption><b>Hình 8.15.</b> Lực trên hai nhánh dây đai</figcaption></figure>
+<p>Giả sử chiều dài hình học của đai không phụ thuộc tải trọng. Gọi $\Delta S$ là lực tăng hay giảm trên mỗi nhánh:</p>
+<div class="f" data-t="S_1=S_0+\Delta S=S_0+\frac{P}{2}\qquad S_2=S_0-\Delta S=S_0-\frac{P}{2}\tag{8.4}"></div>
+<h3>8.3.3 Ứng suất sinh ra trong bộ truyền đai</h3>
+<p>Trên dây đai có 3 loại ứng suất: kéo, uốn và ly tâm. Ứng suất ly tâm có khuynh hướng làm đai văng ra khỏi bánh, giảm khả năng tải nhưng không ảnh hưởng tuổi thọ đai và thường bé nên có thể bỏ qua khi tính toán (hình 8.16).</p>
+<figure><div data-h="8.16"></div><figcaption><b>Hình 8.16.</b> Phân bố ứng suất trên bộ truyền đai: vạch càng dài, ứng suất càng lớn</figcaption></figure>
+<p><b>Ứng suất kéo.</b> Gọi $\sigma_0=\frac{S_0}{F}$ là ứng suất căng ban đầu và $\sigma_P=\frac{P}{F}$. Trên nhánh căng và nhánh chùng:</p>
+<div class="f" data-t="\sigma_{k1}=\frac{S_1}{F}=\sigma_0+\frac{\sigma_P}{2}\qquad \sigma_{k2}=\frac{S_2}{F}=\sigma_0-\frac{\sigma_P}{2}\tag{8.5a, b}"></div>
+<p><b>Ứng suất uốn</b> sinh ra khi dây đai vòng qua bánh đai. Với đai dẹt dùng bề dày $\delta$, với đai thang thay $\delta$ bằng $h$:</p>
+<div class="f" data-t="\sigma_{u1}=E\,\frac{\delta}{D_1}\qquad \sigma_{u2}=E\,\frac{\delta}{D_2}\tag{8.5c, d}"></div>
+<h3>8.3.4 Sự trượt của đai</h3>
+<p>Trượt là khi vận tốc dây đai và bánh đai không bằng nhau, thường $V_2$ nhỏ hơn $V_1$. Có 2 loại: trượt đàn hồi và trượt trơn (hình 8.17).</p>
+<figure><div data-h="8.17"></div><figcaption><b>Hình 8.17.</b> Thí nghiệm trượt đai</figcaption></figure>
+<p><b>a) Trượt đàn hồi</b> tất nhiên xảy ra khi làm việc, do tính đàn hồi của dây đai: dây trên nhánh dẫn dãn ra làm đai trượt trên bánh. Độ chênh vận tốc $\Delta V=V_1-V_2$. Hệ số trượt $\xi=\frac{\Delta V}{V_1}$, thực tế lấy $\xi=0{,}01$–$0{,}02$. Tỉ số truyền khi đó:</p>
+<div class="f" data-t="i=\frac{D_2}{D_1(1-\xi)}"></div>
+<p><b>b) Trượt trơn</b> gồm trượt từng phần và trượt toàn phần. Thường xảy ra khi góc ôm quá nhỏ ($\alpha_1&lt;[\alpha]$), khi lực căng ban đầu quá nhỏ (đai bị dãn trong quá trình làm việc nên $S_0$ giảm), hay khi quá tải đột ngột. Trượt trơn làm đai mau mòn, giảm tuổi thọ và hiệu suất. Tùy nguyên nhân mà tìm cách khắc phục.</p>
+<h3>8.3.5 Đường cong trượt và đường cong hiệu suất</h3>
+<p>Khả năng tải của bộ truyền đai được đặc trưng bởi đường cong trượt và đường cong hiệu suất, lập từ kết quả thí nghiệm (hình 8.18).</p>
+<figure><div data-h="8.18"></div><figcaption><b>Hình 8.18.</b> Đường cong trượt và đường cong hiệu suất</figcaption></figure>
+<ul><li>Trục tung: hệ số trượt $\xi=\frac{V_1-V_2}{V_1}$ và hiệu suất $\eta=\frac{N_2}{N_1}$.</li><li>Trục hoành: hệ số kéo $\varphi=\frac{P}{2S_0}=\frac{\sigma_P}{2\sigma_0}$.</li><li>Hệ số kéo tới hạn $\varphi_0=\frac{P_0}{2S_0}$ phụ thuộc loại đai: đai da và vải cao su 0,6; đai vải 0,5; đai len 0,4; đai chất dẻo 0,45–0,5.</li></ul>
+<p><b>Đường cong trượt</b></p>
+<ul><li>$0\le\varphi\le\varphi_0$: gần như đoạn thẳng. Cùng $S_0$, tăng tải $P$ thì $\xi$ tăng bậc nhất. Chỉ có trượt đàn hồi.</li><li>$\varphi_0\le\varphi\le\varphi_{max}$: đoạn cong, $\xi$ tăng nhanh hơn $\varphi$. Bắt đầu có trượt trơn, đai mau mòn. Đây là giai đoạn trượt từng phần.</li><li>$\varphi\approx\varphi_{max}$: tiệm cận, $\xi$ tăng rất nhanh, bộ truyền không làm việc được. Đây là giai đoạn trượt toàn phần.</li></ul>
+<p><b>Đường cong hiệu suất</b> tăng theo $\varphi$, đạt cực đại khi $\varphi\approx\varphi_0$, sau đó giảm dần và giảm nhanh khi $\varphi\approx\varphi_{max}$.</p>
+<p>Vậy bộ truyền làm việc có lợi nhất khi $\varphi\approx\varphi_0$: dùng hết công suất, hiệu suất cực đại. $\varphi&lt;\varphi_0$ là non tải; $\varphi&gt;\varphi_0$ là quá tải, đai mau mòn, tuổi thọ giảm.</p>
+
+<h2 id="m84">8.4 Tính toán bộ truyền đai</h2>
+<p>Mục đích là xác định kích thước bộ truyền theo điều kiện đã cho, dựa trên lý thuyết truyền động đai và số liệu thực nghiệm. Có 2 phương pháp.</p>
+<h3>8.4.1 Tính theo khả năng kéo</h3>
+<p>Bộ truyền làm việc bình thường thì chỉ có trượt đàn hồi, không có trượt trơn, nên hệ số kéo không vượt quá trị số tới hạn ($\varphi\le\varphi_0$). Nói cách khác, tải trọng không vượt quá tải trọng có ích cho phép: $P\le[P]_0$ với $[P]_0=2S_0\varphi_0$. Ứng suất có ích cho phép:</p>
+<div class="f" data-t="[\sigma_P]_0=2\,\sigma_0\,\varphi_0"></div>
+<p>Ứng suất căng ban đầu quyết định khả năng tải: $\sigma_0$ tăng thì ứng suất có ích cho phép tăng. Nhưng $\sigma_0$ quá lớn làm đai mau dãn, quá nhỏ đai cũng mau hỏng. Đai dẹt lấy $\sigma_0=1{,}8$–$2\ \mathrm{N/mm^2}$, đai thang $\sigma_0=1{,}2$–$1{,}5\ \mathrm{N/mm^2}$.</p>
+<p><b>Bảng 8.2.</b> Ứng suất có ích cho phép $[\sigma_P]_0$ của đai dẹt, N/mm² (với $\sigma_0=1{,}8\ \mathrm{N/mm^2}$)</p>
+<div class="scroll"><table class="num"><thead><tr><th>Loại đai \ D<sub>1</sub>/δ</th><th>20</th><th>25</th><th>30</th><th>35</th><th>40</th><th>45</th><th>50</th><th>60</th><th>75</th><th>100</th></tr></thead><tbody><tr><td>Vải cao su</td><td>–</td><td>(2,1)</td><td>2,17</td><td>2,2</td><td>2,25</td><td>2,28</td><td>2,3</td><td>2,33</td><td>2,37</td><td>2,4</td></tr><tr><td>Da</td><td>(1,4)</td><td>1,7</td><td>1,9</td><td>2,04</td><td>2,15</td><td>2,23</td><td>2,3</td><td>2,4</td><td>2,5</td><td>2,6</td></tr><tr><td>Vải</td><td>(1,35)</td><td>1,5</td><td>1,6</td><td>1,67</td><td>1,72</td><td>1,77</td><td>1,8</td><td>1,85</td><td>1,9</td><td>1,95</td></tr><tr><td>Len</td><td>(1,05)</td><td>1,2</td><td>1,3</td><td>1,37</td><td>1,47</td><td>1,47</td><td>1,5</td><td>1,5</td><td>1,6</td><td>1,65</td></tr></tbody></table></div>
+<ul class="small"><li>$\sigma_0=2\ \mathrm{N/mm^2}$: tăng trị số trong bảng 10%; $\sigma_0=1{,}6\ \mathrm{N/mm^2}$: giảm 10%.</li><li>Bánh đai bằng chất dẻo hoặc gỗ: tăng 20%. Nơi có bụi hoặc ẩm ướt: giảm 10–30%.</li><li>Trị số trong ngoặc chỉ dùng khi không yêu cầu tuổi thọ đai lớn.</li></ul>
+<p><b>Bảng 8.3.</b> Ứng suất có ích cho phép $[\sigma_P]_0$ của đai thang (với $\sigma_0=1{,}2\ \mathrm{N/mm^2}$)</p>
+<div class="scroll"><table><thead><tr><th>Loại đai</th><th>D<sub>1</sub> (mm) → [σ<sub>P</sub>]<sub>0</sub> (N/mm²)</th></tr></thead><tbody><tr><td><b>O</b></td><td>70 → <b>1,5</b> &nbsp;·&nbsp; 80 → <b>1,57</b> &nbsp;·&nbsp; ≥90 → <b>1,65</b></td></tr><tr><td><b>A</b></td><td>100 → <b>1,51</b> &nbsp;·&nbsp; 112 → <b>1,61</b> &nbsp;·&nbsp; ≥125 → <b>1,7</b></td></tr><tr><td><b>Б</b></td><td>140 → <b>1,51</b> &nbsp;·&nbsp; 160 → <b>1,67</b> &nbsp;·&nbsp; ≥180 → <b>1,74</b></td></tr><tr><td><b>B</b></td><td>200 → <b>1,51</b> &nbsp;·&nbsp; 225 → <b>1,69</b> &nbsp;·&nbsp; 250 → <b>1,84</b> &nbsp;·&nbsp; ≥280 → <b>1,91</b></td></tr><tr><td><b>Γ</b></td><td>320 → <b>1,51</b> &nbsp;·&nbsp; 360 → <b>1,72</b> &nbsp;·&nbsp; 400 → <b>1,91</b> &nbsp;·&nbsp; ≥450 → <b>1,92</b></td></tr><tr><td><b>Д</b></td><td>500 → <b>1,51</b> &nbsp;·&nbsp; 560 → <b>1,72</b> &nbsp;·&nbsp; ≥630 → <b>1,92</b></td></tr><tr><td><b>E</b></td><td>800 → <b>1,51</b> &nbsp;·&nbsp; 900 → <b>1,73</b> &nbsp;·&nbsp; ≥1000 → <b>1,92</b></td></tr></tbody></table></div>
+<p class="small">$\sigma_0=1{,}5\ \mathrm{N/mm^2}$: tăng 12%; $\sigma_0=0{,}9\ \mathrm{N/mm^2}$: giảm 20%.</p>
+<p>Điều kiện thực tế khác điều kiện thí nghiệm nên nhân thêm hệ số điều chỉnh: $[\sigma_P]=[\sigma_P]_0\cdot C$.</p>
+<h4>a) Đai dẹt</h4>
+<p>Điều kiện $\sigma_P=\frac{P}{F}\le[\sigma_P]_0\cdot C$ với $F=b\cdot\delta$. Bề dày $\delta$ chọn theo $D_1$ sao cho $\delta/D_1$ không quá lớn: da $\frac{1}{35}\left(\frac{1}{25}\right)$; vải cao su $\frac{1}{40}\left(\frac{1}{30}\right)$; vải và len $\frac{1}{30}\left(\frac{1}{25}\right)$. Trị số trong ngoặc dùng khi bộ truyền làm việc trong thời gian ngắn.</p>
+<p>Hệ số $C=C_t\cdot C_\alpha\cdot C_v\cdot C_b$, trong đó $C_t$ xét ảnh hưởng của tải trọng, $C_\alpha$ của góc ôm, $C_v$ của vận tốc, $C_b$ của cách bố trí bộ truyền. Bề rộng đai:</p>
+<div class="f" data-t="b\ge\frac{1000\,N}{[\sigma_P]_0\cdot C_t\cdot C_\alpha\cdot C_v\cdot C_b\cdot\delta\cdot v}\tag{8.6a}"></div>
+<h4>b) Đai thang</h4>
+<p>Loại đai thường chọn theo công suất nên đã biết tiết diện $F$; chỉ cần tính số dây đai $Z$, với $C=C_t\cdot C_\alpha\cdot C_v$:</p>
+<div class="f" data-t="Z\ge\frac{1000\,N}{[\sigma_P]_0\cdot C_t\cdot C_\alpha\cdot C_v\cdot F\cdot v}\tag{8.6b}"></div>
+<h3>8.4.2 Tính theo độ bền lâu</h3>
+<p>Bộ truyền không những phải đủ khả năng kéo mà còn phải làm việc bình thường trong thời gian yêu cầu, nhất là bộ truyền tải nặng, vận tốc cao hoặc kích thước nhỏ gọn. Ứng suất tại mỗi mặt cắt thay đổi theo vị trí của nó so với bánh đai; sự thay đổi đó làm các lớp đai bong dần rồi hỏng. Để đai bền lâu, số vòng chạy trong 1 giây không được vượt trị số cho phép:</p>
+<div class="f" data-t="u=\frac{v_1}{L}=\frac{\pi\,D_1\,n_1}{6\cdot 10^4\,L}\le[u]\tag{8.7}"></div>
+<p>Ở đây $D_1$ tính bằng mm, $L$ bằng m. Đai dẹt $[u]=3$–$5$, đai thang $[u]=10$. Có thể giảm $u$ bằng cách tăng chiều dài đai:</p>
+<div class="f" data-t="L\ge\frac{\pi\,D_1\,n_1}{6\cdot 10^4\,[u]}"></div>
+
+<h2 id="m85">8.5 Kết cấu bánh đai</h2>
+<p>Bánh đai gồm 3 phần chính: vành ngoài tiếp xúc trực tiếp với dây đai, may-ơ để lắp bánh đai lên trục, và nan hoa hay đĩa để nối vành với may-ơ (hình 8.19).</p>
+<figure><div data-h="8.19"></div><figcaption><b>Hình 8.19.</b> Kết cấu bánh đai</figcaption></figure>
+<p>Bánh đai được đúc hay hàn. Bánh nhỏ thường đúc; bánh lớn thường làm rời từng bộ phận rồi hàn ghép lại, dễ chế tạo, tháo lắp hơn và tránh ứng suất dư khi đúc khối lớn. Vật liệu thường là gang, thép, hợp kim màu.</p>
+<p>Yêu cầu: đủ sức bền, khối lượng nhỏ, đồng tâm với trục, mặt làm việc với dây đai phải nhẵn, không có ứng suất dư do đúc hay hàn.</p>
+
+<h2 id="m86">8.6 Trình tự tính toán thiết kế</h2>
+<p>Thường cho biết: công dụng, chế độ và điều kiện làm việc, loại động cơ, kiểu truyền động, công suất cần truyền, số vòng quay trục dẫn và bị dẫn. Cần xác định: kích thước đai, bánh đai, khoảng cách trục $A$, chiều dài $L$ và lực tác dụng lên trục.</p>
+<div class="two" style="align-items:start"><div><h4>Đai dẹt: 7 bước</h4><ol><li>Chọn vật liệu làm đai.</li><li>Xác định đường kính bánh nhỏ theo công thức kinh nghiệm.</li><li>Xác định khoảng cách trục $A$ và chiều dài $L$.</li><li>Tính góc ôm.</li><li>Xác định tiết diện đai.</li><li>Xác định bề rộng $B$ của bánh đai.</li><li>Tính lực căng và lực tác dụng lên trục.</li></ol></div>
+<div><h4>Đai thang: 9 bước</h4><ol><li>Chọn loại đai.</li><li>Xác định đường kính bánh nhỏ $D_1$.</li><li>Tính đường kính bánh lớn $D_2$.</li><li>Chọn sơ bộ khoảng cách trục $A$.</li><li>Xác định chiều dài đai $L$ theo $A$ sơ bộ.</li><li>Tính chính xác $A$ theo $L$.</li><li>Tính góc ôm $\alpha_1$.</li><li>Xác định số dây đai cần thiết.</li><li>Tính lực căng ban đầu và lực tác dụng lên trục.</li></ol></div></div>
+<div class="vd"><h4>Ví dụ 8.1</h4><p>Bộ truyền đai dẹt dẫn động từ động cơ đốt trong, $N_1=25$ kW, $n_1=1240$ vg/ph, $n_2=315$ vg/ph, $D_1=320$ mm, $D_2=1250$ mm, $A=3140$ mm. Bộ truyền làm việc 1 ca mỗi ngày, đai được căng định kỳ, đặt nằm ngang. Tính $i$, $L$, $\alpha_1$, $u$.</p>
+<div class="scroll" data-t="i=\frac{n_1}{n_2}=\frac{1240}{315}=3{,}94"></div><div class="scroll" data-t="L=2\cdot 3140+\frac{\pi}{2}(320+1250)+\frac{(1250-320)^2}{4\cdot 3140}=8815\ \mathrm{mm}"></div><div class="scroll" data-t="\alpha_1=180^\circ-\frac{1250-320}{3140}\cdot 57^\circ=163{,}1^\circ"></div><div class="scroll" data-t="u=\frac{\pi\cdot 320\cdot 1240}{60\cdot 1000\cdot 8{,}815}=2{,}36\ \text{vòng/giây}"></div></div>
+<div class="vd"><h4>Ví dụ 8.2</h4><p>Bộ truyền đai thang truyền 7,5 kW, $n_1=1440$ vg/ph, $D_1=180$ mm, $D_2=630$ mm, $\xi=0{,}02$, $A=605$ mm. Tính $n_2$, $v_1$, $L$, $\alpha_1$.</p>
+<div class="scroll" data-t="n_2=\frac{D_1 n_1(1-\xi)}{D_2}=\frac{180\cdot 1440\cdot 0{,}98}{630}=403\ \text{vg/ph}"></div><div class="scroll" data-t="v_1=\frac{\pi\cdot 180\cdot 1440}{60\cdot 1000}=13{,}6\ \mathrm{m/s}"></div><div class="scroll" data-t="L=2\cdot 605+\frac{\pi}{2}(630+180)+\frac{(630-180)^2}{4\cdot 605}=2566\ \mathrm{mm}"></div><div class="scroll" data-t="\alpha_1=180^\circ-\frac{630-180}{605}\cdot 57^\circ=137{,}6^\circ=137^\circ 36'"></div></div>
+<h2 id="m87">8.7 Câu hỏi ôn tập</h2>
+<ol><li>Trình bày các ưu điểm, khuyết điểm của truyền động đai.</li><li>Trình bày các biện pháp khắc phục sự trượt trơn của đai.</li><li>Trình bày các yêu cầu về vật liệu làm đai và nối đai.</li><li>Trình bày các loại ứng suất phát sinh trong đai.</li><li>Vẽ và giải thích đường cong trượt và đường cong hiệu suất, từ đó nêu ứng dụng trong tính toán truyền động đai.</li></ol>
+<p><a class="btn main" href="#dai-lam-bai">Làm trắc nghiệm và bài tập →</a></p>
+</article>
+  </div></section>
+
+  <section class="panel" id="tab-lam" role="tabpanel" aria-label="Làm bài" hidden><div class="wrap stack2">
+    <div><h2>Bài tập</h2><p class="small">Nhập số với dấu phẩy, ví dụ 12,5. Sai số 1% vẫn tính đúng. Bài làm lưu trên máy này.</p></div>
+    <div class="stack2" id="ds-bai"></div>
+    <div class="box"><div class="exh"><h2>Trắc nghiệm</h2><div class="exa" style="margin:0"><span class="small" id="tn-diem"></span><button type="button" id="tn-lai">Làm lại</button></div></div><div class="mcq" id="tn"></div></div>
+  </div></section>
+
+  <section class="panel" id="tab-tra" role="tabpanel" aria-label="Tra cứu" hidden><div class="wrap stack2">
+    <div class="box"><h2>Công thức và đơn vị</h2><table class="stk"><thead><tr><th>Cần tính</th><th>Công thức</th><th>Đơn vị</th></tr></thead><tbody><tr><td><b>Tỉ số truyền</b></td><td><span class="scroll" data-t="\displaystyle i=\frac{n_1}{n_2}=\frac{D_2}{D_1(1-\xi)}"></span></td><td>không có đơn vị</td></tr><tr><td><b>Vận tốc đai</b></td><td><span class="scroll" data-t="\displaystyle v_1=\frac{\pi D_1 n_1}{60\cdot 1000}"></span></td><td>D₁ mm, n₁ vg/ph → m/s</td></tr><tr><td><b>Góc ôm bánh nhỏ</b></td><td><span class="scroll" data-t="\displaystyle \alpha_1=180^\circ-\frac{D_2-D_1}{A}\cdot 57^\circ"></span></td><td>D, A cùng mm → độ</td></tr><tr><td><b>Chiều dài đai</b></td><td><span class="scroll" data-t="\displaystyle L=2A+\frac{\pi}{2}(D_1+D_2)+\frac{(D_2-D_1)^2}{4A}"></span></td><td>tất cả mm</td></tr><tr><td><b>Lực vòng</b></td><td><span class="scroll" data-t="\displaystyle P=\frac{1000N}{v_1}"></span></td><td>N kW, v₁ m/s → N</td></tr><tr><td><b>Lực trên hai nhánh</b></td><td><span class="scroll" data-t="\displaystyle S_{1,2}=S_0\pm\frac{P}{2}"></span></td><td>N</td></tr><tr><td><b>Ứng suất kéo</b></td><td><span class="scroll" data-t="\displaystyle \sigma_{k1,2}=\frac{S_{1,2}}{F}"></span></td><td>N và mm² → N/mm²</td></tr><tr><td><b>Hệ số kéo</b></td><td><span class="scroll" data-t="\displaystyle \varphi=\frac{P}{2S_0}\le\varphi_0"></span></td><td>không có đơn vị</td></tr><tr><td><b>Số vòng chạy</b></td><td><span class="scroll" data-t="\displaystyle u=\frac{v_1}{L}\le[u]"></span></td><td>v₁ m/s, L mét → vòng/giây</td></tr></tbody></table></div>
+    <div class="box"><h2>Năm loại đai</h2><div class="kinds"><div><img src="hinh/dai/3d/k1.webp" width="560" height="400" loading="lazy" alt="Đoạn đai dẹt"><b>Đai dẹt</b><p class="small">Mỏng, dùng được bánh nhỏ, hiệu suất tới 98%. Băng tải, máy in, máy dệt.</p></div><div><img src="hinh/dai/3d/k2.webp" width="560" height="400" loading="lazy" alt="Đoạn đai thang"><b>Đai thang</b><p class="small">Chêm trong rãnh nên bám tốt. Dùng nhiều nhất trong máy công nghiệp.</p></div><div><img src="hinh/dai/3d/k3.webp" width="560" height="400" loading="lazy" alt="Đoạn đai lược"><b>Đai lược</b><p class="small">Dẻo như đai dẹt, bám như đai thang. Dây curoa ô tô.</p></div><div><img src="hinh/dai/3d/k4.webp" width="560" height="400" loading="lazy" alt="Đoạn đai tròn"><b>Đai tròn</b><p class="small">Đổi hướng dễ, truyền chuyển động là chính.</p></div><div><img src="hinh/dai/3d/k5.webp" width="560" height="400" loading="lazy" alt="Đoạn đai răng"><b>Đai răng</b><p class="small">Ăn khớp nên không trượt. Máy in 3D, máy CNC.</p></div></div></div>
+    <div class="box"><h2>Sáu lỗi hay gặp</h2><ul class="err"><li><b>Quên đổi L ra mét khi tính u</b>v₁ là m/s nên L phải là m. Kết quả u thường từ 1 đến 10; ra số cỡ 0,00… là quên đổi.</li><li><b>Cộng cả P vào nhánh căng</b>Mỗi nhánh chỉ thay đổi P/2. Thử lại: S₁ − S₂ phải bằng P.</li><li><b>Quên chia 2 ở số hạng có π</b>Mỗi bánh dây chỉ ôm khoảng nửa vòng, nên là π/2·(D₁ + D₂).</li><li><b>Lấy nhầm góc ôm</b>Bánh nhỏ ôm ít hơn 180° (dấu trừ), bánh lớn ôm nhiều hơn 180° (dấu cộng). Tổng bằng 360°.</li><li><b>Bỏ quên hệ số trượt</b>Đề cho ξ thì phải nhân (1 − ξ) khi tính n₂.</li><li><b>Dùng D₂ để tính v₁</b>v₁ là vận tốc trên bánh dẫn: dùng D₁ và n₁.</li></ul></div>
+  </div></section>
+</div>
+</main>
+<footer><div class="wrap"><p>Nguyên lý - Chi tiết máy · Tài liệu học tập dành cho sinh viên.</p><p>Nội dung theo giáo trình Nguyên lý - Chi tiết máy, Trường Cao đẳng Kỹ thuật Cao Thắng, Bộ môn Kỹ thuật Cơ sở.</p></div></footer>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="js/chung.js"></script>
+<script src="js/ve.js"></script>
+<script src="js/chuong.js"></script>
+<script src="js/hinh-dai.js"></script>
+<script src="js/trang-chu.js"></script>
+<script src="js/dai-mo-phong.js"></script>
+<script src="js/dai-bai-tap.js"></script>
+</body>
+</html>
