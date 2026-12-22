@@ -62,16 +62,22 @@ window.Web = (() => {
   function vua(sim) {
     const svg = sim.querySelector(".mp svg, #mo-phong svg");
     if (!svg || (sim.offsetParent === null && !sim.classList.contains("to"))) return;
-    const cs = getComputedStyle(sim), r = sim.getBoundingClientRect();
+    const r = sim.getBoundingClientRect();
     let max;
+    // Không thu hình nhỏ hơn tỉ lệ 1:1 so với khung vẽ (chữ trong hình dưới mức đó khó đọc)
+    const vb = svg.viewBox && svg.viewBox.baseVal, san = vb && vb.height ? vb.height : 200, day = Math.max(200, san);
     if (sim.classList.contains("to")) max = innerHeight - (svg.getBoundingClientRect().top - r.top + sim.scrollTop) - 20;
-    else if (cs.position === "sticky") {
-      const dinh = document.documentElement.classList.contains("chieu") ? Math.max(parseFloat(cs.top), r.top + scrollY) : parseFloat(cs.top);
+    else {
+      // Khung đứng yên khi cuộn bài nếu vừa màn hình. Không vừa (hình đã ở tỉ lệ 1:1) thì khung nằm trong dòng trang,
+      // trang cuộn một lần, không có thanh cuộn riêng trong khung.
+      sim.classList.remove("dai-qua");
+      const c2 = getComputedStyle(sim);
+      if (c2.position !== "sticky") { sim.style.removeProperty("--svg-max"); return; }
+      const dinh = document.documentElement.classList.contains("chieu") ? Math.max(parseFloat(c2.top), sim.getBoundingClientRect().top + scrollY) : parseFloat(c2.top);
       max = innerHeight - dinh - 14 - (sim.scrollHeight - svg.getBoundingClientRect().height);
-    } else { sim.style.removeProperty("--svg-max"); return; }
-    // Không thu hình nhỏ hơn tỉ lệ 1:1 so với khung vẽ (chữ trong hình dưới mức đó khó đọc); thiếu chỗ thì khung tự cuộn
-    const vb = svg.viewBox && svg.viewBox.baseVal, san = vb && vb.height ? vb.height : 200;
-    const v = Math.round(Math.max(sim.classList.contains("to") ? 260 : Math.max(200, san), max)) + "px";
+      if (max < day) sim.classList.add("dai-qua");
+    }
+    const v = Math.round(Math.max(sim.classList.contains("to") ? 260 : day, max)) + "px";
     if (sim.style.getPropertyValue("--svg-max") !== v) sim.style.setProperty("--svg-max", v);
   }
   // Theo dõi cả khung lẫn các phần bên trong (thanh trượt, kết quả đổi chiều cao khi đổi bước, kéo thanh trượt)

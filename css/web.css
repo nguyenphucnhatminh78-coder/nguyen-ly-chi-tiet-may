@@ -353,3 +353,5 @@ h1 .sym .katex, h2 .sym .katex, h3 .sym .katex, h4 .sym .katex, .math-run.is-bol
 b .math-run .katex, strong .math-run .katex, b .sym .katex, strong .sym .katex { font-weight: 700; }
 td .math-run, th .math-run { white-space: nowrap; }
 footer .phien-ban { font-size: .78rem; opacity: .7; margin-top: .4em; }
+/* Khung mô phỏng cao hơn màn hình: nằm trong dòng trang, không có thanh cuộn riêng (chung.js, vua) */
+html .sim.dai-qua { position: relative; top: auto; max-height: none; overflow: visible; }
