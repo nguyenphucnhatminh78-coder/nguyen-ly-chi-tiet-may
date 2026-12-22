@@ -352,6 +352,8 @@
     var solid = toks.filter(function (k) { return k.t !== "ws"; });
     if (solid.length === 1 && (solid[0].t === "rel" || (solid[0].t === "op" && /[+−×]/.test(solid[0].v)))) {
       var k0 = solid[0];
+      // Mũi tên đứng cuối nút, liên kết ("Học tiếp →", "Làm bài →") là trang trí, không phải công thức
+      if (/[→⇒←]/.test(k0.v) && !/\S/.test(s.slice(k0.e).split("\n")[0])) return;
       if (/\s/.test(s.charAt(k0.s - 1) || " ") && /\s/.test(s.charAt(k0.e) || " ")) out.push([k0]);
       return;
     }
