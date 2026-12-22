@@ -341,3 +341,14 @@ html .sim.to { position: fixed; inset: 0; z-index: 100; max-height: none; top: 0
 .chieu .sl { padding-top: 4px; }
 .chieu .hero { padding: 28px 0; }
 @media (max-width: 1500px) { .chieu .brand { font-size: 0; gap: 0; } }
+
+/* Công thức trong câu chữ viết bằng KaTeX (js/ky-hieu.js, như web Cơ ứng dụng C) */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sym { white-space: nowrap; }
+/* Chữ đọc được (ẩn) nằm trong cụm, không thò ra ngoài bảng cuộn ngang */
+.sym, .math-run { position: relative; }
+.sym .katex, .math-run .katex { font-size: 1.1em; font-weight: 400; line-height: 1; }
+.math-run .katex .base { margin-right: 0; }
+h1 .sym .katex, h2 .sym .katex, h3 .sym .katex, h4 .sym .katex, .math-run.is-bold .katex { font-weight: 700; }
+b .math-run .katex, strong .math-run .katex, b .sym .katex, strong .sym .katex { font-weight: 700; }
+td .math-run, th .math-run { white-space: nowrap; }

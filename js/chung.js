@@ -12,7 +12,14 @@ window.Web = (() => {
   const giuDau = s => s.replace(/[\u00C0-\u024F\u1E00-\u1EFF]/g, c => `{\\char"${c.codePointAt(0).toString(16).toUpperCase()}}`);
   const tex = (s, khoi) => katex.renderToString(giuDau(s), { throwOnError: false, strict: "ignore", displayMode: !!khoi });
   // Trong chuỗi chữ, phần nằm giữa hai dấu $ là công thức
-  const chu = s => s.replace(/\$([^$]+)\$([.,;:)?]*)/g, (_, t, d) => { const h = tex(t.replace(/&lt;/g, "<").replace(/&gt;/g, ">")); return d ? `<span class="lien">${h}${d}</span>` : h; });
+  // Đơn vị viết ngay sau công thức kết thúc bằng số ("$A=720$ mm") đưa vào cùng khối công thức, chữ đứng
+  const DV = "kN·m|N·mm|N·m|N/mm²|kN/cm²|mm²|mm³|mm|cm|kN|MPa|kW|m/s²|m/s|rad/s|vòng/phút|giờ|N|m|s";
+  const dvTex = u => /^(vòng\/phút|giờ)$/.test(u) ? `\\text{${u}}` : "\\mathrm{" + u.replace(/²/g, "^2").replace(/³/g, "^3").replace(/·/g, "{\\cdot}") + "}";
+  const chu = s => s.replace(new RegExp(`\\$([^$]+)\\$(?: (${DV})(?![\\p{L}\\p{N}²³]))?([.,;:)?]*)`, "gu"), (m, t, u, d) => {
+    if (u && !/\d\}?$/.test(t.trim())) return m.replace(/\$([^$]+)\$/, (_, x) => tex(x.replace(/&lt;/g, "<").replace(/&gt;/g, ">")));
+    const h = tex(t.replace(/&lt;/g, "<").replace(/&gt;/g, ">") + (u ? "\\," + dvTex(u) : ""));
+    return d ? `<span class="lien">${h}${d}</span>` : h;
+  });
 
   const KHOA = "nlmctm-v1:";
   const luu = (k, v) => { try { localStorage.setItem(KHOA + k, JSON.stringify(v)); } catch (e) { /* trình duyệt chặn lưu: vẫn học bình thường */ } };
