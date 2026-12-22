@@ -134,6 +134,7 @@ a.card .st { color: var(--blue); font-weight: 600; }
 .fb { margin-top: 10px; }
 .fb.dung, .tl .dung { color: #006b3a; }
 .fb.sai, .tl .sai { color: #a81616; }
+.tl .canh { color: #8a3b00; background: #fff5ec; border-radius: var(--rs); padding: 6px 10px; }
 .navs { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid #e3e9f2; padding-top: 14px; }
 
 /* Hình mô phỏng của các chương: khung vẽ rộng 360 đơn vị */

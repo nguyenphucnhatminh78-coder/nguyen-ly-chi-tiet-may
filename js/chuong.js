@@ -99,27 +99,37 @@ window.Chuong = (() => {
   // Đọc số em nhập: nhận cả dấu phẩy và dấu chấm; "1.772" có thể là 1772 nên thử cả hai cách hiểu
   const doSo = t => { t = t.replace(/\s/g, "").replace("−", "-"); const r = []; if (/^-?\d+([.,]\d+)?$/.test(t)) r.push(+t.replace(",", ".")); if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) r.push(+t.replace(/\./g, "").replace(",", ".")); return r; };
   const gan = (x, y, e = .01) => Math.abs(x - y) <= Math.abs(y) * e + 1e-9;
-  // Một câu: [nhãn, đơn vị, đáp số, số lẻ, vì sao, công thức, [[giá trị sai, lời nhắc]], [[giá trị vẫn nhận, lời nhắc]], sai số]
+  /* Một câu: [nhãn, đơn vị, đáp số, số lẻ, vì sao, công thức, [[giá trị sai, lời nhắc]], [[giá trị vẫn nhận, lời nhắc]], sai số, tùy chọn]
+     Tùy chọn { gh: "min" } khi đáp số là kích thước (hoặc số đinh, bề dày…) nhỏ nhất phải đạt: nhận đáp số gần đúng do làm tròn,
+     nhưng nếu số em nhập nhỏ hơn giá trị tối thiểu thật thì cảnh báo: số đó chưa đủ làm kích thước thiết kế.
+     { gh: "max" } khi đáp số là giới hạn trên (tải trọng cho phép, số vòng quay tối đa…): cảnh báo khi số em nhập vượt giới hạn.
+     Kết quả: [1 đúng | 0 sai, lời nhắc, 1 nếu đúng nhưng cần lưu ý] */
+  const soLe = (x, d) => so(x, Math.max(d ?? 2, 3));
   function cham(c, t) {
-    const [, , dung, , , , loi = [], nhan = [], ss = .01] = c, x = doSo(t);
+    const [, dv, dung, d, , , loi = [], nhan = [], ss = .01, o = {}] = c, x = doSo(t);
     if (!x.length) return [0, "Em nhập một con số, ví dụ 12,5."];
-    if (x.some(q => gan(q, dung, ss))) return [1, "Đúng."];
+    const q = x.find(q => gan(q, dung, ss));
+    if (q !== undefined) {
+      if (o.gh === "min" && q < dung * (1 - 1e-9)) return [1, `Đúng đáp số tính toán (sai lệch do làm tròn). Nhưng ${t.trim()} nhỏ hơn giá trị tối thiểu ${soLe(dung, d)} ${dv}, nên chưa thỏa điều kiện bền: khi chọn kích thước thiết kế phải lấy tròn lên.`, 1];
+      if (o.gh === "max" && q > dung * (1 + 1e-9)) return [1, `Đúng đáp số tính toán (sai lệch do làm tròn). Nhưng ${t.trim()} lớn hơn giới hạn ${soLe(dung, d)} ${dv}, nên chưa thỏa điều kiện bền: khi chọn trị số sử dụng phải lấy tròn xuống.`, 1];
+      return [1, "Đúng."];
+    }
     for (const [g, l] of nhan) if (x.some(q => gan(q, g, .006))) return [1, l];
     for (const [g, l] of loi) if (x.some(q => gan(q, g))) return [0, l];
-    return [0, x.some(q => gan(q, dung, .05)) ? "Gần đúng. Em kiểm tra lại phép làm tròn." : "Chưa đúng. Em xem lại công thức và đơn vị."];
+    return [0, x.some(q => gan(q, dung, .05)) ? "Gần đúng nhưng lệch quá 1%. Em kiểm tra lại phép tính, chú ý không làm tròn số trung gian quá sớm." : "Chưa đúng. Em xem lại công thức và đơn vị."];
   }
   // Trắc nghiệm viết thành chữ: "? câu hỏi", "+ đúng | vì sao", "- sai | vì sao"
   const docTN = s => s.trim().split(/\n(?=\? )/).map(k => { const d = k.split("\n").map(x => x.trim()).filter(Boolean); const m = d[0].slice(2).match(/^(?:\{(.+?)\} )?(.*)$/); return { h: m[1], hoi: m[2], pa: d.slice(1).map(x => { const [a, l] = x.slice(2).split(" | "); return { dung: x[0] === "+", a, l: l || "" }; }) }; });
   function lam(c, o) {
     const K = c.ma, Q = docTN(c.tn);
-    o.innerHTML = `<div class="wrap stack2"><div><h2>Bài tập</h2><p class="small">Nhập số với dấu phẩy, ví dụ 12,5. Sai số 1% vẫn tính đúng. Bài làm lưu trên máy này.</p></div>
+    o.innerHTML = `<div class="wrap stack2"><div><h2>Bài tập</h2><p class="small">Nhập số với dấu phẩy, ví dụ 12,5. Đáp số lệch không quá 1% vẫn tính đúng. Với kích thước nhỏ nhất (hoặc tải lớn nhất), số làm tròn chưa đủ điều kiện bền sẽ được nhắc lại. Bài làm lưu trên máy này.</p></div>
       ${c.bai.map((b, i) => `<article class="box ex"><div class="exh"><h3>${b.ten}${b.loai ? ". " + b.loai : ""}</h3><span class="small" data-d></span></div>${b.hinh ? hinh(c, `[${b.hinh}]`) : ""}<p class="de">${dong(b.de)}</p>
       <form>${b.cau.map((q, j) => `<div class="tl"><label for="${K}b${i}-${j}">${chu(q[0])}</label><span class="o"><input id="${K}b${i}-${j}" inputmode="decimal" autocomplete="off"><span>${q[1]}</span></span><div class="r" aria-live="polite"></div></div>`).join("")}
       <div class="exa"><button class="main">Kiểm tra</button><button type="button" data-g aria-expanded="false">Xem lời giải</button><button type="button" data-x>Làm lại</button></div></form><ol class="giai" hidden></ol></article>`).join("")}
       <div class="box"><div class="exh"><h2>Trắc nghiệm</h2><div class="exa" style="margin:0"><span class="small" data-diem></span><button type="button" data-tnlai>Làm lại</button></div></div><div class="mcq">${Q.map((q, i) => `<div class="ask" data-q="${i}"><b>Câu ${i + 1}. ${chu(q.hoi)}</b>${q.h ? hinh(c, `[${q.h}]`).replace(/<figcaption>.*<\/figcaption>/, "").replace(/ alt="[^"]*"/, ' alt="Hình của câu hỏi"') : ""}<div class="opt">${q.pa.map((p, j) => `<button type="button">${"abcdef"[j]}.&nbsp;<span>${chu(p.a)}</span></button>`).join("")}</div><p class="fb" aria-live="polite"></p></div>`).join("")}</div></div></div>`;
     $$(".ex", o).forEach((e, i) => {
       const b = c.bai[i], k = K + ":bai" + i, ip = $$("input", e), r = $$(".r", e), g = $(".giai", e), ng = $("[data-g]", e), dd = $("[data-d]", e);
-      const ch = () => { let d = 0; ip.forEach((x, j) => { if (!x.value.trim()) { r[j].textContent = ""; return; } const [ok, l] = cham(b.cau[j], x.value); d += ok; r[j].className = "r " + (ok ? "dung" : "sai"); r[j].textContent = (ok ? "✔ " : "✘ ") + l; }); dd.textContent = `Đúng ${d}/${ip.length} câu`; };
+      const ch = () => { let d = 0, w = 0; ip.forEach((x, j) => { if (!x.value.trim()) { r[j].textContent = ""; return; } const [ok, l, canh] = cham(b.cau[j], x.value); d += ok; w += !!canh; r[j].className = "r " + (canh ? "canh" : ok ? "dung" : "sai"); r[j].textContent = (canh ? "⚠ " : ok ? "✔ " : "✘ ") + l; }); dd.textContent = `Đúng ${d}/${ip.length} câu` + (w ? `, ${w} câu cần lưu ý` : ""); };
       const cu = doc(k, null); if (cu) { ip.forEach((x, j) => { x.value = cu[j] || ""; }); ch(); }
       ip.forEach(x => { x.oninput = () => luu(k, ip.map(y => y.value)); });
       $("form", e).onsubmit = ev => { ev.preventDefault(); ch(); };

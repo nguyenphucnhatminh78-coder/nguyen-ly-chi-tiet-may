@@ -7,7 +7,7 @@ window.Web = (() => {
   // Số kiểu Việt Nam: dấu phẩy thập phân, bỏ số 0 thừa ở cuối
   const so = (x, d = 2) => (Math.round(x * 10 ** d) / 10 ** d).toFixed(d).replace(/\.?0+$/, m => m[0] === "." ? "" : m).replace("-", "−").replace(".", ",");
   const soTex = (x, d) => so(x, d).replace("−", "-").replace(",", "{,}");
-  const tex = (s, khoi) => katex.renderToString(s, { throwOnError: false, displayMode: !!khoi });
+  const tex = (s, khoi) => katex.renderToString(s, { throwOnError: false, strict: "ignore", displayMode: !!khoi });
   // Trong chuỗi chữ, phần nằm giữa hai dấu $ là công thức
   const chu = s => s.replace(/\$([^$]+)\$([.,;:)?]*)/g, (_, t, d) => { const h = tex(t.replace(/&lt;/g, "<").replace(/&gt;/g, ">")); return d ? `<span class="lien">${h}${d}</span>` : h; });
 
