@@ -352,3 +352,4 @@ html .sim.to { position: fixed; inset: 0; z-index: 100; max-height: none; top: 0
 h1 .sym .katex, h2 .sym .katex, h3 .sym .katex, h4 .sym .katex, .math-run.is-bold .katex { font-weight: 700; }
 b .math-run .katex, strong .math-run .katex, b .sym .katex, strong .sym .katex { font-weight: 700; }
 td .math-run, th .math-run { white-space: nowrap; }
+footer .phien-ban { font-size: .78rem; opacity: .7; margin-top: .4em; }

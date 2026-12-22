@@ -172,7 +172,7 @@ $$P_\\Sigma=[1{,}3k(1-\\chi)+\\chi]\\,P_1$$
 $$\\sigma_k=\\frac{4P_\\Sigma}{\\pi d_1^2}\\le[\\sigma_k]$$
 
 Ở đây $k=1{,}5$, $\\chi=0{,}25$. Hệ số 1,3 chỉ nhân cho lực siết $V$, không nhân cho $\\chi P_1$.`,
-          hoi: ["Nắp bình dùng nhiều bu lông nhỏ hay ít bu lông to thì kín hơn?", ["Nhiều bu lông nhỏ", 1, "Đúng. Lực ép trải đều quanh nắp, ít chỗ hở."], ["Ít bu lông to", 0, "Có thể thỏa điều kiện bền nhưng giữa hai bu lông xa nhau dễ hở."]],
+          hoi: ["Cùng một nắp, cùng gioăng và cùng tổng lực siết, các bu lông chia đều trên một vòng tròn. Dùng nhiều bu lông nhỏ đặt gần nhau hay ít bu lông to đặt xa nhau thì kín hơn?", ["Nhiều bu lông nhỏ đặt gần nhau", 1, "Đúng. Tổng lực ép như nhau nhưng chia ra nhiều điểm hơn, nên áp lực trên gioăng đều hơn; giữa hai bu lông xa nhau nắp dễ võng và hở."], ["Ít bu lông to đặt xa nhau", 0, "Có thể vẫn thỏa điều kiện bền, nhưng với cùng tổng lực siết, khoảng giữa hai bu lông xa nhau được ép yếu hơn nên dễ hở. Kết luận này đúng khi nắp, gioăng và tổng lực siết như nhau."]],
           so: (v, r) => { const Vs = 1.5 * .75 * r.P1, dP = .25 * r.P1; return { ct: [`P_1=\\frac{${v.P * 1000}}{${v.n}}${bs(r.P1, 0)}\\ \\mathrm{N},\\quad V=1{,}5\\cdot 0{,}75\\,P_1${bs(Vs, 0)}\\ \\mathrm{N}`, `\\Delta P_b=\\chi P_1${bs(dP, 0)}\\ \\mathrm{N},\\quad P_\\Sigma=1{,}3V+\\chi P_1${bs(r.Ps, 0)}\\ \\mathrm{N}`, `\\sigma_k=\\frac{4P_\\Sigma}{\\pi\\cdot ${s(r.q[2], 3)}^2}${bs(r.sb, 1)}\\ \\mathrm{N/mm^2}`], xau: r.sb > 160, loi: r.sb > 160 ? "$\\sigma_k>[\\sigma_k]=160\\ \\mathrm{N/mm^2}$: không thỏa điều kiện bền; thêm bu lông hoặc tăng $d$." : "$\\sigma_k\\le[\\sigma_k]=160\\ \\mathrm{N/mm^2}$: thỏa điều kiện bền." }; } }
       ]
     },
