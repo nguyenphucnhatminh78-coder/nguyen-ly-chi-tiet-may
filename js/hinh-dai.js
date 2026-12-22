@@ -1,8 +1,8 @@
 /* Hình vẽ mới của Chương 8 (thay các hình cũ trong giáo trình). Mỗi hình đặt vào thẻ có data-h="số hình". */
 "use strict";
 {
-  // Màu theo quy ước chung: lực xanh dương, nhánh căng đỏ, góc xanh lá
-  const M = { ink: "#2b3442", blue: "#005ac8", red: "#cd1e1e", green: "#008246", steel: "#dfe5ee", mid: "#9aa7ba", rub: "#3b4454", org: "#e88b3a", cord: "#f2b632", soft: "#eaf1fd" };
+  // Màu kỹ thuật chung (js/ve.js): lực luc, phản lực phan, chuyển động vt, khâu dẫn dan, bị dẫn bd, kích thước và góc phu
+  const M = { ink: "#2b3442", blue: "#005ac8", red: "#cd1e1e", green: "#008246", steel: "#dfe5ee", mid: "#9aa7ba", rub: "#3b4454", org: "#e88b3a", cord: "#f2b632", soft: "#eaf1fd", luc: Ve.M.luc, phan: Ve.M.phan, vt: Ve.M.vt, dan: Ve.M.dan, bd: Ve.M.bd, phu: Ve.M.phu, gia: Ve.M.gia };
   let dem = 0;
   const f = x => (+x).toFixed(1);
   const T = (x, y, s, o = {}) => `<text x="${f(x)}" y="${f(y)}" text-anchor="${o.a || "middle"}" fill="${o.c || M.ink}"${o.i ? ' font-style="italic"' : ""}${o.b ? ' font-weight="700"' : ""}>${s}</text>`;
@@ -16,10 +16,10 @@
   // Khung hình: có sẵn đầu mũi tên và nét gạch mặt cắt, mã riêng cho từng hình
   function khung(w, h, ten, ve, ox = 0) {
     const id = "hd" + ++dem, mt = {};
-    for (const c of ["ink", "blue", "red", "green"]) mt[c] = ` marker-end="url(#${id}${c})"`;
+    for (const c of ["ink", "blue", "red", "green", "luc", "phan", "vt", "dan", "phu"]) mt[c] = ` marker-end="url(#${id}${c})"`;
     mt.hai = ` marker-start="url(#${id}ink)" marker-end="url(#${id}ink)"`;
     mt.gach = `url(#${id}g)`; mt.gachx = `url(#${id}x)`;
-    return `<svg viewBox="${ox} 0 ${w} ${h}" style="width:min(100%,${Math.round(w * 1.12)}px);min-width:${w > 400 ? Math.round(w * .86) : 0}px"${w > 400 ? ' class="rong"' : ""} role="img" aria-label="${ten}"><defs>${["ink", "blue", "red", "green"].map(c => `<marker id="${id}${c}" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M10 4 0 0 3 4 0 8Z" fill="${M[c]}"/></marker>`).join("")}
+    return `<svg viewBox="${ox} 0 ${w} ${h}" style="width:min(100%,${Math.round(w * 1.12)}px);min-width:${w > 400 ? Math.round(w * .86) : 0}px"${w > 400 ? ' class="rong"' : ""} role="img" aria-label="${ten}"><defs>${["ink", "blue", "red", "green", "luc", "phan", "vt", "dan", "phu"].map(c => `<marker id="${id}${c}" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M10 4 0 0 3 4 0 8Z" fill="${M[c]}"/></marker>`).join("")}
       <pattern id="${id}g" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e9f0fb"/><path d="M0 0V6" stroke="#6f8fc4" stroke-width="1.3"/></pattern>
       <pattern id="${id}x" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#e5e9f0"/><path d="M0 0V5M0 0H5" stroke="#8b97a9" stroke-width=".9"/></pattern></defs>${ve(mt)}</svg>`;
   }
@@ -48,7 +48,7 @@
     "8.3a": () => khung(400, 280, "Cấu tạo đai thang: vỏ bọc, sợi chịu kéo, lõi cao su", () => anh("h3a", 0, 14, 400, 260)
       + nhan(210, 48, 262, 22, "vỏ bọc") + nhan(316, 150, 340, 70, "sợi chịu kéo", "middle") + nhan(236, 218, 318, 250, "lõi cao su")),
     "8.3b": () => khung(400, 318, "Đai thang trong rãnh bánh đai và các lực pháp tuyến ở hai mặt bên", m => anh("h3b", 0, 44, 400, 260)
-      + L("M200 8V50", { s: M.blue, w: 3, m: m.blue }) + T(212, 24, sub("F", "b"), { a: "start", c: M.blue, b: 1 }) + L("M76 136 143 112", { s: M.red, w: 3, m: m.red }) + L("M324 136 257 112", { s: M.red, w: 3, m: m.red }) + T(68, 144, sub("F", "n"), { a: "end", c: M.red, b: 1 }) + T(332, 144, sub("F", "n"), { a: "start", c: M.red, b: 1 })
+      + L("M200 8V50", { s: M.luc, w: 3, m: m.luc }) + T(212, 24, sub("F", "b"), { a: "start", c: M.luc, b: 1 }) + L("M76 136 143 112", { s: M.phan, w: 3, m: m.phan }) + L("M324 136 257 112", { s: M.phan, w: 3, m: m.phan }) + T(68, 144, sub("F", "n"), { a: "end", c: M.phan, b: 1 }) + T(332, 144, sub("F", "n"), { a: "start", c: M.phan, b: 1 })
       + L("M165.400 167.500 200 262.500 234.600 167.500", { s: "#7fe0a8", w: 1.6, d: "4 3" }) + cung(200, 262.5, 66, -Math.PI / 2 - .349, -Math.PI / 2 + .349, { s: "#7fe0a8", w: 2.2 }) + T(200, 190, "α", { c: "#fff", b: 1 })
       + T(200, 290, "Đai chỉ tì vào hai mặt bên, không chạm đáy")),
     "8.3c": () => khung(400, 250, "Các lớp vật liệu trong đai thang", m => {
@@ -68,11 +68,11 @@
         + tr("546.3 365.700", "612.700 346.800") + tr("661.200 374.500", "612.700 346.800") + C(612.7, 346.8, 4, { f: M.green, s: M.green }) + T(612, 330, "hai trục cắt nhau", { c: M.green, b: 1 }) + nhan(572, 505, 520, 566, "bánh phụ", "end");
     }),
     "8.8a": () => khung(440, 270, "Căng đai bằng đế động cơ quay quanh tâm", m => anh("h8a", 0, 6, 440, 260)
-      + nhan(124, 164, 172, 160, "tâm quay của đế") + cung(124, 166, 104, 2.95, 3.75, { s: M.blue, w: 3, m: m.blue })),
+      + nhan(124, 164, 172, 160, "tâm quay của đế") + cung(124, 166, 104, 2.95, 3.75, { s: M.vt, w: 3, m: m.vt })),
     "8.8b": () => khung(440, 270, "Căng đai bằng đế trượt và vít điều chỉnh", m => anh("h8b", 0, 6, 440, 260)
-      + nhan(268, 160, 330, 236, "vít điều chỉnh", "middle").replace(/(<text[^>]*y=")[^"]*/, "$1254.0") + L("M112 212H46", { s: M.blue, w: 3, m: m.blue }) + T(120, 217, "tăng A", { a: "start", c: "#fff", b: 1 })),
+      + nhan(268, 160, 330, 236, "vít điều chỉnh", "middle").replace(/(<text[^>]*y=")[^"]*/, "$1254.0") + L("M112 212H46", { s: M.vt, w: 3, m: m.vt }) + T(120, 217, "tăng A", { a: "start", c: "#fff", b: 1 })),
     "8.9": () => khung(460, 276, "Bánh căng phụ đặt trên nhánh chùng", m => anh("h9", 0, 24, 460, 230)
-      + L("M120 24 150 66", { s: M.blue, w: 3, m: m.blue }) + T(126, 16, "bánh căng phụ ép vào nhánh chùng", { c: M.blue, b: 1 }) + T(224, 268, "nhánh căng", { c: M.red, b: 1 }) + cung(66, 199, 27, -2.5, -.6, { w: 2.5, m: m.ink })),
+      + L("M120 24 150 66", { s: M.luc, w: 3, m: m.luc }) + T(126, 16, "bánh căng phụ ép vào nhánh chùng", { c: M.luc, b: 1 }) + T(224, 268, "nhánh căng", { c: M.luc, b: 1 }) + cung(66, 199, 27, -2.5, -.6, { s: M.dan, w: 2.5, m: m.dan })),
     "8.10": () => khung(520, 130, "Ba cách xếp lớp vải trong đai dẹt", () => {
       const o = [0, 1, 2, 3, 4].map(k => L(`M20 ${22 + k * 14}H140`, { s: M.blue, w: 3 })).join("");
       const v = [0, 1, 2, 3].map(k => R(196 + k * 8, 20 + k * 8, 128 - k * 16, 62 - k * 16, { s: M.blue, w: 3, r: 5 })).join("");
@@ -88,21 +88,21 @@
       + T(155, 200, "móc dây", { b: 1 }) + T(465, 200, "bản lề (móc cá sấu)", { b: 1 }) + T(155, 420, "miếng kẹp và đinh tán hoặc vít", { b: 1 }) + T(465, 420, "bulông – đai ốc", { b: 1 })),
     "8.14": () => khung(680, 330, "Thông số hình học của bộ truyền đai", m => {
       const x1 = 220, x2 = 480, y = 148, r1 = 46, r2 = 112, d = dai(x1, y, r1, x2, y, r2), dinh = x1 - r1 / Math.sin(d.b);
-      const ang = (x, r, o) => L(`M${x} ${y}L${S(o)}`, { s: M.green, w: 1.3 });
-      return banh(x1, y, r1, 3) + banh(x2, y, r2, 5) + L(d.path, { s: M.rub, w: 7 }) + truc(`M20 ${y}H640`) + truc(`M${x1} 60V292`) + truc(`M${x2} 14V292`)
+      const ang = (x, r, o) => L(`M${x} ${y}L${S(o)}`, { s: M.phu, w: 1.3 });
+      return banh(x1, y, r1, 3, "#fbe7cc") + banh(x2, y, r2, 5, "#dfe8fb") + L(d.path, { s: M.rub, w: 7 }) + truc(`M20 ${y}H640`) + truc(`M${x1} 60V292`) + truc(`M${x2} 14V292`)
         + L(`M${S(d.a1)}L${dinh} ${y}L${S(d.b1)}`, { w: 1, d: "5 4" }) + cung(dinh, y, 74, -d.b, d.b, { w: 1.2 }) + T(dinh + 84, y - 5, "γ", { b: 1, a: "start" })
-        + ang(x1, r1, d.a1) + ang(x1, r1, d.b1) + ang(x2, r2, d.a2) + ang(x2, r2, d.b2) + cung(x1, y, r1 + 16, d.d, d.u + 2 * Math.PI, { s: M.green, w: 2.2, m: m.green }) + T(x1 - r1 - 28, y + 58, sub("α", "1"), { c: M.green, b: 1 })
-        + cung(x2, y, r2 + 16, d.u, d.d, { s: M.green, w: 2.2, m: m.green }) + T(x2 + r2 + 34, y - 26, sub("α", "2"), { c: M.green, b: 1 })
-        + L(`M${x1} ${y}L${x2} ${y - (r2 - r1) / Math.cos(d.b)}`, { s: M.blue, w: 1.3, d: "5 4" }) + cung(x1, y, 120, -d.b, 0, { s: M.blue, w: 1.6 }) + T(x1 + 134, y - 10, "β", { c: M.blue, b: 1 })
+        + ang(x1, r1, d.a1) + ang(x1, r1, d.b1) + ang(x2, r2, d.a2) + ang(x2, r2, d.b2) + cung(x1, y, r1 + 16, d.d, d.u + 2 * Math.PI, { s: M.gia, w: 2.2, m: m.ink }) + T(x1 - r1 - 28, y + 58, sub("α", "1"), { c: M.gia, b: 1 })
+        + cung(x2, y, r2 + 16, d.u, d.d, { s: M.gia, w: 2.2, m: m.ink }) + T(x2 + r2 + 34, y - 26, sub("α", "2"), { c: M.gia, b: 1 })
+        + L(`M${x1} ${y}L${x2} ${y - (r2 - r1) / Math.cos(d.b)}`, { s: M.phu, w: 1.3, d: "5 4" }) + cung(x1, y, 120, -d.b, 0, { s: M.phu, w: 1.6 }) + T(x1 + 134, y - 10, "β", { c: M.phu, b: 1 })
         + T(d.a1[0] + 14, d.a1[1] - 16, "A") + T(d.a2[0] - 22, d.a2[1] - 6, "B") + T(d.b2[0] - 22, d.b2[1] + 18, "C") + T(d.b1[0] + 14, d.b1[1] + 26, "D")
         + L(`M${x1} 284H${x2}`, { w: 1.2, m: m.hai }) + T((x1 + x2) / 2, 304, "khoảng cách trục A", { b: 1 }) + T(x1 + 12, y + 27, sub("D", "1"), { a: "start", b: 1 }) + T(x2 + 40, y + 46, sub("D", "2"), { a: "start", b: 1 });
     }),
     "8.15": () => khung(500, 250, "Lực trên hai nhánh đai tại bánh dẫn", m => {
       const x = 160, y = 125, r = 62, d = dai(x, y, r, 560, y, 122), v = (p, k) => { const dx = Math.cos(d.b), dy = Math.sin(d.b) * (p === "a" ? -1 : 1), q = p === "a" ? d.a1 : d.b1; return [q[0] + dx * k, q[1] + dy * k]; };
-      return banh(x, y, r, 5) + L(`M${S(v("b", 120))}L${S(d.b1)}A${r} ${r} 0 0 1 ${S(d.a1)}L${S(v("a", 120))}`, { s: M.rub, w: 8 })
-        + L(`M${S(v("a", 126))}L${S(v("a", 178))}`, { s: M.blue, w: 3, m: m.blue }) + L(`M${S(v("b", 126))}L${S(v("b", 258))}`, { s: M.red, w: 3, m: m.red })
-        + T(v("a", 190)[0], v("a", 190)[1] - 2, sub("S", "2"), { a: "start", b: 1, c: M.blue }) + T(v("b", 268)[0], v("b", 268)[1] + 2, sub("S", "1"), { a: "start", b: 1, c: M.red }) + T(236, 84, "nhánh chùng", { a: "start", c: M.blue }) + T(236, 178, "nhánh căng", { a: "start", c: M.red })
-        + cung(x, y, 38, -2.6, -.5, { w: 2.2, m: m.ink }) + T(x + 72, y + 6, sub("M", "z"), { a: "start", b: 1 }) + cung(x, y, r + 20, d.d, d.u + 2 * Math.PI, { s: M.green, w: 2, m: m.green }) + T(x - r - 38, y + 5, sub("α", "1"), { c: M.green, b: 1 });
+      return banh(x, y, r, 5, "#fbe7cc") + L(`M${S(v("b", 120))}L${S(d.b1)}A${r} ${r} 0 0 1 ${S(d.a1)}L${S(v("a", 120))}`, { s: M.rub, w: 8 })
+        + L(`M${S(v("a", 126))}L${S(v("a", 178))}`, { s: M.luc, w: 3, m: m.luc }) + L(`M${S(v("b", 126))}L${S(v("b", 258))}`, { s: M.luc, w: 3, m: m.luc })
+        + T(v("a", 190)[0], v("a", 190)[1] - 2, sub("S", "2"), { a: "start", b: 1, c: M.luc }) + T(v("b", 268)[0], v("b", 268)[1] + 2, sub("S", "1"), { a: "start", b: 1, c: M.luc }) + T(236, 84, "nhánh chùng", { a: "start", c: M.phu }) + T(236, 178, "nhánh căng", { a: "start", c: M.luc })
+        + cung(x, y, 38, -2.6, -.5, { s: M.dan, w: 2.2, m: m.dan }) + T(x + 72, y + 6, sub("M", "z"), { a: "start", b: 1, c: M.dan }) + cung(x, y, r + 20, d.d, d.u + 2 * Math.PI, { s: M.gia, w: 2, m: m.ink }) + T(x - r - 38, y + 5, sub("α", "1"), { c: M.gia, b: 1 });
     }),
     "8.16": () => khung(700, 380, "Phân bố ứng suất trên dây đai khi làm việc", m => {
       const x1 = 190, x2 = 470, y = 185, r1 = 50, r2 = 98, d = dai(x1, y, r1, x2, y, r2), t2 = 14, t1 = 28, u1 = 34, u2 = 16, N = 26;
@@ -119,7 +119,7 @@
         + dan(`M${S(mx)}L142 338`) + C(mx[0], mx[1], 4, { f: M.red, s: M.red }) + T(130, 354, sub("σ", "max") + ": đai bắt đầu vào bánh nhỏ", { b: 1, c: M.red, a: "middle" }) + cung(x1, y, 30, -2.5, -.6, { w: 1.8, m: m.ink });
     }),
     "8.17": () => khung(440, 300, "Thí nghiệm trượt đai: đai vắt qua bánh, hai đầu treo vật nặng", m =>
-      L("M130 112A90 90 0 0 1 310 112", { s: M.rub, w: 7 }) + L("M130 112V214M310 112V214", { s: M.rub, w: 7 }) + banh(220, 112, 86, 5) + truc("M106 112H336") + truc("M220 10V206") + R(98, 214, 64, 30, { f: "#cfe0fb" }) + T(130, 234, "G", { b: 1 }) + R(98, 244, 64, 30, { f: M.org }) + T(130, 264, sub("G", "1"), { b: 1 }) + R(278, 214, 64, 30, { f: "#cfe0fb" }) + T(310, 234, "G", { b: 1 }) + cung(220, 112, 48, -2.5, -.6, { s: M.blue, w: 2.4, m: m.blue }) + T(176, 264, "tải thêm: kéo căng một nhánh", { a: "start" })),
+      L("M130 112A90 90 0 0 1 310 112", { s: M.rub, w: 7 }) + L("M130 112V214M310 112V214", { s: M.rub, w: 7 }) + banh(220, 112, 86, 5) + truc("M106 112H336") + truc("M220 10V206") + R(98, 214, 64, 30, { f: "#cfe0fb" }) + T(130, 234, "G", { b: 1 }) + R(98, 244, 64, 30, { f: M.org }) + T(130, 264, sub("G", "1"), { b: 1 }) + R(278, 214, 64, 30, { f: "#cfe0fb" }) + T(310, 234, "G", { b: 1 }) + cung(220, 112, 48, -2.5, -.6, { s: M.dan, w: 2.4, m: m.dan }) + T(176, 264, "tải thêm: kéo căng một nhánh", { a: "start" })),
     "8.18": () => khung(560, 360, "Đường cong trượt và đường cong hiệu suất", m => {
       const X = v => 60 + v * 430, Y = v => 300 - v * 2.5, p0 = .6, pm = .85, xi = [], eta = [];
       for (let k = 0; k <= 60; k++) { const p = .825 * k / 60; xi.push([X(p), Y(p <= p0 ? 26 * p / p0 : 26 + 43 * (p - p0) + 3.6 * (1 / (pm + .012 - p) - 1 / (pm + .012 - p0)))]); }

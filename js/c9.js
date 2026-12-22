@@ -2,7 +2,8 @@
 "use strict";
 (() => {
   const PI = Math.PI, D = PI / 180, A9 = "hinh/c9/", A3 = "hinh/c3/";
-  const F1 = "#a9c6f5", F2 = "#f2d9a6", V2 = "#7a4fc0";
+  // Màu kỹ thuật (js/ve.js): bánh dẫn cam, bánh bị dẫn xanh dương, trung gian chàm; lực đỏ; chiều quay, vận tốc xanh lục; đường phụ xám
+  const F1 = "#FCD9A8", F2 = "#BCD1FA", V2 = "#6366F1";
   const kn = (pa, za, s, zb) => { const f = (s - pa) * za / (2 * PI); return s + PI - (.5 - f) * 2 * PI / zb; };
   const br = (V, x, y, z, mo, a, f, o = {}) => V.G(x, y, a / D, V.L(V.rang(z, mo), { f, w: o.w || 1.2, s: o.s || "#46566e" }));
   const nh3 = (V, ds) => ds.map(([x0, y0, x1, y1, s, a]) => V.nhan(x0, y0, x1, y1, s, a || "start")).join("");
@@ -19,85 +20,89 @@
   }
   const h93 = V => V.khung(560, 452, "Các thông số hình học của cặp bánh răng", m => {
     const W = [290, 262], g = cap(V, W, 11, 18, 30), { O1, O2, r1, r2 } = g, vt = (O, r, c, d) => V.C(...O, r, { s: c, w: 1.3, d }), dm = (O, r, gc, x, y, s, a, c) => { const p = V.P(...O, r, gc * D); return V.L(`M${V.S(O)}L${V.S(p)}L${x} ${y}`, { w: 1, s: c || V.M.ink }) + V.C(...p, 2.2, { f: c || V.M.ink, s: c || V.M.ink, w: 1 }) + V.T(x + (a === "end" ? -5 : 5), y + 5, s, { a, i: 1, c }); };
-    return g.ve(.02) + vt(O1, r1, V.M.blue, "12 3 2 3") + vt(O2, r2, V.M.blue, "12 3 2 3") + vt(O1, g.b1, V.M.green, "5 3") + vt(O2, g.b2, V.M.green, "5 3")
-      + V.L(`M${V.S(O1)}V${O2[1] - 10}`, { w: 1, d: "12 3 2 3", s: "#5b6676" }) + V.L(`M${V.S(g.N1)}L${V.S(g.N2)}`, { s: V.M.red, w: 2.4 }) + V.L(`M${V.S(g.O1)}L${V.S(g.N1)}M${V.S(g.O2)}L${V.S(g.N2)}`, { s: V.M.green, w: 1.4 }) + V.L(`M${W[0] - 90} ${W[1]}H${W[0] + 150}`, { w: 1, d: "4 3" })
-      + [g.N1, g.N2, g.G1, g.G2].map(p => V.C(...p, 3.6, { f: V.M.red, s: "#fff", w: 1 })).join("") + V.C(...W, 4.5, { f: "#fff", w: 2 }) + V.C(...O1, 4, { f: V.M.ink }) + V.C(...O2, 4, { f: V.M.ink })
-      + V.cung(...W, 128, 0, -20 * D, { s: V.M.green, w: 1.8 }) + V.T(W[0] + 142, W[1] - 17, "α", { i: 1, b: 1, c: V.M.green })
-      + V.nhan(...g.N1, 168, 296, s_(V, "N", 1), "end", { b: 1, c: V.M.red }) + V.nhan(...g.N2, 440, 214, s_(V, "N", 2), "start", { b: 1, c: V.M.red }) + V.nhan(...g.G1, 150, 262, s_(V, "G", 1), "end") + V.nhan(...g.G2, 420, 296, s_(V, "G", 2)) + V.nhan(...W, 400, 330, "W")
+    const cl = "c" + m.id;   // bánh lớn chỉ vẽ phần gần vùng ăn khớp, cắt gọn theo khung
+    return `<clipPath id="${cl}"><rect x="6" y="6" width="548" height="440" rx="12"/></clipPath><g clip-path="url(#${cl})">` + g.ve(.02) + vt(O1, r1, V.M.gia, "12 3 2 3") + vt(O2, r2, V.M.gia, "12 3 2 3") + vt(O1, g.b1, V.M.phu, "5 3") + vt(O2, g.b2, V.M.phu, "5 3") + "</g>" + V.R(6, 6, 548, 440, { r: 12, s: "#cbd5e1", w: 1 })
+      + V.L(`M${V.S(O1)}V${O2[1] - 10}`, { w: 1, d: "12 3 2 3", s: "#5b6676" }) + V.L(`M${V.S(g.N1)}L${V.S(g.N2)}`, { s: V.M.luc, w: 2.4 }) + V.L(`M${V.S(g.O1)}L${V.S(g.N1)}M${V.S(g.O2)}L${V.S(g.N2)}`, { s: V.M.phu, w: 1.4 }) + V.L(`M${W[0] - 90} ${W[1]}H${W[0] + 150}`, { w: 1, d: "4 3" })
+      + [g.N1, g.N2, g.G1, g.G2].map(p => V.C(...p, 3.6, { f: V.M.luc, s: "#fff", w: 1 })).join("") + V.C(...W, 4.5, { f: "#fff", w: 2 }) + V.C(...O1, 4, { f: V.M.ink }) + V.C(...O2, 4, { f: V.M.ink })
+      + V.cung(...W, 128, 0, -20 * D, { s: V.M.phu, w: 1.8 }) + V.T(W[0] + 142, W[1] - 17, "α", { i: 1, b: 1, c: V.M.phu })
+      + V.nhan(...g.N1, 168, 296, s_(V, "N", 1), "end", { b: 1, c: V.M.luc }) + V.nhan(...g.N2, 440, 214, s_(V, "N", 2), "start", { b: 1, c: V.M.luc }) + V.nhan(...g.G1, 150, 262, s_(V, "G", 1), "end") + V.nhan(...g.G2, 420, 296, s_(V, "G", 2)) + V.nhan(...W, 400, 330, "W")
       + V.T(O1[0] - 12, O1[1] + 6, s_(V, "O", 1), { a: "end" }) + V.T(O2[0] - 12, O2[1] - 4, s_(V, "O", 2), { a: "end" })
       + V.do(70, O2[1], 70, O1[1], "", m) + V.L(`M62 ${O2[1]}H${O2[0] - 8}M62 ${O1[1]}H${O1[0] - 8}`, { w: .8 }) + V.T(58, W[1] - 20, "A", { b: 1, a: "end" })
-      + dm(O1, r1 + 11, 25, 450, 410, `r đỉnh ${s_(V, "d", "a1")}/2`, "start") + dm(O1, r1, 5, 450, 372, `r chia ${s_(V, "d", 1)}/2`, "start", V.M.blue) + dm(O1, g.b1, 48, 420, 440, `r cơ sở ${s_(V, "d", "b1")}/2`, "start", V.M.green)
-      + dm(O2, r2, -20, 480, 50, `${s_(V, "d", 2)}/2`, "start", V.M.blue) + dm(O2, g.b2, 8, 480, 118, `${s_(V, "d", "b2")}/2`, "start", V.M.green) + dm(O2, r2 - 13.7, 158, 112, 180, `${s_(V, "d", "f2")}/2`, "end");
+      + dm(O1, r1 + 11, 25, 450, 410, `r đỉnh ${s_(V, "d", "a1")}/2`, "start") + dm(O1, r1, 5, 450, 372, `r chia ${s_(V, "d", 1)}/2`, "start", V.M.gia) + dm(O1, g.b1, 48, 420, 432, `r cơ sở ${s_(V, "d", "b1")}/2`, "start", V.M.phu)
+      + dm(O2, r2, -20, 480, 50, `${s_(V, "d", 2)}/2`, "start", V.M.gia) + dm(O2, g.b2, 8, 480, 118, `${s_(V, "d", "b2")}/2`, "start", V.M.phu) + dm(O2, r2 - 13.7, 158, 112, 180, `${s_(V, "d", "f2")}/2`, "end");
   }, { y: 0 });
   const h94 = V => V.khung(420, 290, "Bước pháp và bước ngang của răng nghiêng", m => {
     const b = 22 * D, x0 = 110, x1 = 300, L = y => [x0, y, x1, y - (x1 - x0) * Math.tan(b)], ds = [120, 175, 230, 285], xc = 190, y = q => q - (xc - x0) * Math.tan(b), cl = `c${m.id}`;
     const pt = 55, k = pt * Math.cos(b), p0 = [xc, y(230)], p1 = [xc, y(175)], q = [p1[0] + k * Math.sin(b), p1[1] + k * Math.cos(b)];
     return `<clipPath id="${cl}"><rect x="${x0}" y="30" width="${x1 - x0}" height="230"/></clipPath>` + V.R(x0, 30, x1 - x0, 230, { f: "#eef3fb", w: 2 }) + `<g clip-path="url(#${cl})">${ds.concat(340, 65).map(d => { const [a, c, e, f] = L(d); return V.L(`M${a} ${V.f(c - 9)}L${e} ${V.f(f - 9)}L${e} ${V.f(f + 9)}L${a} ${V.f(c + 9)}Z`, { f: F1, s: "#6b83ab", w: 1.2 }) + V.L(`M${a} ${c}L${e} ${V.f(f)}`, { w: 1, d: "10 3 2 3" }); }).join("")}</g>`
-      + V.L(`M40 145H400`, { w: 1, d: "12 3 2 3" }) + V.L(`M${V.S(p0)}L${V.S(p1)}`, { s: V.M.blue, w: 3, m: m.blue }) + V.L(`M${V.S(p1)}L${V.S(q)}`, { s: V.M.red, w: 3, m: m.red }) + V.T(p0[0] - 10, (p0[1] + p1[1]) / 2 + 6, s_(V, "p", "t"), { a: "end", b: 1, i: 1, c: V.M.blue }) + V.nhan(...V.P(...p1, 0, 0).map((v, i) => (v + q[i]) / 2), 330, 215, s_(V, "p", "n"), "start", { b: 1, i: 1, c: V.M.red })
-      + V.L(`M${x0} ${L(230)[1]}h-78`, { w: 1 }) + V.L(`M${x0} ${L(230)[1]}l-78 ${78 * Math.tan(b)}`, { w: 1 }) + V.cung(x0, 230, 62, PI, PI - b, { s: V.M.green, w: 2 }) + V.T(34, 246, "β", { b: 1, i: 1, c: V.M.green }) + V.T(392, 138, "trục", {}) + V.T(205, 282, "mặt trụ chia trải phẳng", {});
+      + V.L(`M40 145H400`, { w: 1, d: "12 3 2 3" }) + V.L(`M${V.S(p0)}L${V.S(p1)}`, { s: V.M.phu, w: 3, m: m.phu }) + V.L(`M${V.S(p1)}L${V.S(q)}`, { s: V.M.phu, w: 3, m: m.phu }) + V.T(p0[0] - 10, (p0[1] + p1[1]) / 2 + 6, s_(V, "p", "t"), { a: "end", b: 1, i: 1, c: V.M.phu }) + V.nhan(...V.P(...p1, 0, 0).map((v, i) => (v + q[i]) / 2), 330, 215, s_(V, "p", "n"), "start", { b: 1, i: 1, c: V.M.phu })
+      + V.L(`M${x0} ${L(230)[1]}h-78`, { w: 1 }) + V.L(`M${x0} ${L(230)[1]}l-78 ${78 * Math.tan(b)}`, { w: 1 }) + V.cung(x0, 230, 62, PI, PI - b, { s: V.M.phu, w: 2 }) + V.T(34, 246, "β", { b: 1, i: 1, c: V.M.phu }) + V.T(392, 138, "trục", {}) + V.T(205, 282, "mặt trụ chia trải phẳng", {});
   });
   const rg = (V, x, y, k, o = {}) => V.L(`M${x - k * 1.75} ${y + k * 2.3}L${x - k * 1.35} ${y + k * 1.95}Q${x - k * 1.0} ${y + k * 1.6} ${x - k * .95} ${y + k * 1.1}Q${x - k * .85} ${y + k * .35} ${x - k * .38} ${y}H${x + k * .38}Q${x + k * .85} ${y + k * .35} ${x + k * .95} ${y + k * 1.1}Q${x + k * 1.0} ${y + k * 1.6} ${x + k * 1.35} ${y + k * 1.95}L${x + k * 1.75} ${y + k * 2.3}`, { f: o.f || "#e6edf8", w: 2, ...o });
   const h95 = V => V.khung(600, 270, "Lực pháp tuyến và ứng suất thay đổi theo chu kỳ", m => {
     const tru = (y, s) => V.L(`M285 ${y}H585`, { m: m.ink, w: 1.4 }) + V.L(`M285 ${y + 40}V${y - 78}`, { m: m.ink, w: 1.4 }) + V.T(278, y - 66, s, { a: "end", i: 1 }) + V.T(590, y + 18, "t", { i: 1 });
     const a = [300, 450].map(x => V.L(`M${x} 100Q${x + 5} 40 ${x + 35} 40Q${x + 65} 40 ${x + 70} 100Z`, { f: "#cfe0fb", s: V.M.blue, w: 2 })).join(""), b = [300, 450].map(x => V.L(`M${x} 215V172L${x + 70} 215Z`, { f: "#fde3cb", s: V.M.org, w: 2 })).join("");
-    return rg(V, 130, 70, 42) + V.L("M130 30V230", { w: 1, d: "12 3 2 3" }) + V.luc(212, 78, PI - .36, 52, "red", m) + V.T(222, 84, s_(V, "P", "n"), { a: "start", b: 1, i: 1, c: V.M.red }) + V.luc(166, 96, -PI / 2 - .35, 40, "green", m) + V.T(176, 44, s_(V, "F", "ms"), { b: 1, i: 1, c: V.M.green }) + V.L("M150 104q14 -2 22 6", { w: 3, s: V.M.blue }) + V.nhan(163, 106, 210, 138, s_(V, "σ", "tx"), "start", { c: V.M.blue, b: 1, i: 1 }) + V.nhan(170, 148, 206, 184, s_(V, "σ", "u"), "start", { c: V.M.org, b: 1, i: 1 }) + V.T(130, 258, "gốc răng chịu uốn")
+    return rg(V, 130, 70, 42) + V.L("M130 30V230", { w: 1, d: "12 3 2 3" }) + V.luc(212, 78, PI - .36, 52, "luc", m) + V.T(222, 84, s_(V, "P", "n"), { a: "start", b: 1, i: 1, c: V.M.luc }) + V.luc(166, 96, -PI / 2 - .35, 40, "luc", m) + V.T(176, 44, s_(V, "F", "ms"), { b: 1, i: 1, c: V.M.luc }) + V.L("M150 104q14 -2 22 6", { w: 3, s: V.M.blue }) + V.nhan(163, 106, 210, 138, s_(V, "σ", "tx"), "start", { c: V.M.blue, b: 1, i: 1 }) + V.nhan(170, 148, 206, 184, s_(V, "σ", "u"), "start", { c: V.M.org, b: 1, i: 1 }) + V.T(130, 258, "gốc răng chịu uốn")
       + tru(100, s_(V, "σ", "tx")) + a + tru(215, s_(V, "σ", "u")) + b + V.do(300, 236, 370, 236, "", m) + V.T(335, 254, s_(V, "t", 1), { i: 1 }) + V.do(300, 262, 450, 262, "", m) + V.T(420, 254, s_(V, "t", 2), { i: 1 });
   });
   const h96 = V => V.khung(520, 400, "Răng bị gãy và vết nứt ở chân răng", () => V.anh(A9 + "gay.webp", 0, 0, 492, 400) + nh3(V, [[258, 150, 300, 26, "mặt gãy", "start"], [352, 193, 440, 380, "vết nứt ở chân răng", "middle"]]));
   const h98 = V => V.khung(720, 230, "Các dạng hỏng bề mặt răng", () => [["ro", "a) tróc rỗ bề mặt"], ["mon", "b) mòn răng"], ["dinh", "c) dính răng"]].map(([k, t], i) => V.anh(A9 + k + ".webp", i * 240, 0, 240, 195) + V.T(i * 240 + 120, 218, t, { z: 15 })).join(""));
   const h99 = V => V.khung(520, 430, "Lực tác dụng lên cặp bánh răng trụ răng thẳng", m => {
     const W = [240, 250], g = cap(V, W, 11, 18, 28), { O1, O2 } = g, k = 105;
-    return g.ve(.02) + V.C(...O1, g.r1, { s: V.M.blue, w: 1.2, d: "12 3 2 3" }) + V.C(...O2, g.r2, { s: V.M.blue, w: 1.2, d: "12 3 2 3" }) + V.L(`M${V.S(O1)}V${O2[1]}`, { w: 1, d: "12 3 2 3" }) + V.L(`M${V.S(g.N1)}L${V.S(g.N2)}`, { w: 1.4, s: "#5b6676", d: "6 3" }) + V.L(`M${V.S(O1)}L${V.S(g.N1)}M${V.S(O2)}L${V.S(g.N2)}`, { w: 1.2 }) + V.C(...O1, 4, { f: V.M.ink }) + V.C(...O2, 4, { f: V.M.ink })
-      + V.luc(...W, PI, k, "blue", m) + V.luc(...W, PI / 2, k * Math.tan(20 * D), "green", m) + V.luc(...W, PI - 20 * D, k / Math.cos(20 * D), "red", m, { w: 3.2 }) + V.C(...W, 4, { f: "#fff", w: 2 })
-      + V.T(W[0] - k - 8, W[1] + 5, s_(V, "P", 1), { a: "end", b: 1, i: 1, c: V.M.blue }) + V.T(W[0] + 10, W[1] + 38, s_(V, "P", "r1"), { a: "start", b: 1, i: 1, c: V.M.green }) + V.T(W[0] - k - 20, W[1] + 44, s_(V, "P", "n1"), { b: 1, i: 1, c: V.M.red })
-      + V.quay(...O1, 44, -2.3, -.8, m) + V.T(O1[0] + 52, O1[1] - 12, s_(V, "ω", 1), { a: "start", c: V.M.green, i: 1, b: 1 }) + V.quay(...O2, 44, -.8, -2.3, m) + V.T(O2[0] + 50, O2[1] - 20, s_(V, "ω", 2), { a: "start", c: V.M.green, i: 1, b: 1 })
+    const cl = "c" + m.id;   // bánh lớn chỉ vẽ phần gần vùng ăn khớp, cắt gọn theo khung
+    return `<clipPath id="${cl}"><rect x="6" y="6" width="508" height="418" rx="12"/></clipPath><g clip-path="url(#${cl})">` + g.ve(.02) + V.C(...O1, g.r1, { s: V.M.gia, w: 1.2, d: "12 3 2 3" }) + V.C(...O2, g.r2, { s: V.M.gia, w: 1.2, d: "12 3 2 3" }) + "</g>" + V.R(6, 6, 508, 418, { r: 12, s: "#cbd5e1", w: 1 }) + V.L(`M${V.S(O1)}V${O2[1]}`, { w: 1, d: "12 3 2 3" }) + V.L(`M${V.S(g.N1)}L${V.S(g.N2)}`, { w: 1.4, s: "#5b6676", d: "6 3" }) + V.L(`M${V.S(O1)}L${V.S(g.N1)}M${V.S(O2)}L${V.S(g.N2)}`, { w: 1.2 }) + V.C(...O1, 4, { f: V.M.ink }) + V.C(...O2, 4, { f: V.M.ink })
+      + V.luc(...W, PI, k, "luc", m) + V.luc(...W, PI / 2, k * Math.tan(20 * D), "luc", m) + V.luc(...W, PI - 20 * D, k / Math.cos(20 * D), "luc", m, { w: 3.2 }) + V.C(...W, 4, { f: "#fff", w: 2 })
+      + V.T(W[0] - k - 8, W[1] + 5, s_(V, "P", 1), { a: "end", b: 1, i: 1, c: V.M.luc }) + V.T(W[0] + 10, W[1] + 38, s_(V, "P", "r1"), { a: "start", b: 1, i: 1, c: V.M.luc }) + V.T(W[0] - k - 20, W[1] + 44, s_(V, "P", "n1"), { b: 1, i: 1, c: V.M.luc })
+      + V.quay(...O1, 44, -2.3, -.8, m, { s: V.M.vt, m: m.vt }) + V.T(O1[0] + 52, O1[1] - 12, s_(V, "ω", 1), { a: "start", c: V.M.vt, i: 1, b: 1 }) + V.quay(...O2, 44, -.8, -2.3, m, { s: V.M.vt, m: m.vt }) + V.T(O2[0] + 50, O2[1] - 20, s_(V, "ω", 2), { a: "start", c: V.M.vt, i: 1, b: 1 })
       + V.nhan(...g.N1, 170, 330, s_(V, "N", 1), "end") + V.nhan(...g.N2, 330, 176, s_(V, "N", 2)) + V.T(410, O2[1] + 5, "bánh bị dẫn", { a: "start" }) + V.T(410, O1[1] + 5, "bánh dẫn", { a: "start" }) + V.T(O2[0] - 10, O2[1] - 6, s_(V, "O", 2), { a: "end" }) + V.T(O1[0] - 10, O1[1] + 14, s_(V, "O", 1), { a: "end" });
   });
   const h910 = V => V.khung(480, 340, "Bán kính cong tại điểm ăn khớp", m => {
     const W = [220, 190], g = cap(V, W, 24, 18, 26), cl = "c" + m.id;
     const ds = (p, q, d) => { const a = V.goc(p, q) + PI / 2, h = [Math.cos(a) * d, Math.sin(a) * d]; return [p[0] + h[0], p[1] + h[1], q[0] + h[0], q[1] + h[1]]; };
     const [a, b, c, d] = ds(g.N1, W, 20), [e, f, h, i] = ds(W, g.N2, 20);
-    return `<clipPath id="${cl}"><rect x="10" y="10" width="420" height="320" rx="12"/></clipPath><g clip-path="url(#${cl})">${g.ve(.02)}${V.C(...g.O1, g.r1, { s: V.M.blue, w: 1.2, d: "12 3 2 3" })}${V.C(...g.O2, g.r2, { s: V.M.blue, w: 1.2, d: "12 3 2 3" })}${V.C(...g.O1, g.b1, { s: V.M.green, w: 1.3, d: "5 3" })}${V.C(...g.O2, g.b2, { s: V.M.green, w: 1.3, d: "5 3" })}</g>` + V.L(`M${V.S(g.N1)}L${V.S(g.N2)}`, { s: V.M.red, w: 2.6 }) + V.do(a, b, c, d, s_(V, "ρ", 1), m, { dy: 22, b: 1, i: 1 }) + V.do(e, f, h, i, s_(V, "ρ", 2), m, { dy: 22, b: 1, i: 1 }) + [g.N1, g.N2].map(p => V.C(...p, 4, { f: V.M.red, s: "#fff" })).join("") + V.C(...W, 5, { f: "#fff", w: 2 }) + V.T(g.N1[0] - 8, g.N1[1] - 8, s_(V, "N", 1), { a: "end", b: 1 }) + V.T(g.N2[0] + 8, g.N2[1] - 6, s_(V, "N", 2), { a: "start", b: 1 }) + V.T(W[0] - 4, W[1] - 14, "W", { b: 1 });
+    return `<clipPath id="${cl}"><rect x="10" y="10" width="420" height="320" rx="12"/></clipPath><g clip-path="url(#${cl})">${g.ve(.02)}${V.C(...g.O1, g.r1, { s: V.M.gia, w: 1.2, d: "12 3 2 3" })}${V.C(...g.O2, g.r2, { s: V.M.gia, w: 1.2, d: "12 3 2 3" })}${V.C(...g.O1, g.b1, { s: V.M.phu, w: 1.3, d: "5 3" })}${V.C(...g.O2, g.b2, { s: V.M.phu, w: 1.3, d: "5 3" })}</g>` + V.L(`M${V.S(g.N1)}L${V.S(g.N2)}`, { s: V.M.luc, w: 2.6 }) + V.do(a, b, c, d, s_(V, "ρ", 1), m, { dy: 22, b: 1, i: 1 }) + V.do(e, f, h, i, s_(V, "ρ", 2), m, { dy: 22, b: 1, i: 1 }) + [g.N1, g.N2].map(p => V.C(...p, 4, { f: V.M.luc, s: "#fff" })).join("") + V.C(...W, 5, { f: "#fff", w: 2 }) + V.T(g.N1[0] - 8, g.N1[1] - 8, s_(V, "N", 1), { a: "end", b: 1 }) + V.T(g.N2[0] + 8, g.N2[1] - 6, s_(V, "N", 2), { a: "start", b: 1 }) + V.T(W[0] - 4, W[1] - 14, "W", { b: 1 });
   });
   const h911 = V => V.khung(620, 330, "Ứng suất tại chân răng", m => {
     const x = 170, y = 60, k = 60, bd = (x0, t, l, r) => { const y0 = 150; return V.L(`M${x0 - 48} ${y0}V${y0 - l}L${x0 + 48} ${y0 - r}V${y0}Z`, { f: "#fde3cb", s: V.M.org, w: 2 }) + V.L(`M${x0 - 54} ${y0}H${x0 + 54}`, { w: 1.6 }) + V.T(x0, 235, t, { i: 1, b: 1 }); };
-    return rg(V, x, y, k) + V.L(`M${x} 14V310`, { w: 1, d: "12 3 2 3" }) + V.L(`M${x - 61} ${y + 96}H${x + 61}`, { s: V.M.red, w: 2, d: "6 3" }) + V.do(x - 61, y + 118, x + 61, y + 118, "s", m, { dy: 18, dx: -14, i: 1, b: 1 }) + V.luc(x + 82, 40, PI - 30 * D, 88, "red", m) + V.T(x + 92, 40, s_(V, "P", "n"), { a: "start", b: 1, i: 1, c: V.M.red })
-      + V.luc(x, 84, PI, 92, "blue", m) + V.T(x - 98, 78, `${s_(V, "P", "n")}cosα′`, { a: "end", i: 1, b: 1, c: V.M.blue }) + V.luc(x, 84, PI / 2, 50, "green", m) + V.T(x + 8, 128, `${s_(V, "P", "n")}sinα′`, { a: "start", i: 1, b: 1, c: V.M.green }) + V.do(x - 100, 88, x - 100, y + 96, "", m) + V.T(x - 108, 126, "l", { i: 1, b: 1, a: "end" }) + V.nhan(x + 40, y + 96, x + 78, 250, "tiết diện nguy hiểm", "middle")
+    return rg(V, x, y, k) + V.L(`M${x} 14V310`, { w: 1, d: "12 3 2 3" }) + V.L(`M${x - 61} ${y + 96}H${x + 61}`, { s: V.M.phu, w: 2, d: "6 3" }) + V.do(x - 61, y + 118, x + 61, y + 118, "s", m, { dy: 18, dx: -14, i: 1, b: 1 }) + V.luc(x + 82, 40, PI - 30 * D, 88, "luc", m) + V.T(x + 92, 40, s_(V, "P", "n"), { a: "start", b: 1, i: 1, c: V.M.luc })
+      + V.luc(x, 84, PI, 92, "luc", m) + V.T(x - 98, 78, `${s_(V, "P", "n")}cosα′`, { a: "end", i: 1, b: 1, c: V.M.luc }) + V.luc(x, 84, PI / 2, 50, "luc", m) + V.T(x + 8, 128, `${s_(V, "P", "n")}sinα′`, { a: "start", i: 1, b: 1, c: V.M.luc }) + V.do(x - 100, 88, x - 100, y + 96, "", m) + V.T(x - 108, 126, "l", { i: 1, b: 1, a: "end" }) + V.nhan(x + 40, y + 96, x + 78, 250, "tiết diện nguy hiểm", "middle")
       + bd(400, s_(V, "σ", "u"), -46, 46) + V.T(400, 262, "do uốn") + bd(550, "σ", -62, 30) + V.T(550, 262, "tổng cộng") + V.T(376, 178, "−", { b: 1 }) + V.T(424, 142, "+", { b: 1 }) + V.T(526, 186, "−", { b: 1 }) + V.T(576, 144, "+", { b: 1 }) + V.T(475, 300, `${s_(V, "σ", "n")}  do nén: đều trên cả tiết diện, dấu −`, {});
   });
 
   /* ---- Lược đồ hệ thống: bánh răng nhìn thành hộp, ⊙ ra phía người đọc, ⊗ vào trong ---- */
-  const LM = { d: "#1d63d1", v: V2, r: "#0b7f4f", c: "#c9660c", k: "#2b3442", t: "#0b8597" };
-  const TO = { d: "#dbe7fb", v: "#e9e0f8", r: "#d5eee2", c: "#fbe6d0", k: "#e8ecf2", t: "#d3edf1" };
-  const he = V => {
-    const cham = (x, y, ra, c = V.M.green) => V.C(x, y, 7, { f: "#fff", s: c, w: 2 }) + (ra ? V.C(x, y, 2.3, { f: c, s: c }) : V.L(`M${x - 4} ${y - 4}l8 8M${x + 4} ${y - 4}l-8 8`, { s: c, w: 2 }));
+  // Màu trục trong lược đồ theo vai trò: d trục dẫn, v trục trung gian, r và c trục bị dẫn (trục ra), k giá; he(V, { r: "v" }) đổi vai trò khi trục r là trục trung gian
+  const LM = { d: "#D97706", v: V2, r: "#2563EB", c: "#2563EB", k: "#334155", t: V2 };
+  const TO = { d: "#FDEBD3", v: "#E4E5FC", r: "#DCE7FD", c: "#DCE7FD", k: "#e8ecf2", t: "#E4E5FC" };
+  const he = (V, o = {}) => {
+    const lm = c => LM[o[c] || c], to = c => TO[o[c] || c];
+    const cham = (x, y, ra, c = V.M.vt) => V.C(x, y, 7, { f: "#fff", s: c, w: 2 }) + (ra ? V.C(x, y, 2.3, { f: c, s: c }) : V.L(`M${x - 4} ${y - 4}l8 8M${x + 4} ${y - 4}l-8 8`, { s: c, w: 2 }));
     const vach = (x0, y0, x1, y1, s, c) => { const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, w = x1 - x0, h = y1 - y0; return s; };
     return {
       cham,
-      H: (x1, x2, y, c) => V.L(`M${x1} ${y}H${x2}`, { s: LM[c], w: 3 }), D: (x, y1, y2, c) => V.L(`M${x} ${y1}V${y2}`, { s: LM[c], w: 3 }),
+      H: (x1, x2, y, c) => V.L(`M${x1} ${y}H${x2}`, { s: lm(c), w: 3 }), D: (x, y1, y2, c) => V.L(`M${x} ${y1}V${y2}`, { s: lm(c), w: 3 }),
       oh: (x, y) => V.L(`M${x - 9} ${y - 5}h18M${x - 9} ${y + 5}h18`, { w: 2.2 }), od: (x, y) => V.L(`M${x - 5} ${y - 9}v18M${x + 5} ${y - 9}v18`, { w: 2.2 }),
       // bánh trụ, trục ngang: rộng w, bán kính r; s: "/" "\\" hướng răng nhìn từ trước
-      gh: (x, y, w, r, c, s) => V.R(x - w / 2, y - r, w, 2 * r, { f: TO[c], s: LM[c], w: 2 }) + (s ? [-.45, -.15, .15, .45].map(q => V.L(`M${x - w / 2} ${V.f(y + q * 2 * r * .8 + (s === "/" ? 5 : -5))}L${x + w / 2} ${V.f(y + q * 2 * r * .8 + (s === "/" ? -5 : 5))}`, { s: LM[c], w: 1.3 })).join("") : ""),
-      gv: (x, y, r, w, c, s) => V.R(x - r, y - w / 2, 2 * r, w, { f: TO[c], s: LM[c], w: 2 }) + (s ? [-.45, -.15, .15, .45].map(q => V.L(`M${V.f(x + q * 2 * r * .8 + (s === "/" ? -5 : 5))} ${y + w / 2}L${V.f(x + q * 2 * r * .8 + (s === "/" ? 5 : -5))} ${y - w / 2}`, { s: LM[c], w: 1.3 })).join("") : ""),
+      gh: (x, y, w, r, c, s) => V.R(x - w / 2, y - r, w, 2 * r, { f: to(c), s: lm(c), w: 2 }) + (s ? [-.45, -.15, .15, .45].map(q => V.L(`M${x - w / 2} ${V.f(y + q * 2 * r * .8 + (s === "/" ? 5 : -5))}L${x + w / 2} ${V.f(y + q * 2 * r * .8 + (s === "/" ? -5 : 5))}`, { s: lm(c), w: 1.3 })).join("") : ""),
+      gv: (x, y, r, w, c, s) => V.R(x - r, y - w / 2, 2 * r, w, { f: to(c), s: lm(c), w: 2 }) + (s ? [-.45, -.15, .15, .45].map(q => V.L(`M${V.f(x + q * 2 * r * .8 + (s === "/" ? -5 : 5))} ${y + w / 2}L${V.f(x + q * 2 * r * .8 + (s === "/" ? 5 : -5))} ${y - w / 2}`, { s: lm(c), w: 1.3 })).join("") : ""),
       // bánh côn: mặt lớn tại x (hoặc y), hẹp dần về phía k = ±1
-      nh: (x, y, r, b, k, t, c) => V.L(`M${x} ${y - r}L${x + k * b} ${y - r + b * t}V${y + r - b * t}L${x} ${y + r}Z`, { f: TO[c], s: LM[c], w: 2 }),
-      nv: (x, y, r, b, k, t, c) => V.L(`M${x - r} ${y}L${x - r + b * t} ${y + k * b}H${x + r - b * t}L${x + r} ${y}Z`, { f: TO[c], s: LM[c], w: 2 }),
+      nh: (x, y, r, b, k, t, c) => V.L(`M${x} ${y - r}L${x + k * b} ${y - r + b * t}V${y + r - b * t}L${x} ${y + r}Z`, { f: to(c), s: lm(c), w: 2 }),
+      nv: (x, y, r, b, k, t, c) => V.L(`M${x - r} ${y}L${x - r + b * t} ${y + k * b}H${x + r - b * t}L${x + r} ${y}Z`, { f: to(c), s: lm(c), w: 2 }),
       qh: (x, y, tr) => cham(x, y - 16, tr) + cham(x, y + 16, !tr), qv: (x, y, tr) => cham(x - 16, y, tr) + cham(x + 16, y, !tr),
-      z: (x, y, s, c, a) => V.T(x, y, /'/.test(s) ? V.sub("Z′", s.replace("'", "")) : V.sub("Z", s), { i: 1, b: 1, c: LM[c], a }), l: (x, y, s, c, a) => V.T(x, y, s, { b: 1, c: LM[c || "k"], a }),
+      z: (x, y, s, c, a) => V.T(x, y, /'/.test(s) ? V.sub("Z′", s.replace("'", "")) : V.sub("Z", s), { i: 1, b: 1, c: lm(c), a }), l: (x, y, s, c, a) => V.T(x, y, s, { b: 1, c: lm(c || "k"), a }),
       f: (m, x, y, h, d, s, c, dx, dy, a) => V.luc(x, y, h, d, c, m) + V.T(x + d * Math.cos(h) + dx, y + d * Math.sin(h) + dy, V.sub("P", s), { i: 1, b: 1, c: V.M[c], a }),
-      p: (x, y, ra, s, dx, dy, a) => cham(x, y, ra, V.M.blue) + V.T(x + dx, y + dy, V.sub("P", s), { i: 1, b: 1, c: V.M.blue, a }),
+      p: (x, y, ra, s, dx, dy, a) => cham(x, y, ra, V.M.luc) + V.T(x + dx, y + dy, V.sub("P", s), { i: 1, b: 1, c: V.M.luc, a }),
     };
   };
-  const chugiai = (V, x, y) => he(V).cham(x + 8, y - 5, 1) + V.T(x + 20, y, "ra phía em", { a: "start", c: V.M.green }) + he(V).cham(x + 128, y - 5, 0) + V.T(x + 140, y, "vào trong", { a: "start", c: V.M.green });
+  const chugiai = (V, x, y) => he(V).cham(x + 8, y - 5, 1) + V.T(x + 20, y, "ra phía em", { a: "start", c: V.M.vt }) + he(V).cham(x + 128, y - 5, 0) + V.T(x + 140, y, "vào trong", { a: "start", c: V.M.vt });
   const h912 = V => V.khung(640, 330, "Lực tác dụng lên bánh răng nghiêng", m => {
     const q = he(V), k = .62, W = [390 * k, 139 * k + 30], v = (dx, dy) => [W[0] + dx * k, W[1] + dy * k], ln = (p, c) => V.L(`M${V.S(W)}L${V.S(p)}`, { s: V.M[c], w: 3, m: m[c] }), P = v(139, 42), R = v(0, 72), Q = v(-47, 10), N = v(92, 124);
-    const nen = (x, y, w) => V.R(x, y - 16, w, 23, { f: "rgba(255,255,255,.88)", s: "none", r: 5 }); return V.anh(A9 + "nghieng.webp", 0, 30, 760 * k, 620 * k) + ln(P, "blue") + ln(R, "green") + ln(Q, "org") + ln(N, "red") + nen(P[0] + 3, P[1] + 4, 24) + nen(R[0] - 34, R[1] + 12, 29) + nen(Q[0] - 34, Q[1] - 4, 31) + nen(N[0] + 3, N[1] + 14, 25) + V.T(P[0] + 6, P[1] + 4, s_(V, "P", 1), { a: "start", b: 1, i: 1, c: V.M.blue }) + V.T(R[0] - 8, R[1] + 12, s_(V, "P", "r1"), { a: "end", b: 1, i: 1, c: V.M.green }) + V.T(Q[0] - 6, Q[1] - 4, s_(V, "P", "a1"), { a: "end", b: 1, i: 1, c: V.M.org }) + V.T(N[0] + 6, N[1] + 14, s_(V, "P", "n"), { a: "start", b: 1, i: 1, c: V.M.red })
+    const nen = (x, y, w) => V.R(x, y - 16, w, 23, { f: "rgba(255,255,255,.88)", s: "none", r: 5 }); return V.anh(A9 + "nghieng.webp", 0, 30, 760 * k, 620 * k) + ln(P, "luc") + ln(R, "luc") + ln(Q, "luc") + ln(N, "luc") + nen(P[0] + 3, P[1] + 4, 24) + nen(R[0] - 34, R[1] + 12, 29) + nen(Q[0] - 34, Q[1] - 4, 31) + nen(N[0] + 3, N[1] + 14, 25) + V.T(P[0] + 6, P[1] + 4, s_(V, "P", 1), { a: "start", b: 1, i: 1, c: V.M.luc }) + V.T(R[0] - 8, R[1] + 12, s_(V, "P", "r1"), { a: "end", b: 1, i: 1, c: V.M.luc }) + V.T(Q[0] - 6, Q[1] - 4, s_(V, "P", "a1"), { a: "end", b: 1, i: 1, c: V.M.luc }) + V.T(N[0] + 6, N[1] + 14, s_(V, "P", "n"), { a: "start", b: 1, i: 1, c: V.M.luc })
       + q.H(440, 630, 250, "d") + q.gh(540, 250, 50, 44, "d", "\\") + q.qh(608, 250, 0) + q.H(440, 630, 80, "r") + q.gh(540, 80, 50, 56, "r", "/") + q.qh(608, 80, 1)
-      + q.p(540, 206, 1, "1", 14, -4, "start") + q.f(m, 526, 206, PI, 42, "a1", "org", -4, 14, "end") + q.f(m, 540, 214, PI / 2, 34, "r1", "green", 8, -2, "start") + q.p(540, 136, 0, "2", 14, 18, "start") + q.f(m, 554, 136, 0, 42, "a2", "org", 2, 14, "start") + q.f(m, 540, 128, -PI / 2, 34, "r2", "green", 8, 8, "start") + q.l(436, 282, "dẫn", "d", "start") + q.l(436, 66, "bị dẫn", "r", "start") + chugiai(V, 416, 322);
+      + q.p(540, 206, 1, "1", 14, -4, "start") + q.f(m, 526, 206, PI, 42, "a1", "luc", -4, 14, "end") + q.f(m, 540, 214, PI / 2, 34, "r1", "luc", 8, -2, "start") + q.p(540, 136, 0, "2", 14, 18, "start") + q.f(m, 554, 136, 0, 42, "a2", "luc", 2, 14, "start") + q.f(m, 540, 128, -PI / 2, 34, "r2", "luc", 8, 8, "start") + q.l(436, 282, "dẫn", "d", "start") + q.l(436, 66, "bị dẫn", "r", "start") + chugiai(V, 416, 322);
   });
   const h913 = V => V.khung(420, 250, "Phân bố tải trọng riêng trên đường tiếp xúc", m => {
     const A = [120, 210], B = [330, 40], n = 11;
-    return V.L("M60 215L150 40H370L300 215Z", { f: "#e6edf8", w: 2 }) + V.L(`M${A}L${B}`, { s: V.M.red, w: 2.6 }) + Array.from({ length: n + 1 }, (_, i) => { const t = i / n, x = A[0] + t * (B[0] - A[0]), y = A[1] + t * (B[1] - A[1]), q = 22 + 26 * Math.sin(PI * (.15 + .75 * t)); return V.L(`M${V.f(x - q)} ${V.f(y)}H${V.f(x)}`, { s: V.M.blue, w: 1.6, m: m.blue }); }).join("") + V.T(206, 104, "q", { i: 1, b: 1, c: V.M.blue }) + V.nhan(290, 72, 372, 96, "đường tiếp xúc", "middle") + V.T(180, 240, "mặt răng nghiêng");
+    return V.L("M60 215L150 40H370L300 215Z", { f: "#e6edf8", w: 2 }) + V.L(`M${A}L${B}`, { s: V.M.gia, w: 2.6 }) + Array.from({ length: n + 1 }, (_, i) => { const t = i / n, x = A[0] + t * (B[0] - A[0]), y = A[1] + t * (B[1] - A[1]), q = 22 + 26 * Math.sin(PI * (.15 + .75 * t)); return V.L(`M${V.f(x - q)} ${V.f(y)}H${V.f(x)}`, { s: V.M.luc, w: 1.6, m: m.luc }); }).join("") + V.T(206, 104, "q", { i: 1, b: 1, c: V.M.luc }) + V.nhan(290, 72, 372, 96, "đường tiếp xúc", "middle") + V.T(180, 240, "mặt răng nghiêng");
   });
 
   /* ---- Bánh răng côn: mặt cắt qua hai trục, tỉ lệ thật ---- */
@@ -115,7 +120,7 @@
     const lech = (p, d) => [p[0] + c.n[0] * d, p[1] - c.n[1] * d];
     const e0 = lech(O, 0), Tn = T;
     return c.s + V.R(O[0] + 90, O[1] - 13, 190, 26, { f: m.thep, w: 1.4 }) + V.R(O[0] - 16, O[1] + 78, 32, 60, { f: m.thepd, w: 1.4 }) + V.L(`M${O[0] - 230} ${O[1]}H${O[0] + 310}M${O[0]} ${O[1] - 120}V${O[1] + 190}`, { w: 1, d: "12 3 2 3" }) + V.L(`M${V.S(O)}L${V.S(E)}M${V.S(O)}L${V.S(T)}M${V.S(O)}L${V.S(L2)}`, { w: 1.2, d: "8 3", s: "#5b6676" }) + V.C(...O, 4, { f: V.M.ink }) + V.T(O[0] - 10, O[1] - 8, "O", { a: "end", b: 1 })
-      + V.cung(...O, 78, 0, -a, { s: V.M.green, w: 2 }) + V.T(O[0] + 92, O[1] - 16, s_(V, "δ", 1), { b: 1, c: V.M.green, a: "start" }) + V.cung(...O, 46, PI / 2, PI - a, { s: V.M.green, w: 2 }) + V.T(O[0] - 42, O[1] + 58, s_(V, "δ", 2), { b: 1, c: V.M.green })
+      + V.cung(...O, 78, 0, -a, { s: V.M.phu, w: 2 }) + V.T(O[0] + 92, O[1] - 16, s_(V, "δ", 1), { b: 1, c: V.M.phu, a: "start" }) + V.cung(...O, 46, PI / 2, PI - a, { s: V.M.phu, w: 2 }) + V.T(O[0] - 42, O[1] + 58, s_(V, "δ", 2), { b: 1, c: V.M.phu })
       + (() => { const w = -46, p = [O[0] - Math.sin(a) * -w * 1, O[1] + Math.cos(a) * w], q = [T[0] - Math.sin(a) * -w, T[1] + Math.cos(a) * w], r = [p[0] + (q[0] - p[0]) * (Re - 62) / Re, p[1] + (q[1] - p[1]) * (Re - 62) / Re], h = -14, r2 = [r[0] - Math.sin(a) * -h, r[1] + Math.cos(a) * h], q2 = [q[0] - Math.sin(a) * -h, q[1] + Math.cos(a) * h]; return V.L(`M${V.S(O)}L${V.S([p[0] - 6, p[1] - 12])}M${V.S(T)}L${V.S([q[0] - 14, q[1] - 26])}M${V.S(c.pt(Re - 62, 0, -1))}L${V.S([r2[0] - 4, r2[1] - 8])}`, { w: .8 }) + V.do(...p, ...q, s_(V, "R", "e"), m, { dy: -4, dx: -34, b: 1, i: 1 }) + V.do(...r2, ...q2, "b", m, { dy: -8, b: 1, i: 1 }); })()
       + V.L(`M${V.S(T)}H590M${V.S(E)}H590`, { w: .8 }) + V.do(580, T[1], 580, E[1], "", m) + V.T(588, O[1] + 24, s_(V, "d", "e1"), { a: "start", b: 1, i: 1 }) + V.L(`M${V.S(E)}V355M${V.S(L2)}V355`, { w: .8 }) + V.do(L2[0], 345, E[0], 345, s_(V, "d", "e2"), m, { b: 1, i: 1, dx: 60 })
       + V.nhan(...c.pt(Re, 9, 1), 520, 290, `${s_(V, "h", "ae")}, ${s_(V, "h", "fe")}`) + V.T(560, O[1] + 34 - 60, "bánh 1", { c: LM.d, b: 1 }) + V.T(O[0] - 100, O[1] + 150, "bánh 2", { c: LM.r, b: 1 });
@@ -123,10 +128,10 @@
   const h915 = V => V.khung(640, 300, "Lực tác dụng lên bánh răng côn răng thẳng", m => {
     const q = he(V), O = [190, 110], c = con(V, m, O, 160, 1, 2, 46, { me: 13, t1: 10, t2: 12 }), M = c.pt(137, 0), x = M[0], y = M[1];
     return V.anh(A3 + "f.webp", 400, 30, 240, 240) + c.s + V.L(`M${O[0] - 160} ${O[1]}H${O[0] + 190}M${O[0]} ${O[1] - 60}V270`, { w: 1, d: "12 3 2 3" }) + V.C(...O, 3.5, { f: V.M.ink }) + V.T(O[0] - 8, O[1] - 8, "O", { a: "end" })
-      + q.f(m, x, y, -PI / 2, 60, "r1", "green", -8, 4, "end") + q.f(m, x, y, 0, 46, "a1", "org", 4, 5, "start") + q.f(m, x, y, PI, 46, "r2", "green", -2, 20, "middle") + q.f(m, x, y, PI / 2, 60, "a2", "org", 8, 4, "start") + V.C(x, y, 4, { f: "#fff", w: 2 })
-      + q.cham(352, 50, 0, V.M.blue) + V.T(364, 55, s_(V, "P", 1), { a: "start", b: 1, i: 1, c: V.M.blue }) + q.cham(352, 240, 1, V.M.blue) + V.T(364, 245, s_(V, "P", 2), { a: "start", b: 1, i: 1, c: V.M.blue }) + V.T(330, 90 + 0, "1", { b: 1, c: LM.d }) + V.T(80, 230, "2", { b: 1, c: LM.r });
+      + q.f(m, x, y, -PI / 2, 60, "r1", "luc", -8, 4, "end") + q.f(m, x, y, 0, 46, "a1", "luc", 4, 5, "start") + q.f(m, x, y, PI, 46, "r2", "luc", -2, 20, "middle") + q.f(m, x, y, PI / 2, 60, "a2", "luc", 8, 4, "start") + V.C(x, y, 4, { f: "#fff", w: 2 })
+      + q.cham(352, 50, 0, V.M.luc) + V.T(364, 55, s_(V, "P", 1), { a: "start", b: 1, i: 1, c: V.M.luc }) + q.cham(352, 240, 1, V.M.luc) + V.T(364, 245, s_(V, "P", 2), { a: "start", b: 1, i: 1, c: V.M.luc }) + V.T(330, 90 + 0, "1", { b: 1, c: LM.d }) + V.T(80, 230, "2", { b: 1, c: LM.r });
   });
-  const h916 = V => V.khung(520, 230, "Số lần ăn khớp trong một vòng quay", () => [[90, [[0, 1, 34]], 1], [250, [[-PI / 2, 1, 26], [PI / 2, 1, 34]], 2], [420, [[-PI / 2, 1, 28], [.55, 1, 22], [2.5, 1, 26]], 3]].map(([x, ds, u]) => { const r = 22, y = 104; return (u === 1 ? [[PI / 2, 1, 38]] : ds).map(([a, , R]) => { const p = V.P(x, u === 1 ? 70 : y, r + R, a); return V.C(...p, R, { f: "#eef2f8", w: 1.8 }) + V.C(...p, 2, { f: V.M.ink }); }).join("") + V.C(x, u === 1 ? 70 : y, r, { f: F1, s: V.M.blue, w: 2.2 }) + V.T(x, (u === 1 ? 70 : y) + 6, "1", { b: 1, c: V.M.blue }) + V.T(x, 222, `u = ${u}`, { b: 1 }); }).join(""));
+  const h916 = V => V.khung(520, 230, "Số lần ăn khớp trong một vòng quay", () => [[90, [[0, 1, 34]], 1], [250, [[-PI / 2, 1, 26], [PI / 2, 1, 34]], 2], [420, [[-PI / 2, 1, 28], [.55, 1, 22], [2.5, 1, 26]], 3]].map(([x, ds, u]) => { const r = 22, y = 104; return (u === 1 ? [[PI / 2, 1, 38]] : ds).map(([a, , R]) => { const p = V.P(x, u === 1 ? 70 : y, r + R, a); return V.C(...p, R, { f: "#eef2f8", w: 1.8 }) + V.C(...p, 2, { f: V.M.ink }); }).join("") + V.C(x, u === 1 ? 70 : y, r, { f: F1, s: V.M.dan, w: 2.2 }) + V.T(x, (u === 1 ? 70 : y) + 6, "1", { b: 1, c: V.M.dan }) + V.T(x, 222, `u = ${u}`, { b: 1 }); }).join(""));
   const h917 = V => V.khung(420, 330, "Hệ thống truyền động ví dụ 9.2", () => {
     const q = he(V), x2 = 190, x4 = 300;
     return q.H(30, 118, 170, "d") + q.oh(56, 170) + q.qh(84, 170, 1) + q.nh(118, 170, 52, 26, 1, .62, "d") + q.D(x2, 30, 300, "v") + q.od(x2, 44) + q.od(x2, 288) + q.nv(x2, 116, 72, 20, 1, .9, "v") + q.gv(x2, 78, 40, 38, "v", "\\") + q.gv(x2, 240, 40, 38, "v", "/") + q.D(x4, 40, 116, "c") + q.gv(x4, 78, 70, 38, "c", "/") + q.od(x4, 48) + q.od(x4, 108) + q.D(x4, 200, 280, "r") + q.gv(x4, 240, 70, 38, "r", "\\") + q.od(x4, 210) + q.od(x4, 270)
@@ -134,12 +139,12 @@
   });
   const h918 = V => V.khung(620, 390, "Chiều quay và lực trên từng bánh răng", m => {
     const q = he(V), x2 = 270, x4 = 480;
-    return q.H(30, 110, 190, "d") + q.oh(52, 190) + q.qh(80, 190, 1) + q.nh(110, 190, 56, 26, 1, .62, "d") + q.p(110, 122, 0, "1", -12, 5, "end") + q.f(m, 122, 142, PI / 2, 36, "r1", "green", 0, 18, "middle") + q.f(m, 122, 142, PI, 46, "a1", "org", -4, -2, "end") + q.z(100, 266, "1", "d") + q.l(30, 216, "I", "d")
+    return q.H(30, 110, 190, "d") + q.oh(52, 190) + q.qh(80, 190, 1) + q.nh(110, 190, 56, 26, 1, .62, "d") + q.p(110, 122, 0, "1", -12, 5, "end") + q.f(m, 122, 142, PI / 2, 36, "r1", "luc", 0, 18, "middle") + q.f(m, 122, 142, PI, 46, "a1", "luc", -4, -2, "end") + q.z(100, 266, "1", "d") + q.l(30, 216, "I", "d")
       + q.D(x2, 40, 360, "v") + q.od(x2, 52) + q.od(x2, 350) + q.qv(x2, 208, 1) + q.nv(x2, 160, 74, 20, 1, .9, "v") + q.gv(x2, 100, 40, 40, "v", "\\") + q.gv(x2, 290, 40, 40, "v", "/") + q.l(x2 + 14, 40, "II", "v", "start")
-      + q.p(196, 184, 1, "2", 0, 24, "middle") + q.f(m, 204, 172, 0, 40, "r2", "green", 6, 20, "start") + q.f(m, 204, 172, -PI / 2, 42, "a2", "org", -6, 6, "end")
-      + q.p(322, 84, 1, "5", 12, 0, "start") + q.f(m, 310, 100, PI, 36, "r5", "green", 6, -8, "middle") + q.f(m, 310, 100, PI / 2, 40, "a5", "org", 8, 6, "start") + q.p(322, 306, 1, "3", 12, 10, "start") + q.f(m, 310, 290, PI, 36, "r3", "green", 6, 20, "middle") + q.f(m, 310, 290, -PI / 2, 40, "a3", "org", 8, 4, "start")
+      + q.p(196, 184, 1, "2", 0, 24, "middle") + q.f(m, 204, 172, 0, 40, "r2", "luc", 6, 20, "start") + q.f(m, 204, 172, -PI / 2, 42, "a2", "luc", -6, 6, "end")
+      + q.p(322, 84, 1, "5", 12, 0, "start") + q.f(m, 310, 100, PI, 36, "r5", "luc", 6, -8, "middle") + q.f(m, 310, 100, PI / 2, 40, "a5", "luc", 8, 6, "start") + q.p(322, 306, 1, "3", 12, 10, "start") + q.f(m, 310, 290, PI, 36, "r3", "luc", 6, 20, "middle") + q.f(m, 310, 290, -PI / 2, 40, "a3", "luc", 8, 4, "start")
       + q.D(x4, 40, 160, "c") + q.gv(x4, 100, 64, 40, "c", "/") + q.qv(x4, 148, 0) + q.l(x4 + 12, 48, "IV", "c", "start") + q.D(x4, 230, 350, "r") + q.gv(x4, 290, 64, 40, "r", "\\") + q.qv(x4, 242, 0) + q.l(x4 + 12, 350, "III", "r", "start")
-      + q.p(404, 116, 0, "6", -12, 12, "end") + q.f(m, 416, 100, 0, 38, "r6", "green", 4, -10, "middle") + q.f(m, 416, 100, -PI / 2, 40, "a6", "org", -6, 4, "end") + q.p(404, 274, 0, "4", -12, 0, "end") + q.f(m, 416, 290, 0, 38, "r4", "green", 4, 22, "middle") + q.f(m, 416, 290, PI / 2, 40, "a4", "org", -6, 6, "end")
+      + q.p(404, 116, 0, "6", -12, 12, "end") + q.f(m, 416, 100, 0, 38, "r6", "luc", 4, -10, "middle") + q.f(m, 416, 100, -PI / 2, 40, "a6", "luc", -6, 4, "end") + q.p(404, 274, 0, "4", -12, 0, "end") + q.f(m, 416, 290, 0, 38, "r4", "luc", 4, 22, "middle") + q.f(m, 416, 290, PI / 2, 40, "a4", "luc", -6, 6, "end")
       + q.z(552, 106, "6", "c", "start") + q.z(552, 296, "4", "r", "start") + q.z(222, 96, "5", "v", "end") + q.z(222, 300, "3", "v", "end") + chugiai(V, 20, 382);
   });
   const h919 = V => V.khung(300, 250, "Cặp bánh răng nghiêng, bánh trên dẫn", () => { const q = he(V); return q.H(40, 240, 76, "d") + q.gh(150, 76, 54, 40, "d", "\\") + q.qh(70, 76, 0) + q.H(40, 240, 174, "r") + q.gh(150, 174, 54, 56, "r", "/") + q.oh(222, 76) + q.oh(222, 174) + q.oh(70, 174) + q.z(190, 48, "1", "d", "start") + q.z(190, 226, "2", "r", "start") + V.T(24, 122, "dẫn", { a: "start", c: LM.d }); });
@@ -147,19 +152,21 @@
   const h921a = V => V.khung(360, 300, "Sơ đồ truyền động hình a", m => { const q = he(V); return q.H(40, 230, 50, "d") + q.gh(120, 50, 46, 24, "d", "\\") + q.oh(60, 50) + q.oh(180, 50) + q.qh(214, 50, 0) + q.H(40, 300, 124, "v") + q.gh(120, 124, 46, 50, "v", "/") + q.gh(220, 124, 46, 24, "v", "/") + q.oh(60, 124) + q.oh(280, 124) + q.H(140, 300, 214, "r") + q.gh(220, 214, 46, 66, "r", "\\") + q.oh(160, 214) + q.oh(280, 214) + q.z(152, 32, "1", "d", "start") + q.z(90, 188, "2", "v", "end") + q.z(252, 100, "3", "v", "start") + q.z(252, 272, "4", "r", "start") + V.T(24, 296, "a)", { b: 1 }); });
   const h921b = V => V.khung(360, 300, "Sơ đồ truyền động hình b", () => { const q = he(V); return q.H(40, 200, 60, "r") + q.gh(110, 60, 46, 44, "r") + q.oh(56, 60) + q.oh(170, 60) + q.H(40, 270, 134, "v") + q.gh(110, 134, 46, 30, "v") + q.oh(56, 134) + q.nh(270, 134, 66, 26, -1, .62, "v") + q.D(212, 200, 285, "d") + q.nv(212, 212, 54, 26, -1, .9, "d") + q.od(212, 238) + q.qv(212, 264, 1) + q.z(144, 34, "4", "r", "start") + q.z(144, 160, "3", "v", "start") + q.z(284, 90, "2", "v", "start") + q.z(150, 220, "1", "d", "end") + V.T(24, 296, "b)", { b: 1 }); });
   const h922 = V => V.khung(620, 330, "Hệ thống truyền động từ động cơ đến máy công tác", m => {
-    const q = he(V);
+    const q = he(V, { r: "v" });
     return V.R(20, 46, 74, 48, { f: m.gang, r: 6 }) + V.T(57, 38, "động cơ") + q.H(94, 140, 70, "k") + q.qh(112, 70, 0) + V.R(140, 50, 16, 40, { f: m.vang, w: 1.6 }) + V.R(140, 186, 16, 80, { f: m.vang, w: 1.6 }) + V.L("M143 50V266M153 50V266", { w: 2.4, s: "#5b6676" }) + V.T(130, 170, "đai", { a: "end" }) + V.T(166, 46, `${s_(V, "D", 1)} = 180`, { a: "start" }) + V.T(132, 284, `${s_(V, "D", 2)} = 360`, { a: "middle" })
       + V.R(196, 90, 170, 190, { f: "#f5f8fd", w: 2.4, r: 6 }) + q.H(156, 330, 226, "d") + q.gh(240, 226, 34, 26, "d", "\\") + q.H(196, 366, 160, "v") + q.gh(240, 160, 34, 40, "v", "/") + q.gh(316, 160, 34, 22, "v", "/") + q.H(196, 420, 116 - 26 + 6, "r").replace(/M196 96/, "M196 96") + q.gh(316, 96, 34, 42, "r", "\\") + [[206, 226], [322, 226], [206, 160], [356, 160], [206, 96], [356, 96]].map(p => q.oh(...p)).join("") + q.l(178, 218, "I", "d") + q.l(384, 165, "II", "v") + q.l(384, 88, "III", "r")
       + q.nh(420, 96, 34, 20, 1, .62, "r") + q.D(462, 60, 200, "c") + q.nv(462, 122 + 22, 52, 18, -1, .9, "c") + q.od(462, 180) + q.l(474, 210, "IV", "c", "start") + V.L("M446 60l16 -12l16 12l-16 12Z", { f: m.vang, w: 1.6 }) + V.L("M554 60l16 -12l16 12l-16 12Z", { f: m.vang, w: 1.6 }) + V.L("M462 48H570M462 72H570", { w: 2, d: "5 3" }) + V.T(516, 40, "xích") + q.D(570, 72, 130, "k") + q.l(580, 118, "V", "k", "start") + V.R(536, 130, 70, 46, { f: "#e8ecf2", r: 5 }) + V.T(571, 150, "máy") + V.T(571, 167, "công tác")
       + q.z(240, 270, "1", "d") + q.z(240, 114, "2", "v") + q.z(334, 194, "3", "v", "start") + q.z(294, 72, "4", "r", "end") + q.z(410, 60, "5", "r") + q.z(424, 162, "6", "c", "start");
   }, { y: 14 });
   const h923 = V => V.khung(330, 300, "Hộp giảm tốc đồng trục hai cấp", m => { const q = he(V); return V.R(50, 60, 220, 180, { f: "#f5f8fd", w: 2.4, r: 6 }) + q.D(100, 60, 240, "v") + q.D(210, 20, 124, "d") + q.gv(210, 100, 22, 34, "d", "\\") + V.R(12 + 46, 83, 130, 34, { f: TO.v, s: LM.v, w: 2 }) + [70, 92, 114, 136, 158].map(x => V.L(`M${x} 117l10 -34`, { s: LM.v, w: 1.3 })).join("") + q.D(210, 176, 285, "r") + q.gv(100, 200, 20, 34, "v") + V.R(120, 183, 142, 34, { f: TO.r, s: LM.r, w: 2 }) + q.qv(210, 40, 1) + [[100, 70], [100, 230], [210, 70], [210, 230], [210, 150]].map(p => q.od(...p)).join("") + q.z(238, 106, "1", "d", "start") + q.z(80, 140, "2", "v", "end") + q.z(76, 206, "3", "v", "end") + q.z(240, 206, "4", "r") + q.l(228, 24, "trục nhanh", "d", "start") + q.l(228, 282, "trục chậm", "r", "start") + V.do(100, 262, 210, 262, "A", m, { b: 1, i: 1, dx: -20 }); });
-  const h924 = V => V.khung(400, 310, "Hệ ba cặp bánh răng", () => { const q = he(V); return q.H(30, 112, 100, "d") + q.oh(50, 100) + q.qh(80, 100, 1) + q.nh(112, 100, 46, 24, 1, .62, "d") + q.D(180, 20, 190, "v") + q.od(180, 34) + q.nv(180, 54, 66, 20, 1, .9, "v") + q.gv(180, 158, 34, 34, "v", "/") + q.gv(280, 158, 66, 34, "r", "\\") + q.D(280, 120, 270, "r") + q.od(280, 128) + q.od(280, 262) + q.gv(280, 226, 34, 34, "r") + q.gv(180, 226, 66, 34, "c") + q.D(180, 200, 290, "c") + q.od(180, 268) + q.z(100, 170, "1", "d") + q.z(256, 58, "2", "v", "start") + q.z(138, 164, "3", "v", "end") + q.z(352, 164, "4", "r", "start") + q.z(322, 232, "5", "r", "start") + q.z(106, 232, "6", "c", "end") + q.l(194, 32, "II", "v", "start") + q.l(294, 124, "III", "r", "start") + q.l(194, 292, "IV", "c", "start") + q.l(34, 126, "I", "d"); });
+  const h924 = V => V.khung(400, 310, "Hệ ba cặp bánh răng", () => { const q = he(V, { r: "v" }); return q.H(30, 112, 100, "d") + q.oh(50, 100) + q.qh(80, 100, 1) + q.nh(112, 100, 46, 24, 1, .62, "d") + q.D(180, 20, 190, "v") + q.od(180, 34) + q.nv(180, 54, 66, 20, 1, .9, "v") + q.gv(180, 158, 34, 34, "v", "/") + q.gv(280, 158, 66, 34, "r", "\\") + q.D(280, 120, 270, "r") + q.od(280, 128) + q.od(280, 262) + q.gv(280, 226, 34, 34, "r") + q.gv(180, 226, 66, 34, "c") + q.D(180, 200, 290, "c") + q.od(180, 268) + q.z(100, 170, "1", "d") + q.z(256, 58, "2", "v", "start") + q.z(138, 164, "3", "v", "end") + q.z(352, 164, "4", "r", "start") + q.z(322, 232, "5", "r", "start") + q.z(106, 232, "6", "c", "end") + q.l(194, 32, "II", "v", "start") + q.l(294, 124, "III", "r", "start") + q.l(194, 292, "IV", "c", "start") + q.l(34, 126, "I", "d"); });
   const h925 = V => V.khung(420, 320, "Hệ truyền động bài 9.13", () => { const q = he(V); return q.D(190, 20, 90, "d") + q.od(190, 34) + q.qv(190, 58, 1) + q.nv(190, 80, 54, 22, 1, .9, "d") + q.H(60, 370, 146, "v") + q.nh(262, 146, 62, 26, -1, .62, "v") + q.gh(110, 146, 40, 30, "v", "/") + q.gh(320, 146, 40, 30, "v", "\\") + q.gh(110, 226, 40, 50, "r", "\\") + q.H(60, 160, 226, "r") + q.gh(320, 226, 40, 50, "c", "/") + q.H(270, 370, 226, "c") + [[72, 146], [360, 146], [72, 226], [150, 226], [282, 226], [360, 226]].map(p => q.oh(...p)).join("") + q.l(204, 30, "I", "d", "start") + q.l(376, 140, "II", "v", "start") + q.l(44, 232, "III", "r") + q.l(376, 232, "IV", "c", "start") + q.z(126, 74, "1", "d", "end") + q.z(246, 216, "2", "v", "end") + q.z(90, 108, "3", "v", "end") + q.z(110, 298, "4", "r") + q.z(342, 108, "5", "v", "start") + q.z(320, 298, "6", "c"); });
-  const h926 = V => V.khung(430, 344, "Hệ truyền động bài 9.14", () => { const q = he(V); return q.D(80, 20, 90, "d") + q.od(80, 34) + q.qv(80, 58, 1) + q.nv(80, 80, 46, 22, 1, .9, "d") + q.H(140, 390, 136, "v") + q.nh(140, 136, 52, 24, -1, .62, "v") + q.gh(210, 136, 34, 24, "v", "\\") + q.gh(330, 136, 34, 24, "v", "/") + q.H(180, 390, 204, "r") + q.gh(210, 204, 34, 44, "r", "/") + q.gh(330, 204, 34, 44, "r", "\\") + q.gh(270, 204, 34, 28, "r") + q.H(180, 390, 272, "c") + q.gh(270, 272, 34, 40, "c") + [[172, 136], [378, 136], [190 - 6, 204], [378, 204], [200, 272], [378, 272]].map(p => q.oh(...p)).join("") + q.l(94, 32, "I", "d", "start") + q.l(394, 130, "II", "v", "start") + q.l(394, 198, "III", "r", "start") + q.l(394, 266, "IV", "c", "start") + q.z(26, 74, "1", "d", "end") + q.z(136, 206, "2", "v") + q.z(210, 104, "3", "v") + q.z(330, 104, "3'", "v") + q.z(236, 252, "4", "r") + q.z(330, 266, "4'", "r") + q.z(270, 168, "5", "r") + q.z(270, 336, "6", "c"); }, { x: -6 });
+  const h926 = V => V.khung(430, 344, "Hệ truyền động bài 9.14", () => { const q = he(V, { r: "v" }); return q.D(80, 20, 90, "d") + q.od(80, 34) + q.qv(80, 58, 1) + q.nv(80, 80, 46, 22, 1, .9, "d") + q.H(140, 390, 136, "v") + q.nh(140, 136, 52, 24, -1, .62, "v") + q.gh(210, 136, 34, 24, "v", "\\") + q.gh(330, 136, 34, 24, "v", "/") + q.H(180, 390, 204, "r") + q.gh(210, 204, 34, 44, "r", "/") + q.gh(330, 204, 34, 44, "r", "\\") + q.gh(270, 204, 34, 28, "r") + q.H(180, 390, 272, "c") + q.gh(270, 272, 34, 40, "c") + [[172, 136], [378, 136], [190 - 6, 204], [378, 204], [200, 272], [378, 272]].map(p => q.oh(...p)).join("") + q.l(94, 32, "I", "d", "start") + q.l(394, 130, "II", "v", "start") + q.l(394, 198, "III", "r", "start") + q.l(394, 266, "IV", "c", "start") + q.z(26, 74, "1", "d", "end") + q.z(136, 206, "2", "v") + q.z(210, 104, "3", "v") + q.z(330, 104, "3'", "v") + q.z(236, 252, "4", "r") + q.z(330, 266, "4'", "r") + q.z(270, 168, "5", "r") + q.z(270, 336, "6", "c"); }, { x: -6 });
   const h92 = V => V.khung(760, 430, "Các dạng bộ truyền bánh răng", () => [["c3/a", "a) trụ răng thẳng"], ["c3/b", "b) răng nghiêng"], ["c3/c", "c) răng chữ V"], ["c3/d", "d) ăn khớp trong"], ["c3/e", "e) thanh răng"], ["c3/f", "f) côn răng thẳng"], ["c3/h", "g) côn răng xoắn"], ["c9/hyp", "h) trục chéo, côn"], ["c3/i", "k) trục chéo, trụ"]].map(([k, t], i) => { const x = i < 5 ? i * 152 : 76 + (i - 5) * 152, y = i < 5 ? 0 : 214; return V.anh(`hinh/${k}.webp`, x, y, 150, 150 * 1) + V.T(x + 75, y + 182, t, { z: 15 }); }).join(""));
 
   const d2 = (x, k = 2) => Web.so(x, k).replace(",", "{,}");
+  // "=" khi số hiển thị đúng bằng giá trị thật, "≈" khi đã làm tròn
+  const xb = (x, k = 2) => (Math.abs(x - +x.toFixed(k)) < 1e-9 ? "=" : "\\approx ") + d2(x, k);
   const PSI = .4, K0 = 1.4;
   Chuong({
     so: 9, ten: "Truyền động bánh răng", hoi: "Hộp số chỉ cần sai một răng là kẹt. Tính bánh răng bắt đầu từ đâu?",
@@ -168,7 +175,7 @@
     },
     hoc: {
       ten: "Bánh răng thu nhỏ", dong: true,
-      so: { z: ["$Z_1$", "răng", 17, 40, 1, 20], m: ["Môđun $m$", "", 0, 6, 1, 3, ["1,5 mm", "2 mm", "2,5 mm", "3 mm", "4 mm", "5 mm", "6 mm"]], z2: ["$Z_2$", "răng", 30, 80, 1, 40], be: ["Góc nghiêng $\\beta$", "°", 0, 40, 1, 15], N: ["Công suất $N$", "kW", 1, 20, 1, 5], n: ["$n_1$", "v/ph", 200, 1500, 50, 750], s: ["$[\\sigma]_{\\text{tx}}$", "N/mm²", 350, 900, 10, 500] },
+      so: { z: ["$Z_1$", "răng", 17, 40, 1, 20], m: ["Môđun $m$", "", 0, 6, 1, 3, ["1,5 mm", "2 mm", "2,5 mm", "3 mm", "4 mm", "5 mm", "6 mm"]], z2: ["$Z_2$", "răng", 30, 80, 1, 40], be: ["Góc nghiêng $\\beta$", "°", 0, 40, 1, 15], N: ["Công suất $N$", "kW", 1, 20, 1, 5], n: ["$n_1$", "vòng/phút", 200, 1500, 50, 750], s: ["$[\\sigma]_{\\text{tx}}$", "N/mm²", 350, 900, 10, 500] },
       tinh(v) {
         const m = [1.5, 2, 2.5, 3, 4, 5, 6][v.m], cb = Math.cos(v.be * D), i = v.z2 / v.z, M1 = 9550000 * v.N / v.n, d1n = m * v.z / cb, P = 2 * M1 / d1n, A = (i + 1) * Math.cbrt((1.05e6 / (v.s * i)) ** 2 * K0 * v.N / (PSI * v.n / i)), y = heY(v.z), At = m * (v.z + v.z2) / 2, b = Math.max(10, Math.round(PSI * At)), su = 19.1e6 * K0 * v.N / (m * m * b * y * v.z * v.n);
         return { m, cb, i, M1, d1n, P, Pr: P * Math.tan(20 * D) / cb, Pa: P * Math.tan(v.be * D), A, y, At, b, su };
@@ -178,27 +185,27 @@
         return V.khung(360, 270, "Mô phỏng bánh răng", m => {
           if (b === 0) {
             const d = r.m * v.z, k = Math.min(1.35, 218 / (d + 2 * r.m)), O = [180, 126], q = t * .3;
-            return br(V, ...O, v.z, r.m * k, q, F1) + V.C(...O, d * k / 2, { s: M.blue, w: 1.6, d: "12 3 2 3" }) + V.C(...O, 9, { f: "#fff", w: 1.6 }) + V.T(180, 264, `d = ${vs(d)}   đỉnh ${vs(d + 2 * r.m)}   chân ${vs(d - 2.5 * r.m)} mm`, { b: 1 }) + V.L("M10 10h27", { w: 3 }) + T(12, 30, `${vs(27 / k / 1, 0)} mm`, { a: "start" });
+            return br(V, ...O, v.z, r.m * k, q, F1) + V.C(...O, d * k / 2, { s: M.gia, w: 1.4, d: "12 3 2 3" }) + V.C(...O, 9, { f: "#fff", w: 1.6 }) + V.T(180, 264, `d = ${vs(d)}   đỉnh ${vs(d + 2 * r.m)}   chân ${vs(d - 2.5 * r.m)} mm`, { b: 1 }) + V.L("M10 10h27", { w: 3 }) + T(12, 30, `${vs(27 / k / 1, 0)} mm`, { a: "start" });
           }
           if (b === 1) {
             const W = r.m * (v.z + v.z2), k = Math.min(.95, 344 / (W + 2 * r.m), 214 / (r.m * (v.z2 + 2))), mo = r.m * k, x1 = 180 - W * k / 2 + mo * v.z / 2, x2 = 180 + W * k / 2 - mo * v.z2 / 2, y = 118, a = t * .8;
-            return br(V, x1, y, v.z, mo, a, F1) + br(V, x2, y, v.z2, mo, kn(a, v.z, 0, v.z2), F2) + V.C(x1, y, 5, { f: "#fff", w: 1.6 }) + V.C(x2, y, 5, { f: "#fff", w: 1.6 }) + V.L(`M${V.f(x1)} ${y}V250M${V.f(x2)} ${y}V250`, { w: .9 }) + V.do(x1, 242, x2, 242, `A = ${vs(r.At)} mm`, m, { b: 1 }) + V.quay(x1, y, 20, -2.2, -.6, m) + V.quay(x2, y, 26, -.6, -2.2, m);
+            return br(V, x1, y, v.z, mo, a, F1) + br(V, x2, y, v.z2, mo, kn(a, v.z, 0, v.z2), F2) + V.C(x1, y, 5, { f: "#fff", w: 1.6 }) + V.C(x2, y, 5, { f: "#fff", w: 1.6 }) + V.L(`M${V.f(x1)} ${y}V250M${V.f(x2)} ${y}V250`, { w: .9 }) + V.do(x1, 242, x2, 242, `A = ${vs(r.At)} mm`, m, { b: 1 }) + V.quay(x1, y, 20, -2.2, -.6, m, { s: M.vt, m: m.vt }) + V.quay(x2, y, 26, -.6, -2.2, m, { s: M.vt, m: m.vt });
           }
           if (b === 2) {
             const cl = "h" + m.id, tb = Math.tan(v.be * D), pt = 26 / r.cb, sh = (t * 18) % pt, w = 150, x0 = 30;
-            return `<clipPath id="${cl}"><rect x="${x0}" y="20" width="${w}" height="190"/></clipPath>` + V.R(x0, 20, w, 190, { f: "#eef3fb", w: 2 }) + `<g clip-path="url(#${cl})">${Array.from({ length: 22 }, (_, i) => { const y = 20 - 60 + i * pt + sh; return V.L(`M${x0} ${V.f(y)}L${x0 + w} ${V.f(y - w * tb)}v${V.f(11 / r.cb)}L${x0} ${V.f(y + 11 / r.cb)}Z`, { f: F1, s: "#6b83ab", w: 1.2 }); }).join("")}</g>` + V.L(`M10 115H200`, { w: 1, d: "12 3 2 3" }) + V.T(105, 234, `β = ${v.be}°`, { b: 1, c: M.green })
-              + V.C(275, 100, 38 / r.cb, { f: "#dfe8f8", s: M.blue, w: 2 }) + V.C(275, 100, 38, { d: "5 3", w: 1.4 }) + T(275, 178, `d₁ = ${vs(r.d1n, 2)} mm`, { b: 1, c: M.blue }) + T(275, 200, `thẳng: ${vs(r.m * v.z)} mm`) + T(180, 262, v.be === 0 ? "răng thẳng" : v.be < 8 ? "nghiêng ít quá, chưa êm hơn bao nhiêu" : v.be <= 20 ? "bánh răng nghiêng thường dùng 8° đến 20°" : v.be < 30 ? "lực dọc trục lớn, chỉ nên dùng cho răng chữ V" : "bánh răng chữ V dùng 30° đến 40°");
+            return `<clipPath id="${cl}"><rect x="${x0}" y="20" width="${w}" height="190"/></clipPath>` + V.R(x0, 20, w, 190, { f: "#eef3fb", w: 2 }) + `<g clip-path="url(#${cl})">${Array.from({ length: 22 }, (_, i) => { const y = 20 - 60 + i * pt + sh; return V.L(`M${x0} ${V.f(y)}L${x0 + w} ${V.f(y - w * tb)}v${V.f(11 / r.cb)}L${x0} ${V.f(y + 11 / r.cb)}Z`, { f: F1, s: "#6b83ab", w: 1.2 }); }).join("")}</g>` + V.L(`M10 115H200`, { w: 1, d: "12 3 2 3" }) + V.T(105, 234, `β = ${v.be}°`, { b: 1, c: M.phu })
+              + V.C(275, 100, 38 / r.cb, { f: F1, s: M.dan, w: 2 }) + V.C(275, 100, 38, { d: "5 3", w: 1.4 }) + T(275, 178, `d₁ ${Math.abs(r.d1n - +r.d1n.toFixed(2)) < 1e-9 ? "=" : "≈"} ${vs(r.d1n, 2)} mm`, { b: 1, c: M.dan }) + T(275, 200, `thẳng: ${vs(r.m * v.z)} mm`) + T(180, 262, v.be === 0 ? "răng thẳng" : v.be < 8 ? "nghiêng ít quá, chưa êm hơn bao nhiêu" : v.be <= 20 ? "bánh răng nghiêng thường dùng 8° đến 20°" : v.be < 30 ? "lực dọc trục lớn, chỉ nên dùng cho răng chữ V" : "bánh răng chữ V dùng 30° đến 40°");
           }
           if (b === 3) {
             const k = 120 / Math.max(r.P, 1), W = [170, 78], kk = Math.min(1, r.P / 6000 * .7 + .45), L = x => x * k * kk, q = he(V);
-            return q.H(20, 320, 150, "d") + q.gh(170, 150, 110, 72, "d", v.be ? "/" : 0) + q.qh(296, 150, 1) + q.cham(...W, 0, M.blue) + T(182, 70, `P = ${vs(r.P, 0)} N, hướng vào`, { a: "start", b: 1, c: M.blue }) + V.luc(170, 86, PI / 2, Math.max(16, L(r.Pr)), "green", m) + T(180, 86 + Math.max(16, L(r.Pr)) - 2, `Pr = ${vs(r.Pr, 0)} N`, { a: "start", b: 1, c: M.green }) + (v.be ? V.luc(160, 78, PI, Math.max(14, L(r.Pa)), "org", m) + T(160 - Math.max(14, L(r.Pa)) - 4, 68, `Pa = ${vs(r.Pa, 0)} N`, { a: "middle", b: 1, c: "#b85f0c" }) : T(90, 68, "Pa = 0", { b: 1, c: "#b85f0c" })) + T(180, 258, "Bánh dẫn: phía trên đang đi ra, lực P đẩy ngược vào", { z: 13 });
+            return q.H(20, 320, 150, "d") + q.gh(170, 150, 110, 72, "d", v.be ? "/" : 0) + q.qh(296, 150, 1) + q.cham(...W, 0, M.luc) + T(184, 60, `P ≈ ${vs(r.P, 0)} N`, { a: "start", b: 1, c: M.luc }) + T(184, 75, "hướng vào trong", { a: "start", c: M.luc }) + V.luc(170, 86, PI / 2, Math.max(16, L(r.Pr)), "luc", m) + T(180, 86 + Math.max(16, L(r.Pr)) - 2, `Pr ≈ ${vs(r.Pr, 0)} N`, { a: "start", b: 1, c: M.luc }) + (v.be ? V.luc(160, 78, PI, Math.max(14, L(r.Pa)), "luc", m) + T(160 - Math.max(14, L(r.Pa)) - 4, 68, `Pa ≈ ${vs(r.Pa, 0)} N`, { a: "middle", b: 1, c: M.luc }) : T(90, 68, "Pa = 0", { b: 1, c: M.luc })) + T(180, 258, "Bánh dẫn: phía trên đang đi ra, lực P đẩy ngược vào", { z: 13 });
           }
           if (b === 4) {
             const A = r.A, k = Math.min(1.2, 250 / (A * 2 * 1.02)), a1 = A / (r.i + 1), a2 = A - a1, x1 = 180 - (a2 - a1) * k - A * k / 2 + (a2 - a1) * k / 2 + (a2 - a1) * k / 2 - 0, X1 = 180 - A * k / 2 - (a2 - a1) * k / 2, X2 = X1 + A * k, y = 116;
-            return V.C(X1, y, a1 * k, { f: F1, s: M.blue, w: 2 }) + V.C(X2, y, a2 * k, { f: F2, s: "#a8780a", w: 2 }) + V.C(X1, y, 4, { f: M.ink }) + V.C(X2, y, 4, { f: M.ink }) + V.C(X1 + a1 * k, y, 5, { f: M.red, s: "#fff" }) + V.L(`M${V.f(X1)} ${y}V248M${V.f(X2)} ${y}V248`, { w: .9 }) + V.do(X1, 240, X2, 240, `A ≥ ${vs(A, 0)} mm`, m, { b: 1 }) + T(X1 + a1 * k, y - 12, "tiếp xúc", { c: M.red, b: 1 });
+            return V.C(X1, y, a1 * k, { f: F1, s: M.dan, w: 2 }) + V.C(X2, y, a2 * k, { f: F2, s: M.bd, w: 2 }) + V.C(X1, y, 4, { f: M.ink }) + V.C(X2, y, 4, { f: M.ink }) + V.C(X1 + a1 * k, y, 5, { f: M.luc, s: "#fff" }) + V.L(`M${V.f(X1)} ${y}V248M${V.f(X2)} ${y}V248`, { w: .9 }) + V.do(X1, 240, X2, 240, `A ≥ ${vs(Math.ceil(A * 10 - 1e-9) / 10, 1)} mm`, m, { b: 1 }) + T(X1 + a1 * k, y - 12, "tiếp xúc", { c: M.luc, b: 1 }).replace("<text ", '<text paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round" ');
           }
           const xau = r.su > 110, k = 9 + r.m * 7.4, y0 = 212 - k * 2.3, q = 1 + .06 * Math.sin(t * 5) * (xau ? 1 : 0);
-          return V.L("M20 212H340V240H20Z", { f: "#dfe5ee", w: 1.6 }) + rg(V, 180, y0, k, { f: xau ? "#f7d3d0" : "#cfe6da", s: xau ? M.red : M.green }) + V.L(`M${180 - k * 1.02} ${y0 + k * 1.6}H${180 + k * 1.02}`, { s: xau ? M.red : M.green, w: 2.4, d: "6 3" }) + V.luc(180 + k * .38 + 60 * q, y0 - 22 * q, PI - .36, 58, "red", m) + T(180 + k * .38 + 66, y0 - 24, "Pn", { a: "start", b: 1, i: 1, c: M.red }) + T(180, 262, `σu = ${vs(r.su)} N/mm²  (cho phép 110)`, { b: 1, c: xau ? M.red : M.green });
+          return V.L("M20 212H340V240H20Z", { f: "#dfe5ee", w: 1.6 }) + rg(V, 180, y0, k, { f: xau ? "#f7d3d0" : "#e2e8f0", s: xau ? M.luc : M.gia }) + V.L(`M${180 - k * 1.02} ${y0 + k * 1.6}H${180 + k * 1.02}`, { s: xau ? M.luc : M.phu, w: 2.4, d: "6 3" }) + V.luc(180 + k * .38 + 60 * q, y0 - 22 * q, PI - .36, 58, "luc", m) + T(180 + k * .38 + 66, y0 - 24, "Pn", { a: "start", b: 1, i: 1, c: M.luc }) + T(180, 262, `σu ≈ ${vs(r.su)} N/mm² ${xau ? ">" : "≤"} [σ]u = 110 N/mm²`, { b: 1, c: xau ? M.luc : M.gia });
         }, { tuDo: 1 });
       },
       buoc: [
@@ -209,7 +216,9 @@
 
 $$d_a=d+2m\qquad d_f=d-2{,}5m$$
 
-Môđun phải lấy đúng số trong bảng tiêu chuẩn vì dao cắt răng chỉ làm sẵn các cỡ đó.`, hoi: ["Bánh răng 20 răng, $m=4$ mm. Đường kính đỉnh là bao nhiêu?", ["80 mm", 0, "Đó là đường kính chia $d=mZ$."], ["88 mm", 1, "Đúng. $80+2\\cdot4=88$: mỗi bên thêm một môđun."]], so: (v, r) => [`d=${d2(r.m)}\\cdot ${v.z}=${d2(r.m * v.z)}\\;\\text{mm}`, `d_a=${d2(r.m * v.z)}+2\\cdot ${d2(r.m)}=${d2(r.m * (v.z + 2))}\\;\\text{mm}`] },
+Môđun phải lấy đúng số trong bảng tiêu chuẩn vì dao cắt răng chỉ làm sẵn các cỡ đó.
+
+Bánh răng tiêu chuẩn ($\alpha=20^\circ$, $h_a=m$) cắt bằng dao thanh răng cần $Z\ge17$ để **không bị cắt chân răng**. Vì vậy thanh kéo $Z_1$ bắt đầu từ 17.`, hoi: ["Bánh răng 20 răng, $m=4$ mm. Đường kính đỉnh là bao nhiêu?", ["80 mm", 0, "Đó là đường kính chia $d=mZ$."], ["88 mm", 1, "Đúng. $80+2\\cdot4=88$: mỗi bên thêm một môđun."]], so: (v, r) => [`d=${d2(r.m)}\\cdot ${v.z}=${d2(r.m * v.z)}\\;\\text{mm}`, `d_a=${d2(r.m * v.z)}+2\\cdot ${d2(r.m)}=${d2(r.m * (v.z + 2))}\\;\\text{mm}`, `d_f=${d2(r.m * v.z)}-2{,}5\\cdot ${d2(r.m)}=${d2(r.m * (v.z - 2.5))}\\;\\text{mm}`] },
         { ten: "Khoảng cách trục", keo: ["z", "z2", "m"], bai: String.raw`Hai bánh ăn khớp thì **cùng môđun**. Hai vòng chia lăn sát vào nhau nên khoảng cách trục là tổng hai bán kính:
 
 $$A=\frac{d_1+d_2}{2}=\frac{m\,(Z_1+Z_2)}{2}$$
@@ -218,14 +227,14 @@ Tỉ số truyền tính bằng số răng:
 
 $$i=\frac{n_1}{n_2}=\frac{Z_2}{Z_1}$$
 
-Ăn khớp trong thì đổi dấu cộng thành dấu trừ: $A=m(Z_2-Z_1)/2$.`, hoi: ["Bánh $m=3$ có ăn khớp được với bánh $m=4$ không?", ["Có, nếu số răng phù hợp", 0, "Bước răng khác nhau thì răng này không lọt vào rãnh kia."], ["Không", 1, "Đúng. Phải cùng môđun."]], so: (v, r) => [`A=\\frac{${d2(r.m)}\\,(${v.z}+${v.z2})}{2}=${d2(r.At)}\\;\\text{mm}`, `i=\\frac{${v.z2}}{${v.z}}=${d2(r.i)}`] },
-        { ten: "Răng nghiêng", keo: ["be", "z", "m"], bai: String.raw`Răng thẳng vào khớp cả bề rộng cùng một lúc nên va đập, kêu. Răng **nghiêng** góc $\beta$ vào khớp từ từ nên êm hơn, chạy nhanh được.
+Ăn khớp trong thì đổi dấu cộng thành dấu trừ: $A=m(Z_2-Z_1)/2$.`, hoi: ["Bánh $m=3$ có ăn khớp được với bánh $m=4$ không?", ["Có, nếu số răng phù hợp", 0, "Bước răng khác nhau thì răng này không lọt vào rãnh kia."], ["Không", 1, "Đúng. Phải cùng môđun."]], so: (v, r) => [`A=\\frac{${d2(r.m)}\\,(${v.z}+${v.z2})}{2}=${d2(r.At)}\\;\\text{mm}`, `i=\\frac{${v.z2}}{${v.z}}${xb(r.i, 3)}`] },
+        { ten: "Răng nghiêng", keo: ["be", "z", "m"], bai: String.raw`Răng thẳng vào khớp cả bề rộng cùng một lúc nên dễ va đập, ồn hơn. Răng **nghiêng** góc $\beta$ vào khớp từ từ nên êm hơn, chạy nhanh được.
 
 Dao cắt đi theo hướng răng, nên môđun tiêu chuẩn là **môđun pháp** $m_n$. Nhìn từ mặt đầu, răng bị kéo giãn ra, phải **chia** cho $\cos\beta$:
 
 $$d_1=\frac{m_nZ_1}{\cos\beta}\qquad A=\frac{m_n(Z_1+Z_2)}{2\cos\beta}$$
 
-Chiều cao răng vẫn tính theo $m_n$, không chia.`, hoi: ["Tăng $\\beta$ thì đường kính chia thế nào?", ["Tăng", 1, "Đúng. $\\cos\\beta$ giảm, chia cho số nhỏ hơn nên $d$ tăng."], ["Giảm", 0, "Đó là khi nhân nhầm với $\\cos\\beta$."]], so: (v, r) => ({ ct: [`d_1=\\frac{${d2(r.m)}\\cdot ${v.z}}{\\cos ${v.be}^\\circ}=${d2(r.d1n)}\\;\\text{mm}`], xau: v.be > 20 && v.be < 30 }) },
+Chiều cao răng vẫn tính theo $m_n$, không chia.`, hoi: ["Tăng $\\beta$ thì đường kính chia thế nào?", ["Tăng", 1, "Đúng. $\\cos\\beta$ giảm, chia cho số nhỏ hơn nên $d$ tăng."], ["Giảm", 0, "Đó là khi nhân nhầm với $\\cos\\beta$."]], so: (v, r) => ({ ct: [`d_1=\\frac{${d2(r.m)}\\cdot ${v.z}}{\\cos ${v.be}^\\circ}${xb(r.d1n)}\\;\\text{mm}`], xau: v.be > 20 && v.be < 30 }) },
         { ten: "Ba lực trên răng", keo: ["be", "N", "n", "z", "m"], bai: String.raw`Từ mômen xoắn suy ra **lực vòng** $P$, rồi hai lực kia suy ra từ $P$:
 
 $$M_1=9\,550\,000\,\frac{N}{n_1}\;\text{(N·mm)}\qquad P=\frac{2M_1}{d_1}$$
@@ -235,23 +244,24 @@ $$P_r=\frac{P\tan20^\circ}{\cos\beta}\qquad P_a=P\tan\beta$$
 Chiều của lực:
 
 - $P$ trên bánh **dẫn**: **ngược** chiều quay. Trên bánh bị dẫn: cùng chiều quay.
-- $P_r$: luôn đi vào **tâm** bánh răng.
-- $P_a$: dọc trục, đẩy vào mặt răng đang làm việc. Răng thẳng thì $P_a=0$.`, hoi: ["Vì sao dùng $M_1$ bằng N·mm mà không dùng N·m?", ["Vì $d_1$ tính bằng mm", 1, "Đúng. N·mm chia mm mới ra N."], ["Vì số to dễ nhìn hơn", 0, "Lý do là đơn vị: $d_1$ đo bằng mm."]], so: (v, r) => [`M_1=9\\,550\\,000\\cdot\\frac{${v.N}}{${v.n}}=${d2(r.M1, 0)}\\;\\text{N·mm}`, `P=\\frac{2\\cdot ${d2(r.M1, 0)}}{${d2(r.d1n)}}=${d2(r.P, 0)}\\;\\text{N}`] },
-        { ten: "Chọn khoảng cách trục", keo: ["N", "n", "s"], bai: String.raw`Răng trong hộp kín hỏng trước hết vì **tróc rỗ**: mặt răng bị ép đi ép lại rồi bong ra. Muốn mặt răng chịu nổi thì bánh răng phải đủ to, tức khoảng cách trục đủ lớn:
+- $P_r$: hướng vào **tâm** bánh răng (với cặp ăn khớp ngoài).
+- $P_a$: dọc trục, đẩy vào mặt răng đang làm việc. Răng thẳng thì $P_a=0$.`, hoi: ["Vì sao dùng $M_1$ bằng N·mm mà không dùng N·m?", ["Vì $d_1$ tính bằng mm", 1, "Đúng. N·mm chia mm mới ra N."], ["Vì số to dễ nhìn hơn", 0, "Lý do là đơn vị: $d_1$ đo bằng mm."]], so: (v, r) => [`M_1=9\\,550\\,000\\cdot\\frac{${v.N}}{${v.n}}${xb(r.M1, 1)}\\;\\text{N·mm}`, `d_1=\\frac{${d2(r.m)}\\cdot ${v.z}}{\\cos ${v.be}^\\circ}${xb(r.d1n)}\\;\\text{mm};\\quad P=\\frac{2M_1}{d_1}${xb(r.P, 1)}\\;\\text{N}`, `P_r=\\frac{P\\tan20^\\circ}{\\cos ${v.be}^\\circ}${xb(r.Pr, 1)}\\;\\text{N};\\quad P_a=P\\tan ${v.be}^\\circ${xb(r.Pa, 1)}\\;\\text{N}`] },
+        { ten: "Chọn khoảng cách trục", keo: ["N", "n", "s"], bai: String.raw`Bộ truyền kín, bôi trơn tốt thường hỏng chủ yếu vì **tróc rỗ**: mặt răng bị ép đi ép lại rồi bong ra. Muốn mặt răng chịu nổi thì bánh răng phải đủ to, tức khoảng cách trục đủ lớn:
 
 $$A\ge(i\pm1)\sqrt[3]{\left(\frac{1{,}05\cdot10^6}{[\sigma]_\text{tx}\,i}\right)^2\frac{KN}{\psi_A\,n_2}}$$
 
-Ở đây lấy $K=1{,}4$ và $\psi_A=0{,}4$.
+Ở đây xét răng thẳng, lấy $K=1{,}4$ và $\psi_A=0{,}4$. Giá trị tính được là **khoảng cách trục nhỏ nhất**; khi thiết kế phải lấy tròn lên rồi chọn theo dãy tiêu chuẩn.
 
-Kéo $[\sigma]_\text{tx}$ lên: thép tôi cứng hơn thì hộp nhỏ hẳn lại. Đó là lý do hộp số ô tô dùng răng thấm than.`, hoi: ["Tốc độ $n$ giảm một nửa, công suất giữ nguyên. Hộp phải to lên hay nhỏ đi?", ["To lên", 1, "Đúng. Quay chậm thì mômen lớn, lực trên răng lớn."], ["Nhỏ đi", 0, "$n_2$ nằm dưới mẫu: $n_2$ giảm thì $A$ tăng."]], so: (v, r) => [`n_2=\\frac{${v.n}}{${d2(r.i)}}=${d2(v.n / r.i, 0)}\\;\\text{v/ph}`, `A\\ge(${d2(r.i)}+1)\\sqrt[3]{\\left(\\frac{1{,}05\\cdot10^6}{${v.s}\\cdot ${d2(r.i)}}\\right)^2\\frac{1{,}4\\cdot ${v.N}}{0{,}4\\cdot ${d2(v.n / r.i, 0)}}}=${d2(r.A, 0)}\\;\\text{mm}`] },
-        { ten: "Răng có gãy không?", keo: ["m", "z", "N", "n"], bai: String.raw`Mỗi răng như một cái **thanh ngàm** một đầu, bị đẩy ở ngọn, nên gốc răng chịu uốn. Kiểm tra:
+Kéo $[\sigma]_\text{tx}$ lên: thép tôi cứng hơn thì hộp nhỏ hẳn lại. Vì vậy hộp số ô tô thường dùng bánh răng thấm than rồi tôi.`, hoi: ["Tốc độ $n$ giảm một nửa, công suất giữ nguyên. Hộp phải to lên hay nhỏ đi?", ["To lên", 1, "Đúng. Quay chậm thì mômen lớn, lực trên răng lớn."], ["Nhỏ đi", 0, "$n_2$ nằm dưới mẫu: $n_2$ giảm thì $A$ tăng."]], so: (v, r) => [`i=\\frac{${v.z2}}{${v.z}}${xb(r.i, 3)};\\quad n_2=\\frac{n_1}{i}${xb(v.n / r.i, 2)}\\;\\text{vòng/phút}`, `A\\ge{(i+1)\\sqrt[3]{\\left(\\frac{1{,}05\\cdot10^6}{${v.s}\\,i}\\right)^2\\frac{1{,}4\\cdot ${v.N}}{0{,}4\\,n_2}}}${xb(r.A, 1)}\\;\\text{mm}`] },
+        { ten: "Kiểm tra bền uốn", keo: ["m", "z", "N", "n"], bai: String.raw`Mỗi răng như một cái **thanh ngàm** một đầu, bị đẩy ở ngọn, nên gốc răng chịu uốn. Kiểm tra (răng thẳng):
 
 $$\sigma_u=\frac{19{,}1\cdot10^6\,KN}{m^2\,b\,y\,Z\,n}\le[\sigma]_u$$
 
 - $y$: hệ số dạng răng, tra bảng theo số răng. Ít răng thì gốc răng mỏng, $y$ nhỏ.
 - $b=\psi_AA$: chiều rộng răng.
+- Ở đây lấy $K=1{,}4$ và $[\sigma]_u=110$ N/mm².
 
-Môđun nằm dưới mẫu với **bình phương**. Răng yếu thì tăng $m$ là hiệu quả nhất.`, hoi: ["Tăng môđun gấp đôi, giữ nguyên các số khác. Ứng suất uốn còn bao nhiêu?", ["Một nửa", 0, "Trong công thức là $m^2$."], ["Một phần tư", 1, "Đúng. $m^2$ tăng 4 lần. Thực tế $b$ cũng tăng theo nên còn giảm hơn nữa."]], so: (v, r) => ({ ct: [`y=${d2(r.y, 3)}\\qquad b=${r.b}\\;\\text{mm}`, `\\sigma_u=\\frac{19{,}1\\cdot10^6\\cdot1{,}4\\cdot ${v.N}}{${d2(r.m)}^2\\cdot ${r.b}\\cdot ${d2(r.y, 3)}\\cdot ${v.z}\\cdot ${v.n}}=${d2(r.su, 1)}\\;\\text{N/mm}^2`], xau: r.su > 110, loi: r.su > 110 ? "Lớn hơn 110 N/mm²: răng có thể gãy. Tăng môđun." : "Răng đủ bền uốn." }) },
+Môđun nằm dưới mẫu với **bình phương**. Răng yếu thì tăng $m$ là hiệu quả nhất.`, hoi: ["Tăng môđun gấp đôi, giữ nguyên các số khác. Ứng suất uốn còn bao nhiêu?", ["Một nửa", 0, "Trong công thức là $m^2$."], ["Một phần tư", 1, "Đúng. $m^2$ tăng 4 lần. Thực tế $b$ cũng tăng theo nên còn giảm hơn nữa."]], so: (v, r) => ({ ct: [`y${xb(r.y, 3)}\\;(\\text{bảng 9.8})\\qquad b=\\psi_AA=0{,}4\\cdot ${d2(r.At)}${Math.abs(.4 * r.At - r.b) < 1e-9 ? "=" : "\\approx "}${r.b}\\;\\text{mm}`, `\\sigma_u=\\frac{19{,}1\\cdot10^6\\cdot1{,}4\\cdot ${v.N}}{${d2(r.m)}^2\\cdot ${r.b}\\cdot ${d2(r.y, 3)}\\cdot ${v.z}\\cdot ${v.n}}${xb(r.su, 1)}\\;\\text{N/mm}^2`], xau: r.su > 110, loi: r.su > 110 ? "Lớn hơn $[\\sigma]_u=110$ N/mm²: không thỏa điều kiện bền uốn. Nên tăng môđun." : "Không vượt $[\\sigma]_u=110$ N/mm²: thỏa điều kiện bền uốn đang xét." }) },
       ],
     },
     gt: String.raw`## 9.1. Khái niệm chung
@@ -342,7 +352,7 @@ Tỉ số truyền của bộ truyền:
 
 $$i=\frac{n_1}{n_2}=\frac{Z_2}{Z_1}\tag{9.1}$$
 
-Trong đó $Z_1$, $Z_2$ là số răng bánh dẫn và bánh bị dẫn; $n_1$, $n_2$ là số vòng quay bánh dẫn và bị dẫn, vg/ph.
+Trong đó $Z_1$, $Z_2$ là số răng bánh dẫn và bánh bị dẫn; $n_1$, $n_2$ là số vòng quay bánh dẫn và bị dẫn, vòng/phút.
 
 #### b. Bánh răng trụ răng nghiêng
 
@@ -372,6 +382,14 @@ Góc nghiêng răng $\beta$ thường chọn trong khoảng $8^\circ\le\beta\le2
 | Góc ăn khớp | $\alpha=20^\circ$ | $\alpha=20^\circ$ |
 
 Dấu **+** dùng cho ăn khớp ngoài, dấu **−** dùng cho ăn khớp trong.
+
+::note Số răng nhỏ nhất
+Khi cắt bánh răng tiêu chuẩn ($\alpha=20^\circ$, $h_a=m$) bằng dao thanh răng, nếu số răng quá ít thì dao ăn lẹm vào chân răng, gọi là hiện tượng **cắt chân răng**: chân răng yếu đi và đoạn ăn khớp ngắn lại. Điều kiện không cắt chân răng (theo lý thuyết ăn khớp thân khai):
+
+$$Z\ge Z_\text{min}=\frac{2h_a}{m\sin^2\alpha}=\frac{2}{\sin^220^\circ}\approx17{,}1$$
+
+Vì vậy bánh răng tiêu chuẩn thường lấy $Z\ge17$ (bảng 9.8 cũng bắt đầu từ $Z=16$, 17). Muốn dùng ít răng hơn phải dịch chỉnh dao.
+::
 
 ### 9.1.4. Độ chính xác của bộ truyền bánh răng
 
@@ -494,7 +512,7 @@ Mòn răng thường xảy ra trong các bộ truyền bôi trơn không tốt, 
 
 Khi bộ truyền làm việc, các răng của bánh dẫn và bị dẫn chịu lực pháp tuyến $P_n$, lực này nằm trên đường ăn khớp và vuông góc với bề mặt thân khai của răng. Phân tích lực $P_n$ thành 2 lực: **lực vòng** $P$ và **lực hướng tâm** $P_r$.
 
-Lực vòng $P_1$ **ngược** chiều với chiều quay bánh dẫn, $P_2$ **cùng** chiều với chiều quay bánh bị dẫn. Lực hướng tâm $P_{r1}$, $P_{r2}$ luôn hướng vào tâm bánh răng tương ứng.
+Lực vòng $P_1$ **ngược** chiều với chiều quay bánh dẫn, $P_2$ **cùng** chiều với chiều quay bánh bị dẫn. Với cặp ăn khớp ngoài, lực hướng tâm $P_{r1}$, $P_{r2}$ hướng vào tâm bánh răng tương ứng.
 
 $$P_{n1}=\frac{P_1}{\cos\alpha}=P_{n2}\tag{9.5}$$
 
@@ -611,7 +629,7 @@ Khi xác định chiều của các lực, cần chú ý:
 
 - Lực vòng $P_1$ luôn **ngược** chiều quay bánh dẫn, $P_2$ **cùng** chiều quay bánh bị dẫn.
 - Lực dọc trục $P_a$ phụ thuộc vào chiều quay, hướng nghiêng răng và bánh răng là dẫn hay bị dẫn, nhưng nó luôn hướng **vào mặt răng làm việc**.
-- Lực hướng tâm luôn hướng về phía tâm trục.
+- Lực hướng tâm hướng về phía tâm trục (cặp ăn khớp ngoài).
 
 [9.12] Lực trên bánh răng nghiêng: ba thành phần trên bánh dẫn, và chiều của chúng trên cả hai bánh
 
@@ -945,19 +963,21 @@ Chọn $Z_1=33$, số răng bánh bị dẫn $Z_2=iZ_1=33\cdot2{,}5=82{,}5$. Ch�
 
 **Góc nghiêng răng** với $Z_2=82$:
 
-$$\beta=\arccos\frac{m_n(Z_1+Z_2)}{2A}=\arccos\frac{2\,(33+82)}{2\cdot120}=16{,}6^\circ$$
+$$\beta=\arccos\frac{m_n(Z_1+Z_2)}{2A}=\arccos\frac{2\,(33+82)}{2\cdot120}\approx16{,}6^\circ$$
 
-Khi $Z_2=83$ thì $\beta=14{,}8^\circ$.
+Khi $Z_2=83$ thì $\beta\approx14{,}8^\circ$.
 
 **Đường kính vòng chia:**
 
-$$d_1=\frac{m_nZ_1}{\cos\beta}=\frac{2\cdot33}{\cos16{,}6^\circ}=68{,}87\;\text{mm};\qquad d_2=\frac{2\cdot82}{\cos16{,}6^\circ}=171{,}13\;\text{mm}$$
+$$d_1=\frac{m_nZ_1}{\cos\beta}=\frac{2\cdot33}{\cos16{,}6^\circ}\approx68{,}87\;\text{mm};\qquad d_2=\frac{2\cdot82}{\cos16{,}6^\circ}\approx171{,}13\;\text{mm}$$
 
 **Lực tác dụng lên bộ truyền** ($M_1=80$ N·m $=80\cdot10^3$ N·mm):
 
-$$P_1=P_2=\frac{2M_1}{d_1}=\frac{2\cdot80\cdot10^3}{68{,}87}=2323{,}2\;\text{N}$$
+$$P_1=P_2=\frac{2M_1}{d_1}=\frac{2\cdot80\cdot10^3}{68{,}87}\approx2323{,}2\;\text{N}$$
 
-$$P_{r1}=P_{r2}=\frac{P_1\tan20^\circ}{\cos16{,}6^\circ}=882{,}4\;\text{N};\qquad P_{a1}=P_{a2}=P_1\tan16{,}6^\circ=692{,}6\;\text{N}$$
+$$P_{r1}=P_{r2}=\frac{P_1\tan20^\circ}{\cos16{,}6^\circ}\approx882{,}4\;\text{N};\qquad P_{a1}=P_{a2}=P_1\tan16{,}6^\circ\approx692{,}5\;\text{N}$$
+
+Các số trên tính với góc chưa làm tròn $\beta=\arccos(230/240)$. Nếu thay đúng $\beta=16{,}6^\circ$ đã làm tròn thì $P_a\approx692{,}6$ N; sai khác này do làm tròn góc.
 ::
 
 ::vd Ví dụ 9.2. Chiều quay và chiều lực
@@ -997,45 +1017,45 @@ Hai bánh 3 và 5 cùng trên trục II có răng nghiêng ngược nhau nên $P
           ["Trong: $d_{f2}$", "mm", 495, 0, "Chân răng của vành nằm xa tâm hơn vòng chia.", "d_{f2}\\approx2A+d_{a1}+0{,}5m=2\\cdot145+200+5=495", [[445, "Vành răng trong có chân răng nằm ngoài vòng chia: cộng $2{,}5m$."]]],
           ["Trong: $A$", "mm", 145, 0, "Hai tâm nằm cùng một phía của chỗ ăn khớp: hiệu hai bán kính.", "A=\\frac{10\\,(47-18)}{2}=145", [[325, "Đó là ăn khớp ngoài. Ăn khớp trong thì trừ."]]]], ket: "Bánh nhỏ giống nhau cho hai trường hợp: $d_{a1}=200$ mm, $d_{f1}=155$ mm." },
       { ten: "Bài 9.3", loai: "Chọn môđun pháp và góc nghiêng", de: String.raw`Bộ truyền bánh răng trụ răng nghiêng có $A=710$ mm, $Z_1=24$, $Z_2=151$, không dịch chỉnh. Chọn môđun pháp tiêu chuẩn $m_n$ và tính góc nghiêng $\beta$ (trong khoảng 8° đến 20°).`,
-        cau: [["$m_n$ tiêu chuẩn", "mm", 8, 0, "Rút $m_n$ từ công thức khoảng cách trục, thay $\\beta$ từ 8° đến 20° rồi chọn số tiêu chuẩn nằm trong khoảng.", "m_n=\\frac{2A\\cos\\beta}{Z_1+Z_2}=\\frac{1420\\cos\\beta}{175}\\;\\Rightarrow\\;7{,}62\\le m_n\\le8{,}04\\;\\Rightarrow\\; m_n=8", [[8.114, "Đó là khi $\\beta=0$. Môđun phải lấy số tiêu chuẩn."]]],
-          ["$\\beta$", "độ", 9.62, 2, "Có $m_n$ rồi thì $\\beta$ là góc duy nhất cho đúng khoảng cách trục.", "\\beta=\\arccos\\frac{8\\cdot175}{2\\cdot710}=\\arccos0{,}98592=9{,}62^\\circ", []]] },
-      { ten: "Bài 9.4", loai: "Bộ truyền răng nghiêng", de: String.raw`Cặp bánh răng trụ răng nghiêng có $Z_1=24$, $n_1=1200$ vg/ph, $n_2=480$ vg/ph, $A=250$ mm, $m_n=5{,}5$ mm. Tính tỉ số truyền, $Z_2$, góc nghiêng, đường kính vòng chia và vòng đỉnh.`,
+        cau: [["$m_n$ tiêu chuẩn", "mm", 8, 0, "Rút $m_n$ từ công thức khoảng cách trục, thay $\\beta$ từ 8° đến 20° rồi chọn số tiêu chuẩn nằm trong khoảng.", "m_n=\\frac{2A\\cos\\beta}{Z_1+Z_2}=\\frac{1420\\cos\\beta}{175}\\;\\Rightarrow\\;7{,}625\\le m_n\\le8{,}035\\;\\Rightarrow\\; m_n=8", [[8.114, "Đó là khi $\\beta=0$. Môđun phải lấy số tiêu chuẩn."]]],
+          ["$\\beta$", "độ", 9.628, 2, "Có $m_n$ rồi thì $\\beta$ là góc duy nhất cho đúng khoảng cách trục.", "\\beta=\\arccos\\frac{8\\cdot175}{2\\cdot710}\\approx\\arccos0{,}98592\\approx9{,}63^\\circ", []]] },
+      { ten: "Bài 9.4", loai: "Bộ truyền răng nghiêng", de: String.raw`Cặp bánh răng trụ răng nghiêng có $Z_1=24$, $n_1=1200$ vòng/phút, $n_2=480$ vòng/phút, $A=250$ mm, $m_n=5{,}5$ mm. Tính tỉ số truyền, $Z_2$, góc nghiêng, đường kính vòng chia và vòng đỉnh.`,
         cau: [["$i$", "", 2.5, 2, "Đề cho tốc độ nên dùng tỉ số tốc độ.", "i=\\frac{1200}{480}=2{,}5", [[.4, "Em lấy ngược. Bánh dẫn ở tử số."]]], ["$Z_2$", "răng", 60, 0, "Tỉ số truyền cũng bằng tỉ số răng.", "Z_2=2{,}5\\cdot24=60", []],
-          ["$\\beta$", "độ", 22.48, 2, "Rút từ công thức khoảng cách trục.", "\\beta=\\arccos\\frac{5{,}5\\,(24+60)}{2\\cdot250}=\\arccos0{,}924=22{,}48^\\circ", []],
-          ["$d_1$", "mm", 142.86, 2, "Phải chia cho $\\cos\\beta$, vì $m_n$ là môđun pháp.", "d_1=\\frac{5{,}5\\cdot24}{0{,}924}=142{,}86", [[132, "Em quên chia cho $\\cos\\beta$."], [121.97, "Em nhân với $\\cos\\beta$. Phải chia."]]],
-          ["$d_2$", "mm", 357.14, 2, "Như $d_1$.", "d_2=\\frac{5{,}5\\cdot60}{0{,}924}=357{,}14", []], ["$d_{a1}$", "mm", 153.86, 2, "Chiều cao răng tính theo $m_n$, không chia $\\cos\\beta$.", "d_{a1}=142{,}86+2\\cdot5{,}5=153{,}86", []], ["$d_{a2}$", "mm", 368.14, 2, "Như $d_{a1}$.", "d_{a2}=357{,}14+11=368{,}14", []]], ket: "Kiểm tra: $(142{,}86+357{,}14)/2=250$ mm, đúng bằng $A$. Góc 22,48° hơi lớn hơn khoảng khuyên dùng 8° – 20° nên lực dọc trục khá lớn." },
+          ["$\\beta$", "độ", 22.48, 2, "Rút từ công thức khoảng cách trục.", "\\beta=\\arccos\\frac{5{,}5\\,(24+60)}{2\\cdot250}=\\arccos0{,}924\\approx22{,}48^\\circ", []],
+          ["$d_1$", "mm", 142.86, 2, "Phải chia cho $\\cos\\beta$, vì $m_n$ là môđun pháp.", "d_1=\\frac{5{,}5\\cdot24}{0{,}924}\\approx142{,}86", [[132, "Em quên chia cho $\\cos\\beta$."], [121.97, "Em nhân với $\\cos\\beta$. Phải chia."]]],
+          ["$d_2$", "mm", 357.14, 2, "Như $d_1$.", "d_2=\\frac{5{,}5\\cdot60}{0{,}924}\\approx357{,}14", []], ["$d_{a1}$", "mm", 153.86, 2, "Chiều cao răng tính theo $m_n$, không chia $\\cos\\beta$.", "d_{a1}=d_1+2m_n\\approx142{,}86+2\\cdot5{,}5=153{,}86", []], ["$d_{a2}$", "mm", 368.14, 2, "Như $d_{a1}$.", "d_{a2}=d_2+2m_n\\approx357{,}14+11=368{,}14", []]], ket: "Kiểm tra: $(142{,}86+357{,}14)/2=250$ mm, đúng bằng $A$. Góc 22,48° hơi lớn hơn khoảng khuyên dùng 8° – 20° nên lực dọc trục khá lớn." },
       { ten: "Bài 9.5", loai: "Tìm số răng và góc nghiêng", de: String.raw`Bộ truyền bánh răng trụ răng nghiêng có $A=940$ mm, $m_n=16$ mm, không dịch chỉnh, tỉ số truyền $i=5$. Xác định số răng và góc nghiêng $\beta$.`,
-        cau: [["$Z_1$", "răng", 19, 0, "Thay $Z_2=5Z_1$ rồi cho $\\beta$ chạy từ 8° đến 20°, chọn số nguyên trong khoảng.", "\\frac{2\\cdot940\\cos20^\\circ}{16\\cdot6}\\le Z_1\\le\\frac{2\\cdot940\\cos8^\\circ}{16\\cdot6}\\;\\Rightarrow\\;18{,}4\\le Z_1\\le19{,}4\\;\\Rightarrow\\; Z_1=19", [[20, "$Z_1=20$ cho $\\cos\\beta>1$, không có góc nào thỏa."]]],
-          ["$Z_2$", "răng", 95, 0, "$Z_2=iZ_1$.", "Z_2=5\\cdot19=95", []], ["$\\beta$", "độ", 14.02, 2, "Tính lại góc cho đúng $A$.", "\\beta=\\arccos\\frac{16\\,(19+95)}{2\\cdot940}=\\arccos0{,}97021=14{,}02^\\circ", []]] },
+        cau: [["$Z_1$", "răng", 19, 0, "Thay $Z_2=5Z_1$ rồi cho $\\beta$ chạy từ 8° đến 20°, chọn số nguyên trong khoảng.", "\\frac{2\\cdot940\\cos20^\\circ}{16\\cdot6}\\le Z_1\\le\\frac{2\\cdot940\\cos8^\\circ}{16\\cdot6}\\;\\Rightarrow\\;18{,}40\\le Z_1\\le19{,}39\\;\\Rightarrow\\; Z_1=19", [[20, "$Z_1=20$ cho $\\cos\\beta>1$, không có góc nào thỏa."]]],
+          ["$Z_2$", "răng", 95, 0, "$Z_2=iZ_1$.", "Z_2=5\\cdot19=95", []], ["$\\beta$", "độ", 14.02, 2, "Tính lại góc cho đúng $A$.", "\\beta=\\arccos\\frac{16\\,(19+95)}{2\\cdot940}\\approx\\arccos0{,}97021\\approx14{,}02^\\circ", []]] },
       { ten: "Bài 9.6", loai: "Bánh răng nón", de: String.raw`Bộ truyền bánh răng nón răng thẳng có $R_e=158$ mm, $Z_1=25$, $Z_2=75$, hai trục vuông góc. Xác định môđun $m_e$ và các góc nón chia.`,
-        cau: [["$m_e$ tiêu chuẩn", "mm", 4, 0, "Rút $m_e$ từ công thức chiều dài nón rồi lấy tròn theo bảng 9.1.", "m_e=\\frac{2R_e}{\\sqrt{25^2+75^2}}=\\frac{316}{79{,}06}=3{,}997\\approx4", []], ["$\\delta_1$", "độ", 18.43, 2, "Bánh ít răng thì nón nhọn hơn.", "\\delta_1=\\arctan\\frac{25}{75}=18{,}43^\\circ", [[71.57, "Đó là $\\delta_2$ của bánh lớn."]]], ["$\\delta_2$", "độ", 71.57, 2, "Hai trục vuông góc nên tổng hai góc bằng 90°.", "\\delta_2=90^\\circ-18{,}43^\\circ=71{,}57^\\circ", []]] },
+        cau: [["$m_e$ tiêu chuẩn", "mm", 4, 0, "Rút $m_e$ từ công thức chiều dài nón rồi lấy tròn theo bảng 9.1.", "m_e=\\frac{2R_e}{\\sqrt{25^2+75^2}}\\approx\\frac{316}{79{,}057}\\approx3{,}997\\;\\Rightarrow\\;m_e=4", []], ["$\\delta_1$", "độ", 18.43, 2, "Bánh ít răng thì nón nhọn hơn.", "\\delta_1=\\arctan\\frac{25}{75}\\approx18{,}43^\\circ", [[71.57, "Đó là $\\delta_2$ của bánh lớn."]]], ["$\\delta_2$", "độ", 71.57, 2, "Hai trục vuông góc nên tổng hai góc bằng 90°.", "\\delta_2=90^\\circ-18{,}43^\\circ=71{,}57^\\circ", []]] },
       { ten: "Bài 9.7", loai: "Bánh răng nón", de: String.raw`Bộ truyền bánh răng nón răng thẳng có môđun mặt nón lớn $m_e=7$ mm, chiều rộng vành răng $b=75$ mm, $Z_1=25$, $Z_2=50$. Xác định các góc nón chia, chiều dài nón $R_e$ và môđun trung bình $m$.`,
-        cau: [["$\\delta_1$", "độ", 26.57, 2, "Hai trục vuông góc.", "\\delta_1=\\arctan\\frac{25}{50}=26{,}57^\\circ", []], ["$\\delta_2$", "độ", 63.43, 2, "Phụ với $\\delta_1$.", "\\delta_2=90^\\circ-26{,}57^\\circ=63{,}43^\\circ", []], ["$R_e$", "mm", 195.66, 2, "Nửa môđun lớn nhân căn tổng bình phương số răng.", "R_e=\\frac72\\sqrt{25^2+50^2}=195{,}66", [[391.3, "Em quên chia 2."]]],
-          ["$m$", "mm", 5.66, 2, "Mặt trung bình cách mặt lớn nửa bề rộng răng, nên môđun nhỏ đi theo tỉ lệ.", "m=7\\cdot\\frac{195{,}66-0{,}5\\cdot75}{195{,}66}=5{,}66", [[4.317, "Em trừ cả $b$. Mặt trung bình chỉ lùi vào nửa $b$."]]]] },
+        cau: [["$\\delta_1$", "độ", 26.57, 2, "Hai trục vuông góc.", "\\delta_1=\\arctan\\frac{25}{50}\\approx26{,}57^\\circ", []], ["$\\delta_2$", "độ", 63.43, 2, "Phụ với $\\delta_1$.", "\\delta_2=90^\\circ-26{,}57^\\circ=63{,}43^\\circ", []], ["$R_e$", "mm", 195.66, 2, "Nửa môđun lớn nhân căn tổng bình phương số răng.", "R_e=\\frac72\\sqrt{25^2+50^2}\\approx195{,}66", [[391.3, "Em quên chia 2."]]],
+          ["$m$", "mm", 5.66, 2, "Mặt trung bình cách mặt lớn nửa bề rộng răng, nên môđun nhỏ đi theo tỉ lệ.", "m=7\\cdot\\frac{195{,}66-0{,}5\\cdot75}{195{,}66}\\approx5{,}66", [[4.317, "Em trừ cả $b$. Mặt trung bình chỉ lùi vào nửa $b$."]]]] },
       { ten: "Bài 9.9a", loai: "Lực trên hai cặp răng nghiêng", hinh: "9.21a", de: String.raw`Tính các lực tác dụng lên các cặp bánh răng theo sơ đồ. $M_1=80$ N·m; $Z_1=20$; $Z_2=40$; $Z_3=18$; $Z_4=54$; $m_n=4$ mm; $\beta=10^\circ$; $\alpha=20^\circ$; hiệu suất bằng 1.`,
-        cau: [["$P_1=P_2$", "N", 1969.62, 1, "Tính $d_1$ trước. Mômen đổi ra N·mm.", "d_1=\\frac{4\\cdot20}{\\cos10^\\circ}=81{,}23;\\quad P_1=\\frac{2\\cdot80\\,000}{81{,}23}=1969{,}6", [[2000, "Em quên chia $d_1$ cho $\\cos\\beta$."], [1.97, "Mômen phải đổi ra N·mm."]]],
-          ["$P_{a1}=P_{a2}$", "N", 347.3, 1, "Lực dọc trục theo góc nghiêng.", "P_{a1}=1969{,}6\\tan10^\\circ=347{,}3", []], ["$P_{r1}=P_{r2}$", "N", 727.94, 1, "Răng nghiêng phải chia cho $\\cos\\beta$.", "P_{r1}=\\frac{1969{,}6\\tan20^\\circ}{\\cos10^\\circ}=727{,}9", [[716.9, "Em quên chia cho $\\cos\\beta$. Sai khác nhỏ nhưng công thức của răng nghiêng có phần này."]].slice(1)],
-          ["$P_3=P_4$", "N", 4376.92, 1, "Trục II quay chậm hơn 2 lần nên mômen lớn hơn 2 lần: $M_2=160$ N·m.", "d_3=\\frac{4\\cdot18}{\\cos10^\\circ}=73{,}11;\\quad P_3=\\frac{2\\cdot160\\,000}{73{,}11}=4376{,}9", [[2188.5, "Em dùng $M_1$. Bánh 3 nằm trên trục II, phải dùng $M_2=iM_1$."]]],
-          ["$P_{a3}=P_{a4}$", "N", 771.77, 1, "Như cặp 1–2.", "P_{a3}=4376{,}9\\tan10^\\circ=771{,}8", []], ["$P_{r3}=P_{r4}$", "N", 1617.64, 1, "Như cặp 1–2.", "P_{r3}=\\frac{4376{,}9\\tan20^\\circ}{\\cos10^\\circ}=1617{,}6", []]], ket: "Lực trên cặp chậm lớn hơn cặp nhanh hơn 2 lần. Vì vậy cấp chậm trong hộp giảm tốc luôn to hơn." },
+        cau: [["$P_1=P_2$", "N", 1969.62, 1, "Tính $d_1$ trước. Mômen đổi ra N·mm.", "d_1=\\frac{4\\cdot20}{\\cos10^\\circ}\\approx81{,}234;\\quad P_1=\\frac{2\\cdot80\\,000}{81{,}234}\\approx1969{,}6", [[2000, "Em quên chia $d_1$ cho $\\cos\\beta$."], [1.97, "Mômen phải đổi ra N·mm."]]],
+          ["$P_{a1}=P_{a2}$", "N", 347.3, 1, "Lực dọc trục theo góc nghiêng.", "P_{a1}=P_1\\tan10^\\circ\\approx347{,}3", []], ["$P_{r1}=P_{r2}$", "N", 727.94, 1, "Răng nghiêng phải chia cho $\\cos\\beta$.", "P_{r1}=\\frac{P_1\\tan20^\\circ}{\\cos10^\\circ}\\approx727{,}9", [[716.88, "Em quên chia cho $\\cos\\beta$. Sai khác nhỏ nhưng công thức của răng nghiêng có phần này."]]],
+          ["$P_3=P_4$", "N", 4376.92, 1, "Trục II quay chậm hơn 2 lần nên mômen lớn hơn 2 lần: $M_2=160$ N·m.", "d_3=\\frac{4\\cdot18}{\\cos10^\\circ}\\approx73{,}111;\\quad P_3=\\frac{2\\cdot160\\,000}{73{,}111}\\approx4376{,}9", [[2188.5, "Em dùng $M_1$. Bánh 3 nằm trên trục II, phải dùng $M_2=iM_1$."]]],
+          ["$P_{a3}=P_{a4}$", "N", 771.77, 1, "Như cặp 1–2.", "P_{a3}=P_3\\tan10^\\circ\\approx771{,}8", []], ["$P_{r3}=P_{r4}$", "N", 1617.64, 1, "Như cặp 1–2.", "P_{r3}=\\frac{P_3\\tan20^\\circ}{\\cos10^\\circ}\\approx1617{,}6", []]], ket: "Lực trên cặp chậm lớn hơn cặp nhanh hơn 2 lần. Vì vậy cấp chậm trong hộp giảm tốc thường phải làm to hơn." },
       { ten: "Bài 9.9b", loai: "Lực trên cặp nón và cặp trụ thẳng", hinh: "9.21b", de: String.raw`Như bài 9.9a nhưng theo sơ đồ b: cặp 1–2 là bánh răng nón có $m_e=4$ mm, $b=30$ mm; cặp 3–4 là bánh răng trụ răng thẳng $m=4$ mm. $M_1=80$ N·m; $Z_1=20$; $Z_2=40$; $Z_3=18$; $Z_4=54$.`,
-        cau: [["Môđun trung bình $m$", "mm", 3.329, 3, "Lực đặt ở giữa bề rộng răng nên phải dùng đường kính trung bình.", "R_e=\\frac42\\sqrt{20^2+40^2}=89{,}44;\\quad m=4\\cdot\\frac{89{,}44-15}{89{,}44}=3{,}329", []],
-          ["$P_1=P_2$", "N", 2403, 0, "Dùng $d_1=mZ_1$ với môđun trung bình.", "d_1=3{,}329\\cdot20=66{,}58;\\quad P_1=\\frac{160\\,000}{66{,}58}=2403", [[2000, "Em dùng $m_e$. Lực tính ở mặt trung bình, dùng $m$."]]],
-          ["$P_{r1}=P_{a2}$", "N", 782.3, 1, "Bánh nhỏ có góc nón nhỏ nên phần hướng tâm lớn.", "\\delta_1=26{,}57^\\circ;\\quad P_{r1}=2403\\tan20^\\circ\\cos26{,}57^\\circ=782{,}3", [[391.2, "Đó là $P_{a1}$, dùng sin."]]], ["$P_{a1}=P_{r2}$", "N", 391.2, 1, "Dùng sin của góc nón.", "P_{a1}=2403\\tan20^\\circ\\sin26{,}57^\\circ=391{,}2", []],
-          ["$P_3=P_4$", "N", 4444.4, 1, "$M_2=2M_1=160$ N·m, răng thẳng nên $d_3=mZ_3$.", "P_3=\\frac{2\\cdot160\\,000}{4\\cdot18}=4444{,}4", []], ["$P_{r3}=P_{r4}$", "N", 1617.6, 1, "Răng thẳng: không chia $\\cos\\beta$, không có lực dọc trục.", "P_{r3}=4444{,}4\\tan20^\\circ=1617{,}6", []]] },
-      { ten: "Bài 9.10", loai: "Tốc độ các trục", hinh: "9.22", de: String.raw`Hệ thống truyền chuyển động từ động cơ sang bộ truyền đai, hộp giảm tốc khai triển, bộ truyền bánh răng nón để hở, bộ truyền xích rồi đến máy công tác. $n_\text{đc}=968$ vg/ph; đai: $D_1=180$, $D_2=360$ mm; $Z_1=17$; $Z_2=34$; $Z_3=20$; $Z_4=60$; $Z_5=18$; $Z_6=36$. Tính tốc độ các trục I, II, III, IV.`,
-        cau: [["$n_\\text{I}$", "vg/ph", 484, 0, "Bộ truyền đai: bánh to quay chậm hơn.", "n_\\text{I}=968\\cdot\\frac{180}{360}=484", [[1936, "Bánh đai trên trục I to hơn nên phải quay chậm hơn."]]], ["$n_\\text{II}$", "vg/ph", 242, 0, "Cặp 1–2.", "n_\\text{II}=484\\cdot\\frac{17}{34}=242", []], ["$n_\\text{III}$", "vg/ph", 80.67, 2, "Cặp 3–4.", "n_\\text{III}=242\\cdot\\frac{20}{60}=80{,}67", []], ["$n_\\text{IV}$", "vg/ph", 40.33, 2, "Cặp bánh răng nón 5–6.", "n_\\text{IV}=80{,}67\\cdot\\frac{18}{36}=40{,}33", []]] },
-      { ten: "Bài 9.11", loai: "Hộp giảm tốc đồng trục", hinh: "9.23", de: String.raw`Hộp giảm tốc hai cấp đồng trục nhận $N_1=5$ kW ở $n_1=500$ vg/ph. Cặp nhanh 1–2 răng nghiêng $i_{12}=4$, cặp chậm 3–4 răng thẳng $i_{34}=5$; $m_n=m=4$ mm; $A=240$ mm; $8^\circ\le\beta\le20^\circ$. Tính số răng, $\beta$ và các lực.`,
-        cau: [["$Z_1$", "răng", 23, 0, "Cho $\\beta$ từ 8° đến 20° rồi chọn số nguyên.", "\\frac{480\\cos20^\\circ}{4\\cdot5}\\le Z_1\\le\\frac{480\\cos8^\\circ}{4\\cdot5}\\;\\Rightarrow\\;22{,}55\\le Z_1\\le23{,}77\\;\\Rightarrow\\; Z_1=23,\\;Z_2=92", []], ["$Z_3$", "răng", 20, 0, "Đồng trục nên cặp chậm có cùng $A$; răng thẳng nên không có $\\cos\\beta$.", "Z_3=\\frac{2A}{m(i+1)}=\\frac{480}{4\\cdot6}=20,\\;Z_4=100", []], ["$\\beta$", "độ", 16.6, 1, "Tính lại từ khoảng cách trục.", "\\beta=\\arccos\\frac{4\\,(23+92)}{480}=16{,}6^\\circ", []],
-          ["$P_1=P_2$", "N", 1989.6, 1, "$M_1$ từ công suất, đơn vị N·mm.", "M_1=9\\,550\\,000\\cdot\\frac{5}{500}=95\\,500;\\quad d_1=\\frac{4\\cdot23}{\\cos16{,}6^\\circ}=96;\\quad P_1=\\frac{191\\,000}{96}=1989{,}6", []], ["$P_{a1}=P_{a2}$", "N", 593, 0, "Theo góc nghiêng.", "P_{a1}=1989{,}6\\tan16{,}6^\\circ=593", []], ["$P_{r1}=P_{r2}$", "N", 755.6, 1, "Chia cho $\\cos\\beta$.", "P_{r1}=\\frac{1989{,}6\\tan20^\\circ}{\\cos16{,}6^\\circ}=755{,}6", []],
-          ["$P_3=P_4$", "N", 9550, 0, "$M_2=4M_1$; $d_3=4\\cdot20=80$ mm.", "P_3=\\frac{2\\cdot382\\,000}{80}=9550", [[2387.5, "Em quên nhân mômen với $i_{12}=4$."]]], ["$P_{r3}=P_{r4}$", "N", 3475.9, 1, "Răng thẳng.", "P_{r3}=9550\\tan20^\\circ=3475{,}9", []]], ket: "Chiều quay: trục giữa ngược chiều trục vào, trục ra cùng chiều trục vào." },
+        cau: [["Môđun trung bình $m$", "mm", 3.329, 3, "Lực đặt ở giữa bề rộng răng nên phải dùng đường kính trung bình.", "R_e=\\frac42\\sqrt{20^2+40^2}\\approx89{,}443;\\quad m=4\\cdot\\frac{89{,}443-15}{89{,}443}\\approx3{,}329", []],
+          ["$P_1=P_2$", "N", 2403, 0, "Dùng $d_1=mZ_1$ với môđun trung bình.", "d_1=mZ_1\\approx66{,}584;\\quad P_1=\\frac{2\\cdot80\\,000}{66{,}584}\\approx2403{,}0", [[2000, "Em dùng $m_e$. Lực tính ở mặt trung bình, dùng $m$."]]],
+          ["$P_{r1}=P_{a2}$", "N", 782.28, 1, "Bánh nhỏ có góc nón nhỏ nên phần hướng tâm lớn.", "\\delta_1=\\arctan\\frac{20}{40}\\approx26{,}57^\\circ;\\quad P_{r1}=P_1\\tan20^\\circ\\cos\\delta_1\\approx782{,}3", [[391.14, "Đó là $P_{a1}$, dùng sin."]]], ["$P_{a1}=P_{r2}$", "N", 391.14, 1, "Dùng sin của góc nón.", "P_{a1}=P_1\\tan20^\\circ\\sin\\delta_1\\approx391{,}1", []],
+          ["$P_3=P_4$", "N", 4444.4, 1, "$M_2=2M_1=160$ N·m, răng thẳng nên $d_3=mZ_3$.", "P_3=\\frac{2\\cdot160\\,000}{4\\cdot18}\\approx4444{,}4", []], ["$P_{r3}=P_{r4}$", "N", 1617.6, 1, "Răng thẳng: không chia $\\cos\\beta$, không có lực dọc trục.", "P_{r3}=P_3\\tan20^\\circ\\approx1617{,}6", []]] },
+      { ten: "Bài 9.10", loai: "Tốc độ các trục", hinh: "9.22", de: String.raw`Hệ thống truyền chuyển động từ động cơ sang bộ truyền đai, hộp giảm tốc khai triển, bộ truyền bánh răng nón để hở, bộ truyền xích rồi đến máy công tác. $n_\text{đc}=968$ vòng/phút; đai: $D_1=180$, $D_2=360$ mm; $Z_1=17$; $Z_2=34$; $Z_3=20$; $Z_4=60$; $Z_5=18$; $Z_6=36$. Tính tốc độ các trục I, II, III, IV.`,
+        cau: [["$n_\\text{I}$", "vòng/phút", 484, 0, "Bộ truyền đai: bánh to quay chậm hơn.", "n_\\text{I}=968\\cdot\\frac{180}{360}=484", [[1936, "Bánh đai trên trục I to hơn nên phải quay chậm hơn."]]], ["$n_\\text{II}$", "vòng/phút", 242, 0, "Cặp 1–2.", "n_\\text{II}=484\\cdot\\frac{17}{34}=242", []], ["$n_\\text{III}$", "vòng/phút", 80.67, 2, "Cặp 3–4.", "n_\\text{III}=242\\cdot\\frac{20}{60}\\approx80{,}67", []], ["$n_\\text{IV}$", "vòng/phút", 40.33, 2, "Cặp bánh răng nón 5–6.", "n_\\text{IV}=n_\\text{III}\\cdot\\frac{18}{36}\\approx40{,}33", []]] },
+      { ten: "Bài 9.11", loai: "Hộp giảm tốc đồng trục", hinh: "9.23", de: String.raw`Hộp giảm tốc hai cấp đồng trục nhận $N_1=5$ kW ở $n_1=500$ vòng/phút. Cặp nhanh 1–2 răng nghiêng $i_{12}=4$, cặp chậm 3–4 răng thẳng $i_{34}=5$; $m_n=m=4$ mm; $A=240$ mm; $8^\circ\le\beta\le20^\circ$. Tính số răng, $\beta$ và các lực.`,
+        cau: [["$Z_1$", "răng", 23, 0, "Cho $\\beta$ từ 8° đến 20° rồi chọn số nguyên.", "\\frac{480\\cos20^\\circ}{4\\cdot5}\\le Z_1\\le\\frac{480\\cos8^\\circ}{4\\cdot5}\\;\\Rightarrow\\;22{,}55\\le Z_1\\le23{,}77\\;\\Rightarrow\\; Z_1=23,\\;Z_2=92", []], ["$Z_3$", "răng", 20, 0, "Đồng trục nên cặp chậm có cùng $A$; răng thẳng nên không có $\\cos\\beta$.", "Z_3=\\frac{2A}{m(i+1)}=\\frac{480}{4\\cdot6}=20,\\;Z_4=100", []], ["$\\beta$", "độ", 16.6, 1, "Tính lại từ khoảng cách trục.", "\\beta=\\arccos\\frac{4\\,(23+92)}{480}\\approx16{,}6^\\circ", []],
+          ["$P_1=P_2$", "N", 1989.6, 1, "$M_1$ từ công suất, đơn vị N·mm.", "M_1=9\\,550\\,000\\cdot\\frac{5}{500}=95\\,500;\\quad d_1=\\frac{4\\cdot23}{\\cos\\beta}=\\frac{2A\\,Z_1}{Z_1+Z_2}=96;\\quad P_1=\\frac{191\\,000}{96}\\approx1989{,}6", []], ["$P_{a1}=P_{a2}$", "N", 593, 0, "Theo góc nghiêng.", "P_{a1}=P_1\\tan\\beta\\approx593{,}0", []], ["$P_{r1}=P_{r2}$", "N", 755.6, 1, "Chia cho $\\cos\\beta$.", "P_{r1}=\\frac{P_1\\tan20^\\circ}{\\cos\\beta}\\approx755{,}6", []],
+          ["$P_3=P_4$", "N", 9550, 0, "$M_2=4M_1$; $d_3=4\\cdot20=80$ mm.", "P_3=\\frac{2\\cdot382\\,000}{80}=9550", [[2387.5, "Em quên nhân mômen với $i_{12}=4$."]]], ["$P_{r3}=P_{r4}$", "N", 3475.9, 1, "Răng thẳng.", "P_{r3}=9550\\tan20^\\circ\\approx3475{,}9", []]], ket: "Chiều quay: trục giữa ngược chiều trục vào, trục ra cùng chiều trục vào." },
       { ten: "Bài 9.12", loai: "Hệ ba cặp bánh răng", hinh: "9.24", de: String.raw`$M_1=100$ N·m. Cặp nón 1–2 có $m_e=4$ mm, môđun trung bình $m=3{,}43$ mm. Cặp nghiêng 3–4 và cặp thẳng 5–6 cùng môđun 4 mm. $Z_1=20$; $Z_2=40$; $Z_3=20$; $Z_4=60$; $Z_5=28$; $Z_6=56$. Bỏ qua mất mát. Tính góc $\beta$ để trục II và IV đồng tâm, và các lực.`,
-        cau: [["$\\beta$", "độ", 17.75, 2, "Đồng tâm nên hai cặp 3–4 và 5–6 có cùng khoảng cách trục.", "\\frac{4\\,(20+60)}{2\\cos\\beta}=\\frac{4\\,(28+56)}{2}\\;\\Rightarrow\\;\\cos\\beta=\\frac{80}{84}\\;\\Rightarrow\\;\\beta=17{,}75^\\circ", []], ["$P_1=P_2$", "N", 2915, 0, "Dùng môđun trung bình.", "P_1=\\frac{2\\cdot100\\,000}{3{,}43\\cdot20}=2915", [[2500, "Em dùng $m_e$. Phải dùng môđun trung bình."]]], ["$P_{r1}=P_{a2}$", "N", 949, 0, "$\\delta_1=\\arctan(20/40)=26{,}57^\\circ$.", "P_{r1}=2915\\tan20^\\circ\\cos26{,}57^\\circ=949", []], ["$P_{a1}=P_{r2}$", "N", 474, 0, "Dùng sin.", "P_{a1}=2915\\tan20^\\circ\\sin26{,}57^\\circ=474", []],
-          ["$P_3=P_4$", "N", 4762, 0, "$M_2=2\\cdot100=200$ N·m.", "d_3=\\frac{4\\cdot20}{\\cos17{,}75^\\circ}=84;\\quad P_3=\\frac{400\\,000}{84}=4762", []], ["$P_{a3}=P_{a4}$", "N", 1524, 0, "Theo góc nghiêng.", "P_{a3}=4762\\tan17{,}75^\\circ=1524", []], ["$P_{r3}=P_{r4}$", "N", 1820, 0, "Chia cho $\\cos\\beta$.", "P_{r3}=\\frac{4762\\tan20^\\circ}{\\cos17{,}75^\\circ}=1820", []],
-          ["$P_5=P_6$", "N", 10714, 0, "$M_3=3\\cdot200=600$ N·m; $d_5=4\\cdot28=112$ mm.", "P_5=\\frac{1\\,200\\,000}{112}=10\\,714", []], ["$P_{r5}=P_{r6}$", "N", 3899, 0, "Răng thẳng.", "P_{r5}=10\\,714\\tan20^\\circ=3900", []]] },
+        cau: [["$\\beta$", "độ", 17.75, 2, "Đồng tâm nên hai cặp 3–4 và 5–6 có cùng khoảng cách trục.", "\\frac{4\\,(20+60)}{2\\cos\\beta}=\\frac{4\\,(28+56)}{2}\\;\\Rightarrow\\;\\cos\\beta=\\frac{80}{84}\\;\\Rightarrow\\;\\beta\\approx17{,}75^\\circ", []], ["$P_1=P_2$", "N", 2915, 0, "Dùng môđun trung bình.", "P_1=\\frac{2\\cdot100\\,000}{3{,}43\\cdot20}\\approx2915{,}5", [[2500, "Em dùng $m_e$. Phải dùng môđun trung bình."]]], ["$P_{r1}=P_{a2}$", "N", 949.1, 1, "$\\delta_1=\\arctan(20/40)=26{,}57^\\circ$.", "P_{r1}=P_1\\tan20^\\circ\\cos\\delta_1\\approx949{,}1", []], ["$P_{a1}=P_{r2}$", "N", 474.56, 1, "Dùng sin.", "P_{a1}=P_1\\tan20^\\circ\\sin\\delta_1\\approx474{,}6", []],
+          ["$P_3=P_4$", "N", 4761.9, 1, "$M_2=2\\cdot100=200$ N·m.", "d_3=\\frac{4\\cdot20}{\\cos\\beta}=4\\cdot20\\cdot\\frac{84}{80}=84;\\quad P_3=\\frac{400\\,000}{84}\\approx4761{,}9", []], ["$P_{a3}=P_{a4}$", "N", 1524.55, 1, "Theo góc nghiêng.", "P_{a3}=P_3\\tan\\beta\\approx1524{,}6", []], ["$P_{r3}=P_{r4}$", "N", 1819.85, 1, "Chia cho $\\cos\\beta$.", "P_{r3}=\\frac{P_3\\tan20^\\circ}{\\cos\\beta}\\approx1819{,}9", []],
+          ["$P_5=P_6$", "N", 10714.29, 1, "$M_3=3\\cdot200=600$ N·m; $d_5=4\\cdot28=112$ mm.", "P_5=\\frac{1\\,200\\,000}{112}\\approx10\\,714{,}3", []], ["$P_{r5}=P_{r6}$", "N", 3899.68, 1, "Răng thẳng.", "P_{r5}=P_5\\tan20^\\circ\\approx3899{,}7", []]] },
       { ten: "Bài 9.13", loai: "Đổi chiều quay", hinh: "9.25", de: String.raw`Cho hệ truyền động như hình. Em tự xác định chiều quay các trục và chiều các lực. Khi đổi chiều quay trục I, có bao nhiêu lực đổi chiều trên mỗi bánh răng nghiêng? (Đếm trong ba lực $P$, $P_r$, $P_a$.)`,
-        cau: [["Số lực đổi chiều", "", 2, 0, "Lực vòng ngược với chiều quay của bánh dẫn nên đổi theo. Lực dọc trục phụ thuộc chiều quay và hướng răng nên cũng đổi. Lực hướng tâm luôn đi vào tâm nên giữ nguyên.", "P\\;\\text{đổi},\\quad P_a\\;\\text{đổi},\\quad P_r\\;\\text{giữ nguyên}", [[3, "Lực hướng tâm luôn chỉ vào tâm, không phụ thuộc chiều quay."], [1, "Lực dọc trục cũng đổi chiều theo chiều quay."]]]], ket: "Trên bánh răng nón răng thẳng chỉ lực vòng đổi chiều: lực dọc trục luôn đẩy ra xa đỉnh nón. Với chiều quay như hình (trục I bên trái đi ra): trục II phía trên đi vào trong tại chỗ ăn khớp với bánh 1, trục III và IV quay ngược chiều trục II." },
-      { ten: "Bài 9.14", loai: "Tốc độ trục ra", hinh: "9.26", de: String.raw`Trục I quay $n_1=986$ vg/ph. $Z_1=23$; $Z_2=46$; $Z_3=Z'_3=20$; $Z_4=Z'_4=60$; $Z_5=20$; $Z_6=40$. Xác định tốc độ quay trục IV.`,
-        cau: [["$n_\\text{II}$", "vg/ph", 493, 0, "Cặp nón 1–2.", "n_\\text{II}=986\\cdot\\frac{23}{46}=493", []], ["$n_\\text{III}$", "vg/ph", 164.33, 2, "Hai cặp 3–4 và 3′–4′ giống nhau, chạy song song (chia đôi lực), chỉ tính một lần.", "n_\\text{III}=493\\cdot\\frac{20}{60}=164{,}33", [[54.78, "Em nhân tỉ số hai lần. Hai cặp này cùng nối trục II với trục III."]]], ["$n_\\text{IV}$", "vg/ph", 82.17, 2, "Cặp 5–6.", "n_\\text{IV}=164{,}33\\cdot\\frac{20}{40}=82{,}17", [[27.39, "Em tính hai cặp song song thành hai cấp."]]]], ket: "Hai cặp răng nghiêng ngược chiều nhau nên lực dọc trục triệt tiêu, giống một bánh răng chữ V." },
+        cau: [["Số lực đổi chiều", "", 2, 0, "Lực vòng ngược với chiều quay của bánh dẫn nên đổi theo. Lực dọc trục phụ thuộc chiều quay và hướng răng nên cũng đổi. Lực hướng tâm luôn đi vào tâm nên giữ nguyên.", "P\\;\\text{đổi},\\quad P_a\\;\\text{đổi},\\quad P_r\\;\\text{giữ nguyên}", [[3, "Lực hướng tâm chỉ vào tâm bánh răng, không phụ thuộc chiều quay."], [1, "Lực dọc trục cũng đổi chiều theo chiều quay."]]]], ket: "Trên bánh răng nón răng thẳng chỉ lực vòng đổi chiều: lực dọc trục luôn đẩy ra xa đỉnh nón. Với chiều quay như hình (trục I bên trái đi ra): trục II phía trên đi vào trong tại chỗ ăn khớp với bánh 1, trục III và IV quay ngược chiều trục II." },
+      { ten: "Bài 9.14", loai: "Tốc độ trục ra", hinh: "9.26", de: String.raw`Trục I quay $n_1=986$ vòng/phút. $Z_1=23$; $Z_2=46$; $Z_3=Z'_3=20$; $Z_4=Z'_4=60$; $Z_5=20$; $Z_6=40$. Xác định tốc độ quay trục IV.`,
+        cau: [["$n_\\text{II}$", "vòng/phút", 493, 0, "Cặp nón 1–2.", "n_\\text{II}=986\\cdot\\frac{23}{46}=493", []], ["$n_\\text{III}$", "vòng/phút", 164.33, 2, "Hai cặp 3–4 và 3′–4′ giống nhau, chạy song song (chia đôi lực), chỉ tính một lần.", "n_\\text{III}=493\\cdot\\frac{20}{60}\\approx164{,}33", [[54.78, "Em nhân tỉ số hai lần. Hai cặp này cùng nối trục II với trục III."]]], ["$n_\\text{IV}$", "vòng/phút", 82.17, 2, "Cặp 5–6.", "n_\\text{IV}=n_\\text{III}\\cdot\\frac{20}{40}\\approx82{,}17", [[27.39, "Em tính hai cặp song song thành hai cấp."]]]], ket: "Hai cặp răng nghiêng ngược chiều nhau nên lực dọc trục triệt tiêu, giống một bánh răng chữ V." },
     ],
     tn: String.raw`? Một cặp bánh răng ăn khớp, khi nào chiều quay hai bánh răng cùng chiều?
 - Truyền động kín | Kín hay hở không ảnh hưởng chiều quay.
@@ -1077,16 +1097,16 @@ Hai bánh 3 và 5 cùng trên trục II có răng nghiêng ngược nhau nên $P
 + Truyền động êm hơn | Đúng. Răng vào khớp từ từ.
 - Truyền động với vận tốc thấp hơn | Răng nghiêng chạy được vận tốc cao hơn.
 - Tất cả đều sai | Có một phương án đúng.
-? Bộ truyền răng nghiêng: $m_n=4$ mm, $n_1=1350$ v/ph, $Z_1=32$, $Z_2=64$, $\beta=17^\circ$. Tỉ số truyền là:
+? Bộ truyền răng nghiêng: $m_n=4$ mm, $n_1=1350$ vòng/phút, $Z_1=32$, $Z_2=64$, $\beta=17^\circ$. Tỉ số truyền là:
 - 5 | Lấy $Z_2/Z_1$.
 - 4 | Đó là môđun.
 + 2 | Đúng. $64/32=2$.
 - 3 | Lấy $Z_2/Z_1$.
 ? Cùng bộ truyền trên ($i=2$, $n_1=1350$). Tốc độ $n_2$ của bánh bị dẫn là:
-- 2700 vg/ph | Em nhân thay vì chia.
-+ 675 vg/ph | Đúng. $1350/2=675$.
-- 580 vg/ph | Tính lại: $1350/2$.
-- 1500 vg/ph | Bánh bị dẫn to hơn nên quay chậm hơn.
+- 2700 vòng/phút | Em nhân thay vì chia.
++ 675 vòng/phút | Đúng. $1350/2=675$.
+- 580 vòng/phút | Tính lại: $1350/2$.
+- 1500 vòng/phút | Bánh bị dẫn to hơn nên quay chậm hơn.
 ? Cùng bộ truyền trên ($m_n=4$, $Z_1=32$, $\beta=17^\circ$). Đường kính vòng chia $d_1$ là:
 - 106,45 mm | Tính lại: $4\cdot32/\cos17^\circ$.
 - 68,21 mm | Tính lại: $4\cdot32/\cos17^\circ$.
@@ -1102,11 +1122,11 @@ Hai bánh 3 và 5 cùng trên trục II có răng nghiêng ngược nhau nên $P
 - 100,39 mm | Em chia 2 thêm một lần.
 - 209,95 mm | $\cos17^\circ=0{,}9563$, tính lại.
 + 200,77 mm | Đúng. $4\cdot96/(2\cdot0{,}9563)=200{,}77$.
-? Bộ truyền răng thẳng: $m=2$ mm, $Z_1=29$, $n_1=900$ v/ph, $i=3{,}5$. Tốc độ $n_2$ là:
-- 504,14 vg/ph | $n_2=n_1/i$.
-+ 257,14 vg/ph | Đúng. $900/3{,}5=257{,}14$.
-- 900 vg/ph | Đó là $n_1$.
-- 761 vg/ph | $n_2=n_1/i$.
+? Bộ truyền răng thẳng: $m=2$ mm, $Z_1=29$, $n_1=900$ vòng/phút, $i=3{,}5$. Tốc độ $n_2$ là:
+- 504,14 vòng/phút | $n_2=n_1/i$.
++ 257,14 vòng/phút | Đúng. $900/3{,}5=257{,}14$.
+- 900 vòng/phút | Đó là $n_1$.
+- 761 vòng/phút | $n_2=n_1/i$.
 ? Cùng bộ truyền trên ($Z_1=29$, $i=3{,}5$). Số răng $Z_2$ là:
 - 70 | $Z_2=iZ_1$.
 - 89 | $Z_2=iZ_1$.
@@ -1131,7 +1151,7 @@ Hai bánh 3 và 5 cùng trên trục II có răng nghiêng ngược nhau nên $P
 - 260 mm | Em quên chia 2.
 + 130 mm | Đúng. $2(29+101)/2=130$.
 - 72 mm | Đó là hiệu, dùng cho ăn khớp trong.
-- 144 mm | Tính lại: $2\cdot130/2$.
+- 144 mm | Tính lại: $2\,(29+101)/2$.
 ? Thông số hình học cơ bản của bộ truyền bánh răng:
 - Môđun, khoảng cách trục | Khoảng cách trục suy ra được từ môđun và số răng.
 + Môđun, số răng | Đúng. Có hai số này là tính được mọi kích thước.
@@ -1144,9 +1164,9 @@ Hai bánh 3 và 5 cùng trên trục II có răng nghiêng ngược nhau nên $P
 + Kín, không có bụi và bôi trơn tốt | Đúng. Khi không mòn, mỏi bề mặt mới kịp xuất hiện.
 ? Bộ truyền bánh răng nón được sử dụng khi:
 - Hai trục song song | Dùng bánh răng trụ.
-+ Hai trục vuông góc | Đúng. Hai trục cắt nhau, thường vuông góc.
-- Hai trục chéo nhau | Dùng trục vít – bánh vít.
-- Cả ba trường hợp trên | Chỉ dùng cho hai trục cắt nhau.
++ Hai trục cắt nhau, thường vuông góc | Đúng. Bánh răng nón truyền chuyển động giữa hai trục cắt nhau.
+- Hai trục chéo nhau | Dùng trục vít – bánh vít hoặc bánh răng trụ chéo.
+- Cả ba trường hợp trên | Bánh răng nón thường dùng cho hai trục cắt nhau.
 ? {9.19} Bánh $Z_1$ là bánh dẫn, răng nhìn từ trước như hình. Lực tác dụng lên $Z_1$ tại chỗ ăn khớp:
 + $P_1$ hướng vào trong, $P_{r1}$ hướng lên, $P_{a1}$ sang trái | Đúng. Phía dưới bánh 1 đang đi ra nên $P_1$ hướng vào; $P_{r1}$ về tâm; răng nghiêng phải nên dùng tay phải, ngón cái chỉ sang trái.
 - $P_1$ hướng ra ngoài, $P_{r1}$ hướng lên, $P_{a1}$ sang trái | Bánh dẫn: lực vòng ngược chiều chuyển động của răng.
@@ -1167,9 +1187,10 @@ Vòng chia, răng thẳng | d=mZ | mm
 Vòng chia, răng nghiêng | d=\frac{m_nZ}{\cos\beta} | mm, **chia** $\cos\beta$
 Vòng đỉnh, vòng chân | d_a=d+2m\qquad d_f=d-2{,}5m | mm, bánh răng ngoài
 Chiều cao răng | h=2{,}25m | mm
+Số răng nhỏ nhất (không cắt chân răng) | Z_\text{min}=\frac{2h_a}{m\sin^2\alpha}\approx17 | răng, $\alpha=20^\circ$, $h_a=m$
 Khoảng cách trục, răng thẳng | A=\frac{m(Z_2\pm Z_1)}{2} | mm, + ngoài, − trong
 Khoảng cách trục, răng nghiêng | A=\frac{m_n(Z_2\pm Z_1)}{2\cos\beta} | mm
-Mômen xoắn | M=9\,550\,000\,\frac Nn | N·mm, $N$: kW, $n$: v/ph
+Mômen xoắn | M=9\,550\,000\,\frac Nn | N·mm, $N$: kW, $n$: vòng/phút
 Lực vòng | P=\frac{2M_1}{d_1} | N
 Lực hướng tâm | P_r=\frac{P\tan20^\circ}{\cos\beta} | N, răng thẳng: $\beta=0$
 Lực dọc trục | P_a=P\tan\beta | N
@@ -1189,7 +1210,7 @@ Lực trên bánh nón | P_{r1}=P\tan\alpha\cos\delta_1=P_{a2}\qquad P_{a1}=P\ta
 
 | Lực | Bánh dẫn | Bánh bị dẫn |
 | Lực vòng $P$ | ngược chiều quay | cùng chiều quay |
-| Hướng tâm $P_r$ | vào tâm | vào tâm |
+| Hướng tâm $P_r$ (ăn khớp ngoài) | vào tâm | vào tâm |
 | Dọc trục $P_a$, răng nghiêng | tay phải nếu răng nghiêng phải, tay trái nếu nghiêng trái | ngược với bánh dẫn |
 | Dọc trục $P_a$, bánh nón | ra xa đỉnh nón | ra xa đỉnh nón |`,
       loi: String.raw`Nhân với $\cos\beta$ thay vì chia | Răng nghiêng thì bánh to ra: $d$ và $A$ đều chia cho $\cos\beta$.
@@ -1197,7 +1218,7 @@ Chia cả chiều cao răng cho $\cos\beta$ | $h$, $d_a-d$, $d-d_f$ chỉ tính 
 Dùng $M$ bằng N·m với $d$ bằng mm | Lực ra nhỏ đi 1000 lần. Đổi 1 N·m = 1000 N·mm.
 Dùng $M_1$ cho bánh 3 | Bánh 3 nằm trên trục II: $M_2=iM_1$ (bỏ qua mất mát).
 Dùng $m_e$ để tính lực bánh nón | Lực đặt ở giữa răng, dùng môđun trung bình $m$.
-Lấy môđun lẻ | Môđun phải có trong bảng. Tính ra 3,2 thì chọn 4, không để 3,2.
+Lấy môđun lẻ | Môđun phải có trong bảng. Tính ra $m\ge3{,}2$ thì chọn 3,5 (dãy 2) hoặc 4 (dãy 1, ưu tiên), không để 3,2 và không lấy tròn xuống 3.
 Vành răng trong vẫn cộng $2m$ cho vòng đỉnh | Răng hướng vào tâm: $d_{a2}=d_2-2m$.`,
     },
   });
