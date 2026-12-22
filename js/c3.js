@@ -265,9 +265,9 @@ Chuyển sang "trên cần C" để thấy hệ trở lại thành cặp bánh r
 
 $$\frac{n_1-n_C}{n_3-n_C}=-\frac{Z_3}{Z_1}$$
 
-Giữ chặt một khâu là có một tỉ số truyền khác. Hộp số tự động của ô tô dùng nguyên lý này: phanh khâu nào thì được tỉ số truyền tương ứng.
+Giữ chặt một khâu là có một tỉ số truyền khác. Nhiều hộp số tự động của ô tô dùng nguyên lý này: phanh khâu nào thì được tỉ số truyền tương ứng.
 
-Vệ tinh $Z_2$ không có mặt trong công thức vì nó vừa bị dẫn vừa dẫn, triệt tiêu nhau.`, hoi: ["Giữ chặt cần C thì vành răng 3 quay thế nào?", ["Ngược chiều bánh 1", 1, "Đúng. Đó là cách làm số lùi."], ["Cùng chiều bánh 1", 0, "Khi cần đứng yên, 1 và 2 ngoài, 2 và 3 trong: chỉ đổi chiều một lần."]], so: v => [["\\frac{40-n_C}{0-n_C}=-\\frac{48}{18}\\;\\Rightarrow\\; n_C=\\frac{40}{1+48/18}\\approx10{,}91\\;\\text{vòng/phút}"], ["\\frac{0-n_C}{40-n_C}=-\\frac{48}{18}\\;\\Rightarrow\\; n_C=\\frac{40}{1+18/48}\\approx29{,}09\\;\\text{vòng/phút}"], ["\\frac{40-0}{n_3-0}=-\\frac{48}{18}\\;\\Rightarrow\\; n_3=-40\\cdot\\frac{18}{48}=-15\\;\\text{vòng/phút}"]][v.g] },
+Vệ tinh $Z_2$ không có mặt trong công thức vì nó vừa bị dẫn vừa dẫn, triệt tiêu nhau.`, hoi: ["Giữ chặt cần C thì vành răng 3 quay thế nào?", ["Ngược chiều bánh 1", 1, "Đúng. Hộp số hành tinh có thể dùng cách này để làm số lùi."], ["Cùng chiều bánh 1", 0, "Khi cần đứng yên, 1 và 2 ngoài, 2 và 3 trong: chỉ đổi chiều một lần."]], so: v => [["\\frac{40-n_C}{0-n_C}=-\\frac{48}{18}\\;\\Rightarrow\\; n_C=\\frac{40}{1+48/18}\\approx10{,}91\\;\\text{vòng/phút}"], ["\\frac{0-n_C}{40-n_C}=-\\frac{48}{18}\\;\\Rightarrow\\; n_C=\\frac{40}{1+18/48}\\approx29{,}09\\;\\text{vòng/phút}"], ["\\frac{40-0}{n_3-0}=-\\frac{48}{18}\\;\\Rightarrow\\; n_3=-40\\cdot\\frac{18}{48}=-15\\;\\text{vòng/phút}"]][v.g] },
         { ten: "Vi sai ô tô", keo: ["x"], bai: String.raw`Khi xe rẽ, bánh ngoài phải đi đường dài hơn nên quay nhanh hơn bánh trong. Nếu hai bánh gắn cứng một trục, lốp sẽ bị trượt lết.
 
 Bộ **vi sai** cho phép hai bánh quay khác nhau. Hai bánh 1 và 3 bằng nhau ($Z_1=Z_3$):
@@ -572,7 +572,7 @@ $$\frac{\omega_1-\omega_C}{\omega_3-\omega_C}=-1\;\Rightarrow\;\omega_4=\omega_C
 4. Trình bày những ưu điểm nổi bật của hệ bánh răng.`,
     bai: [
       { ten: "Bài 3.1", loai: "Hệ thường", hinh: "3.15", de: String.raw`Cho hệ bánh răng như hình. Trục I quay $n_\text{I}=500$ vòng/phút. $Z_1=20$; $Z_2=40$; $Z'_2=20$; $Z_3=60$; $Z'_3=30$; $Z_4=50$. Tính bậc tự do và tốc độ trục IV.`,
-        cau: [["Bậc tự do $W$", "", 1, 0, "Có 4 trục quay: $n=4$, mỗi trục một khớp quay $p_5=4$. Ba chỗ ăn khớp: $p_4=3$.", "W=3\\cdot4-(2\\cdot4+3)=1", [[5, "Em đếm cả giá vào số khâu. $n$ chỉ gồm khâu động."]]],
+        cau: [["Bậc tự do $W$", "", 1, 0, "Có 4 trục quay: $n=4$, mỗi trục một khớp quay $p_5=4$. Ba chỗ ăn khớp: $p_4=3$.", "W=3\\cdot4-(2\\cdot4+3)=1", [[4, "Em đếm cả giá vào số khâu. $n$ chỉ gồm khâu động."]]],
           ["Tỉ số truyền $i_{14}$ (có dấu)", "", 10, 0, "Bánh bị dẫn 2, 3, 4 ở tử; bánh dẫn 1, 2′, 3′ ở mẫu. Cặp 2′–3 ăn khớp trong nên chỉ có $k=2$ cặp ngoài.", "i_{14}=(-1)^2\\cdot\\frac{40}{20}\\cdot\\frac{60}{20}\\cdot\\frac{50}{30}=+10", [[-10, "Cặp 2′–3 ăn khớp trong, không đổi chiều. Chỉ có 2 cặp ngoài."], [.1, "Em lật ngược phân số. Bánh bị dẫn nằm trên tử."]]],
           ["$n_\\text{IV}$ (có dấu)", "vòng/phút", 50, 0, "$i=n_1/n_4$ nên $n_4=n_1/i$.", "n_\\text{IV}=\\frac{500}{10}=50\\;\\text{vòng/phút}", [[5000, "Em nhân thay vì chia. Hệ này giảm tốc."], [-50, "Kiểm tra lại số cặp ăn khớp ngoài."]]]], ket: "Trục IV quay cùng chiều trục I, chậm hơn 10 lần." },
       { ten: "Bài 3.2", loai: "Hệ thường, hai trục ra", hinh: "3.16", de: String.raw`Cho hệ bánh răng như hình. Trục I quay $n_\text{I}=1000$ vòng/phút. $Z_1=40$; $Z'_2=18$; $Z'_3=30$; $Z_2=Z_4=20$; $Z_3=80$; $Z_5=30$. Tính bậc tự do, tốc độ trục IV và trục V.`,

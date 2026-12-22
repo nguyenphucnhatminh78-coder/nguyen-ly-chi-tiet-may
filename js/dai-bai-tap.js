@@ -33,7 +33,7 @@
         ["Ứng suất kéo nhánh căng $\\sigma_{k1}$", "N/mm²", S1 / F, 2, ["Ứng suất kéo bằng lực chia diện tích tiết diện đai $F=b\\cdot\\delta=400\\ \\mathrm{mm^2}$.", `\\sigma_{k1}=\\frac{S_1}{F}\\approx\\frac{${s(S1, 1)}}{400}${kq(S1 / F)}\\ \\mathrm{N/mm^2}`], []],
         ["Ứng suất kéo nhánh chùng $\\sigma_{k2}$", "N/mm²", S2 / F, 2, ["Cùng tiết diện, chỉ thay lực $S_2$.", `\\sigma_{k2}=\\frac{S_2}{F}\\approx\\frac{${s(S2, 1)}}{400}${kq(S2 / F)}\\ \\mathrm{N/mm^2}`], [[S0 / F - P / F, "Nhánh chùng chỉ giảm σₚ/2, không phải cả σₚ."]]]
       ],
-      ket: `Kiểm tra: $S_1-S_2\\approx ${s(P, 1)}$ N, đúng bằng lực vòng $P$. $S_2>0$ nên nhánh chùng vẫn còn căng.`
+      ket: `Kiểm tra: $S_1-S_2\\approx ${s(P, 1)}$ N, đúng bằng lực vòng $P$. $S_2>0$ nên nhánh chùng vẫn còn căng. Riêng $u\\approx ${s(u)}>[u]=3$–$5$ của đai dẹt: đai mau mỏi, nên dùng đai dài hơn.`
     };
   })();
   const B3 = (() => {
@@ -106,7 +106,7 @@
 
   /* ---- Trắc nghiệm: [câu hỏi, [phương án], [đáp án đúng], [vì sao từng phương án]] ---- */
   const Q = [
-    ["Kiểu truyền động nào đai thang không dùng?", ["Chéo, thường, nửa chéo", "Góc, nửa chéo, thường", "Thường, góc, chéo", "Góc, chéo, nửa chéo"], [3], ["Truyền động thường là kiểu đai thang dùng nhiều nhất.", "Truyền động thường là kiểu đai thang dùng nhiều nhất.", "Truyền động thường là kiểu đai thang dùng nhiều nhất.", "Ba kiểu này làm dây bị xoắn hoặc cọ nhau; đai thang dày và nằm trong rãnh nên không dùng."]],
+    ["Kiểu truyền động nào đai thang không dùng?", ["Chéo, thường, nửa chéo", "Góc, nửa chéo, thường", "Thường, góc, chéo", "Góc, chéo, nửa chéo"], [3], ["Truyền động thường là kiểu đai thang dùng nhiều nhất.", "Truyền động thường là kiểu đai thang dùng nhiều nhất.", "Truyền động thường là kiểu đai thang dùng nhiều nhất.", "Ba kiểu này làm dây bị xoắn hoặc cọ nhau; đai thang dày và nằm trong rãnh nên thường không dùng."]],
     ["Kiểu truyền động nào có hai trục cắt nhau?", ["Góc", "Chéo", "Nửa chéo", "Cả ba câu trên đều sai"], [0], ["Truyền động góc: hai trục cắt nhau, thường 90°, cần hai bánh phụ.", "Truyền động chéo có hai trục song song, quay ngược chiều.", "Nửa chéo có hai trục chéo nhau (không cắt nhau).", "Có phương án đúng: truyền động góc."]],
     ["Cách nối đai nào dùng khi đai làm việc với vận tốc thấp (v < 10 m/s)?", ["Dán", "Khâu", "Vật nối", "Cả ba câu trên đều sai"], [2], ["Mối dán làm việc được với vận tốc cao.", "Mối khâu làm việc được với vận tốc cao.", "Vật nối nặng và cứng hơn phần đai nguyên, chạy nhanh sẽ sinh tải trọng động.", "Có phương án đúng: vật nối."]],
     ["$\\Delta S$ là lực tăng thêm hay giảm bớt trên mỗi nhánh đai. $\\Delta S$ bằng gì?", ["$S_0/2$", "$P/2$", "$S_1/2$", "Cả b và c"], [1], ["$S_0$ là lực căng ban đầu, có sẵn từ khi chưa quay.", "Từ $S_1-S_2=P$ mà một nhánh tăng, một nhánh giảm bằng nhau, nên mỗi nhánh đổi $P/2$.", "$S_1$ đã gồm cả $S_0$.", "Chỉ có b đúng."]],

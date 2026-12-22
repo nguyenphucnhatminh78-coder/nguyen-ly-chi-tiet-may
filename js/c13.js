@@ -352,14 +352,14 @@ const B9 = `| 36100* | 10 | 26 | 8 | 0,5 | 0,3 | 4,76 | 9 | 4170 | 2500 | 31500 
             return V.L("M50 24V214H346", { w: 1.6 }) + [1, 10, 100, 1000, 10000].map(L => V.L(`M50 ${Y(L)}H346`, { s: "#d5dce7", w: 1 }) + T(44, Y(L) + 5, kt(L), { a: "end", z: 12 })).join("") + T(54, 18, "L₁₀ (triệu vòng), ổ bi m = 3", { a: "start", z: 13, b: 1 }) + T(346, 232, "Q (N)", { a: "end", z: 13, b: 1 }) + V.L("M" + P.map(V.S).join("L"), { s: M.blue, w: 2.6 }) + V.L(`M${X(v.Q)} 214V${Y(r.L)}H50`, { s: M.red, w: 1.4, d: "5 3" }) + V.C(X(v.Q), Y(r.L), 6, { f: M.red }) + T(180, 258, `Lh ≈ ${kt(r.h)} giờ (90% số ổ đạt)`, { b: 1, c: M.ink });
           }
           const L = O[v.d], mx = Math.max(...L.map(o => o[1] * 1000), r.Ct), k = 200 / mx;
-          return T(180, 20, `Ổ bi đỡ lắp trục ${v.d} mm: khả năng tải C (kN)`, { b: 1, z: 14 }) + L.map(([s, C], i) => { const y = 38 + i * 44, ok = C * 1000 >= r.Ct, ch = r.chon && r.chon[0] === s; return T(56, y + 20, s, { a: "end", b: 1 }) + V.R(66, y, C * 1000 * k, 28, { f: ch ? "#8fd0ab" : ok ? "#dcefe4" : "#f3d9d6", s: ok ? M.green : M.red, w: 1.3, r: 3 }) + T(352, y + 20, goc(C), { a: "end", z: 14 }); }).join("") + V.L(`M${V.f(66 + r.Ct * k)} 30V214`, { s: M.blue, w: 2.4, d: "7 4" }) + T(Math.min(270, Math.max(90, 66 + r.Ct * k)), 232, `Ctt ≈ ${Web.so(r.Ct / 1000, 2)} kN`, { b: 1, c: M.blue }) + T(180, 260, r.chon ? `chọn ổ ${r.chon[0]}` : "không ổ nào đủ, phải tăng d", { b: 1, c: r.chon ? M.green : M.red });
+          return T(180, 20, `Ổ bi đỡ lắp trục ${v.d} mm: khả năng tải C (kN)`, { b: 1, z: 14 }) + L.map(([s, C], i) => { const y = 38 + i * 44, ok = C * 1000 >= r.Ct, ch = r.chon && r.chon[0] === s; return T(56, y + 20, s, { a: "end", b: 1 }) + V.R(66, y, C * 1000 * k, 28, { f: ch ? "#8fd0ab" : ok ? "#dcefe4" : "#f3d9d6", s: ok ? M.green : M.red, w: 1.3, r: 3 }) + T(352, y + 20, goc(C), { a: "end", z: 14 }); }).join("") + V.L(`M${V.f(66 + r.Ct * k)} 30V214`, { s: M.blue, w: 2.4, d: "7 4" }) + T(Math.min(270, Math.max(90, 66 + r.Ct * k)), 232, V.sub("C", "tt") + ` ≈ ${Web.so(r.Ct / 1000, 2)} kN`, { b: 1, c: M.blue }) + T(180, 260, r.chon ? `chọn ổ ${r.chon[0]}` : "không ổ nào đủ: tăng d hoặc đổi loại ổ", { b: 1, c: r.chon ? M.green : M.red });
         }, { tuDo: 1 });
       },
       buoc: [
         { ten: "Trượt hay lăn", keo: ["k", "n0"], bai: String.raw`Ổ trục đỡ trục và cho trục quay nhẹ. Có hai cách:
 
 - **Ổ trượt**: trục trượt trong bạc lót, ở giữa có dầu. Khi trục quay đủ nhanh, dầu bị cuốn vào khe hẹp và **nâng trục lên**, hai mặt không chạm nhau.
-- **Ổ lăn**: bi hoặc đũa lăn giữa vòng trong và vòng ngoài. Lăn nhẹ hơn trượt rất nhiều.
+- **Ổ lăn**: bi hoặc đũa lăn giữa vòng trong và vòng ngoài. Ma sát nhỏ ngay cả lúc mở máy, khi ổ trượt chưa có màng dầu.
 
 Kéo tốc độ ổ trượt về 0 để thấy lúc nguy hiểm nhất.`, hoi: ["Ổ trượt mòn nhiều nhất lúc nào?", ["Lúc mở máy và dừng máy", 1, "Đúng. Quay chậm thì chưa có màng dầu, hai mặt cọ vào nhau."], ["Lúc quay nhanh", 0, "Quay nhanh thì màng dầu nâng trục lên, gần như không mòn."]], so: v => [v.k ? "f=0{,}0012\\div0{,}006" : v.n0 < 100 ? "f=0{,}1\\div0{,}3\\;\\text{(nửa khô)}" : "f=0{,}001\\div0{,}008\\;\\text{(ướt)}"] },
         { ten: "Đọc ký hiệu", keo: ["l", "c", "m"], bai: String.raw`Đọc từ **phải sang trái** theo TCVN:
@@ -375,7 +375,7 @@ Cẩn thận: mã của SKF, NSK đánh số loại **khác** TCVN. 6308 mua ngo
 - Có thêm lực dọc trục $P_a$ đáng kể: **ổ đỡ chặn**, mặt lăn nằm nghiêng.
 - Chủ yếu là $P_a$: **ổ chặn**.
 
-$P_a/R<0{,}3$ thì ổ bi đỡ thường vẫn chịu được.`, hoi: ["Trục lắp bánh răng côn, lực dọc trục lớn. Chọn ổ nào?", ["Ổ đũa trụ ngắn", 0, "Ổ đũa trụ ngắn không chịu được lực dọc trục."], ["Ổ đỡ chặn", 1, "Đúng. Thường dùng một cặp ổ đũa côn."]], so: (v, r) => [v.R ? `\\frac{P_a}{R}=\\frac{${v.P}}{${v.R}}${eq(r.k, 3)}${d2(r.k, 3)}` : "R=0"] },
+$P_a/R<0{,}3$ thì ổ bi đỡ thường vẫn chịu được.`, hoi: ["Trục lắp bánh răng nón, lực dọc trục lớn. Chọn ổ nào?", ["Ổ đũa trụ ngắn", 0, "Ổ đũa trụ ngắn không chịu được lực dọc trục."], ["Ổ đỡ chặn", 1, "Đúng. Thường dùng một cặp ổ đũa côn."]], so: (v, r) => [v.R ? `\\frac{P_a}{R}=\\frac{${v.P}}{${v.R}}${eq(r.k, 3)}${d2(r.k, 3)}` : "R=0"] },
         { ten: "Tải trọng quy ước", keo: ["R", "P", "Kt"], bai: String.raw`Ổ chịu hai lực cùng lúc, bảng tra chỉ có một con số $C$. Ta đổi hai lực thành **một lực tương đương** $Q$:
 
 $$Q=(X\,V\,R+Y\,P_a)\,K_n\,K_t$$
@@ -383,7 +383,7 @@ $$Q=(X\,V\,R+Y\,P_a)\,K_n\,K_t$$
 - $P_a/(VR)\le e$: lấy $X=1$, $Y=0$, coi như không có $P_a$.
 - $P_a/(VR)>e$: tra $X$, $Y$ trong bảng 13.8.
 
-Ví dụ này dùng ổ bi đỡ chặn loại 46000: $e=0{,}68$; $X=0{,}41$; $Y=0{,}87$; $V=1$; $K_n=1$.`, hoi: ["Máy chạy có va đập thì $K_t$ thế nào?", ["Lớn hơn 1", 1, "Đúng. Va đập làm ổ mau hỏng, giống như tải nặng hơn."], ["Nhỏ hơn 1", 0, "$K_t$ luôn từ 1 trở lên."]], so: (v, r) => [`Q=(${goc(r.X).replace(",", "{,}")}\\cdot ${v.R}+${goc(r.Y).replace(",", "{,}")}\\cdot ${v.P})\\cdot ${d2(v.Kt / 10, 1)}${eg(r.Qq, 5)}${g(r.Qq, 5)}\\;\\text{N}`] },
+Ví dụ này dùng ổ bi đỡ chặn loại 46000: $e=0{,}68$; $X=0{,}41$; $Y=0{,}87$; $V=1$; $K_n=1$.`, hoi: ["Máy chạy có va đập thì $K_t$ thế nào?", ["Lớn hơn 1", 1, "Đúng. Va đập làm ổ mau hỏng, giống như tải nặng hơn."], ["Nhỏ hơn 1", 0, "Theo bảng 13.6, $K_t$ nhỏ nhất là 1 (tải êm)."]], so: (v, r) => [`Q=(${goc(r.X).replace(",", "{,}")}\\cdot ${v.R}+${goc(r.Y).replace(",", "{,}")}\\cdot ${v.P})\\cdot ${d2(v.Kt / 10, 1)}${eg(r.Qq, 5)}${g(r.Qq, 5)}\\;\\text{N}`] },
         { ten: "Tuổi thọ", keo: ["Q", "C", "n"], bai: String.raw`Ổ lăn hỏng vì **mỏi**: bi lăn qua lăn lại hàng triệu lần thì mặt lăn bị tróc. Tuổi thọ tính bằng **triệu vòng**:
 
 $$L=\left(\frac CQ\right)^m\qquad L_h=\frac{10^6L}{60\,n}\;\text{(giờ)}$$
@@ -394,14 +394,14 @@ $L$ tính ra là tuổi thọ **danh nghĩa** $L_{10}$: trong một nhóm lớn 
 
 Với **ổ bi**, các điều kiện khác giữ nguyên, tải **tăng gấp đôi** thì tuổi thọ còn $(1/2)^3=1/8$, tức **12,5%**. Với ổ đũa, $(1/2)^{10/3}\approx9{,}92\%$.
 
-Hình bên dùng ổ bi đỡ, $m=3$.`, hoi: ["Ổ bi, giảm tải đi một nửa, các điều kiện khác giữ nguyên. Tuổi thọ tăng gấp mấy?", ["2 lần", 0, "Tuổi thọ tỉ lệ với $(C/Q)^3$, không tỉ lệ bậc nhất."], ["8 lần", 1, "Đúng. Ổ bi $m=3$: $2^3=8$. Ổ đũa thì $2^{10/3}\\approx10{,}1$ lần."]], so: (v, r) => [`L=\\left(\\frac{${kk(r.C)}}{${v.Q}}\\right)^3${eg(r.L)}${g(r.L)}\\;\\text{triệu vòng}`, `L_h=\\frac{10^6\\cdot ${g(r.L)}}{60\\cdot ${v.n}}\\approx${kk(r.h)}\\;\\text{giờ}`] },
+Hình bên dùng ổ bi đỡ, $m=3$. Bước này có thanh $Q$ riêng (số ban đầu 2000 N), không lấy $Q=2550$ N của bước 4.`, hoi: ["Ổ bi, giảm tải đi một nửa, các điều kiện khác giữ nguyên. Tuổi thọ tăng gấp mấy?", ["2 lần", 0, "Tuổi thọ tỉ lệ với $(C/Q)^3$, không tỉ lệ bậc nhất."], ["8 lần", 1, "Đúng. Ổ bi $m=3$: $2^3=8$. Ổ đũa thì $2^{10/3}\\approx10{,}1$ lần."]], so: (v, r) => [`L=\\left(\\frac{${kk(r.C)}}{${v.Q}}\\right)^3${eg(r.L)}${g(r.L)}\\;\\text{triệu vòng}`, `L_h=\\frac{10^6\\cdot ${g(r.L)}}{60\\cdot ${v.n}}\\approx${kk(r.h)}\\;\\text{giờ}`] },
         { ten: "Chọn cỡ ổ", keo: ["d", "Q", "n", "Lh"], bai: String.raw`Làm ngược lại: biết phải chạy bao nhiêu giờ, tìm ổ đủ sức.
 
 $$L=\frac{60\,n\,L_h}{10^6}\qquad C_\text{tt}=Q\,L^{1/m}\le C$$
 
-$C_\text{tt}$ là khả năng tải động **nhỏ nhất** ổ phải có. Cùng trục $d$ có nhiều **cỡ**: nhẹ, trung, nặng. Lấy cỡ nhỏ nhất có $C\ge C_\text{tt}$ (thanh xanh đậm), không lấy cỡ có $C$ nhỏ hơn dù chỉ thiếu một ít.
+$C_\text{tt}$ là khả năng tải động **nhỏ nhất** ổ phải có. Cùng trục $d$ có nhiều **cỡ**: nhẹ, trung, nặng. Lấy cỡ nhỏ nhất có $C\ge C_\text{tt}$ (thanh xanh đậm), không lấy cỡ có $C$ nhỏ hơn dù chỉ thiếu một ít. Nếu cả cỡ lớn nhất trong bảng vẫn có $C<C_\text{tt}$ thì **không ổ nào đủ**: không lấy ổ lớn nhất cho xong, mà phải tăng $d$ hoặc đổi loại ổ.
 
-Bấm máy: $L^{1/3}$ là căn bậc ba.`, hoi: ["Với số ban đầu trên hình (trục 30 mm, $Q=2000$ N, $n=1000$ vòng/phút, $L_h=8000$ giờ) tính được $C_\\text{tt}\\approx15{,}66$ kN. Chọn ổ nào?", ["206, $C=15{,}3$ kN", 0, "Chưa đủ: $15{,}3<15{,}66$ kN. Thiếu một ít vẫn là không thỏa, ổ sẽ không đạt số giờ yêu cầu."], ["306, $C=22$ kN", 1, "Đúng. Cỡ nhỏ nhất có $C\\ge C_\\text{tt}$, trùng với thanh xanh đậm trên hình."], ["406, $C=37{,}2$ kN", 0, "Đủ nhưng to và đắt hơn cần thiết, vì 306 đã thỏa."]], so: (v, r) => ({ ct: [`L=\\frac{60\\cdot ${v.n}\\cdot ${v.Lh}}{10^6}${eg(r.Lc)}${g(r.Lc)}\\;\\text{triệu vòng}`, `C_\\text{tt}=${v.Q}\\cdot\\sqrt[3]{${g(r.Lc)}}\\approx${kk(r.Ct)}\\;\\text{N}\\;\\Rightarrow\\;${r.chon ? `\\text{ổ ${r.chon[0]}: }C=${kk(r.chon[1] * 1000)}\\ge C_\\text{tt}` : "\\text{không ổ nào đủ}"}`], xau: !r.chon }) },
+Bấm máy: $L^{1/3}$ là căn bậc ba.`, hoi: ["Với số ban đầu trên hình (trục 30 mm, $Q=2000$ N, $n=1000$ vòng/phút, $L_h=8000$ giờ) tính được $C_\\text{tt}\\approx15{,}66$ kN. Chọn ổ nào?", ["206, $C=15{,}3$ kN", 0, "Chưa đủ: $15{,}3<15{,}66$ kN. Thiếu một ít vẫn là không thỏa, ổ sẽ không đạt số giờ yêu cầu."], ["306, $C=22$ kN", 1, "Đúng. Cỡ nhỏ nhất có $C\\ge C_\\text{tt}$, trùng với thanh xanh đậm trên hình."], ["406, $C=37{,}2$ kN", 0, "Đủ nhưng to và đắt hơn cần thiết, vì 306 đã thỏa."]], so: (v, r) => ({ ct: [`L=\\frac{60\\cdot ${v.n}\\cdot ${v.Lh}}{10^6}${eg(r.Lc)}${g(r.Lc)}\\;\\text{triệu vòng}`, `C_\\text{tt}=${v.Q}\\cdot\\sqrt[3]{${g(r.Lc)}}\\approx${kk(r.Ct)}\\;\\text{N}\\;\\Rightarrow\\;${r.chon ? `\\text{ổ ${r.chon[0]}: }C=${kk(r.chon[1] * 1000)}\\ge C_\\text{tt}` : `\\text{ổ lớn nhất: }C=${kk(O[v.d][O[v.d].length - 1][1] * 1000)}<C_\\text{tt}:\\;\\text{không ổ nào đủ}`}`], xau: !r.chon }) },
       ],
     },
     gt: String.raw`## 13.1. Khái niệm chung
@@ -957,8 +957,8 @@ ${B11}
       { ten: "Bài 13.1", loai: "Ổ bi đỡ chặn", de: String.raw`Trục $d=20$ mm quay $n=1000$ vòng/phút. Ổ bi đỡ chặn loại 46000 ($\alpha=26^\circ$: $e=0{,}68$) chịu $R=4000$ N, $P_a=2200$ N, thời gian làm việc 10 000 giờ, nhiệt độ 100 °C ($K_n=1$), va đập nhẹ (lấy $K_t=1{,}2$), $V=1$. Tính $C_\text{tt}$ rồi so với các ổ $d=20$ mm trong bảng 13.9.`,
         cau: [["$P_a/(VR)$", "", .55, 2, "Nhỏ hơn $e=0{,}68$ nên $X=1$; $Y=0$.", "\\frac{2200}{4000}=0{,}55", []], ["$Q$", "N", 4800, 0, "$X=1$, $Y=0$.", "Q=4000\\cdot1\\cdot1{,}2=4800", [[4265, "$0{,}55<0{,}68$ thì không dùng $X=0{,}41$."], [4000, "Quên $K_t$."]]], ["$L$", "triệu vòng", 600, 0, "Đổi giờ ra phút.", "L=\\frac{60\\cdot1000\\cdot10\\,000}{10^6}=600", []], ["$C_\\text{tt}$ (khả năng tải động cần có)", "N", 4800 * Math.cbrt(600), 0, "Ổ bi: căn bậc ba. Đây là giá trị nhỏ nhất ổ phải đạt.", "C_\\text{tt}=4800\\cdot\\sqrt[3]{600}\\approx40\\,484{,}7", [], [], .01, { gh: "min" }], ["$L_h$ nếu dùng 46304 ($C=14\\,000$ N)", "giờ", 413.5, 0, "Ổ lớn nhất trong bảng có $d=20$ mm. Tính ngược tuổi thọ.", "L=\\left(\\frac{14\\,000}{4800}\\right)^3\\approx24{,}81;\\;L_h=\\frac{10^6\\cdot24{,}81}{60\\cdot1000}\\approx413{,}5", [], [], .02]],
         ket: "Không ổ $d=20$ mm nào trong bảng đạt 40 485 N. Phải tăng đường kính ngõng trục, ví dụ $d=45$ mm dùng 46309 ($C=48\\,100$ N), hoặc lắp nhiều ổ, hoặc chấp nhận thay ổ thường xuyên." },
-      { ten: "Bài 13.2", loai: "Ổ quạt công nghiệp", de: String.raw`Động cơ điện kéo quạt công nghiệp, trục $d=25$ mm, $R=2200$ N, không có lực dọc trục, $n=1500$ vòng/phút. Làm việc 6 giờ/ca, 2 ca, trong 5 năm, mỗi năm 300 ngày. Tải tĩnh ($K_t=1$), $K_n=V=1$. Chọn ổ bi đỡ.`,
-        cau: [["$L_h$", "giờ", 18000, 0, "Nhân giờ, ca, ngày, năm.", "L_h=6\\cdot2\\cdot300\\cdot5=18\\,000", [[9000, "Quên nhân 2 ca."]]], ["$L$", "triệu vòng", 1620, 0, "Đổi giờ ra phút.", "L=\\frac{60\\cdot1500\\cdot18\\,000}{10^6}=1620", []], ["$Q$", "N", 2200, 0, "Không có lực dọc trục: $X=1$, $Y=0$.", "Q=2200", []], ["$C_\\text{tt}$ (khả năng tải động cần có)", "kN", 2.2 * Math.cbrt(1620), 2, "Ổ bi: căn bậc ba. Đây là giá trị nhỏ nhất ổ phải đạt.", "C_\\text{tt}=2200\\cdot\\sqrt[3]{1620}\\approx25\\,838\\;\\text{N},\\;\\text{tức}\\approx25{,}84\\;\\text{kN}", [[2200 * Math.cbrt(1620), "Ô này hỏi kN, chia 1000."]], [], .01, { gh: "min" }], ["Đường kính ngoài $D$ của ổ chọn", "mm", 80, 0, "Tra bảng 13.11, $d=25$ mm: 105 (7,9), 205 (11), 305 (17,6), 405 (29,2 kN). Chỉ 405 đạt.", "405:\\;C=29{,}2\\ge25{,}8\\;\\text{kN}", [[62, "Ổ 305 chỉ có $C=17{,}6$ kN, không đủ."], [52, "Ổ 205 chỉ có $C=11$ kN, không đủ."]]]] },
+      { ten: "Bài 13.2", loai: "Ổ quạt công nghiệp", de: String.raw`Động cơ điện kéo quạt công nghiệp, làm việc **một ca, đủ tải**: trục $d=25$ mm, $R=2200$ N, không có lực dọc trục, $n=1500$ vòng/phút. Mỗi ca 6 giờ, mỗi năm 300 ngày, trong 5 năm. Theo bảng 13.6, quạt lấy $K_t=1{,}3$; $K_n=V=1$. Chọn ổ bi đỡ.`,
+        cau: [["$L_h$", "giờ", 9000, 0, "Nhân giờ mỗi ca, số ngày, số năm.", "L_h=6\\cdot300\\cdot5=9000", [[1800, "Quên nhân 5 năm."], [30, "Quên nhân 300 ngày."]]], ["$L$", "triệu vòng", 810, 0, "Đổi giờ ra phút: nhân 60.", "L=\\frac{60\\cdot1500\\cdot9000}{10^6}=810", [[13.5, "Quên nhân 60 để đổi giờ ra phút."]]], ["$Q$", "N", 2860, 0, "Không có lực dọc trục: $X=1$, $Y=0$.", "Q=X\\,V\\,R\\,K_n\\,K_t=1\\cdot1\\cdot2200\\cdot1\\cdot1{,}3=2860", [[2200, "Quên $K_t=1{,}3$ của quạt (bảng 13.6)."]]], ["$C_\\text{tt}$ (khả năng tải động cần có)", "kN", 2.86 * Math.cbrt(810), 2, "Ổ bi: căn bậc ba. Đây là giá trị nhỏ nhất ổ phải đạt.", "C_\\text{tt}=2860\\cdot\\sqrt[3]{810}\\approx26\\,660\\;\\text{N},\\;\\text{tức}\\approx26{,}66\\;\\text{kN}", [[2860 * Math.cbrt(810), "Ô này hỏi kN, chia 1000."], [2.2 * Math.cbrt(810), "Quên $K_t=1{,}3$."]], [], .01, { gh: "min" }], ["Đường kính ngoài $D$ của ổ chọn", "mm", 80, 0, "Tra bảng 13.11, $d=25$ mm: 1000905 (5,74), 700105 (6,57), 105 (7,9), 205 (11), 305 (17,6), 405 (29,2 kN). Chỉ 405 đạt.", "405:\\;C=29{,}2\\ge26{,}66\\;\\text{kN}", [[62, "Ổ 305 chỉ có $C=17{,}6$ kN, không đủ."], [52, "Ổ 205 chỉ có $C=11$ kN, không đủ."]]]] },
     ],
     tn: String.raw`? Theo dạng ma sát ổ trục được chia thành:
 - Ổ bi và ổ đũa | Đó là chia theo hình dáng con lăn.
@@ -975,7 +975,7 @@ ${B11}
 - Ổ bi đỡ chặn, cỡ trung bình, $d=36$ mm | Phải nhân 5.
 + Ổ bi đỡ chặn, cỡ trung bình, $d=180$ mm | Đúng. $36\cdot5=180$.
 - Ổ đũa trụ ngắn, cỡ trung bình, $d=130$ mm | Đũa trụ ngắn là số 2.
-? Theo TCVN, ký hiệu ổ 0068 là:
+? Theo TCVN, ổ ký hiệu 68 (viết đủ bốn vị trí là 0068) là:
 + Ổ bi đỡ, cỡ trung bình rộng, $d=8$ mm | Đúng. Số thứ ba là 0 nên $d<10$ mm, số cuối ghi thẳng 8 mm.
 - Ổ bi đỡ chặn, cỡ trung bình, $d=8$ mm | Số thứ tư là 0: ổ bi đỡ.
 - Ổ bi đỡ, cỡ trung bình rộng, $d=40$ mm | Số thứ ba là 0 thì không nhân 5.
@@ -1074,7 +1074,7 @@ Lẫn mã TCVN với mã SKF | 6 của TCVN là bi đỡ chặn, 6 của SKF là
 Dùng ngay X = 0,56 mà chưa so với e | Phải so $P_a/(VR)$ với $e$ trước. Nhỏ hơn thì $X=1$, $Y=0$.
 Khai căn bậc hai khi tính $C_\text{tt}$ | Ổ bi: căn bậc ba. Ổ đũa: mũ 0,3.
 Lẫn kN với N | Bảng ổ bi đỡ ghi kN, bảng ổ côn và đỡ chặn ghi N.
-Quên cộng lực dọc trục phụ của ổ bên kia | Ổ đỡ chặn lắp thành cặp, luôn tính $S_1$, $S_2$ rồi mới tra bảng 13.5.
+Quên cộng lực dọc trục phụ của ổ bên kia | Ổ đỡ chặn thường lắp thành cặp: tính $S_1$, $S_2$ rồi mới tra bảng 13.5.
 Quên nhân 60 khi đổi giờ | $n$ tính theo phút nên giờ phải đổi ra phút.
 Nghĩ ổ nào cũng chạy đủ $L$ | $L$ là tuổi thọ $L_{10}$: khoảng 90% số ổ trong một nhóm lớn đạt hoặc vượt, không bảo đảm từng ổ.
 Tải gấp đôi thì mọi ổ còn 1/8 tuổi thọ | Chỉ đúng với ổ bi ($m=3$), các điều kiện khác giữ nguyên. Ổ đũa còn khoảng 9,92%.

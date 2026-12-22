@@ -216,7 +216,7 @@
           if (b === 4) { const c = r.c, f = T_(90, 110, .24), [A, B, P] = [c.A, c.B, c.P].map(f), g = Math.atan2(P[1] - B[1], B[0] - P[0]), du = 22, e = [B[0] + du * Math.cos(g), B[1] - du * Math.sin(g)], F = vua([O, c.vB, c.v3], 268, 150, 120, 120);
             N.net([P, e]); N.net([A, B]); N.tron(6, A, B, P); N.hcn(B, 18, 12, -g); N.hcn([A[0] - 3, A[1] + 16], 18, 12); N.hcn([P[0] - 3, P[1] + 16], 18, 12); N.cung(A, 22, -.7, -2.3);
             const co = V.th([P, e], { s: M.bd }) + V.th([A, B], { s: M.dan }) + V.ct(...B, -g / D, { k: 1, w: 34, h: 22, f: M.soft }) + V.gd(...A) + V.gd(...P) + quay(V, ...A, 22, -.7, -2.3, m);
-            return co + hdHoc(V, m, F, [[O, c.vB, "b"], [c.vB, c.v3, "o"], [O, c.v3, "g"]], [[c.vB, c.u, 26, 26], [c.v3, vg(c.u), 20, 20]], [[O, "p"], [c.vB, "b₁"], [c.v3, "b₃"]], N)
+            return co + hdHoc(V, m, F, [[O, c.vB, "b"], [c.vB, c.v3, "o"], [O, c.v3, "g"]], [[c.vB, c.u, 26, 26], [c.v3, vg(c.u), 20, 20]], [[O, "p"], [c.vB, "b₂"], [c.v3, "b₃"]], N)
               + N.chon(A, "A", { i: 1 }, PI * .85) + N.chon(P, "C", { i: 1 }, PI) + N.chon(B, "B", { i: 1 }, -g - PI / 2, 20) + N.chon(cong(A, tru(B, A), .5), 1, { c: M.dan, b: 1 }, Math.atan2(B[1] - A[1], B[0] - A[0]) + PI / 2, 12) + N.chon(B, 2, { c: M.tg, b: 1 }, -g + PI / 2, 22) + N.chon(cong(P, tru(B, P), .5), 3, { c: M.bd, b: 1 }, -g + PI / 2, 12); }
           // bước 3, 4, 6: cơ cấu ở trên, họa đồ ở dưới; họa đồ tự co cho vừa ô dưới
           const k = Math.min(.18, 230 / (v.r + v.l)), f = T_(80, 84, k), q = r.q, gt = b === 5;
@@ -267,7 +267,7 @@ Kéo góc về gần 0° và 180°: con trượt **dừng** để đổi chiều
 
 $$\vec v_{B3}=\vec v_{B2}+\vec v_{B3B2}$$
 
-- $\vec v_{B2}$ vuông góc AB, đã biết.
+- $\vec v_{B2}=\vec v_{B1}$ (con trượt quay theo chốt B của tay quay): vuông góc AB, đã biết.
 - $\vec v_{B3B2}$ **song song** thanh BC, vì trượt dọc thanh.
 - $\vec v_{B3}$ **vuông góc** BC, vì thanh quay quanh C.
 
@@ -764,7 +764,7 @@ $\vec a_{A3A2}^{\,K}$ có chiều của $\vec v_{A3A2}$ quay 90° theo chiều $
         { ten: "Bài 2.2. Tay quay con trượt", loai: "Vận tốc và gia tốc", hinh: "2.30", de: "AB = 90 mm, BC = 290 mm, AB nghiêng 125° so với chiều trượt sang phải. Tay quay quay đều $\\omega=2$ rad/s cùng chiều kim đồng hồ.",
           cau: [c("$v_B$", "mm/s", 180, 0, "B quay quanh A.", "v_B=2\\cdot90=180\\ \\mathrm{mm/s}"), c("$v_C$", "mm/s", d(b2.vC), 1, "Từ b kẻ vuông góc BC, từ p kẻ ngang. " + kv, `v_C${eq(d(b2.vC), 1)}\\ \\mathrm{mm/s}`), c("$a_B$", "mm/s²", 360, 0, "Quay đều nên chỉ có gia tốc pháp.", "a_B=2^2\\cdot90=360\\ \\mathrm{mm/s^2}", [[180, "Em quên bình phương $\\omega$."]]), c("$a_C$", "mm/s²", d(b2.aC), 1, "Từ $n_{CB}$ kẻ vuông góc BC, từ π kẻ ngang.", `a_{CB}^{\\,n}=\\frac{v_{CB}^2}{BC}=\\frac{${s(d(b2.vCB), 1)}^2}{290}${eq(d(b2.vCB) ** 2 / 290, 1)}\\;\\Rightarrow\\;a_C${eq(d(b2.aC), 1)}\\ \\mathrm{mm/s^2}`)], ket: "Con trượt chỉ chạy ngang nên $\\vec v_C$ và $\\vec a_C$ luôn nằm ngang." },
         { ten: "Bài 2.3. Culit", loai: "Có khớp trượt", hinh: "2.31", de: "OA = 150 mm, nghiêng 57° so với phương ngang. Gối B cách O 146 mm sang phải và 130 mm xuống dưới. Tay quay quay đều $\\omega=2$ rad/s cùng chiều kim đồng hồ.",
-          cau: [c("$v_{A1}$", "mm/s", 300, 0, "A quay quanh O.", "v_{A1}=2\\cdot150=300\\ \\mathrm{mm/s}"), c("$v_{A3}$", "mm/s", d(b3.v3), 1, "Từ $a_2$ kẻ song song AB, từ p kẻ vuông góc AB.", `v_{A3}${eq(d(b3.v3), 1)}\\ \\mathrm{mm/s}`), c("$\\omega_3$", "rad/s", a(b3.w3), 3, "Khâu 3 quay quanh B, bán kính là AB.", `AB${eq(b3.l, 1)}\\ \\mathrm{mm},\\quad\\omega_3=\\frac{${s(d(b3.v3), 1)}}{${s(b3.l, 1)}}${eq(a(b3.w3), 3)}\\ \\mathrm{rad/s}`), c("$a^{K}$, gia tốc Côriôlit", "mm/s²", d(b3.aK), 0, "Có trượt trên thanh đang quay thì có gia tốc Côriôlit.", `a^{K}=2\\,\\omega_3\\,v_{A3A2}=2\\cdot ${s(a(b3.w3), 3)}\\cdot ${s(d(b3.vr), 1)}${eq(d(b3.aK), 0)}\\ \\mathrm{mm/s^2}`, [[d(b3.aK) / 2, "Em quên số 2 trong công thức Côriôlit."]])], ket: "Trượt thì song song, quay thì vuông góc." },
+          cau: [c("$v_{A1}$", "mm/s", 300, 0, "A quay quanh O.", "v_{A1}=2\\cdot150=300\\ \\mathrm{mm/s}"), c("$v_{A3}$", "mm/s", d(b3.v3), 1, "Từ $a_2$ kẻ song song AB, từ p kẻ vuông góc AB.", `v_{A3}${eq(d(b3.v3), 1)}\\ \\mathrm{mm/s}`), c("$\\omega_3$", "rad/s", a(b3.w3), 3, "Khâu 3 quay quanh B, bán kính là AB.", `AB${eq(b3.l, 1)}\\ \\mathrm{mm},\\quad\\omega_3=\\frac{${s(d(b3.v3), 1)}}{${s(b3.l, 1)}}${eq(a(b3.w3), 3)}\\ \\mathrm{rad/s}`), c("$a^{K}$, gia tốc Côriôlit", "mm/s²", d(b3.aK), 0, "Có trượt trên thanh đang quay thì có gia tốc Côriôlit.", `a^{K}=2\\,\\omega_3\\,v_{A3A2}=2\\cdot ${s(a(b3.w3), 3)}\\cdot ${s(d(b3.vr), 1)}${eq(d(b3.aK), 0)}\\ \\mathrm{mm/s^2}`, [[d(b3.aK) / 2, "Em quên số 2 trong công thức Côriôlit."], [4 * d(b3.vr), "Em dùng ω = 2 rad/s của tay quay. Côriôlit dùng $\\omega_3$ của thanh 3 mà con trượt chạy trên đó."]])], ket: "Trượt thì song song, quay thì vuông góc." },
         { ten: "Bài 2.4. Sàng lắc", loai: "Vị trí đặc biệt", hinh: "2.32", de: "OA = 60 mm, AB = 170 mm, BC = CD = 55 mm, CE = 140 mm. Lúc này OA và BD thẳng đứng, AB nằm ngang. Tay quay OA quay đều $\\omega=2$ rad/s.",
           cau: [W, L2, c("$v_C$", "mm/s", d(sang.vCg), 0, "Lúc này $\\vec v_A$ nằm ngang, dọc theo AB, nên $v_B=v_A=120$. C ở giữa BD nên bằng một nửa.", "v_B=2\\cdot60=120,\\quad v_C=\\frac{CD}{BD}v_B=60\\ \\mathrm{mm/s}", [[120, "Đó là $v_B$. C ở giữa BD nên chỉ bằng một nửa."]]), c("$v_E$", "mm/s", d(sang.vE), 0, "$\\vec v_C$ nằm ngang đúng phương trượt của E nên $v_{EC}=0$.", "v_E=v_C=60\\ \\mathrm{mm/s}"), c("$a_C$", "mm/s²", d(sang.aCg), 1, "$\\vec a_A$ thẳng đứng và khâu AB không quay ở lúc này, nên $a_B$ chỉ có phần pháp.", "a_B=\\frac{v_B^2}{BD}=\\frac{120^2}{110}\\approx 130{,}9,\\quad a_C=\\frac{a_B}{2}\\approx 65{,}5\\ \\mathrm{mm/s^2}"), c("$a_E$", "mm/s²", d(sang.aE), 1, "$v_{EC}=0$ nên $a_{EC}^{\\,n}=0$. Từ c kẻ vuông góc CE, từ π kẻ ngang.", `a_E${eq(d(sang.aE), 1)}\\ \\mathrm{mm/s^2}`)], ket: "Vận tốc bằng nhau không có nghĩa gia tốc bằng nhau." },
         { ten: "Bài 2.5. Hai con trượt nối tiếp", loai: "Có đáp số giáo trình", hinh: "2.33", de: "Tay quay AB quay đều $\\omega=\\dfrac{10\\pi}{3}$ rad/s. AB = 100 mm, BC = 300 mm, CD = DE = 200 mm, EF = 250 mm. Các khoảng cách khác ghi trên hình.",
@@ -894,7 +894,7 @@ Hai khâu trượt nhau | \vec v_{B3}=\vec v_{B2}+\vec v_{B3B2},\;\vec v_{B3B2}\
 Tỷ lệ xích họa đồ vận tốc | \mu_v=\frac{v}{\text{độ dài vẽ}} | (mm/s)/mm
 Gia tốc pháp | a^{n}=\omega^2R=\frac{v^2}{R} | mm/s², hướng về tâm
 Gia tốc tiếp | a^{t}=\varepsilon R | mm/s², vuông góc bán kính
-Gia tốc Côriôlit | a^{K}=2\,\omega\,v_{\text{trượt}} | mm/s²`,
+Gia tốc Côriôlit | a^{K}=2\,\omega_{\text{thanh}}\,v_{\text{trượt}} | mm/s²; $\omega$ của thanh mà con trượt chạy trên đó`,
       them: String.raw`## Phương của từng vectơ
 
 | Trường hợp | Phương |

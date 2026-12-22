@@ -172,7 +172,7 @@ $$P_\\Sigma=[1{,}3k(1-\\chi)+\\chi]\\,P_1$$
 $$\\sigma_k=\\frac{4P_\\Sigma}{\\pi d_1^2}\\le[\\sigma_k]$$
 
 Ở đây $k=1{,}5$, $\\chi=0{,}25$. Hệ số 1,3 chỉ nhân cho lực siết $V$, không nhân cho $\\chi P_1$.`,
-          hoi: ["Cùng một nắp, cùng gioăng và cùng tổng lực siết, các bu lông chia đều trên một vòng tròn. Dùng nhiều bu lông nhỏ đặt gần nhau hay ít bu lông to đặt xa nhau thì kín hơn?", ["Nhiều bu lông nhỏ đặt gần nhau", 1, "Đúng. Tổng lực ép như nhau nhưng chia ra nhiều điểm hơn, nên áp lực trên gioăng đều hơn; giữa hai bu lông xa nhau nắp dễ võng và hở."], ["Ít bu lông to đặt xa nhau", 0, "Có thể vẫn thỏa điều kiện bền, nhưng với cùng tổng lực siết, khoảng giữa hai bu lông xa nhau được ép yếu hơn nên dễ hở. Kết luận này đúng khi nắp, gioăng và tổng lực siết như nhau."]],
+          hoi: ["Với cùng tổng lực siết, cùng kết cấu mặt bích và gioăng, việc bố trí nhiều bu lông phân bố đều quanh nắp thường có tác dụng gì đối với sự phân bố áp suất tiếp xúc?", ["Làm tăng tổng lực ép lên gioăng", 0, "Tổng lực siết đã giữ nguyên. Nhiều bu lông chỉ chia lực đó ra nhiều điểm hơn."], ["Áp suất tiếp xúc trên gioăng đều hơn quanh chu vi nắp", 1, "Đúng. Mỗi bu lông ép mạnh nhất ở vùng quanh nó; giữa hai bu lông, nắp và mặt bích hơi võng nên gioăng bị ép yếu hơn. Bu lông gần nhau thì các vùng ép nối liền, áp suất đều hơn. Độ kín còn phụ thuộc gioăng, độ cứng mặt bích và cách siết, nên thêm bu lông không tự bảo đảm kín."], ["Áp suất dồn vào ngay dưới đầu bu lông, giữa các bu lông không còn ép", 0, "Ngược lại. Bu lông càng gần nhau thì khoảng ép yếu giữa chúng càng ngắn."], ["Chắc chắn kín, không cần kiểm tra gì thêm", 0, "Không có gì chắc chắn tuyệt đối. Vẫn phải kiểm tra bền bu lông và lực ép còn lại trên gioăng; độ kín còn phụ thuộc gioăng, độ phẳng mặt bích và siết đều."]],
           so: (v, r) => { const Vs = 1.5 * .75 * r.P1, dP = .25 * r.P1; return { ct: [`P_1=\\frac{${v.P * 1000}}{${v.n}}${bs(r.P1, 0)}\\ \\mathrm{N},\\quad V=1{,}5\\cdot 0{,}75\\,P_1${bs(Vs, 0)}\\ \\mathrm{N}`, `\\Delta P_b=\\chi P_1${bs(dP, 0)}\\ \\mathrm{N},\\quad P_\\Sigma=1{,}3V+\\chi P_1${bs(r.Ps, 0)}\\ \\mathrm{N}`, `\\sigma_k=\\frac{4P_\\Sigma}{\\pi\\cdot ${s(r.q[2], 3)}^2}${bs(r.sb, 1)}\\ \\mathrm{N/mm^2}`], xau: r.sb > 160, loi: r.sb > 160 ? "$\\sigma_k>[\\sigma_k]=160\\ \\mathrm{N/mm^2}$: không thỏa điều kiện bền; thêm bu lông hoặc tăng $d$." : "$\\sigma_k\\le[\\sigma_k]=160\\ \\mathrm{N/mm^2}$: thỏa điều kiện bền." }; } }
       ]
     },
@@ -187,7 +187,7 @@ Ghép bằng ren là loại mối ghép **tháo rời được**. Các chi tiế
 
 Tùy chi tiết dùng để siết, có mối ghép bu lông (hình 7.1a), mối ghép vít (hình 7.1b) và mối ghép vít cấy (hình 7.1c).
 
-**Mối ghép bu lông** dùng ghép các tấm có chiều dày nhỏ. Các tấm được khoan lỗ, lắp bu lông vào lỗ, vặn đai ốc và siết chặt để ép các tấm lại. Khi chịu tải trọng tĩnh, các tấm không thể đẩy đai ốc xoay trở ra vì mối ghép ren có hiện tượng **tự hãm** (điều kiện ở mục 7.2.1).
+**Mối ghép bu lông** dùng ghép các tấm có chiều dày nhỏ. Các tấm được khoan lỗ, lắp bu lông vào lỗ, vặn đai ốc và siết chặt để ép các tấm lại. Khi chịu tải trọng tĩnh, ma sát trên ren thường giữ được đai ốc không tự xoay ra: mối ghép ren có hiện tượng **tự hãm** (điều kiện ở mục 7.2.1).
 
 **Mối ghép vít** dùng khi có một tấm quá dày. Người ta khoan và tạo lỗ ren trên tấm dày, khoan lỗ trên các tấm khác, đặt chồng lên nhau cho tâm lỗ trùng nhau rồi vặn vít vào lỗ ren. Nếu phải tháo lắp nhiều lần thì không nên dùng, vì lỗ ren sẽ hỏng và phải bỏ cả tấm ghép.
 
@@ -238,7 +238,7 @@ $$\tan\lambda=\frac{S}{\pi d_2}\tag{7.3}$$
 
 $$\lambda\le\rho',\qquad \rho'=\arctan f',\qquad f'=\frac{f}{\cos(\alpha/2)}$$
 
-với $f$ là hệ số ma sát trên ren. Ren hệ mét bước lớn trong bảng 7.1 có $\lambda$ khoảng 2°–3,5°, còn $\rho'$ khoảng 6°–13° khi $f=0{,}1$–$0{,}2$, nên thường tự hãm khi chịu tải tĩnh. Khi rung động, va đập, đai ốc vẫn có thể tự lỏng (mục 7.3.1).
+với $f$ là hệ số ma sát trên ren. Ren hệ mét bước lớn trong bảng 7.1 có $\lambda$ khoảng 2°–3,6°, còn $\rho'$ khoảng 6°–13° khi $f=0{,}1$–$0{,}2$, nên thường tự hãm khi chịu tải tĩnh. Khi rung động, va đập, đai ốc vẫn có thể tự lỏng (mục 7.3.1).
 
 [7.3] Số đầu mối ren (mỗi màu là một đầu mối)
 
@@ -434,6 +434,10 @@ $$\sigma_k=\frac{4P_\Sigma}{\pi d_1^2}\le[\sigma_k]\tag{7.10a}$$
 
 $$P_\Sigma=1{,}3V+\chi P_1=[1{,}3k(1-\chi)+\chi]P_1\tag{7.10b}$$
 
+::note Lưu ý
+$P_\Sigma$ trong (7.10b) là lực **tính toán** (đã kể xoắn khi siết), lớn hơn lực thật trong (7.9a). Kiểm tra bền theo (7.10a) thì thay $P_\Sigma$ của (7.10b).
+::
+
 Nhân $V$ với 1,3 vì có mômen trên ren lúc siết đai ốc. Phần $\chi P_1$ tác dụng sau khi đã siết nên không nhân 1,3.
 
 #### c) Chịu tải trọng lệch tâm
@@ -491,7 +495,7 @@ Theo bền dập, lấy $\delta=\delta_2=10$ mm vì $\delta_2<2\delta_1$:
 
 $$d\ge\frac{P_1}{\delta[\sigma_d]}=\frac{16667}{10\cdot 208}\approx 8{,}0\ \mathrm{mm}$$
 
-Lấy số lớn hơn, tra bảng 7.1 chọn $d=12$ mm.
+Lấy số lớn hơn ($d\ge 10{,}1$ mm). Bảng 7.1 có M11 nhưng là cỡ ít dùng, nên chọn $d=12$ mm.
 
 **b) Ghép chặt.** Lực truyền bằng ma sát trên $i=2$ mặt:
 
@@ -520,7 +524,7 @@ Tra bảng 7.1 chọn $d=30$ mm.
             ["Ghép lỏng: $d$ theo bền cắt", "mm", c, 2, "Ghép chồng có một mặt cắt, $i=1$.", "d\\ge\\sqrt{\\frac{4\\cdot 20000}{1\\cdot\\pi\\cdot 100}}\\approx 15{,}96\\ \\mathrm{mm}", [[c / Math.SQRT2, "Ghép chồng chỉ có i = 1 mặt cắt."]], [], .01, { gh: "min" }],
             ["Ghép lỏng: $d$ theo bền dập", "mm", 20000 / 1200, 2, "Dùng tấm mỏng hơn, $\\delta=6$ mm.", "d\\ge\\frac{20000}{6\\cdot 200}\\approx 16{,}67\\ \\mathrm{mm}", [[12.5, "Phải dùng tấm mỏng 6 mm, không phải 8 mm."]], [], .01, { gh: "min" }],
             ["Ghép chặt: $d$ (tính $d_1$ rồi chia 0,8)", "mm", t1 / .8, 1, "Lực truyền bằng ma sát trên $i=1$ mặt ghép. Tính theo chân ren $d_1$.", "d_1\\ge\\sqrt{\\frac{1{,}3\\cdot 4\\cdot 1{,}4\\cdot 20000}{\\pi\\cdot 1\\cdot 0{,}2\\cdot 300}}\\approx 27{,}79\\ \\mathrm{mm}\\;\\Rightarrow\\;d\\ge\\frac{d_1}{0{,}8}\\approx 34{,}74\\ \\mathrm{mm}\\;\\Rightarrow\\;\\text{chọn M36}", [[t1, "Đó là d₁. Còn phải chia cho 0,8 để ra d."], [t1 / .8 / Math.sqrt(1.3), "Em quên hệ số 1,3 do xoắn khi siết."]], [[36, "Đúng, M36 là bu lông tiêu chuẩn chọn. Tính ra tối thiểu khoảng 34,74 mm, làm tròn lên."]], .01, { gh: "min" }]
-          ], ket: "Để thỏa điều kiện bền trong cả hai trường hợp: $d\\ge 34{,}74$ mm, chọn M36." },
+          ], ket: "Để thỏa điều kiện bền trong cả hai trường hợp: $d\\ge 34{,}74$ mm, chọn M36 (theo quy ước $d_1=0{,}8d$ của đề; nếu tra $d_1$ thật trong bảng 7.1 thì M33 có $d_1=29{,}211$ mm cũng đủ)." },
         { ten: "Bài tập 7.2", loai: "Đường kính bu lông, hai tấm đệm", hinh: "7.24", de: "Mối ghép giáp mối, mỗi bên 6 bu lông. Tấm chính $\\delta_1=10$ mm, mỗi tấm đệm $\\delta_2=4$ mm, $b=100$ mm, $P=300$ kN, $f=0{,}3$, $k=1{,}5$, $d_1=0{,}8d$. $[\\sigma_d]=180$, $[\\tau_c]=150$, $[\\sigma_k]=200\\ \\mathrm{N/mm^2}$.",
           cau: [
             ["Lực lên một bu lông $P_1$", "N", 50000, 0, "Lực $P$ chỉ truyền qua 6 bu lông ở một bên.", "P_1=\\frac{300000}{6}=50000\\ \\mathrm{N}", [[25000, "Chỉ tính 6 bu lông ở một bên mối nối."]]],
@@ -545,7 +549,7 @@ Tra bảng 7.1 chọn $d=30$ mm.
 - Tất cả đều sai | Đáp án c đúng.
 ? Đường kính ký hiệu $d$, $D$ trong mối ghép ren gọi là đường kính gì?
 - Trong | Đường kính trong là $d_1$, $D_1$.
-- Ngoài | $D$ của đai ốc là đường kính chân ren, không nằm ở ngoài cùng, nên không gọi chung là ngoài.
+- Bước | Bước ren ký hiệu $p$, không phải đường kính.
 + Danh nghĩa | Là số ghi trong ký hiệu, ví dụ M10 có $d=10$ mm.
 - Trung bình | Đường kính trung bình là $d_2$, $D_2$.
 ? Biện pháp để đai ốc không tự lỏng gồm có gì?
@@ -598,7 +602,7 @@ Ghép chặt, chỉ siết | \sigma_{td}=1{,}3\frac{4V}{\pi d_1^2}\le[\sigma_k] 
 Ghép chặt, ngang | V=\frac{kP_1}{i\,f} | f = 0,15–0,2
 Ghép chặt, ngang: bền | \sigma_{td}=1{,}3\frac{4kP_1}{\pi d_1^2\,i\,f}\le[\sigma_k] | k = 1,3–1,5
 Ghép chặt, dọc: lực siết | V=k(1-\chi)P_1 | P₁ = P/n
-Ghép chặt, dọc: phần thêm vào bu lông | \Delta P_b=\chi P_1 | χ = 0,2–0,3
+Ghép chặt, dọc: phần thêm vào bu lông | \Delta P_b=\chi P_1 | χ = 0,2–0,3 (tấm thép, gang); có đệm mềm thì lớn hơn
 Ghép chặt, dọc trục | P_\Sigma=1{,}3V+\chi P_1=[1{,}3k(1-\chi)+\chi]P_1 | 1,3 chỉ nhân cho V
 Đường kính chân ren nhỏ nhất | d_1\ge\sqrt{\frac{4P_\Sigma}{\pi[\sigma_k]}} | tra bảng: d₁ bảng ≥ d₁ tính
 Tải lệch tâm | \sigma_{td}=\frac{4P_k}{\pi d_1^2}+\frac{32P_k\,e}{\pi d_1^3}\le[\sigma_k] | e: mm`,

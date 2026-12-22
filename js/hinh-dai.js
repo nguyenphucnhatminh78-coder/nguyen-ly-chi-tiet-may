@@ -44,7 +44,7 @@
     "8.2b": () => khung(440, 290, "Các lớp của đai dẹt: lớp trên, lớp lõi chịu kéo, lớp dưới", () => anh("h2b", 0, 28, 440, 240)
       + nhan(115, 85, 140, 28, "lớp trên (bảo vệ)", "middle") + nhan(262, 128, 300, 62, "lớp lõi chịu kéo", "middle") + nhan(366, 172, 366, 232, "", "middle") + T(432, 250, "lớp dưới, phủ cao su", { a: "end" }) + T(432, 268, "đặc biệt để tăng ma sát", { a: "end" })),
     "8.2c": () => khung(350, 270, "Bánh đai dẹt cắt một phần tư: vành lồi ở giữa, trên có dây đai", () => anh("h2c", 10, 0, 360, 270)
-      + nhan(166, 11, 112, 20, "đai", "end") + nhan(170, 34, 112, 56, "vành", "end") + nhan(212, 17, 292, 26, "chiều cao lồi") + T(297, 46, "0,3–1,2 mm", { a: "start", b: 1 }) + nhan(212, 107, 292, 86, "may-ơ") + nhan(262, 134, 300, 150, "trục"), 58),
+      + nhan(166, 11, 112, 20, "đai", "end") + nhan(170, 34, 112, 56, "vành", "end") + nhan(212, 17, 292, 26, "chiều cao lồi") + T(297, 46, "0,3–1,2 mm", { a: "start", b: 1 }) + nhan(212, 107, 292, 86, "mayơ") + nhan(262, 134, 300, 150, "trục"), 58),
     "8.3a": () => khung(400, 280, "Cấu tạo đai thang: vỏ bọc, sợi chịu kéo, lõi cao su", () => anh("h3a", 0, 14, 400, 260)
       + nhan(210, 48, 262, 22, "vỏ bọc") + nhan(316, 150, 340, 70, "sợi chịu kéo", "middle") + nhan(236, 218, 318, 250, "lõi cao su")),
     "8.3b": () => khung(400, 318, "Đai thang trong rãnh bánh đai và các lực pháp tuyến ở hai mặt bên", m => anh("h3b", 0, 44, 400, 260)
@@ -85,7 +85,7 @@
       return R(10, 18, 230, 68, { f: m.gachx }) + L("M125 18V86", { w: 1.5 }) + mui(125, 0) + R(310, 18, 230, 68, { f: m.gachx }) + L("M385 18 465 86", { w: 1.5 }) + mui(389, 9.2) + T(125, 114, "khâu thẳng") + T(425, 114, "khâu chéo") + L("M256 18V86", { w: 1, m: m.hai }) + T(266, 57, "b", { a: "start", i: 1 });
     }),
     "8.12": () => khung(620, 440, "Bốn kiểu nối đai bằng vật nối", () => anh("h12a", 5, 0, 300, 180) + anh("h12b", 315, 0, 300, 180) + anh("h12c", 5, 220, 300, 180) + anh("h12d", 315, 220, 300, 180)
-      + T(155, 200, "móc dây", { b: 1 }) + T(465, 200, "bản lề (móc cá sấu)", { b: 1 }) + T(155, 420, "miếng kẹp và đinh tán hoặc vít", { b: 1 }) + T(465, 420, "bulông – đai ốc", { b: 1 })),
+      + T(155, 200, "móc dây", { b: 1 }) + T(465, 200, "bản lề (móc cá sấu)", { b: 1 }) + T(155, 420, "miếng kẹp và đinh tán hoặc vít", { b: 1 }) + T(465, 420, "bu lông – đai ốc", { b: 1 })),
     "8.14": () => khung(680, 330, "Thông số hình học của bộ truyền đai", m => {
       const x1 = 220, x2 = 480, y = 148, r1 = 46, r2 = 112, d = dai(x1, y, r1, x2, y, r2), dinh = x1 - r1 / Math.sin(d.b);
       const ang = (x, r, o) => L(`M${x} ${y}L${S(o)}`, { s: M.phu, w: 1.3 });
@@ -132,7 +132,7 @@
     }),
     "8.19": () => khung(835, 262, "Kết cấu bánh đai: dạng đĩa, nan hoa thẳng, nan hoa cong; tên các bộ phận", () => anh("h19a", 0, 20, 180, 180) + anh("h19b", 188, 20, 180, 180) + anh("h19c", 376, 20, 180, 180) + anh("h19d", 562, 14, 224, 192)
       + T(90, 226, "dạng đĩa (cắt một phần)", { b: 1 }) + T(278, 226, "nan hoa thẳng", { b: 1 }) + T(466, 226, "nan hoa cong", { b: 1 }) + T(660, 252, "tên các bộ phận", { b: 1 })
-      + nhan(742, 49, 762, 24, "vành", "middle") + nhan(725, 81, 794, 98, "nan hoa", "middle").replace(/(<text[^>]*y=")[^"]*/, "$1116.0") + nhan(684, 97, 640, 12, "then", "end") + nhan(699, 136, 762, 200, "may-ơ", "middle").replace(/(<text[^>]*y=")[^"]*/, "$1218.0"))
+      + nhan(742, 49, 762, 24, "vành", "middle") + nhan(725, 81, 794, 98, "nan hoa", "middle").replace(/(<text[^>]*y=")[^"]*/, "$1116.0") + nhan(684, 97, 640, 12, "then", "end") + nhan(699, 136, 762, 200, "mayơ", "middle").replace(/(<text[^>]*y=")[^"]*/, "$1218.0"))
   };
   document.addEventListener("DOMContentLoaded", () => document.querySelectorAll("[data-h]").forEach(e => { e.innerHTML = H[e.dataset.h](); }));
 }
