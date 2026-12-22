@@ -63,7 +63,7 @@ window.Chuong = (() => {
       veHinh(r);
       // Bước có hình tĩnh ở một số thông số (ví dụ sơ đồ tách nhóm ch.1): nút Chạy/Dừng mờ đi cho khớp với hình
       const nut = q("[data-chay]"), tinh = !!(B[b].tinh && B[b].tinh(v));
-      if (nut) { nut.disabled = tinh; nut.title = tinh ? "Sơ đồ tĩnh: kéo thanh về 0 để xem cơ cấu chuyển động" : ""; }
+      if (nut) { nut.disabled = tinh; nut.title = tinh ? "Sơ đồ tĩnh: kéo thanh về 0 để xem cơ cấu chuyển động" : ""; nut.textContent = tinh ? "Chạy" : chay ? "Dừng" : "Chạy"; }
       q(".live").className = "live" + (ds.xau ? " xau" : "");
       q(".live").innerHTML = (ds.ct || []).map(x => `<div>${tex("\\displaystyle " + x)}</div>`).join("") + (ds.loi ? `<p><b>${chu(ds.loi)}</b></p>` : "");
     };

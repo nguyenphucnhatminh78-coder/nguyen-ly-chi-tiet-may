@@ -102,7 +102,7 @@
   });
   const h913 = V => V.khung(420, 250, "Phân bố tải trọng riêng trên đường tiếp xúc", m => {
     const A = [120, 210], B = [330, 40], n = 11;
-    return V.L("M60 215L150 40H370L300 215Z", { f: "#e6edf8", w: 2 }) + V.L(`M${A}L${B}`, { s: V.M.gia, w: 2.6 }) + Array.from({ length: n + 1 }, (_, i) => { const t = i / n, x = A[0] + t * (B[0] - A[0]), y = A[1] + t * (B[1] - A[1]), q = 22 + 26 * Math.sin(PI * (.15 + .75 * t)); return V.L(`M${V.f(x - q)} ${V.f(y)}H${V.f(x)}`, { s: V.M.luc, w: 1.6, m: m.luc }); }).join("") + V.T(206, 104, "q", { i: 1, b: 1, c: V.M.luc }) + V.nhan(290, 72, 372, 96, "đường tiếp xúc", "middle") + V.T(180, 240, "mặt răng nghiêng");
+    return V.L("M60 215L150 40H370L300 215Z", { f: "#e6edf8", w: 2 }) + V.L(`M${A}L${B}`, { s: V.M.gia, w: 2.6 }) + Array.from({ length: n + 1 }, (_, i) => { const t = i / n, x = A[0] + t * (B[0] - A[0]), y = A[1] + t * (B[1] - A[1]), q = 22 + 26 * Math.sin(PI * (.15 + .75 * t)); return V.L(`M${V.f(x - q)} ${V.f(y)}H${V.f(x)}`, { s: V.M.luc, w: 1.6, m: m.luc }); }).join("") + V.T(206, 104, "q", { i: 1, b: 1, c: V.M.luc }) + V.nhan(290, 72, 362, 96, "đường tiếp xúc", "middle") + V.T(180, 240, "mặt răng nghiêng");
   });
 
   /* ---- Bánh răng nón: mặt cắt qua hai trục, tỉ lệ thật ---- */

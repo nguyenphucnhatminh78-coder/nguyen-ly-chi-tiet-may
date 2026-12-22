@@ -187,7 +187,9 @@ Ghép bằng ren là loại mối ghép **tháo rời được**. Các chi tiế
 
 Tùy chi tiết dùng để siết, có mối ghép bu lông (hình 7.1a), mối ghép vít (hình 7.1b) và mối ghép vít cấy (hình 7.1c).
 
-**Mối ghép bu lông** dùng ghép các tấm có chiều dày nhỏ. Các tấm được khoan lỗ, lắp bu lông vào lỗ, vặn đai ốc và siết chặt để ép các tấm lại. Khi chịu tải trọng tĩnh, ma sát trên ren thường giữ được đai ốc không tự xoay ra: mối ghép ren có hiện tượng **tự hãm** (điều kiện ở mục 7.2.1).
+**Mối ghép bu lông** dùng ghép các tấm có chiều dày nhỏ. Các tấm được khoan lỗ, lắp bu lông vào lỗ, vặn đai ốc và siết chặt để ép các tấm lại. Khi chịu tải trọng tĩnh, các tấm không thể đẩy đai ốc xoay trở ra vì mối ghép ren có hiện tượng **tự hãm** (điều kiện ở mục 7.2.1).
+
+**Ghi chú của web:** tự hãm là nhờ ma sát trên ren; khi rung động, va đập, đai ốc vẫn có thể tự lỏng (mục 7.3.1).
 
 **Mối ghép vít** dùng khi có một tấm quá dày. Người ta khoan và tạo lỗ ren trên tấm dày, khoan lỗ trên các tấm khác, đặt chồng lên nhau cho tâm lỗ trùng nhau rồi vặn vít vào lỗ ren. Nếu phải tháo lắp nhiều lần thì không nên dùng, vì lỗ ren sẽ hỏng và phải bỏ cả tấm ghép.
 

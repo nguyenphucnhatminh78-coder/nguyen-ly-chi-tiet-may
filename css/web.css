@@ -132,8 +132,11 @@ a.card .st { color: var(--blue); font-weight: 600; }
 .sim svg text { font-weight: 600; font-size: 14px; }
 .sim svg text:not(.mp *) { fill: var(--ink); }
 .sim svg .n { fill: var(--muted); font-weight: 500; }
-.sl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding-top: 8px; font-size: .95rem; }
-.sl input { grid-column: 1 / -1; width: 100%; height: 32px; accent-color: var(--blue); margin: 0; }
+/* Nhãn và số cùng hàng; ô hẹp thì số xuống dòng dưới nhãn (không bẻ nhãn thành nhiều dòng) */
+.sl { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; padding-top: 8px; font-size: .95rem; }
+.sl > span { flex: 1 1 auto; }
+.sl output { margin-left: auto; }
+.sl input { flex: 1 0 100%; width: 100%; height: 32px; accent-color: var(--blue); margin: 0; }
 .sl output { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
 #thanh-truot, .thanh { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0 24px; }
 .live { background: #eef3ff; border-left: 3px solid #8aa8e8; border-radius: var(--rs); padding: 10px 14px 12px; margin-top: 12px; overflow-x: auto; overflow-y: hidden; }
@@ -304,10 +307,12 @@ figure img { display: block; max-width: 100%; height: auto; margin-inline: auto;
 /* ---- Hình phóng to (nút ⤢ hoặc phím F) : khung mô phỏng phủ cả màn hình, hình bên trái, thông số và kết quả bên phải ---- */
 html.co-phong { overflow: hidden; }
 html .sim.to { position: fixed; inset: 0; z-index: 100; max-height: none; top: 0; border: 0; border-radius: 0; overflow: auto; padding: 14px max(18px, (100vw - 1760px) / 2) 18px;
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 25%); grid-template-rows: auto auto; grid-auto-rows: auto; align-content: start; gap: 0 28px; }
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 28%); grid-template-rows: auto auto; grid-auto-rows: auto; align-content: start; gap: 0 28px; }
 .sim.to > .simhead { grid-column: 1 / -1; padding-bottom: 8px; border-bottom: 1px solid #e3e9f2; }
-.sim.to > .mp, .sim.to > #mo-phong { grid-column: 1; grid-row: 2 / span 6; align-self: start; padding-top: 8px; }
-.sim.to > :not(.simhead, .mp, #mo-phong) { grid-column: 2; }
+/* Phóng to: cột trái là hình, kết quả thay số nằm ngay dưới hình; cột phải là thanh trượt. Hình được thu cho chừa chỗ kết quả (vua() trong chung.js) */
+.sim.to > .mp, .sim.to > #mo-phong { grid-column: 1; grid-row: 2; align-self: start; padding-top: 8px; }
+.sim.to > .live { grid-column: 1; grid-row: 3; align-self: start; }
+.sim.to > :not(.simhead, .mp, #mo-phong, .live) { grid-column: 2; grid-row: 2 / span 2; align-self: start; }
 .sim.to > .thanh, .sim.to > #thanh-truot { grid-template-columns: minmax(0, 1fr); padding-top: 8px; }
 .sim.to .mp svg, .sim.to #mo-phong svg { width: 100% !important; max-width: none; min-width: 0 !important; margin-top: 0; }
 .sim.to [data-phong] { border-color: var(--blue); }
