@@ -62,7 +62,9 @@ window.Web = (() => {
       const dinh = document.documentElement.classList.contains("chieu") ? Math.max(parseFloat(cs.top), r.top + scrollY) : parseFloat(cs.top);
       max = innerHeight - dinh - 14 - (sim.scrollHeight - svg.getBoundingClientRect().height);
     } else { sim.style.removeProperty("--svg-max"); return; }
-    const v = Math.round(Math.max(sim.classList.contains("to") ? 260 : 200, max)) + "px";
+    // Không thu hình nhỏ hơn tỉ lệ 1:1 so với khung vẽ (chữ trong hình dưới mức đó khó đọc); thiếu chỗ thì khung tự cuộn
+    const vb = svg.viewBox && svg.viewBox.baseVal, san = vb && vb.height ? vb.height : 200;
+    const v = Math.round(Math.max(sim.classList.contains("to") ? 260 : Math.max(200, san), max)) + "px";
     if (sim.style.getPropertyValue("--svg-max") !== v) sim.style.setProperty("--svg-max", v);
   }
   // Theo dõi cả khung lẫn các phần bên trong (thanh trượt, kết quả đổi chiều cao khi đổi bước, kéo thanh trượt)
