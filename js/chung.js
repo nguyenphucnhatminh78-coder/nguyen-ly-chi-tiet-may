@@ -64,8 +64,9 @@ window.Web = (() => {
     if (!svg || (sim.offsetParent === null && !sim.classList.contains("to"))) return;
     const r = sim.getBoundingClientRect();
     let max;
-    // Không thu hình nhỏ hơn tỉ lệ 1:1 so với khung vẽ (chữ trong hình dưới mức đó khó đọc)
-    const vb = svg.viewBox && svg.viewBox.baseVal, san = vb && vb.height ? vb.height : 200, day = Math.max(200, san);
+    // Thu hình để hình, thanh trượt và kết quả cùng nằm trong màn hình, nhưng không nhỏ hơn 0,8 lần khung vẽ
+    // (chữ 14 px trong hình còn khoảng 11 px; nhỏ hơn nữa khó đọc)
+    const vb = svg.viewBox && svg.viewBox.baseVal, san = vb && vb.height ? vb.height : 250, day = Math.max(160, .8 * san);
     if (sim.classList.contains("to")) max = innerHeight - (svg.getBoundingClientRect().top - r.top + sim.scrollTop) - 20;
     else {
       // Khung đứng yên khi cuộn bài nếu vừa màn hình. Không vừa (hình đã ở tỉ lệ 1:1) thì khung nằm trong dòng trang,
@@ -97,6 +98,17 @@ window.Web = (() => {
     requestAnimationFrame(() => vua(sim));
   }
   addEventListener("resize", () => $$(".sim").forEach(vua));
+  // Bảng rộng hơn màn hình (điện thoại): ghi một dòng nhắc kéo ngang ngay trên bảng, để không bỏ sót cột bị khuất
+  const nhacKeo = () => $$("div.scroll").forEach(d => {
+    if (!d.querySelector("table") || !d.offsetParent) return;
+    const tran = d.scrollWidth > d.clientWidth + 2, p = d.previousElementSibling, co = p && p.classList.contains("keo-ngang");
+    if (tran && !co) d.insertAdjacentHTML("beforebegin", '<p class="keo-ngang">Bảng rộng: kéo ngang để xem hết các cột →</p>');
+    else if (!tran && co) p.remove();
+  });
+  let henKeo = 0;
+  const henNhac = () => { cancelAnimationFrame(henKeo); henKeo = requestAnimationFrame(nhacKeo); };
+  addEventListener("resize", henNhac);
+  new MutationObserver(m => { if (m.some(x => [...x.addedNodes].some(n => n.nodeType === 1 && !n.classList.contains("keo-ngang")))) henNhac(); }).observe(document.body, { childList: true, subtree: true });
 
   /* Chiều cao thanh bước đang hiện, dùng cho bố cục trình chiếu */
   function doBuoc() {

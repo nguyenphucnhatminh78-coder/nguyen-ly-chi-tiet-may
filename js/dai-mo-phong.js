@@ -69,7 +69,7 @@
       hoi: ["Máy đang chạy tốt, sau vài tháng đai bị dãn nên $S_0$ giảm. Chuyện gì dễ xảy ra?", [["Đai trượt trơn", 1, "Đúng. $P$ giữ nguyên mà $S_0$ giảm thì $\\varphi$ tăng, vượt $\\varphi_0$ là đai trượt. Kéo thử $S_0$ xuống."], ["Đai bền hơn vì đỡ căng", 0, "Lực trên trục có giảm, nhưng đai trượt sẽ nóng và mòn rất nhanh."], ["Không đổi gì", 0, "$\\varphi$ có $S_0$ ở mẫu số nên thay đổi ngay."]]],
       so: r => {
         const P2 = r.P / 2, ct = [`P=\\frac{1000\\cdot ${s(v.N, 1)}}{${s(r.v1)}}${kq(r.P, 0)}\\ \\mathrm{N},\\quad \\frac{P}{2}${kq(P2, 0)}\\ \\mathrm{N}`,
-          `S_1=${s(v.S0)}+${s(P2, 0)}${kq(r.S1, 0)}\\ \\mathrm{N}`, `S_2=${s(v.S0)}-${s(P2, 0)}${kq(r.S2, 0)}\\ \\mathrm{N}${r.mat ? "\\le 0" : ""}`,
+          `S_1=${s(v.S0)}+${s(P2, 0)}${kq(r.S1, 0)}\\ \\mathrm{N},\\quad S_2=${s(v.S0)}-${s(P2, 0)}${kq(r.S2, 0)}\\ \\mathrm{N}${r.mat ? "\\le 0" : ""}`,
           `\\varphi=\\frac{${s(r.P, 0)}}{2\\cdot ${s(v.S0)}}${kq(r.phi, 3)}\\ ${r.phi <= PHI0 ? "\\le" : ">"}\\ \\varphi_0=0{,}6`];
         return ct;
       } },

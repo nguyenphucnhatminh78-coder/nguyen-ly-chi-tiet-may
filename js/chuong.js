@@ -167,7 +167,7 @@ window.Chuong = (() => {
     if (tam) tam.dung();
     dang = c; muc = 0;
     const o = $("#trang-chuong"), K = c.ma;
-    o.innerHTML = `<div class="chap"><div class="wrap"><p class="small">Chương ${c.so}</p><h1>${c.ten}</h1><p class="cq">${c.hoi}</p></div></div>
+    o.innerHTML = `<div class="chap"><div class="wrap"><p class="small">Chương ${c.so}</p><h1>${c.ten}</h1><p class="cq">${chu(c.hoi)}</p></div></div>
       <div class="tabs"><div class="wrap" role="tablist" aria-label="Các phần của chương" data-ten="Chương ${c.so} · ${c.ten.replace(/"/g, "&quot;")}">${[["hoc", "Học"], ["gt", "Giáo trình"], ["lam", "Làm bài"], ["tra", "Tra cứu"]].map(([k, t]) => `<button type="button" role="tab" data-tab="${k}">${t}</button>`).join("")}</div></div>
       ${["hoc", "gt", "lam", "tra"].map(k => `<section class="panel" role="tabpanel" data-p="${k}" hidden></section>`).join("")}`;
     const p = k => $(`[data-p="${k}"]`, o);
