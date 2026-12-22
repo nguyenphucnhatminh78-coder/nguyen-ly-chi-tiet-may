@@ -6,7 +6,7 @@
   const MK = Ve.M, PI = Math.PI, DO = 180 / PI;   // đổi radian ra độ: 180/π, không dùng 57 trong hình học
   const TT = {   // tên, đơn vị, nhỏ nhất, lớn nhất, bước, giá trị đầu
     D1: ["$D_1$, bánh dẫn", "mm", 80, 400, 5, 160], D2: ["$D_2$, bánh bị dẫn", "mm", 80, 800, 5, 400], A: ["$A$, khoảng cách trục", "mm", 200, 2000, 10, 700],
-    n1: ["$n_1$, số vòng quay bánh dẫn", "vòng/phút", 200, 3000, 10, 1450], N: ["$N$, công suất truyền", "kW", 0.2, 12, 0.1, 3], S0: ["$S_0$, lực căng ban đầu", "N", 100, 1000, 10, 450]
+    n1: ["$n_1$, vòng quay bánh dẫn", "vòng/phút", 200, 3000, 10, 1450], N: ["$N$, công suất truyền", "kW", 0.2, 12, 0.1, 3], S0: ["$S_0$, lực căng ban đầu", "N", 100, 1000, 10, 450]
   };
   const v = Object.assign(Object.fromEntries(Object.entries(TT).map(([k, t]) => [k, t[5]])), doc("dai:so", {}));
   for (const k in TT) if (!(v[k] >= TT[k][2] && v[k] <= TT[k][3])) v[k] = TT[k][5];
@@ -54,22 +54,23 @@
         `\\text{Chính xác: }\\alpha_1=180^\\circ-2\\arcsin\\frac{${s(v.D2)}-${s(v.D1)}}{2\\cdot ${s(v.A)}}${kq(r.a1x, 1)}^\\circ`] },
     { ten: "Chiều dài đai L", keo: ["D1", "D2", "A"], bai: `
       <p>Đi một vòng theo dây đai: hai đoạn thẳng, nửa vòng quanh bánh nhỏ, nửa vòng quanh bánh lớn, cộng một ít vì hai đoạn thẳng nằm nghiêng.</p>
-      <div class="f" data-x="L\\approx\\underbrace{2A}_{\\text{hai đoạn thẳng}}+\\underbrace{\\frac{\\pi}{2}(D_1+D_2)}_{\\text{hai nửa vòng}}+\\underbrace{\\frac{(D_2-D_1)^2}{4A}}_{\\text{phần nghiêng}}"></div>
+      <div class="f" data-x="L\\approx\\underbrace{2A}_{\\text{hai đoạn thẳng}}+\\underbrace{\\frac{\\pi}{2}(D_1+D_2)}_{\\text{2 nửa vòng}}+\\underbrace{\\frac{(D_2-D_1)^2}{4A}}_{\\text{phần nghiêng}}"></div>
       <p>Đây là công thức gần đúng (8.2) của giáo trình, sai khác rất nhỏ so với chiều dài đo đúng trên hình (dòng "chính xác" bên dưới hình). Đai thang bán theo chiều dài tiêu chuẩn (400, 450, 500, … 2000, 2240, 2500 mm…). Tính ra $L$ rồi chọn trị số tiêu chuẩn gần đó, sau đó <b>tính lại $A$</b> theo $L$ đã chọn.</p>`,
       hoi: ["Hai bánh bằng nhau ($D_1=D_2$) thì số hạng nào mất đi?", [["$2A$", 0, "Hai đoạn dây thẳng vẫn còn đó."], ["Số hạng có $\\pi$", 0, "Dây vẫn ôm nửa vòng ở mỗi bánh."], ["Số hạng $(D_2-D_1)^2$", 1, "Đúng. Hai đoạn thẳng song song với đường tâm nên không còn phần nghiêng."]]],
       so: r => [`L\\approx 2\\cdot ${s(v.A)}+\\frac{\\pi}{2}(${s(v.D1)}+${s(v.D2)})+\\frac{(${s(v.D2)}-${s(v.D1)})^2}{4\\cdot ${s(v.A)}}`, `\\phantom{L}${kq(r.L, 0)}\\ \\mathrm{mm}\\quad\\text{(8.2)}`,
         `\\text{Chính xác: }L=2A\\cos\\beta+\\frac{\\pi}{2}(D_1+D_2)+\\beta\\,(D_2-D_1)${kq(r.Lx, 0)}\\ \\mathrm{mm}`] },
     { ten: "Lực và sự trượt", keo: ["N", "S0", "D1", "n1"], bai: `
       <p>Lúc máy đứng yên, hai nhánh căng như nhau: $S_0$. Khi truyền lực vòng $P$, một nhánh căng thêm $P/2$, nhánh kia chùng đi $P/2$.</p>
-      <div class="f" data-x="P=\\frac{1000\\,N}{v_1}\\qquad S_1=S_0+\\frac{P}{2}\\qquad S_2=S_0-\\frac{P}{2}"></div>
+      <div class="f" data-x="P=\\frac{1000\\,N}{v_1}"></div>
+      <div class="f" data-x="S_1=S_0+\\frac{P}{2}\\qquad S_2=S_0-\\frac{P}{2}"></div>
       <p>Đai có trượt trơn hay không thì xem hệ số kéo, so với trị số tới hạn $\\varphi_0$ (0,6 với đai da và đai vải cao su):</p>
       <div class="f" data-x="\\varphi=\\frac{P}{2S_0}\\le\\varphi_0"></div>
       <p class="small">$N$ tính bằng kW, $v_1$ bằng m/s thì $P$ ra N. Kiểm tra nhanh: $S_1-S_2$ phải bằng $P$.</p>
-      <p class="note"><b>Lưu ý:</b> dây đai chỉ chịu kéo, không chịu nén. Nếu tính ra $S_2\\le 0$ (tức $P\\ge 2S_0$) thì nhánh chùng đã mất căng: trạng thái đó không xảy ra được, đai trượt toàn phần. Kéo thử $N=12$ kW, $S_0=100$ N.</p>`,
+      <p class="note"><b>Lưu ý:</b> dây đai chỉ chịu kéo, không chịu nén. Nếu tính ra $S_2\\le 0$ (tức $P\\ge 2S_0$) thì kết quả đã vượt phạm vi khả thi của mô hình: lực âm đó không có thật. Thực tế đai trượt trơn toàn phần trên bánh, bánh bị dẫn chậm hẳn hoặc dừng. Kéo thử $N=12$ kW, $S_0=100$ N.</p>`,
       hoi: ["Máy đang chạy tốt, sau vài tháng đai bị dãn nên $S_0$ giảm. Chuyện gì dễ xảy ra?", [["Đai trượt trơn", 1, "Đúng. $P$ giữ nguyên mà $S_0$ giảm thì $\\varphi$ tăng, vượt $\\varphi_0$ là đai trượt. Kéo thử $S_0$ xuống."], ["Đai bền hơn vì đỡ căng", 0, "Lực trên trục có giảm, nhưng đai trượt sẽ nóng và mòn rất nhanh."], ["Không đổi gì", 0, "$\\varphi$ có $S_0$ ở mẫu số nên thay đổi ngay."]]],
       so: r => {
         const P2 = r.P / 2, ct = [`P=\\frac{1000\\cdot ${s(v.N, 1)}}{${s(r.v1)}}${kq(r.P, 0)}\\ \\mathrm{N},\\quad \\frac{P}{2}${kq(P2, 0)}\\ \\mathrm{N}`,
-          `S_1=${s(v.S0)}+${s(P2, 0)}${kq(r.S1, 0)}\\ \\mathrm{N}`, `S_2=${s(v.S0)}-${s(P2, 0)}${kq(r.S2, 0)}\\ \\mathrm{N}${r.mat ? "\\le 0" : ""}`,
+          `S_1=${s(v.S0)}+${s(P2, 0)}${kq(r.S1, 0)}\\ \\mathrm{N},\\quad S_2=${s(v.S0)}-${s(P2, 0)}${kq(r.S2, 0)}\\ \\mathrm{N}${r.mat ? "\\le 0" : ""}`,
           `\\varphi=\\frac{${s(r.P, 0)}}{2\\cdot ${s(v.S0)}}${kq(r.phi, 3)}\\ ${r.phi <= PHI0 ? "\\le" : ">"}\\ \\varphi_0=0{,}6`];
         return ct;
       } },
@@ -137,13 +138,13 @@
     const nhanh = (txt, c, A_, B_, huong) => { const p = datNhan(txt, 14, doc1(A_, B_, huong), vc, W, Ht); if (!p) roi.push([txt, c]); return p ? mau(c, txt, p[0], p[1]) : ""; };
     let them = "", bang1 = "";
     if (b === 0 || b === 4) {
-      const tChung = mat ? "nhánh chùng: mất căng" : "nhánh chùng" + (b === 4 ? " " + so(r.S2, 0) + " N" : ""), tCang = "nhánh căng" + (b === 4 && !mat ? " " + so(r.S1, 0) + " N" : "");
+      const tChung = mat ? "nhánh chùng: mất căng (S₂ ≤ 0)" : "nhánh chùng" + (b === 4 ? " " + so(r.S2, 0) + " N" : ""), tCang = "nhánh căng" + (b === 4 && !mat ? " " + so(r.S1, 0) + " N" : "");
       them += nhanh(tChung, mat ? MK.luc : MK.phu, P0, P3, -1) + nhanh(tCang, MK.luc, B1, B2, 1);
     }
     const dai1 = [];
-    if (mat && (b === 0 || b === 4)) dai1.push(["S₂ ≤ 0: không khả thi, đai trượt toàn phần", MK.luc]);
-    else if (mat) dai1.push(["S₂ ≤ 0 (xem bước 5): mô phỏng dừng", MK.luc]);
-    for (const [txt, c] of roi) if (!(mat && /chùng/.test(txt))) dai1.push([txt, c]); else dai1[0][0] = "S₂ ≤ 0: nhánh chùng mất căng, đai trượt toàn phần";
+    if (mat && (b === 0 || b === 4)) dai1.push(["S₂ ≤ 0: mô hình không khả thi, đai trượt toàn phần", MK.luc]);
+    else if (mat) dai1.push(["S₂ ≤ 0 (xem bước 5): đai trượt toàn phần", MK.luc]);
+    for (const [txt, c] of roi) if (!(mat && /chùng/.test(txt))) dai1.push([txt, c]); else dai1[0][0] = "S₂ ≤ 0: mất căng theo mô hình, thực tế đai trượt toàn phần";
     const vua = s_ => s_.length * 14 * .6 > W - 12 ? ` textLength="${W - 12}" lengthAdjust="spacingAndGlyphs"` : "";   // dòng dài thì co lại cho vừa khung
     if (dai1.length) bang1 = `<text x="${(W / 2).toFixed(1)}" y="20" text-anchor="middle"${vua(dai1.map(d_ => d_[0]).join(" · "))}>${dai1.map(([txt, c], i) => `<tspan style="fill:${c}">${i ? " · " : ""}${txt}</tspan>`).join("")}</text>`;
     if (b === 2) {
@@ -176,10 +177,12 @@
   function nhan(r) {
     if (b === 4) {
       if (r.phi <= PHI0) return `<p><b>${chu("$\\varphi\\le\\varphi_0$: chỉ có trượt đàn hồi, bộ truyền làm việc bình thường.")}</b></p>`;
-      if (!r.mat) return `<p><b>${chu(`$\\varphi>\\varphi_0$: quá tải, đai bắt đầu trượt trơn (trượt từng phần), mau mòn. Tăng $S_0$ hoặc giảm $N$.`)}</b></p><p class="small">Mô phỏng minh họa định tính: bánh bị dẫn quay chậm lại.</p>`;
-      return `<p><b>Trạng thái tính toán không khả thi.</b></p><p>${chu(`Tính ra $S_2=${s(r.S2, 0)}$ N $\\le 0$. Dây đai không chịu nén, nên trước khi lực vòng đạt $P\\approx ${s(r.P, 0)}$ N thì nhánh chùng đã mất căng hoàn toàn: bộ truyền không truyền được $N=${s(v.N, 1)}$ kW với $S_0=${s(v.S0)}$ N, đai trượt toàn phần. Không được lấy $S_2=0$ rồi tính tiếp.`)}</p><p>${chu(`Công thức (8.4) chỉ dùng khi $S_2>0$, tức $P<2S_0$. Muốn làm việc bình thường ($\\varphi\\le\\varphi_0$) cần $S_0\\ge\\frac{P}{2\\varphi_0}\\approx ${s(r.P / (2 * PHI0), 0)}$ N, hoặc giảm $N$, hoặc tăng $v_1$.`)}</p>`;
+      if (!r.mat) return `<p><b>${chu(`$\\varphi>\\varphi_0$: quá tải, đai có trượt trơn; $\\varphi$ càng lớn thì càng gần trượt trơn toàn phần. Đai mau mòn. Tăng $S_0$ hoặc giảm $N$.`)}</b></p><p class="small">Mô phỏng minh họa định tính: bánh bị dẫn quay chậm lại.</p>`;
+      const banhTruot = v.D1 <= v.D2 ? "bánh dẫn" : "bánh bị dẫn";
+      // Gọn để hình, thanh trượt, công thức và cảnh báo cùng nằm trong một màn hình; giải thích đầy đủ ở khung lưu ý của bài và giáo trình (8.4)
+      return `<p><b>${chu(`Không khả thi: $S_2\\approx ${s(r.S2, 0)}$ N $\\le 0$, vượt phạm vi của mô hình.`)}</b></p><p>${chu(`Đai không chịu nén nên lực âm này không có thật; (8.4) chỉ dùng khi $P<2S_0$, không lấy $S_2=0$ rồi tính tiếp. Thực tế đai trượt trơn toàn phần trên ${banhTruot} (góc ôm nhỏ hơn), bánh bị dẫn chậm hẳn hoặc dừng (hình minh họa định tính). Cần $S_0\\ge\\frac{P}{2\\varphi_0}\\approx ${s(r.P / (2 * PHI0), 0)}$ N, hoặc giảm $N$, hoặc tăng $v_1$.`)}</p>`;
     }
-    const canh = r.mat ? `<p class="small">${chu(`Với $N$ và $S_0$ đang chọn, $S_2\\le 0$: đai mất căng, mô phỏng dừng. Xem bước 5.`)}</p>` : "";
+    const canh = r.mat ? `<p class="small">${chu(`Với $N$ và $S_0$ đang chọn, $S_2\\le 0$: vượt phạm vi khả thi của mô hình. Hình minh họa đai trượt toàn phần. Xem bước 5.`)}</p>` : "";
     if (b === 5) return `<p><b>${r.u <= 5 ? "Đạt với đai thang; với đai dẹt cần so với [u] = 3–5 của đề." : r.u <= 10 ? "Đạt với đai thang, không đạt với đai dẹt." : "Vượt [u] của cả đai dẹt và đai thang: đai mau hỏng vì mỏi."}</b></p>` + canh;
     return canh;
   }
@@ -195,9 +198,10 @@
     if (!hien || !chay) return;
     const r = tinh(), buoc = Math.min(ts - truoc, 50) / 1000 * (25 + r.v1 * 5);
     // Bánh dẫn quay theo chiều kim đồng hồ. Trượt đàn hồi: bánh bị dẫn chậm hơn (1 − ξ).
-    // φ > φ₀: trượt trơn tăng dần (minh họa định tính). S₂ ≤ 0: đai mất căng, dây và bánh bị dẫn dừng, bánh dẫn quay trượt trong vòng đai.
+    // φ > φ₀: trượt trơn tăng dần (minh họa định tính). S₂ ≤ 0: ngoài phạm vi mô hình; đai trượt toàn phần trên bánh có góc ôm nhỏ hơn:
+    // D₁ ≤ D₂ thì dây và bánh bị dẫn đứng, bánh dẫn quay trượt trong vòng đai; D₁ > D₂ thì dây chạy theo bánh dẫn, trượt trên bánh bị dẫn đang đứng.
     const tr = r.mat ? 0 : r.phi > PHI0 ? Math.max(0, 1 - (r.phi - PHI0) / .4) * (1 - XI) : 1 - XI;
-    truoc = ts; goc += buoc; if (!r.mat) gocDai += buoc; gocLon += buoc * tr;
+    truoc = ts; goc += buoc; if (!r.mat || v.D1 > v.D2) gocDai += buoc; gocLon += buoc * tr;
     xoay(); khung = requestAnimationFrame(chuyen);
   }
   const tiep = () => { if (hien && chay && !khung) { truoc = performance.now(); khung = requestAnimationFrame(chuyen); } };

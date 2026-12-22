@@ -29,6 +29,9 @@ window.Web = (() => {
   const nghe = [];
   const TAB = { "dai": "hoc", "dai-giao-trinh": "gt", "dai-lam-bai": "lam", "dai-tra-cuu": "tra" };
   function mo() {
+    // Chương 8 nằm ở #dai; gõ #c8 (theo cách gọi các chương khác) thì chuyển sang đó
+    const c8 = location.hash.match(/^#c8(-giao-trinh|-lam-bai|-tra-cuu)?$/);
+    if (c8) { history.replaceState(null, "", "#dai" + (c8[1] || "")); }
     const h = location.hash.slice(1), tab = TAB[h], ch = Chuong.mo(h);
     $("#trang-chu").hidden = !!tab || ch;
     $("#trang-chuong").hidden = !ch;
@@ -62,16 +65,38 @@ window.Web = (() => {
   function vua(sim) {
     const svg = sim.querySelector(".mp svg, #mo-phong svg");
     if (!svg || (sim.offsetParent === null && !sim.classList.contains("to"))) return;
-    const cs = getComputedStyle(sim), r = sim.getBoundingClientRect();
+    const r = sim.getBoundingClientRect();
     let max;
-    if (sim.classList.contains("to")) max = innerHeight - (svg.getBoundingClientRect().top - r.top + sim.scrollTop) - 20;
-    else if (cs.position === "sticky") {
-      const dinh = document.documentElement.classList.contains("chieu") ? Math.max(parseFloat(cs.top), r.top + scrollY) : parseFloat(cs.top);
-      max = innerHeight - dinh - 14 - (sim.scrollHeight - svg.getBoundingClientRect().height);
-    } else { sim.style.removeProperty("--svg-max"); return; }
-    // Không thu hình nhỏ hơn tỉ lệ 1:1 so với khung vẽ (chữ trong hình dưới mức đó khó đọc); thiếu chỗ thì khung tự cuộn
-    const vb = svg.viewBox && svg.viewBox.baseVal, san = vb && vb.height ? vb.height : 200;
-    const v = Math.round(Math.max(sim.classList.contains("to") ? 260 : Math.max(200, san), max)) + "px";
+    // Thu hình để hình, thanh trượt và kết quả cùng nằm trong màn hình, nhưng không nhỏ hơn 0,8 lần khung vẽ
+    // (chữ 14 px trong hình còn khoảng 11 px; nhỏ hơn nữa khó đọc)
+    const vb = svg.viewBox && svg.viewBox.baseVal, san = vb && vb.height ? vb.height : 250, day = Math.max(160, .8 * san);
+    if (sim.classList.contains("to")) {
+      // Kết quả .live nằm dưới hình (cùng cột): chừa chỗ cho nó
+      const lv = sim.querySelector(":scope > .live"), duoi = lv && getComputedStyle(lv).gridColumnStart === "1" ? lv.getBoundingClientRect().height + parseFloat(getComputedStyle(lv).marginTop) : 0;
+      max = innerHeight - (svg.getBoundingClientRect().top - r.top + sim.scrollTop) - 20 - duoi;
+    }
+    else {
+      // Khung đứng yên khi cuộn bài nếu vừa màn hình. Không vừa (kể cả khi thu hình 0,8 lần) thì khung nằm trong dòng trang,
+      // trang cuộn một lần, không có thanh cuộn riêng trong khung.
+      sim.classList.remove("dai-qua");
+      const c2 = getComputedStyle(sim);
+      if (c2.position !== "sticky") { sim.style.removeProperty("--svg-max"); return; }
+      const dinh = document.documentElement.classList.contains("chieu") ? Math.max(parseFloat(c2.top), sim.getBoundingClientRect().top + scrollY) : parseFloat(c2.top);
+      // Chỗ cho khung: phần màn hình dưới đỉnh khung, và không quá max-height của CSS (trình chiếu tính max-height riêng)
+      const vien = parseFloat(c2.borderTopWidth) + parseFloat(c2.borderBottomWidth), mh = parseFloat(c2.maxHeight);
+      const cho = Math.min(innerHeight - dinh - 14, isFinite(mh) ? mh - vien - 1 : 1e9);
+      max = cho - (sim.scrollHeight - svg.getBoundingClientRect().height);
+      // Không vừa kể cả khi thu 0,8 lần: khung nằm trong dòng trang, hình giữ cỡ tự nhiên (thu cũng không được lợi gì)
+      if (max < day) {
+        // Hình vẫn phải nằm trọn trong một màn hình (trình chiếu: hình rộng 100% có thể rất cao), nhưng không thu dưới 0,8 lần
+        sim.classList.add("dai-qua");
+        const v0 = Math.round(Math.max(day, cho - (svg.getBoundingClientRect().top - sim.getBoundingClientRect().top))) + "px";
+        if (sim.style.getPropertyValue("--svg-max") !== v0) sim.style.setProperty("--svg-max", v0);
+        return;
+      }
+    }
+    // Đặt một lần, không chỉnh lại sau khi đo (tránh hai bên đẩy qua lại khi hình tự vẽ lại theo --svg-max, như ch.8)
+    const v = Math.round(Math.max(sim.classList.contains("to") ? 260 : day, max)) + "px";
     if (sim.style.getPropertyValue("--svg-max") !== v) sim.style.setProperty("--svg-max", v);
   }
   // Theo dõi cả khung lẫn các phần bên trong (thanh trượt, kết quả đổi chiều cao khi đổi bước, kéo thanh trượt)
@@ -91,6 +116,18 @@ window.Web = (() => {
     requestAnimationFrame(() => vua(sim));
   }
   addEventListener("resize", () => $$(".sim").forEach(vua));
+  // Bảng rộng hơn màn hình (điện thoại): ghi một dòng nhắc kéo ngang ngay trên bảng, để không bỏ sót cột bị khuất
+  const nhacKeo = () => $$("div.scroll").forEach(d => {
+    if (!d.querySelector("table") || !d.offsetParent) return;
+    const tran = d.scrollWidth > d.clientWidth + 2, p = d.previousElementSibling, co = p && p.classList.contains("keo-ngang");
+    if (tran && !co) d.insertAdjacentHTML("beforebegin", '<p class="keo-ngang">Bảng rộng: kéo ngang để xem hết các cột →</p>');
+    else if (!tran && co) p.remove();
+  });
+  let henKeo = 0;
+  const henNhac = () => { cancelAnimationFrame(henKeo); henKeo = requestAnimationFrame(nhacKeo); };
+  addEventListener("resize", henNhac);
+  // Bảng mới vẽ, hoặc thẻ (Giáo trình, Tra cứu…) vừa hiện ra: đo lại
+  new MutationObserver(m => { if (m.some(x => x.type === "attributes" || [...x.addedNodes].some(n => n.nodeType === 1 && !n.classList.contains("keo-ngang")))) henNhac(); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
 
   /* Chiều cao thanh bước đang hiện, dùng cho bố cục trình chiếu */
   function doBuoc() {

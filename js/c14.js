@@ -54,7 +54,7 @@
     hoc: {
       ten: "Khớp nối thu nhỏ", dong: true,
       so: { N: ["Công suất $N$", "kW", 1, 20, .5, 5], n: ["Tốc độ $n$", "vòng/phút", 100, 3000, 20, 960], K: ["Hệ số tải trọng $K$", "", 12, 40, 1, 14, Object.fromEntries(Array.from({ length: 29 }, (_, i) => [i + 12, goc((i + 12) / 10)]))], w: ["Kiểu lệch", "", 0, 2, 1, 2, ["dọc trục", "hướng tâm", "góc"]], e: ["Độ lệch", "phần", 0, 10, 1, 6], l: ["Loại nối trục", "", 0, 2, 1, 0, ["chặt", "bù", "đàn hồi"]], c: ["Rung của động cơ", "phần", 0, 10, 1, 7], a: ["Hai trục bị lệch?", "", 0, 1, 1, 1, ["không", "có"]], b: ["Có va đập, rung?", "", 0, 1, 1, 0, ["không", "có"]], d: ["Đường kính trục $d$", "mm", 24, 50, 2, 32], lt: ["Chiều dài then $l$", "mm", 15, 70, 5, 40] },
-      tinh(v) { const Mz = M0 * v.N / v.n, Mt = Mz * v.K / 10, [b, h] = THEN(v.d), tau = 2 * Mt / v.d / b / v.lt, sig = 4 * Mt / v.d / h / v.lt; return { Mz, Mt, b, h, tau, sig, ok: tau <= 100 && sig <= 120, xau: v.l === 0 && v.e > 0, chon: v.b ? 2 : v.a ? 1 : 0 }; },
+      tinh(v) { const Mz = M0 * v.N / v.n, Mt = Mz * v.K / 10, [b, h] = THEN(v.d), tau = 2 * Mt / v.d / b / v.lt, sig = 4 * Mt / v.d / h / v.lt; return { Mz, Mt, b, h, tau, sig, ok: tau <= 100 && sig <= 120, xau: (v.l === 0 && v.e > 0) || (v.l === 2 && v.e > 5), chon: v.b ? 2 : v.a ? 1 : 0 }; },
       ve(v, r, b, t, V) {
         const { T, M } = V, w = t * v.n / 600;
         return V.khung(360, 270, "Mô phỏng khớp nối", m => {
@@ -67,7 +67,7 @@
             const e = v.e / 10, y = 112, g = v.w === 0 ? `translate(${V.f(e * 24)} 0)` : v.w === 1 ? `translate(0 ${V.f(-e * 24)})` : `rotate(${V.f(-e * 13)} 180 ${y})`, x = r.xau, C = x ? "#f3b7b0" : v.l === 0 ? "#bcd3f5" : v.l === 1 ? "#f0d79c" : "#cde8d6";
             const p1 = soc(20, 180, y, 12, 1) + dia(v.l ? 172 : 180, y, -1, C, 50), p2 = `<g transform="${g}">` + soc(180, 330, y, 12, 1) + dia(v.l ? 188 : 180, y, 1, C, 50) + V.L(`M190 ${y}H334`, { s: M.bd, w: 1.2, d: "10 4 2 4" }) + "</g>";
             const gi = v.l === 1 ? V.R(156, y - 62, 48 + (v.w ? 0 : e * 24), 124, { f: "rgba(201,138,27,.25)", s: "#c98a1b", w: 2, r: 6 }) : v.l === 2 ? [-1, 1].map(s => { const q = v.w === 1 ? -e * 24 : v.w === 2 ? s * 0 - e * 2 : 0, dx = v.w === 0 ? e * 24 : v.w === 2 ? s * e * 9 : 0; return V.L(`M168 ${y + s * 36}L${V.f(192 + dx)} ${V.f(y + s * 36 + q)}`, { s: "#20242c", w: 14, o: .88 }); }).join("") : "";
-            return p1 + p2 + gi + V.L(`M8 ${y}H176`, { s: M.dan, w: 1.2, d: "10 4 2 4" }) + T(180, 206, x ? "Nối chặt: trục bị uốn thêm, ổ dễ mau hỏng" : !v.e ? "Hai trục thẳng hàng" : v.l === 1 ? "Nối trục bù: răng xê dịch theo độ lệch" : "Cao su biến dạng theo độ lệch", { b: 1, c: x ? M.red : M.green, z: 15 }) + T(180, 236, "cam: tâm trục dẫn, xanh: tâm trục bị dẫn", { z: 14 }) + (v.l === 2 && v.e > 5 ? T(180, 260, "chỉ hợp khi độ lệch nhỏ", { z: 14, c: M.org }) : "");
+            return p1 + p2 + gi + V.L(`M8 ${y}H176`, { s: M.dan, w: 1.2, d: "10 4 2 4" }) + T(180, 206, x ? (v.l === 0 ? "Nối chặt: trục bị uốn thêm, ổ dễ mau hỏng" : "Lệch lớn: cao su bị ép quá mức, mau hỏng") : !v.e ? "Hai trục thẳng hàng" : v.l === 1 ? "Nối trục bù: răng xê dịch theo độ lệch" : "Cao su biến dạng theo độ lệch", { b: 1, c: x ? M.red : M.green, z: 15 }) + T(180, 236, "cam: tâm trục dẫn, xanh: tâm trục bị dẫn", { z: 14 }) + (v.l === 2 && v.e > 5 ? T(180, 260, "chỉ hợp khi độ lệch nhỏ", { z: 14, c: M.org }) : "");
           }
           if (b === 3) {
             const g = v.l === 2 ? .15 : .97, wv = (y, k, c) => V.L("M" + Array.from({ length: 81 }, (_, i) => { const u = i / 80 * 12 - t * 6; return V.S([20 + i * 4, y - k * v.c * (3 * Math.sin(u) + 1.2 * Math.sin(3.1 * u + 1))]); }).join("L"), { s: c, w: 2.6 });
@@ -81,7 +81,7 @@
       buoc: [
         { ten: "Khớp nối làm gì", keo: ["n"], bai: String.raw`Động cơ mua về có sẵn trục, hộp số cũng có sẵn trục. **Khớp nối** nối hai trục đó lại để truyền chuyển động và mômen xoắn.
 
-Khớp nối **không đổi tốc độ**: hai trục luôn quay bằng nhau. Muốn đổi tốc độ phải dùng đai, xích hoặc bánh răng.`, hoi: ["Động cơ quay 960 vòng/phút, qua khớp nối thì trục I quay bao nhiêu?", ["480 vòng/phút", 0, "Khớp nối không giảm tốc."], ["960 vòng/phút", 1, "Đúng. Hai trục nối với nhau nên quay cùng tốc độ."]], so: v => [`n_\\text{I}=n_\\text{đc}=${v.n}\\;\\text{vòng/phút}`] },
+Khớp nối **không đổi tốc độ**: hai trục nối với nhau quay cùng số vòng quay. Muốn đổi tốc độ phải dùng đai, xích hoặc bánh răng.`, hoi: ["Động cơ quay 960 vòng/phút, qua khớp nối thì trục I quay bao nhiêu?", ["480 vòng/phút", 0, "Khớp nối không giảm tốc."], ["960 vòng/phút", 1, "Đúng. Hai trục nối với nhau nên quay cùng tốc độ."]], so: v => [`n_\\text{I}=n_\\text{đc}=${v.n}\\;\\text{vòng/phút}`] },
         { ten: "Mômen tính toán", keo: ["N", "n", "K"], bai: String.raw`Mômen trên trục:
 
 $$M_z=\frac{9\,550\,000\,N}{n}$$
@@ -97,12 +97,12 @@ $N$ tính bằng kW, $n$ bằng vòng/phút thì $M_t$ ra **N·mm**.`, hoi: ["M�
 - **Nối trục bù** cho hai trục xê dịch: nối trục răng nhờ khe hở và răng ăn khớp, nối trục xích nhờ xích nghiêng được trên răng đĩa, nối trục chữ thập nhờ đĩa giữa trượt trong rãnh (chủ yếu bù lệch hướng tâm).
 - **Nối trục đàn hồi** bù được độ lệch **nhỏ** nhờ khâu cao su hoặc lò xo biến dạng.
 
-Độ lệch cho phép của từng cỡ khớp nối tra trong bảng của nhà sản xuất. Kéo độ lệch rồi đổi loại nối trục để so sánh.`, hoi: ["Nối trục ống dùng được khi nào?", ["Hai trục thẳng hàng", 1, "Đúng. Đó là nối trục chặt."], ["Hai trục lệch góc", 0, "Ống cứng sẽ bẻ cong trục."]], so: (v, r) => ({ ct: [r.xau ? "\\text{nối chặt và lệch}\\Rightarrow\\text{trục bị uốn thêm}" : "\\text{làm việc được}"], xau: r.xau }) },
+Độ lệch cho phép của từng cỡ khớp nối tra trong bảng của nhà sản xuất. Kéo độ lệch rồi đổi loại nối trục để so sánh.`, hoi: ["Nối trục ống dùng được khi nào?", ["Hai trục thẳng hàng", 1, "Đúng. Đó là nối trục chặt."], ["Hai trục lệch góc", 0, "Ống cứng sẽ bẻ cong trục."]], so: (v, r) => ({ ct: [r.xau ? (v.l === 0 ? "\\text{nối chặt và lệch}\\Rightarrow\\text{trục bị uốn thêm}" : "\\text{đàn hồi chỉ bù độ lệch nhỏ: phải căn chỉnh lại}") : !v.e ? "\\text{hai trục thẳng hàng: làm việc được}" : "\\text{bù được nếu độ lệch không vượt trị số cho phép của khớp}"], xau: r.xau }) },
         { ten: "Giảm rung", keo: ["c", "l"], bai: String.raw`Động cơ rung thì rung đó truyền sang máy.
 
 **Nối trục đàn hồi** có cao su hoặc lò xo ở giữa. Bộ phận này biến dạng, hút bớt rung và va đập.
 
-Nối trục chặt và nối trục bù không có phần đàn hồi nên gần như truyền hết. (Đồ thị chỉ minh họa, không phải số đo.)`, hoi: ["Phần nào của nối trục vòng đệm đàn hồi làm giảm rung?", ["Then", 0, "Then chỉ truyền mômen."], ["Vòng cao su bọc chốt", 1, "Đúng. Cao su biến dạng và hút rung."]], so: v => [v.l === 2 ? "\\text{có khâu đàn hồi: giảm rung}" : "\\text{không có khâu đàn hồi}"] },
+Nối trục chặt và nối trục bù không có phần đàn hồi nên gần như truyền hết. (Đồ thị chỉ minh họa, không phải số đo.)`, hoi: ["Phần nào của nối trục vòng đệm đàn hồi làm giảm rung?", ["Then", 0, "Then chỉ truyền mômen."], ["Vòng cao su bọc chốt (bu lông)", 1, "Đúng. Cao su biến dạng và hút rung."]], so: v => [v.l === 2 ? "\\text{có khâu đàn hồi: giảm rung}" : "\\text{không có khâu đàn hồi}"] },
         { ten: "Chọn loại", keo: ["a", "b"], bai: String.raw`Hỏi hai câu:
 
 1. Có **va đập, rung** không? Có thì chọn **nối trục đàn hồi**.
@@ -115,9 +115,9 @@ Chọn xong loại thì chọn **cỡ** theo bảng của khớp nối: mômen c
 
 Ở đây kiểm tra **then** lắp đĩa nối lên trục, dùng lại công thức chương 6:
 
-$$\tau_c=\frac{2M_t}{d\,b\,l}\le[\tau]_c\qquad\sigma_d=\frac{4M_t}{d\,h\,l}\le[\sigma]_d$$
+$$\tau_c=\frac{2M_t}{d\,b\,l}\le[\tau_c]\qquad\sigma_d=\frac{4M_t}{d\,h\,l}\le[\sigma_d]$$
 
-Nhớ: **cắt hai bê, dập bốn hát**. Ở đây lấy $[\tau]_c=100$, $[\sigma]_d=120$ N/mm². Vượt giá trị cho phép là **không thỏa** điều kiện bền.`, hoi: ["Then không đủ bền. Cách sửa nào đơn giản nhất?", ["Lắp then dài hơn", 1, "Đúng. $l$ ở mẫu số nên ứng suất giảm."], ["Tăng $K$", 0, "$K$ do máy quyết định, tăng lên thì ứng suất càng lớn."]], so: (v, r) => ({ ct: [`\\tau_c=\\frac{2\\cdot ${kk(r.Mt)}}{${v.d}\\cdot ${r.b}\\cdot ${v.lt}}\\approx${t2(r.tau, r.tau < 10 ? 3 : 2)}\\;\\text{N/mm}^2${r.tau <= 100 ? "\\le" : ">"}[\\tau]_c=100`, `\\sigma_d=\\frac{4\\cdot ${kk(r.Mt)}}{${v.d}\\cdot ${r.h}\\cdot ${v.lt}}\\approx${t2(r.sig, r.sig < 10 ? 3 : 2)}\\;\\text{N/mm}^2${r.sig <= 120 ? "\\le" : ">"}[\\sigma]_d=120`], xau: !r.ok }) },
+Nhớ: **cắt hai bê, dập bốn hát**. Ở đây lấy $[\tau_c]=100$, $[\sigma_d]=120$ N/mm² (giá trị chọn cho bài này; ví dụ ở chương 6 lấy $[\tau_c]=80$, $[\sigma_d]=100$ N/mm²). Vượt giá trị cho phép là **không thỏa** điều kiện bền.`, hoi: ["Then không đủ bền. Cách sửa nào hợp lý?", ["Lắp then dài hơn", 1, "Đúng. $l$ ở mẫu số nên ứng suất giảm. Then không được dài hơn mayơ; không đủ chỗ thì dùng hai then hoặc tăng $d$."], ["Tăng $K$", 0, "$K$ do máy quyết định, tăng lên thì ứng suất càng lớn."]], so: (v, r) => ({ ct: [`\\tau_c=\\frac{2\\cdot ${kk(r.Mt)}}{${v.d}\\cdot ${r.b}\\cdot ${v.lt}}\\approx${t2(r.tau, r.tau < 10 ? 3 : 2)}\\;\\text{N/mm}^2${r.tau <= 100 ? "\\le" : ">"}[\\tau_c]=100`, `\\sigma_d=\\frac{4\\cdot ${kk(r.Mt)}}{${v.d}\\cdot ${r.h}\\cdot ${v.lt}}\\approx${t2(r.sig, r.sig < 10 ? 3 : 2)}\\;\\text{N/mm}^2${r.sig <= 120 ? "\\le" : ">"}[\\sigma_d]=120`], xau: !r.ok }) },
       ],
     },
     gt: String.raw`## 14.1. Khái niệm chung
@@ -255,7 +255,7 @@ Có bộ phận đàn hồi là lò xo bằng thép uốn lượn quanh các ră
     bai: [
       { ten: "Bài 14.1", loai: "Bài thêm: mômen tính toán", hinh: "14.1", de: String.raw`Động cơ điện $N=5$ kW, $n=1960$ vòng/phút kéo băng tải. Tính mômen để chọn khớp nối giữa động cơ và trục I, lấy $K=1{,}3$.`,
         cau: [["$M_z$", "N·mm", 9550000 * 5 / 1960, 0, "Công suất kW, tốc độ vòng/phút thì mômen ra N·mm.", "M_z=\\frac{9\\,550\\,000\\cdot5}{1960}\\approx24\\,362", [[24.362, "Đó là N·m. Ô này hỏi N·mm."]]], ["$M_t$", "N·mm", 1.3 * 9550000 * 5 / 1960, 0, "Nhân hệ số tải trọng $K$ vì lúc mở máy mômen lớn hơn bình thường.", "M_t=1{,}3\\cdot24\\,362\\approx31\\,671", [[18740, "Phải nhân $K$ chứ không chia."]]]] },
-      { ten: "Bài 14.2", loai: "Bài thêm: kiểm tra then của khớp nối", hinh: "14.3", de: String.raw`Nối trục đĩa nối trục III với trục tang băng tải: $N=4{,}64$ kW, $n=326{,}6$ vòng/phút, $K=1{,}4$. Trục $d=45$ mm, then bằng 14 × 9 × 63. $[\tau]_c=100$ N/mm², $[\sigma]_d=120$ N/mm². Then có đủ bền không?`,
+      { ten: "Bài 14.2", loai: "Bài thêm: kiểm tra then của khớp nối", hinh: "14.3", de: String.raw`Nối trục đĩa nối trục III với trục tang băng tải: $N=4{,}64$ kW, $n=326{,}6$ vòng/phút, $K=1{,}4$. Trục $d=45$ mm, then bằng 14 × 9 × 63. $[\tau_c]=100$ N/mm², $[\sigma_d]=120$ N/mm². Then có đủ bền không?`,
         cau: [["$M_t$", "N·mm", 9550000 * 1.4 * 4.64 / 326.6, 0, "Tính mômen trên trục rồi nhân $K$.", "M_t=\\frac{9\\,550\\,000\\cdot1{,}4\\cdot4{,}64}{326{,}6}\\approx189\\,947", [[135677, "Quên nhân $K$."]]], ["$\\tau_c$", "N/mm²", 2 * 9550000 * 1.4 * 4.64 / 326.6 / (45 * 14 * 63), 2, "Cắt hai bê: chiều rộng $b=14$.", "\\tau_c=\\frac{2\\cdot189\\,947}{45\\cdot14\\cdot63}\\approx9{,}57", [[14.89, "Cắt dùng $b=14$, không dùng $h=9$."]]], ["$\\sigma_d$", "N/mm²", 4 * 9550000 * 1.4 * 4.64 / 326.6 / (45 * 9 * 63), 2, "Dập bốn hát: chiều cao $h=9$.", "\\sigma_d=\\frac{4\\cdot189\\,947}{45\\cdot9\\cdot63}\\approx29{,}78", [[19.14, "Dập dùng $h=9$, không dùng $b=14$."], [14.89, "Dập là 4M, cắt mới là 2M."]]]], ket: "$\\tau_c\\approx9{,}57<100$ và $\\sigma_d\\approx29{,}78<120$ N/mm²: then thỏa điều kiện bền, còn dư nhiều." },
       { ten: "Bài 14.3", loai: "Bài thêm: động cơ đốt trong", de: String.raw`Động cơ diesel $N=8$ kW, $n=1500$ vòng/phút kéo bơm ly tâm. Theo bảng 14.1 lấy $K=1{,}5$, sau đó tăng thêm 50% vì là động cơ đốt trong. Tính mômen để chọn khớp nối.`,
         cau: [["$K$ sau khi tăng", "", 2.25, 2, "Tăng 50% là nhân 1,5.", "K=1{,}5\\cdot1{,}5=2{,}25", [[2, "Tăng 50% là nhân 1,5, không phải cộng 0,5."]]], ["$M_z$", "N·mm", 9550000 * 8 / 1500, 0, "Mômen trên trục.", "M_z=\\frac{9\\,550\\,000\\cdot8}{1500}\\approx50\\,933", []], ["$M_t$", "N·mm", 114600, 0, "Nhân $K$ đã tăng.", "M_t=2{,}25\\cdot50\\,933{,}3\\approx114\\,600", [[76400, "Em dùng $K=1{,}5$, quên tăng cho động cơ đốt trong."]]]] },
@@ -301,7 +301,7 @@ Có bộ phận đàn hồi là lò xo bằng thép uốn lượn quanh các ră
 - Nối trục vỏ đàn hồi | Không có vỏ cao su phồng.
 + Nối trục chữ thập | Đúng. Hai vấu vuông góc nhau, lắp vào rãnh của đĩa giữa.
 ? {loxo} Hình bên là loại nối trục:
-- Nối trục vòng đệm đàn hồi | Loại này có vòng cao su bọc chốt.
+- Nối trục vòng đệm đàn hồi | Loại này có vòng cao su bọc chốt (bu lông).
 - Nối trục vỏ đàn hồi | Loại này có vỏ cao su giống bánh xe.
 + Nối trục đàn hồi răng – lò xo | Đúng. Lò xo thép uốn lượn quanh các răng.
 - Nối trục với đĩa đàn hồi hình sao | Loại này có miếng cao su hình cánh quạt.
@@ -323,8 +323,8 @@ Có bộ phận đàn hồi là lò xo bằng thép uốn lượn quanh các ră
     tra: {
       ct: String.raw`Mômen trên trục | M_z=\frac{9\,550\,000\,N}{n} | N·mm, $N$ bằng kW, $n$ bằng vòng/phút
 Mômen tính toán cho khớp nối | M_t=K\,M_z | N·mm
-Kiểm tra cắt then trong khớp nối (chương 6) | \tau_c=\frac{2M_t}{d\,b\,l}\le[\tau]_c | N/mm²
-Kiểm tra dập then trong khớp nối (chương 6) | \sigma_d=\frac{4M_t}{d\,h\,l}\le[\sigma]_d | N/mm²`,
+Kiểm tra cắt then trong khớp nối (chương 6) | \tau_c=\frac{2M_t}{d\,b\,l}\le[\tau_c] | N/mm²
+Kiểm tra dập then trong khớp nối (chương 6) | \sigma_d=\frac{4M_t}{d\,h\,l}\le[\sigma_d] | N/mm²`,
       them: String.raw`## Hệ số tải trọng $K$ (động cơ điện)
 
 | Máy | $K$ |
@@ -344,7 +344,7 @@ Kiểm tra dập then trong khớp nối (chương 6) | \sigma_d=\frac{4M_t}{d\,
 | Răng | răng ngoài lồng trong răng trong | bù |
 | Xích | xích quấn quanh hai đĩa xích | bù |
 | Chữ thập | đĩa giữa có hai rãnh vuông góc | bù |
-| Vòng đệm | chốt bọc cao su | đàn hồi |
+| Vòng đệm | chốt (giáo trình gọi là thân bu lông) bọc cao su | đàn hồi |
 | Hình sao | miếng cao su hình cánh quạt | đàn hồi |
 | Vỏ | vỏ cao su phồng như bánh xe | đàn hồi |
 | Răng – lò xo | lò xo thép uốn lượn quanh răng | đàn hồi |
@@ -369,14 +369,14 @@ $M_t=K\,M_z\le[M]$ của khớp; đường kính lỗ phù hợp $d$ trục; $n\
 Theo lý thuyết chuẩn; ứng suất cho phép tra theo tài liệu thiết kế. $Z$: số chốt hoặc bu lông, $D_0$: đường kính vòng tâm chốt, bu lông.
 
 | Khâu | Điều kiện |
-| Vòng cao su (nối trục vòng đệm đàn hồi), dập | $\sigma_d=\dfrac{2M_t}{Z\,D_0\,d_c\,l_v}\le[\sigma]_d$ |
+| Vòng cao su (nối trục vòng đệm đàn hồi), dập | $\sigma_d=\dfrac{2M_t}{Z\,D_0\,d_c\,l_v}\le[\sigma_d]$ |
 | Chốt (nối trục vòng đệm đàn hồi), uốn | $\sigma_u=\dfrac{M_t\,l_0}{0{,}1\,d_c^3\,D_0\,Z}\le[\sigma]_u$ |
 | Bu lông lắp không khe hở (nối trục đĩa), cắt | $\tau=\dfrac{8M_t}{\pi\,d_b^2\,Z\,D_0}\le[\tau]$ |
 | Bu lông lắp có khe hở (nối trục đĩa), lực siết | $V\ge\dfrac{2M_t}{f\,Z\,D_0}$ để ma sát giữa hai đĩa truyền được mômen |`,
       loi: String.raw`Quên nhân $K$ | Tính khớp nối luôn dùng $M_t=K\,M_z$, không dùng $M_z$.
 Tưởng khớp nối giảm tốc | Hai trục nối với nhau quay cùng tốc độ.
 Lẫn nối trục với ly hợp | Nối trục phải dừng máy mới tháo được. Ly hợp tách được khi đang quay.
-Lẫn nối trục bù với nối trục đàn hồi | Bù là để chịu lệch. Đàn hồi là để giảm rung. Đàn hồi luôn có cao su hoặc lò xo.
+Lẫn nối trục bù với nối trục đàn hồi | Bù là để chịu lệch. Đàn hồi là để giảm rung. Nối trục đàn hồi có khâu đàn hồi (cao su, lò xo…).
 Tăng 50% bằng cách cộng 0,5 | Tăng 50% là nhân với 1,5.
 Kiểm tra chốt, bu lông bằng $M_z$ | Mọi khâu của khớp nối đều tính với $M_t=K\,M_z$.
 Nghĩ nối trục đàn hồi bù được mọi độ lệch | Khâu đàn hồi chỉ bù độ lệch nhỏ; lệch lớn phải dùng nối trục bù hoặc căn chỉnh lại.`,

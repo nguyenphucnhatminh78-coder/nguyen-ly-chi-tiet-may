@@ -123,13 +123,13 @@
             const w = 300 * r.eta, c = r.ham ? M.luc : M.vt;
             return V.R(30, 40, 300, 44, { f: "#fbd9d6", s: M.luc, r: 6 }) + V.R(30, 40, w, 44, { f: "#cfe6da", s: M.vt, r: 6 }) + T(30 + w / 2, 68, `có ích ${vs(r.eta * 100, 0)}%`, { b: 1, c: M.vt }) + T(180, 26, "trục vít dẫn: 100% công suất vào", { z: 14 }) + T(326, 104, `thành nhiệt ${vs(100 - r.eta * 100, 0)}%`, { a: "end", c: M.luc, z: 14 })
               + T(30, 126, r.ham ? "bánh vít dẫn ngược: không quay được trục vít" : `bánh vít dẫn ngược: η′ ≈ ${vs(r.eta2 * 100, 0)}%`, { a: "start", b: 1, z: 13, c: r.ham ? M.luc : M.ink })
-              + (() => { const x = 60, y = 236, aa = r.lam, L = Math.min(210, 86 / Math.tan(aa)); const u = r.ham ? .62 : .62 - ((t * .16) % .5), px = x + L * u, py = y - L * u * Math.tan(aa); return V.L(`M${x} ${y}h${V.f(L)}v${V.f(-L * Math.tan(aa))}Z`, { f: "#dbe7fb", s: M.gia, w: 1.8 }) + V.G(px, py, -aa / D, V.R(-17, -24, 34, 24, { f: F2, s: "#a8780a", w: 1.8, r: 2 })) + V.cung(x, y, 64, 0, -aa, { s: M.phu, w: 2 }) + T(x - 6, y - 4, "λ", { a: "end", b: 1 }); })() + T(180, 266, r.ham ? `λ ≈ ${vs(r.lam / D, 2)}° ≤ ρ ≈ ${vs(r.ro / D, 2)}°: tự hãm` : `λ ≈ ${vs(r.lam / D, 2)}° > ρ ≈ ${vs(r.ro / D, 2)}°: không tự hãm`, { b: 1, c });
+              + (() => { const x = 60, y = 236, aa = r.lam, L = Math.min(210, 86 / Math.tan(aa)); const u = r.ham ? .62 : .62 - ((t * .16) % .5), px = x + L * u, py = y - L * u * Math.tan(aa); return V.L(`M${x} ${y}h${V.f(L)}v${V.f(-L * Math.tan(aa))}Z`, { f: "#dbe7fb", s: M.gia, w: 1.8 }) + V.G(px, py, -aa / D, V.R(-17, -24, 34, 24, { f: F2, s: "#a8780a", w: 1.8, r: 2 })) + V.cung(x, y, 64, 0, -aa, { s: M.phu, w: 2 }) + T(x - 6, y - 4, "λ", { a: "end", b: 1 }); })() + T(180, 266, r.ham ? `λ ≈ ${vs(r.lam / D, 2)}° ≤ ρ ≈ ${vs(r.ro / D, 2)}°: tự hãm (lý thuyết)` : `λ ≈ ${vs(r.lam / D, 2)}° > ρ ≈ ${vs(r.ro / D, 2)}°: không tự hãm`, { b: 1, c });
           }
           return sodo(V, m, 158, v.tr ? 62 : 218, 72, v.tay ? 1 : -1, !!v.q, !!v.tr, 1) + chugiai(V, 262, v.tr ? 226 : 30);
         }, { tuDo: 1 });
       },
       buoc: [
-        { ten: "Kích thước", keo: ["m", "z2"], bai: String.raw`**Trục vít** giống một con ốc bằng thép. **Bánh vít** là bánh răng bằng đồng ôm lấy con ốc đó. Hai trục **vuông góc** và không cắt nhau.
+        { ten: "Kích thước", keo: ["m", "z2"], bai: String.raw`**Trục vít** giống một con ốc bằng thép. **Bánh vít** là bánh răng, vành răng thường bằng đồng, ôm lấy con ốc đó. Hai trục **vuông góc** và không cắt nhau.
 
 Bánh vít tính như bánh răng: $d_2=mZ_2$. Trục vít thì **khác**: đường kính không phụ thuộc $Z_1$ mà dùng **hệ số đường kính** $q$ tra bảng theo $m$:
 
@@ -153,7 +153,7 @@ Càng nhiều đầu mối ren, dốc càng đứng.`, hoi: ["Bước ren $p$ v�
 
 $$v_1=\frac{\pi d_1n_1}{60\cdot1000}\qquad v_t=\frac{v_1}{\cos\lambda}\;\text{(m/s)}$$
 
-Trượt nhiều thì nóng và mòn. Vì vậy vành bánh vít làm bằng **đồng thanh**, và chọn loại đồng theo $v_t$.`, hoi: ["Vì sao vành bánh vít làm bằng đồng mà không làm bằng thép?", ["Đồng cứng hơn thép", 0, "Đồng mềm hơn thép."], ["Đồng trượt trên thép ít ma sát, khó dính", 1, "Đúng. Thép trượt trên thép dễ dính và xước."]], so: (v, r) => [`v_1=\\frac{\\pi\\cdot ${r.d1}\\cdot ${v.n}}{60\\,000}\\approx${d2(r.v1, 3)}\\;\\text{m/s}`, `v_t=\\frac{v_1}{\\cos\\lambda}=\\frac{${d2(r.v1, 3)}}{\\cos ${d2(r.lam / D)}^\\circ}\\approx${d2(r.vt, 3)}\\;\\text{m/s}`] },
+Trượt nhiều thì nóng và mòn. Vì vậy vành bánh vít thường làm bằng **đồng thanh** (khi $v_t<2$ m/s có thể dùng gang), và chọn vật liệu theo $v_t$.`, hoi: ["Vì sao vành bánh vít thường làm bằng đồng mà không làm bằng thép?", ["Đồng cứng hơn thép", 0, "Đồng mềm hơn thép."], ["Đồng trượt trên thép ít ma sát, khó dính", 1, "Đúng. Thép trượt trên thép dễ dính và xước."]], so: (v, r) => [`v_1=\\frac{\\pi\\cdot ${r.d1}\\cdot ${v.n}}{60\\,000}\\approx${d2(r.v1, 3)}\\;\\text{m/s}`, `v_t=\\frac{v_1}{\\cos\\lambda}=\\frac{${d2(r.v1, 3)}}{\\cos ${d2(r.lam / D)}^\\circ}\\approx${d2(r.vt, 3)}\\;\\text{m/s}`] },
         { ten: "Hiệu suất, tự hãm", keo: ["z1", "f", "m"], bai: String.raw`Ren trượt trên răng nên ma sát lớn, một phần công suất biến thành **nhiệt**. Chỉ kể ma sát ăn khớp, khi **trục vít dẫn**:
 
 $$\eta=\frac{\operatorname{tg}\lambda}{\operatorname{tg}(\lambda+\rho)}\qquad\rho=\operatorname{arctg}f$$
@@ -164,11 +164,13 @@ $$\eta'=\frac{\operatorname{tg}(\lambda-\rho)}{\operatorname{tg}\lambda}$$
 
 Khi $\lambda\le\rho$ thì $\eta'\le0$: bánh vít **không** quay ngược được trục vít. Đó là **tự hãm**, giống vật nằm yên trên dốc thoải. Khi tự hãm, hiệu suất thuận $\eta$ dưới 50%.
 
+Điều kiện $\lambda\le\rho$ là tự hãm **theo lý thuyết**, tính với hệ số $f$ đã chọn.
+
 Kéo $Z_1$ về 1 và tăng $f$ để thấy lúc tự hãm.
 
 ::note Lưu ý an toàn
-Tự hãm phụ thuộc hệ số ma sát. Khi rung động, va đập, bôi trơn tốt hơn hoặc ren mòn, $f$ có thể giảm và bộ truyền có thể mất tự hãm. Vì vậy thiết bị nâng vẫn phải có **phanh** và cơ cấu an toàn riêng, không chỉ dựa vào tự hãm.
-::`, hoi: ["Máy cần hiệu suất cao thì chọn $Z_1$ thế nào?", ["Nhiều đầu mối", 1, "Đúng. $\\lambda$ lớn thì hiệu suất cao, nhưng thường không tự hãm."], ["Một đầu mối", 0, "Một đầu mối có $\\lambda$ nhỏ nên hiệu suất thấp nhất."]], so: (v, r) => ({ ct: [`\\rho=\\operatorname{arctg}${d2(r.f)}\\approx${d2(r.ro / D)}^\\circ,\\quad\\lambda\\approx${d2(r.lam / D)}^\\circ`, `\\eta=\\frac{\\operatorname{tg}${d2(r.lam / D)}^\\circ}{\\operatorname{tg}(${d2(r.lam / D)}^\\circ+${d2(r.ro / D)}^\\circ)}\\approx${d2(r.eta, 3)}`, r.ham ? `\\lambda\\le\\rho\\;\\Rightarrow\\;\\eta'=\\frac{\\operatorname{tg}(\\lambda-\\rho)}{\\operatorname{tg}\\lambda}\\le0:\\;\\text{tự hãm}` : `\\eta'=\\frac{\\operatorname{tg}(\\lambda-\\rho)}{\\operatorname{tg}\\lambda}${(r.lam - r.ro) / D >= 1 ? `=\\frac{\\operatorname{tg}(${d2(r.lam / D, 3)}^\\circ-${d2(r.ro / D, 3)}^\\circ)}{\\operatorname{tg}${d2(r.lam / D, 3)}^\\circ}` : ""}\\approx${d2(r.eta2, 3)}:\\;\\text{bánh vít dẫn ngược được}`] }) },
+Hệ số $f$ thực tế không cố định. Khi rung động, va đập, bôi trơn tốt hơn, vận tốc trượt tăng hoặc ren mòn, $f$ có thể giảm và bộ truyền có thể mất tự hãm; $\lambda$ càng sát $\rho$ thì càng dễ mất. Tự hãm trên hình **không** bảo đảm giữ được tải trong thực tế. Vì vậy thiết bị nâng vẫn phải có **phanh** và cơ cấu an toàn riêng, không chỉ dựa vào tự hãm.
+::`, hoi: ["Máy cần hiệu suất cao thì chọn $Z_1$ thế nào?", ["Nhiều đầu mối", 1, "Đúng. $\\lambda$ lớn thì hiệu suất cao, nhưng thường không tự hãm."], ["Một đầu mối", 0, "Một đầu mối có $\\lambda$ nhỏ nên hiệu suất thấp nhất."]], so: (v, r) => ({ ct: [`\\rho=\\operatorname{arctg}${d2(r.f)}\\approx${d2(r.ro / D)}^\\circ,\\quad\\lambda\\approx${d2(r.lam / D)}^\\circ`, `\\eta=\\frac{\\operatorname{tg}${d2(r.lam / D)}^\\circ}{\\operatorname{tg}(${d2(r.lam / D)}^\\circ+${d2(r.ro / D)}^\\circ)}\\approx${d2(r.eta, 3)}`, r.ham ? `\\lambda\\le\\rho\\;\\Rightarrow\\;\\eta'=\\frac{\\operatorname{tg}(\\lambda-\\rho)}{\\operatorname{tg}\\lambda}\\le0:\\;\\text{tự hãm (lý thuyết)}` : `\\eta'=\\frac{\\operatorname{tg}(\\lambda-\\rho)}{\\operatorname{tg}\\lambda}${(r.lam - r.ro) / D >= 1 ? `=\\frac{\\operatorname{tg}(${d2(r.lam / D, 3)}^\\circ-${d2(r.ro / D, 3)}^\\circ)}{\\operatorname{tg}${d2(r.lam / D, 3)}^\\circ}` : ""}\\approx${d2(r.eta2, 3)}:\\;\\text{bánh vít dẫn ngược được}`] }) },
         { ten: "Chiều của lực", keo: ["tay", "q", "tr"], bai: String.raw`Khi **trục vít là khâu dẫn**, làm theo thứ tự sau:
 
 1. Ren phải dùng **tay phải**, ren trái dùng **tay trái**. Nắm các ngón theo chiều quay trục vít. **Ngón cái** chỉ $P_{a1}$.
@@ -176,7 +178,9 @@ Tự hãm phụ thuộc hệ số ma sát. Khi rung động, va đập, bôi tr�
 3. $P_1$ ngược chiều quay của trục vít tại chỗ ăn khớp. $P_{a2}$ ngược $P_1$.
 4. Hai lực hướng tâm đi về **trục của mình**.
 
-$$P_{a1}=P_2\qquad P_{a2}=P_1\qquad P_{r1}=P_{r2}=P_2\operatorname{tg}\alpha$$
+$$P_{a1}=P_2\qquad P_{a2}=P_1$$
+
+$$P_{r1}=P_{r2}=P_2\operatorname{tg}\alpha$$
 
 Trên hình: lực lên **trục vít** màu đỏ, lực lên **bánh vít** màu xanh dương; mỗi cặp đỏ – xanh là lực và phản lực, cùng phương, ngược chiều. Công thức $P_r$ bỏ qua ma sát, là công thức gần đúng của giáo trình.`, hoi: ["Đổi chiều quay trục vít thì lực nào **không** đổi chiều?".replace(/\*\*/g, ""), ["Lực hướng tâm", 1, "Đúng. Nó luôn đi về trục của mình."], ["Lực dọc trục", 0, "Lực dọc trục đổi chiều theo chiều quay."]], so: (v, r) => { const h = huong(v.tay ? 1 : -1, !!v.q, !!v.tr); return [`P_{a1}\\;\\text{${h.pa1 > 0 ? "sang phải" : "sang trái"}},\\quad P_2\\;\\text{${h.pa1 > 0 ? "sang trái" : "sang phải"}}`, `\\text{Bánh vít quay ${h.thuan ? "cùng" : "ngược"} chiều kim đồng hồ}`]; } },
       ],
@@ -697,7 +701,7 @@ $$m\sqrt[3]q\ge247\sqrt[3]{\frac{KN_2}{y\,Z_2\,n_2\,[\sigma]_u}}\tag{10.14}$$
 ? Ưu điểm của bộ truyền trục vít – bánh vít:
 - Có khả năng tự hãm | Đúng nhưng chưa đủ.
 - Tỉ số truyền lớn | Đúng nhưng chưa đủ.
-- Kết cấu nhỏ gọn | Đúng nhưng chưa đủ.
+- Làm việc êm, ít tiếng ồn | Đúng nhưng chưa đủ.
 + Tất cả đều đúng | Đúng.
 ? {q12} Trục vít quay như hình (mặt trước đi xuống). Chọn cách phân tích lực đúng:
 + $P_{a1}$ sang trái, $P_2$ sang phải, bánh vít quay ngược chiều kim đồng hồ | Đúng. Ren trái nên dùng bàn tay trái: ngón cái chỉ sang trái. $P_2$ ngược lại, kéo đáy bánh vít sang phải.

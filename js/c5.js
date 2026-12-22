@@ -40,7 +40,7 @@
       "5.13": giap, "5.14": V => hop(V, 0), "5.15": ngang, "5.16": V => hop(V, 1),
       "5.17": V => V.khung(430, 230, "Mặt cắt mối hàn góc: tiết diện nguy hiểm n–n là đường phân giác", m => {
         const { R, L, T } = V;
-        return R(50, 140, 330, 60, { f: m.gach }) + R(50, 60, 190, 80, { f: m.gachx }) + L("M240 60L320 140H240Z", { f: MH }) + L("M234 146L286 94", { s: V.M.dan, w: 3 }) + T(222, 158, "n", { c: V.M.dan, b: 1 }) + T(296, 92, "n", { c: V.M.dan, b: 1 }) + L("M224 60V140", { ...KT, m: hai(m) }) + T(212, 105, "δ", { i: 1 }) + L("M240 132H320", { ...KT, m: hai(m) }) + T(330, 136, "δ", { i: 1, a: "start" }) + V.nhan(270, 110, 335, 50, "k = 0,7δ", "start", { c: V.M.dan });
+        return R(50, 140, 330, 60, { f: m.gach }) + R(50, 60, 190, 80, { f: m.gachx }) + L("M240 60L320 140H240Z", { f: MH }) + L("M234 146L286 94", { s: V.M.dan, w: 3 }) + T(222, 158, "n", { c: V.M.dan, b: 1 }) + T(296, 92, "n", { c: V.M.dan, b: 1 }) + L("M224 60V140", { ...KT, m: hai(m) }) + T(212, 105, "δ", { i: 1 }) + L("M240 132H320", { ...KT, m: hai(m) }) + T(330, 136, "δ", { i: 1, a: "start" }) + V.nhan(255, 125, 345, 100, "k = 0,7δ", "start", { c: V.M.dan });
       }),
       "bon": V => V.khung(420, 310, "Bốn mối ghép hàn a, b, c, d", m => [["chuT", 0, 0, "a"], ["chong", 210, 0, "b"], ["chuL", 0, 155, "c"], ["giap", 210, 155, "d"]].map(([f, x, y, t]) => V.anh(`hinh/c5/${f}.webp`, x, y, 205, 141) + V.T(x + 16, y + 20, t + ".", { b: 1 })).join("")),
       "bon2": V => V.khung(420, 310, "Bốn mối ghép a, b, c, d", m => [["hinh/c4/h5.webp", 0, 0, "a"], ["hinh/c5/chong.webp", 210, 0, "b"], ["hinh/chuong/c6.webp", 0, 155, "c"], ["hinh/chuong/c7.webp", 210, 155, "d"]].map(([f, x, y, t]) => V.anh(f, x + 14, y, 185, 141) + V.T(x + 10, y + 20, t + ".", { b: 1 })).join(""))
@@ -74,7 +74,7 @@
 
 - **Hàn nóng chảy:** kim loại chảy ra và tự hòa vào nhau, không cần ép. Ví dụ hàn hồ quang, hàn khí, TIG, MIG.
 - **Hàn nóng dẻo:** nung cho dẻo rồi **ép** lại. Ví dụ hàn điểm, hàn ma sát.`,
-          hoi: ["Vỏ xe ô tô được ghép bằng máy kẹp hai tấm tôn, cho dòng điện chạy qua rồi ép. Đó là loại hàn nào?", ["Hàn nóng chảy", 0, "Có lực ép nên không xếp vào hàn nóng chảy."], ["Hàn nóng dẻo (hàn điểm)", 1, "Đúng. Kim loại chỉ dẻo ra rồi được ép dính lại."]], so: () => ["\\text{Không cần đinh, không cần khoan lỗ.}"] },
+          hoi: ["Vỏ xe ô tô được ghép bằng máy kẹp hai tấm tôn, cho dòng điện chạy qua rồi ép. Đó là loại hàn nào?", ["Hàn nóng chảy", 0, "Giáo trình xếp các cách hàn có lực ép, như hàn điểm, vào nhóm nóng dẻo."], ["Hàn nóng dẻo (hàn điểm)", 1, "Đúng. Giáo trình xếp hàn điểm vào nhóm hàn nóng dẻo vì phải có lực ép để hai tấm dính lại."]], so: () => ["\\text{Không cần đinh, không cần khoan lỗ.}"] },
         { ten: "Hàn giáp mối", keo: ["P", "de", "b"], bai: `Hai tấm đặt đối đầu nhau, đường hàn lấp kín khe giữa. Lực kéo đi thẳng qua đường hàn nên mối hàn chịu **kéo** như chính tấm thép.
 
 Tiết diện tính toán là $b\\cdot\\delta$ (dùng nguyên bề dày, không nhân 0,7):
@@ -110,7 +110,7 @@ $$\\tau_c=\\frac{P}{0{,}7\\delta(2l_d+l_n)}+\\frac{M_u}{0{,}7\\delta\\left(l_d l
 
 Dòng cuối cho chiều dài hàn dọc **nhỏ nhất** $l_{d,\\min}$ để thỏa điều kiện trên. Khi thiết kế phải chọn $l_d\\ge l_{d,\\min}$ (làm tròn lên).`,
           hoi: ["Chỉ có lực kéo. $l_n=100$, hai đường dọc mỗi đường 150 mm. Tổng chiều dài hàn?", ["250 mm", 0, "Có hai đường dọc, phải tính cả hai."], ["400 mm", 1, "Đúng. 2 · 150 + 100 = 400 mm."]],
-          so: (v, r) => { const x = r.hP + r.hM, lm = ldMin(v.P * 1e3, v.M * 1e6, v.b, r.k, TC), dai = v.ld > 50 * v.de; return { ct: [`\\tau_P${bs(r.hP, 1)},\\quad \\tau_M${bs(r.hM, 1)},\\quad \\tau_c=\\tau_P+\\tau_M${bs(x, 1)}\\ \\mathrm{N/mm^2}`, lm > 0 ? `l_{d,\\min}${bs(lm, 1)}\\ \\mathrm{mm}` : `\\text{Chỉ đường hàn ngang đã thỏa: }l_{d,\\min}=0`], xau: x > TC || dai, loi: (x > TC ? "$\\tau_c>[\\tau_c]=96\\ \\mathrm{N/mm^2}$: không thỏa điều kiện bền, phải hàn dọc dài hơn." : "$\\tau_c\\le[\\tau_c]=96\\ \\mathrm{N/mm^2}$: thỏa điều kiện bền.") + (dai ? ` Nhưng $l_d>50\\delta=${50 * v.de}$ mm: vượt giới hạn của giáo trình.` : lm > 50 * v.de ? ` Lưu ý: $l_{d,\\min}>50\\delta$, nên tăng $\\delta$ hoặc $l_n$.` : "") }; } }
+          so: (v, r) => { const x = r.hP + r.hM, lm = ldMin(v.P * 1e3, v.M * 1e6, v.b, r.k, TC), dai = v.ld > 50 * v.de; return { ct: [`\\tau_P${bs(r.hP, 1)},\\quad \\tau_M${bs(r.hM, 1)},\\quad \\tau_c=\\tau_P+\\tau_M${bs(x, 1)}\\ \\mathrm{N/mm^2}`, lm > 0 ? `l_{d,\\min}${bs(lm, 1)}\\ \\mathrm{mm}` : `\\text{Chỉ đường hàn ngang đã thỏa: }l_{d,\\min}=0`], xau: x > TC || dai, loi: (x > TC ? "$\\tau_c>[\\tau_c]=96\\ \\mathrm{N/mm^2}$: không thỏa điều kiện bền. Có thể tăng $l_d$ đến ít nhất $l_{d,\\min}$." : "$\\tau_c\\le[\\tau_c]=96\\ \\mathrm{N/mm^2}$: thỏa điều kiện bền.") + (dai ? ` Nhưng $l_d>50\\delta=${50 * v.de}$ mm: vượt giới hạn của giáo trình.` : lm > 50 * v.de ? ` Lưu ý: $l_{d,\\min}>50\\delta$, nên tăng $\\delta$ hoặc $l_n$.` : "") }; } }
       ]
     },
     gt: String.raw`
@@ -289,19 +289,19 @@ $$\tau_c=\frac{P}{0{,}7\,\delta(2l_d+l_n)}+\frac{M_u}{0{,}7\,\delta\left(l_d\,l_
     ],
 
     tn: `
-? Theo điều kiện làm việc, có các phương pháp hàn nào sau đây?
-- Hàn ở trạng thái nóng chảy và hàn ở trạng thái nóng dẻo | Đây là phân loại theo trạng thái vật liệu.
+? Theo công dụng, có các phương pháp hàn nào sau đây?
+- Hàn ở trạng thái nóng chảy và hàn ở trạng thái nóng dẻo | Đây là phân loại theo hình thức công nghệ.
 + Hàn chắc và hàn kín | Hàn chắc để chịu lực, hàn kín để không rò rỉ.
-- Hàn giáp mối, hàn chồng và hàn góc | Đây là phân loại theo vị trí tấm ghép.
+- Hàn giáp mối, hàn chồng và hàn góc | Đây là phân loại theo hình dáng mối ghép.
 - Hàn khô và hàn ướt | Giáo trình không phân loại theo cách này.
-? Theo trạng thái vật liệu hàn, có các phương pháp hàn nào sau đây?
+? Theo hình thức công nghệ (trạng thái kim loại khi hàn), có các phương pháp hàn nào sau đây?
 + Hàn ở trạng thái nóng chảy và hàn ở trạng thái nóng dẻo | Kim loại chảy ra thì không cần ép, chỉ dẻo thì phải ép.
-- Hàn chắc và hàn kín | Đây là phân loại theo điều kiện làm việc.
-- Hàn giáp mối, hàn chồng và hàn góc | Đây là phân loại theo vị trí tấm ghép.
+- Hàn chắc và hàn kín | Đây là phân loại theo công dụng.
+- Hàn giáp mối, hàn chồng và hàn góc | Đây là phân loại theo hình dáng mối ghép.
 - Hàn khô và hàn ướt | Giáo trình không phân loại theo cách này.
-? Theo vị trí của tấm ghép hàn, có các phương pháp hàn nào sau đây?
-- Hàn ở trạng thái nóng chảy và hàn ở trạng thái nóng dẻo | Đây là phân loại theo trạng thái vật liệu.
-- Hàn chắc và hàn kín | Đây là phân loại theo điều kiện làm việc.
+? Theo hình dáng mối ghép, có các phương pháp hàn nào sau đây?
+- Hàn ở trạng thái nóng chảy và hàn ở trạng thái nóng dẻo | Đây là phân loại theo hình thức công nghệ.
+- Hàn chắc và hàn kín | Đây là phân loại theo công dụng.
 + Hàn giáp mối, hàn chồng và hàn góc | Phân loại theo cách đặt hai tấm với nhau.
 - Hàn khô và hàn ướt | Giáo trình không phân loại theo cách này.
 ? {5.1} Phương pháp hàn trên hình có tên gọi là gì?
@@ -334,19 +334,19 @@ $$\tau_c=\frac{P}{0{,}7\,\delta(2l_d+l_n)}+\frac{M_u}{0{,}7\,\delta\left(l_d\,l_
 - Ít tốn vật liệu (2) | Đúng nhưng chưa đủ.
 - Dễ tự động hóa (3) | Đúng nhưng chưa đủ.
 + Cả (1), (2), (3) đều đúng | Cả ba đều là ưu điểm của mối ghép hàn.
-? {bon} Hình nào là mối hàn giáp mí?
+? {bon} Hình nào là mối hàn giáp mối (giáp mí)?
 - Hình a | Hai tấm vuông góc: hàn góc chữ T.
 - Hình b | Hai tấm chồng lên nhau: hàn chồng.
 - Hình c | Hai tấm vuông góc ở mép: hàn góc chữ L.
 + Hình d | Hai tấm nằm ngang bằng, đối đầu nhau.
-? {bon} Hình nào là mối hàn chồng mí?
+? {bon} Hình nào là mối hàn chồng?
 - Hình a | Hàn góc chữ T.
 + Hình b | Tấm này đặt chồng lên tấm kia.
 - Hình c | Hàn góc chữ L.
-- Hình d | Hàn giáp mí.
+- Hình d | Hàn giáp mối.
 ? {bon} Hình nào là mối hàn góc?
 - Chỉ hình b | Hình b là hàn chồng.
-- Chỉ hình d | Hình d là hàn giáp mí.
+- Chỉ hình d | Hình d là hàn giáp mối.
 + Hình a và hình c | Hai tấm vuông góc với nhau: chữ T và chữ L.
 - Hình b và hình d | Hai hình này các tấm song song với nhau.
 ? Mối hàn thường thích hợp cho loại thép nào?

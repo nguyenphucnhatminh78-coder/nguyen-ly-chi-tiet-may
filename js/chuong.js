@@ -61,6 +61,9 @@ window.Chuong = (() => {
     const ve = () => {
       const r = H.tinh(v), g = B[b].so(v, r), ds = Array.isArray(g) ? { ct: g } : g;
       veHinh(r);
+      // Bước có hình tĩnh ở một số thông số (ví dụ sơ đồ tách nhóm ch.1): nút Chạy/Dừng mờ đi cho khớp với hình
+      const nut = q("[data-chay]"), tinh = !!(B[b].tinh && B[b].tinh(v));
+      if (nut) { nut.disabled = tinh; nut.title = tinh ? "Sơ đồ tĩnh: kéo thanh về 0 để xem cơ cấu chuyển động" : ""; nut.textContent = tinh ? "Chạy" : chay ? "Dừng" : "Chạy"; }
       q(".live").className = "live" + (ds.xau ? " xau" : "");
       q(".live").innerHTML = (ds.ct || []).map(x => `<div>${tex("\\displaystyle " + x)}</div>`).join("") + (ds.loi ? `<p><b>${chu(ds.loi)}</b></p>` : "");
     };
@@ -167,7 +170,7 @@ window.Chuong = (() => {
     if (tam) tam.dung();
     dang = c; muc = 0;
     const o = $("#trang-chuong"), K = c.ma;
-    o.innerHTML = `<div class="chap"><div class="wrap"><p class="small">Chương ${c.so}</p><h1>${c.ten}</h1><p class="cq">${c.hoi}</p></div></div>
+    o.innerHTML = `<div class="chap"><div class="wrap"><p class="small">Chương ${c.so}</p><h1>${c.ten}</h1><p class="cq">${chu(c.hoi)}</p></div></div>
       <div class="tabs"><div class="wrap" role="tablist" aria-label="Các phần của chương" data-ten="Chương ${c.so} · ${c.ten.replace(/"/g, "&quot;")}">${[["hoc", "Học"], ["gt", "Giáo trình"], ["lam", "Làm bài"], ["tra", "Tra cứu"]].map(([k, t]) => `<button type="button" role="tab" data-tab="${k}">${t}</button>`).join("")}</div></div>
       ${["hoc", "gt", "lam", "tra"].map(k => `<section class="panel" role="tabpanel" data-p="${k}" hidden></section>`).join("")}`;
     const p = k => $(`[data-p="${k}"]`, o);

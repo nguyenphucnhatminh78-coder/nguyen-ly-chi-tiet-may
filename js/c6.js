@@ -107,7 +107,7 @@ $$l\\ge\\frac{2M_z}{b\\,d\\,[\\tau_c]}\\qquad l\\ge\\frac{4M_z}{h\\,d\\,[\\sigma
 Hai số này là chiều dài **nhỏ nhất**. Lấy số **lớn hơn**, rồi làm tròn **lên** theo dãy tiêu chuẩn: … 28, 32, 36, 40, 45, 50, 56, 63, 70, 80 …
 
 Ở đây $l$ là chiều dài làm việc của then, giáo trình lấy bằng chiều dài then (then đầu vuông). Với then đầu tròn, chiều dài làm việc chỉ khoảng $l-b$.`,
-          hoi: ["Cắt cần 18,3 mm, dập cần 45,5 mm. Chọn then dài bao nhiêu?", ["18 mm", 0, "Đủ cắt nhưng hông then sẽ bị dập."], ["45 mm", 0, "Nhỏ hơn 45,5 mm một chút nên chưa đủ."], ["50 mm", 1, "Đúng. Số lớn hơn là 45,5, làm tròn lên trong dãy tiêu chuẩn là 50."]],
+          hoi: ["Ví dụ 6.2: cắt cần 18,3 mm, dập cần 45,5 mm. Chọn then dài bao nhiêu?", ["18 mm", 0, "Đủ cắt nhưng hông then sẽ bị dập."], ["45 mm", 0, "Nhỏ hơn 45,5 mm một chút nên chưa đủ."], ["50 mm", 1, "Đúng. Số lớn hơn là 45,5, làm tròn lên trong dãy tiêu chuẩn là 50."]],
           so: (v, r) => { const c = Math.max(r.lc, r.ld), ok = r.l >= c, ch = DAI.find(x => x >= c), ld = n => (n < c ? "<" : "\\ge"); return { ct: [`\\text{cắt: } l\\ge\\frac{2M_z}{b\\,d\\,[\\tau_c]}${bs(r.lc, 2)}\\ \\mathrm{mm}`, `\\text{dập: } l\\ge\\frac{4M_z}{h\\,d\\,[\\sigma_d]}${bs(r.ld, 2)}\\ \\mathrm{mm}`, `l=${r.l}${ld(r.l)}${s(c, 2)}\\ \\mathrm{mm}`], xau: !ok, loi: !ok ? (ch ? `Then ${r.l} mm chưa thỏa điều kiện bền: chiều dài tiêu chuẩn nhỏ nhất thỏa là ${ch} mm.` : `Then ${r.l} mm chưa thỏa điều kiện bền, và cần dài hơn 200 mm: nên tăng đường kính trục hoặc dùng trục then.`) : r.l === ch ? "Thỏa các điều kiện bền đang xét. Đây là chiều dài tiêu chuẩn nhỏ nhất thỏa." : `Thỏa các điều kiện bền đang xét. Chiều dài tiêu chuẩn nhỏ nhất thỏa là ${ch} mm.` }; } },
         { ten: "Trục then", keo: ["Z", "N", "n"], bai: `Khi mômen lớn, một then có thể không thỏa điều kiện bền dập. **Trục then** (then hoa) có nhiều then làm liền với trục, các răng chia nhau chịu lực và giữ bánh răng đồng tâm hơn.
 
@@ -396,7 +396,7 @@ $$\sigma_d=\frac{2\cdot 150000}{28\cdot 0{,}75\cdot 6\cdot 160}\approx 14{,}9\ \
 `,
 
     bai: [
-      { ten: "Bài tập 6.1", loai: "Kiểm tra bền then bằng", hinh: "6.10", de: "Then bằng lắp bánh răng lên trục thép $d=50$ mm, truyền $M_z=135$ N·m. Then có $l=50$, $b=16$, $h=10$ mm. $[\\sigma_d]=100$, $[\\tau_c]=87\\ \\mathrm{N/mm^2}$.",
+      { ten: "Bài tập 6.1", loai: "Kiểm tra bền then bằng", hinh: "6.10", de: "Then bằng lắp bánh răng lên trục thép $d=50$ mm, truyền $M_z=135$ N·m. Then cho sẵn trong đề (không tra bảng): $l=50$, $b=16$, $h=10$ mm. $[\\sigma_d]=100$, $[\\tau_c]=87\\ \\mathrm{N/mm^2}$.",
         cau: [
           ["Ứng suất cắt $\\tau_c$", "N/mm²", 6.75, 2, "Đổi $135$ N·m $=135000$ N·mm. Mặt bị cắt là $b\\cdot l$.", "\\tau_c=\\frac{2M_z}{b\\,l\\,d}=\\frac{2\\cdot 135000}{16\\cdot 50\\cdot 50}=6{,}75\\ \\mathrm{N/mm^2}", [[13.5, "Cắt dùng số 2, dập mới dùng số 4."], [.00675, "Em quên đổi N·m ra N·mm: nhân 1000."], [10.8, "Cắt dùng bề rộng b, không dùng h."]]],
           ["Ứng suất dập $\\sigma_d$", "N/mm²", 21.6, 1, "Chỉ nửa chiều cao then chịu ép, nên có số 4.", "\\sigma_d=\\frac{4M_z}{h\\,l\\,d}=\\frac{4\\cdot 135000}{10\\cdot 50\\cdot 50}=21{,}6\\ \\mathrm{N/mm^2}", [[10.8, "Chỉ h/2 chịu dập nên phải là 4M."], [13.5, "Dập dùng chiều cao h, không dùng b."]]]
@@ -517,7 +517,7 @@ $$\sigma_d=\frac{2\cdot 150000}{28\cdot 0{,}75\cdot 6\cdot 160}\approx 14{,}9\ \
 - 9,5 N/mm² | Dùng nhầm số 4 của công thức dập.
 - 7,14 N/mm² | Thay số sai.
 ? Cũng then 14×12×50 mm đó, $M_z=100$ N·m, trục 60 mm. Ứng suất dập là bao nhiêu?
-- 5,55 N/mm² | Dùng nhầm số 2 của công thức cắt.
+- 5,56 N/mm² | Dùng nhầm số 2 của công thức cắt.
 - 2,27 N/mm² | Thay số sai.
 + 11,1 N/mm² | $\\frac{4\\cdot 100000}{12\\cdot 50\\cdot 60}=11{,}1$.
 - 22,2 N/mm² | Gấp đôi kết quả đúng.
@@ -526,7 +526,7 @@ $$\sigma_d=\frac{2\cdot 150000}{28\cdot 0{,}75\cdot 6\cdot 160}\approx 14{,}9\ \
 - 56 mm | Cộng sai.
 - 58 mm | Đó là đường kính ngoài.
 - 52 mm | Cộng sai.
-? Trục then 8×50×58 mm dài 70 mm, răng chữ nhật, vát cạnh 1×45°. Diện tích chịu dập của một răng?
+? Trục then 8×50×58 mm dài 70 mm, răng chữ nhật, vát cạnh 1×45° (bỏ qua góc lượn $r$). Diện tích chịu dập của một răng?
 - 160 mm² | Tính sai.
 - 190 mm² | Tính sai.
 + 210 mm² | $(4-1)\\cdot 70=210$.

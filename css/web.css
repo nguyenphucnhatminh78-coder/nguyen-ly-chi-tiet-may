@@ -126,14 +126,17 @@ a.card .st { color: var(--blue); font-weight: 600; }
 .sim { position: sticky; top: calc(var(--top-h) + var(--tabs-h) + 12px); max-height: calc(100vh - var(--top-h) - var(--tabs-h) - 20px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .sim .mp svg, #mo-phong svg { max-height: var(--svg-max, none); }
 #mo-phong svg { height: auto; }
-.simhead [data-phong] { padding: 8px 10px; }
+.simhead [data-phong] { padding: 8px 10px; min-width: 44px; }
 .simhead { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .sim svg text, .mp svg text { font-family: var(--font); }
 .sim svg text { font-weight: 600; font-size: 14px; }
 .sim svg text:not(.mp *) { fill: var(--ink); }
 .sim svg .n { fill: var(--muted); font-weight: 500; }
-.sl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding-top: 8px; font-size: .95rem; }
-.sl input { grid-column: 1 / -1; width: 100%; height: 32px; accent-color: var(--blue); margin: 0; }
+/* Nhãn và số cùng hàng; ô hẹp thì số xuống dòng dưới nhãn (không bẻ nhãn thành nhiều dòng) */
+.sl { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; padding-top: 8px; font-size: .95rem; }
+.sl > span { flex: 1 1 auto; }
+.sl output { margin-left: auto; }
+.sl input { flex: 1 0 100%; width: 100%; height: 32px; accent-color: var(--blue); margin: 0; }
 .sl output { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
 #thanh-truot, .thanh { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0 24px; }
 .live { background: #eef3ff; border-left: 3px solid #8aa8e8; border-radius: var(--rs); padding: 10px 14px 12px; margin-top: 12px; overflow-x: auto; overflow-y: hidden; }
@@ -153,7 +156,7 @@ a.card .st { color: var(--blue); font-weight: 600; }
 .lien { white-space: nowrap; }
 .note { background: #fff5ec; border-radius: var(--rs); padding: 12px 14px; }
 .note b { color: var(--warn); }
-.ask { border: 1px solid var(--line); border-radius: var(--rs); padding: 14px; }
+.ask { background: #f5f7fb; border-radius: var(--rs); padding: 14px; }
 .ask > b { display: block; margin-bottom: 10px; }
 .opt { display: grid; gap: 8px; }
 .opt button { justify-content: flex-start; text-align: left; color: var(--ink); font-weight: 500; line-height: 1.45; }
@@ -216,7 +219,7 @@ footer p + p { margin-top: 6px; }
   .sim .mp svg text { font-size: 14px; }
   .hero .wrap, .lab { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .hero { padding: 28px 0; }
-  .sim { position: static; }
+  .sim { position: static; max-height: none; overflow: visible; }
   .lab { gap: 14px; }
 }
 @media (max-width: 640px) {
@@ -289,7 +292,7 @@ figure img { display: block; max-width: 100%; height: auto; margin-inline: auto;
   .cards { grid-template-columns: minmax(0, 1fr); }
   .card { grid-template-columns: 136px minmax(0, 1fr); grid-template-rows: none; align-items: center; padding: 10px; }
   #may span { font-size: .75rem; }
-  #may-chay { font-size: 0; gap: 0; width: 34px; min-height: 34px; padding: 0; left: 6px; bottom: 6px; border-radius: 50%; }
+  #may-chay { font-size: 0; gap: 0; width: 40px; min-height: 40px; padding: 0; left: 6px; bottom: 6px; border-radius: 50%; }
   #may span:nth-of-type(2) { left: 23% !important; top: 7% !important; }
   #may span:nth-of-type(3) { left: 76% !important; top: -2% !important; }
   #may span:nth-of-type(4) { left: 87% !important; top: 8% !important; }
@@ -304,10 +307,12 @@ figure img { display: block; max-width: 100%; height: auto; margin-inline: auto;
 /* ---- Hình phóng to (nút ⤢ hoặc phím F) : khung mô phỏng phủ cả màn hình, hình bên trái, thông số và kết quả bên phải ---- */
 html.co-phong { overflow: hidden; }
 html .sim.to { position: fixed; inset: 0; z-index: 100; max-height: none; top: 0; border: 0; border-radius: 0; overflow: auto; padding: 14px max(18px, (100vw - 1760px) / 2) 18px;
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 25%); grid-template-rows: auto auto; grid-auto-rows: auto; align-content: start; gap: 0 28px; }
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 28%); grid-template-rows: auto auto; grid-auto-rows: auto; align-content: start; gap: 0 28px; }
 .sim.to > .simhead { grid-column: 1 / -1; padding-bottom: 8px; border-bottom: 1px solid #e3e9f2; }
-.sim.to > .mp, .sim.to > #mo-phong { grid-column: 1; grid-row: 2 / span 6; align-self: start; padding-top: 8px; }
-.sim.to > :not(.simhead, .mp, #mo-phong) { grid-column: 2; }
+/* Phóng to: cột trái là hình, kết quả thay số nằm ngay dưới hình; cột phải là thanh trượt. Hình được thu cho chừa chỗ kết quả (vua() trong chung.js) */
+.sim.to > .mp, .sim.to > #mo-phong { grid-column: 1; grid-row: 2; align-self: start; padding-top: 8px; }
+.sim.to > .live { grid-column: 1; grid-row: 3; align-self: start; }
+.sim.to > :not(.simhead, .mp, #mo-phong, .live) { grid-column: 2; grid-row: 2 / span 2; align-self: start; }
 .sim.to > .thanh, .sim.to > #thanh-truot { grid-template-columns: minmax(0, 1fr); padding-top: 8px; }
 .sim.to .mp svg, .sim.to #mo-phong svg { width: 100% !important; max-width: none; min-width: 0 !important; margin-top: 0; }
 .sim.to [data-phong] { border-color: var(--blue); }
@@ -352,3 +357,10 @@ html .sim.to { position: fixed; inset: 0; z-index: 100; max-height: none; top: 0
 h1 .sym .katex, h2 .sym .katex, h3 .sym .katex, h4 .sym .katex, .math-run.is-bold .katex { font-weight: 700; }
 b .math-run .katex, strong .math-run .katex, b .sym .katex, strong .sym .katex { font-weight: 700; }
 td .math-run, th .math-run { white-space: nowrap; }
+footer .phien-ban { font-size: .78rem; opacity: .7; margin-top: .4em; }
+/* Khung mô phỏng cao hơn màn hình: nằm trong dòng trang, không có thanh cuộn riêng (chung.js, vua) */
+html .sim.dai-qua:not(.to) { position: relative; top: auto; max-height: none; overflow: visible; }
+.sim.to > .live { min-height: max-content; }
+/* Khung KaTeX của chỉ số dưới cao hơn dòng chữ: không để nó chặn chạm vào phương án ngay trên */
+.fb .katex, .opt .katex { pointer-events: none; }
+.keo-ngang { font-size: .82rem; color: var(--muted); margin: 0 0 4px; }
