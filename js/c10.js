@@ -540,7 +540,7 @@ Nhiệt lượng **thoát ra** qua vỏ hộp trong 1 giờ:
 
 $$Q_2=K_tF_t\,(t-t_0)$$
 
-- $K_t$: hệ số thoát nhiệt, $K_t=30\div60$ kJ/(m²·h·độ) hoặc $7{,}5\div15$ kcal/(m²·h·độ).
+- $K_t$: hệ số thoát nhiệt, $K_t=30\div60\ \mathrm{kJ/(m^2{\cdot}h{\cdot}}\text{độ}\mathrm{)}$ hoặc $7{,}5\div15\ \mathrm{kcal/(m^2{\cdot}h{\cdot}}\text{độ}\mathrm{)}$.
 - $F_t$: diện tích thoát nhiệt, bao gồm diện tích xung quanh và diện tích đáy hộp. Bề mặt nào không tiếp xúc với không khí lưu thông thì không được tính. Bề mặt nào có làm thêm gân thì được cộng thêm 50% diện tích của bề mặt đó.
 - $t$: nhiệt độ của dầu trong quá trình làm việc; $t_0$: nhiệt độ của dầu lúc ban đầu, cũng là nhiệt độ môi trường xung quanh.
 
