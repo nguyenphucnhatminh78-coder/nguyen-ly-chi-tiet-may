@@ -153,7 +153,7 @@ a.card .st { color: var(--blue); font-weight: 600; }
 .lien { white-space: nowrap; }
 .note { background: #fff5ec; border-radius: var(--rs); padding: 12px 14px; }
 .note b { color: var(--warn); }
-.ask { border: 1px solid var(--line); border-radius: var(--rs); padding: 14px; }
+.ask { background: #f5f7fb; border-radius: var(--rs); padding: 14px; }
 .ask > b { display: block; margin-bottom: 10px; }
 .opt { display: grid; gap: 8px; }
 .opt button { justify-content: flex-start; text-align: left; color: var(--ink); font-weight: 500; line-height: 1.45; }
