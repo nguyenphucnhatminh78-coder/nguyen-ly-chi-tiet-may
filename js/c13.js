@@ -401,7 +401,7 @@ $$L=\frac{60\,n\,L_h}{10^6}\qquad C_\text{tt}=Q\,L^{1/m}\le C$$
 
 $C_\text{tt}$ là khả năng tải động **nhỏ nhất** ổ phải có. Cùng trục $d$ có nhiều **cỡ**: nhẹ, trung, nặng. Lấy cỡ nhỏ nhất có $C\ge C_\text{tt}$ (thanh xanh đậm), không lấy cỡ có $C$ nhỏ hơn dù chỉ thiếu một ít. Nếu cả cỡ lớn nhất trong bảng vẫn có $C<C_\text{tt}$ thì **không ổ nào đủ**: không lấy ổ lớn nhất cho xong, mà phải tăng $d$ hoặc đổi loại ổ.
 
-Bấm máy: $L^{1/3}$ là căn bậc ba.`, hoi: ["Với số ban đầu trên hình (trục 30 mm, $Q=2000$ N, $n=1000$ vòng/phút, $L_h=8000$ giờ) tính được $C_\\text{tt}\\approx15{,}66$ kN. Chọn ổ nào?", ["206, $C=15{,}3$ kN", 0, "Chưa đủ: $15{,}3<15{,}66$ kN. Thiếu một ít vẫn là không thỏa, ổ sẽ không đạt số giờ yêu cầu."], ["306, $C=22$ kN", 1, "Đúng. Cỡ nhỏ nhất có $C\\ge C_\\text{tt}$, trùng với thanh xanh đậm trên hình."], ["406, $C=37{,}2$ kN", 0, "Đủ nhưng to và đắt hơn cần thiết, vì 306 đã thỏa."]], so: (v, r) => ({ ct: [`L=\\frac{60\\cdot ${v.n}\\cdot ${v.Lh}}{10^6}${eg(r.Lc)}${g(r.Lc)}\\;\\text{triệu vòng}`, `C_\\text{tt}=${v.Q}\\cdot\\sqrt[3]{${g(r.Lc)}}\\approx${kk(r.Ct)}\\;\\text{N}\\;\\Rightarrow\\;${r.chon ? `\\text{ổ ${r.chon[0]}: }C=${kk(r.chon[1] * 1000)}\\ge C_\\text{tt}` : `\\text{ổ lớn nhất: }C=${kk(O[v.d][O[v.d].length - 1][1] * 1000)}<C_\\text{tt}:\\;\\text{không ổ nào đủ}`}`], xau: !r.chon }) },
+Bấm máy: $L^{1/3}$ là căn bậc ba.`, hoi: ["Tình huống riêng, theo số ban đầu (bấm \"Số ban đầu\" để hình khớp): trục 30 mm, $Q=2000$ N, $n=1000$ vòng/phút, $L_h=8000$ giờ. Tính được $C_\\text{tt}\\approx15{,}66$ kN. Chọn ổ nào?", ["206, $C=15{,}3$ kN", 0, "Chưa đủ: $15{,}3<15{,}66$ kN. Thiếu một ít vẫn là không thỏa, ổ sẽ không đạt số giờ yêu cầu."], ["306, $C=22$ kN", 1, "Đúng. Cỡ nhỏ nhất có $C\\ge C_\\text{tt}$, trùng với thanh xanh đậm trên hình."], ["406, $C=37{,}2$ kN", 0, "Đủ nhưng to và đắt hơn cần thiết, vì 306 đã thỏa."]], so: (v, r) => ({ ct: [`L=\\frac{60\\cdot ${v.n}\\cdot ${v.Lh}}{10^6}${eg(r.Lc)}${g(r.Lc)}\\;\\text{triệu vòng}`, `C_\\text{tt}=${v.Q}\\cdot\\sqrt[3]{${g(r.Lc)}}\\approx${kk(r.Ct)}\\;\\text{N}\\;\\Rightarrow\\;${r.chon ? `\\text{ổ ${r.chon[0]}: }C=${kk(r.chon[1] * 1000)}\\ge C_\\text{tt}` : `\\text{ổ lớn nhất: }C=${kk(O[v.d][O[v.d].length - 1][1] * 1000)}<C_\\text{tt}:\\;\\text{không ổ nào đủ}`}`], xau: !r.chon }) },
       ],
     },
     gt: String.raw`## 13.1. Khái niệm chung
@@ -1031,7 +1031,7 @@ ${B11}
 + Giảm 8 lần, còn 12,5% | Đúng. $L=(C/Q)^3$. Với ổ đũa ($m=10/3$) còn khoảng 9,92%.
 - Không đổi | Tải càng lớn càng mau mỏi.
 ? Tính ra $C_\text{tt}>C$ của ổ đang chọn thì phải:
-+ Chọn cỡ nặng hơn cùng đường kính trong | Đúng. Ví dụ từ 206 lên 306, vẫn lắp vừa trục.
++ Chọn cỡ nặng hơn cùng đường kính trong | Đúng, nếu cỡ nặng hơn đủ $C$. Ví dụ từ 206 lên 306, vẫn lắp vừa trục. Cỡ nặng nhất vẫn thiếu thì tăng $d$ hoặc đổi loại ổ.
 - Chọn ổ có đường kính trong nhỏ hơn | Không lắp vừa trục, mà $C$ còn nhỏ hơn.
 - Tăng tốc độ quay | Quay nhanh hơn thì ổ càng mau hỏng.
 - Dùng luôn vì chênh lệch không quan trọng | Không thỏa điều kiện chọn ổ: tuổi thọ danh nghĩa nhỏ hơn số giờ yêu cầu.

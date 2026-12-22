@@ -238,7 +238,9 @@ $$\tan\lambda=\frac{S}{\pi d_2}\tag{7.3}$$
 
 $$\lambda\le\rho',\qquad \rho'=\arctan f',\qquad f'=\frac{f}{\cos(\alpha/2)}$$
 
-với $f$ là hệ số ma sát trên ren. Ren hệ mét bước lớn trong bảng 7.1 có $\lambda$ khoảng 2°–3,6°, còn $\rho'$ khoảng 6°–13° khi $f=0{,}1$–$0{,}2$, nên thường tự hãm khi chịu tải tĩnh. Khi rung động, va đập, đai ốc vẫn có thể tự lỏng (mục 7.3.1).
+với $f$ là hệ số ma sát trên ren. Ren hệ mét bước lớn trong bảng 7.1 có $\lambda$ khoảng 2°–3,5°, còn $\rho'$ khoảng 6°–13° khi $f=0{,}1$–$0{,}2$, nên thường tự hãm khi chịu tải tĩnh. Khi rung động, va đập, đai ốc vẫn có thể tự lỏng (mục 7.3.1).
+
+**Ghi chú của web:** tính từ bảng 7.1, $\lambda=\operatorname{arctg}\frac{p}{\pi d_2}$ lớn nhất ở M4, khoảng 3,6°; kết luận về tự hãm không đổi.
 
 [7.3] Số đầu mối ren (mỗi màu là một đầu mối)
 
@@ -434,7 +436,7 @@ $$\sigma_k=\frac{4P_\Sigma}{\pi d_1^2}\le[\sigma_k]\tag{7.10a}$$
 
 $$P_\Sigma=1{,}3V+\chi P_1=[1{,}3k(1-\chi)+\chi]P_1\tag{7.10b}$$
 
-::note Lưu ý
+::note Ghi chú của web
 $P_\Sigma$ trong (7.10b) là lực **tính toán** (đã kể xoắn khi siết), lớn hơn lực thật trong (7.9a). Kiểm tra bền theo (7.10a) thì thay $P_\Sigma$ của (7.10b).
 ::
 
@@ -495,7 +497,9 @@ Theo bền dập, lấy $\delta=\delta_2=10$ mm vì $\delta_2<2\delta_1$:
 
 $$d\ge\frac{P_1}{\delta[\sigma_d]}=\frac{16667}{10\cdot 208}\approx 8{,}0\ \mathrm{mm}$$
 
-Lấy số lớn hơn ($d\ge 10{,}1$ mm). Bảng 7.1 có M11 nhưng là cỡ ít dùng, nên chọn $d=12$ mm.
+Lấy số lớn hơn, tra bảng 7.1 chọn $d=12$ mm.
+
+**Ghi chú của web:** số lớn hơn là $d\ge 10{,}1$ mm. Bảng 7.1 có M11 nhưng là cỡ ít dùng, nên giáo trình chọn $d=12$ mm.
 
 **b) Ghép chặt.** Lực truyền bằng ma sát trên $i=2$ mặt:
 

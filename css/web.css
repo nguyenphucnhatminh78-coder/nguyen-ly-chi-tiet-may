@@ -126,7 +126,7 @@ a.card .st { color: var(--blue); font-weight: 600; }
 .sim { position: sticky; top: calc(var(--top-h) + var(--tabs-h) + 12px); max-height: calc(100vh - var(--top-h) - var(--tabs-h) - 20px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .sim .mp svg, #mo-phong svg { max-height: var(--svg-max, none); }
 #mo-phong svg { height: auto; }
-.simhead [data-phong] { padding: 8px 10px; }
+.simhead [data-phong] { padding: 8px 10px; min-width: 44px; }
 .simhead { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .sim svg text, .mp svg text { font-family: var(--font); }
 .sim svg text { font-weight: 600; font-size: 14px; }
@@ -289,7 +289,7 @@ figure img { display: block; max-width: 100%; height: auto; margin-inline: auto;
   .cards { grid-template-columns: minmax(0, 1fr); }
   .card { grid-template-columns: 136px minmax(0, 1fr); grid-template-rows: none; align-items: center; padding: 10px; }
   #may span { font-size: .75rem; }
-  #may-chay { font-size: 0; gap: 0; width: 34px; min-height: 34px; padding: 0; left: 6px; bottom: 6px; border-radius: 50%; }
+  #may-chay { font-size: 0; gap: 0; width: 40px; min-height: 40px; padding: 0; left: 6px; bottom: 6px; border-radius: 50%; }
   #may span:nth-of-type(2) { left: 23% !important; top: 7% !important; }
   #may span:nth-of-type(3) { left: 76% !important; top: -2% !important; }
   #may span:nth-of-type(4) { left: 87% !important; top: 8% !important; }

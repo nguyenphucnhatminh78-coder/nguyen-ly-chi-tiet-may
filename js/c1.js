@@ -34,14 +34,14 @@
   };
   /* Nhãn số 1 của tay quay OA: theo góc φ = góc OA (độ, chiều như tọa độ màn hình), nhãn đặt cách O một đoạn ρ, lệch góc δ so với hướng OA.
      Các điểm [φ, δ, ρ] tìm bằng quét 0–360° (bước 0,25°) để nhãn không chạm tay quay, culit, con trượt, giá, khớp và các nhãn khác.
-     Hai đoạn N1a, N1b nối nhau ở 183–187° và 333–337°: nhãn chuyển chỗ bằng cách mờ dần, không nhảy. Trả về [[δ, ρ, độ đậm]]. */
+     Hai đoạn N1a, N1b nối nhau ở 183–187° và 333–337°: nhãn chuyển chỗ ở giữa đoạn nối (185°, 335°), luôn chỉ có một nhãn. Trả về [[δ, ρ, độ đậm]]. */
   const N1a = [[345, 35, 26], [337, 30, 26], [305, 35, 22], [273, 50, 18], [233, 90, 18], [209, 70, 18], [201, 70, 18], [193, 110, 20], [181, 200, 28]];
   const N1b = [[187, 70, 28], [179, 75, 18], [171, 85, 18], [163, 85, 20], [155, 60, 18], [123, 85, 18], [99, 110, 18], [91, 150, 20], [83, 220, 20], [75, 260, 18], [27, 295, 18], [19, 265, 18], [3, 265, 18], [-13, 285, 20], [-33, 290, 28]];
   const noi = (K, f) => { for (let i = 0; i < K.length - 1; i++) { const a = K[i], b = K[i + 1]; if (f <= a[0] && f >= b[0]) { const t = (a[0] - f) / (a[0] - b[0]); return [a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; } } return null; };
   const nhan1 = th => {
     const f = ((th / D) % 360 + 360) % 360, a = noi(N1a, f), b = noi(N1b, f) || noi(N1b, f - 360), kq = [];
     const wa = !a ? 0 : !b ? 1 : Math.max(0, Math.min(1, f > 300 ? (337 - f) / 4 : (f - 183) / 4));
-    if (a && wa > 0) kq.push([...a, wa]); if (b && wa < 1) kq.push([...b, 1 - wa]); return kq;
+    if (a && (wa >= .5 || !b)) kq.push([...a, 1]); else if (b) kq.push([...b, 1]); return kq;
   };
   /* o.th góc tay quay (rad) · o.tach: 0 cơ cấu nguyên, 1 tách nhóm (4, 5), 2 tách tiếp nhóm (2, 3) · o.mo: nhãn mờ dần khi có khâu chạy qua
      o.x, o.y: vị trí O trên khung · o.kchu: không ghi chữ */
@@ -107,7 +107,7 @@
     kiemTra: { xocVT, XO },
     so: 1, ten: "Cấu tạo cơ cấu", hoi: "Vì sao có máy chạy được, có máy đứng im?",
     hinh: {
-      "1.1": V => V.khung(440, 440, "Thanh truyền tháo rời: thân, nắp đầu to, đai ốc, bu lông, bạc lót", m => V.anh("hinh/c1/tranh.webp", 0, 0, 440, 440) + V.nhan(232, 142, 320, 160, "1. Thân") + V.nhan(252, 382, 320, 366, "2. Nắp đầu to") + V.nhan(276, 392, 320, 408, "3. Đai ốc") + V.nhan(276, 186, 320, 200, "4. Bulông") + V.nhan(248, 330, 320, 316, "5. Bạc lót đầu to") + V.nhan(272, 58, 320, 50, "6. Bạc đầu nhỏ")),
+      "1.1": V => V.khung(440, 440, "Thanh truyền tháo rời: thân, nắp đầu to, đai ốc, bu lông, bạc lót", m => V.anh("hinh/c1/tranh.webp", 0, 0, 440, 440) + V.nhan(232, 142, 310, 160, "1. Thân") + V.nhan(252, 382, 310, 366, "2. Nắp đầu to") + V.nhan(276, 392, 310, 408, "3. Đai ốc") + V.nhan(276, 186, 310, 200, "4. Bu lông") + V.nhan(248, 330, 310, 316, "5. Bạc lót đầu to") + V.nhan(272, 58, 310, 50, "6. Bạc đầu nhỏ")),
       "1.2": V => V.khung(620, 330, "Bản lề: hai khâu nối bằng khớp quay và thành phần khớp động", m => V.anh("hinh/c1/banle.webp", 0, 14, 620, 303) + V.nhan(125, 100, 160, 40, "khớp động", "middle") + V.nhan(44, 220, 60, 300, "khâu 1", "middle") + V.nhan(218, 226, 218, 300, "khâu 2", "middle") + V.L("M400 96L432 34M478 86L440 34", { w: 1.2 }) + V.C(400, 96, 2.2, { f: V.M.ink }) + V.C(478, 86, 2.2, { f: V.M.ink }) + V.T(436, 26, "thành phần khớp động")),
       "1.3": V => V.khung(380, 290, "Sáu bậc tự do: ba tịnh tiến và ba quay", m => { const { L, T, M } = V; return L("M170 180V24", { m: m.ink, w: 2 }) + L("M170 180H350", { m: m.ink, w: 2 }) + L("M170 180L62 268", { m: m.ink, w: 2 }) + T(156, 32, "y", { i: 1 }) + T(352, 200, "x", { i: 1 }) + T(50, 262, "z", { i: 1 }) + T(182, 200, "O", { i: 1 }) + L("M192 116V66", { s: M.bd, w: 3, m: m.bd }) + L("M232 158H290", { s: M.bd, w: 3, m: m.bd }) + L("M112 210L74 241", { s: M.bd, w: 3, m: m.bd }) + T(212, 88, "Tᵧ", { c: M.bd, b: 1 }).replace("Tᵧ", V.sub("T", "y")) + T(262, 146, V.sub("T", "x"), { c: M.bd, b: 1 }) + T(76, 216, V.sub("T", "z"), { c: M.bd, b: 1 }) + L("M148 100A24 9 0 1 0 186 96", { s: M.vt, w: 2.6, m: m.vt }) + L("M252 198A9 24 0 1 0 248 162", { s: M.vt, w: 2.6, m: m.vt }).replace("M252 198", "M254 200") + L("M128 234A18 18 0 1 0 104 214", { s: M.vt, w: 2.6, m: m.vt }) + T(128, 106, V.sub("Q", "y"), { c: M.vt, b: 1 }) + T(270, 220, V.sub("Q", "x"), { c: M.vt, b: 1 }) + T(146, 250, V.sub("Q", "z"), { c: M.vt, b: 1 }); }),
       ...Object.fromEntries([["cau trên mặt phẳng", 260], ["trụ trên mặt phẳng", 260], ["khối hộp trên mặt phẳng", 260], ["khớp cầu", 320], ["khớp cầu có chốt", 320], ["khớp trụ", 260], ["khớp quay", 260], ["khớp tịnh tiến", 260], ["khớp vít", 260]].map(([t, h], i) => ["k" + (i + 1), an("k" + (i + 1), 380, h, 300, t)])),
@@ -251,7 +251,7 @@ Số dư ra là việc **con lăn tự xoay** quanh tâm nó (vạch đỏ). Xoa
 Ngược lại, có khi một khâu và các khớp của nó chỉ lặp lại ràng buộc mà các khâu khác đã tạo ra (cơ cấu vẽ elip, hình 1.20). Công thức đã trừ cả ràng buộc lặp lại nên tính ra $W$ nhỏ hơn thực tế. Số ràng buộc lặp lại đó là **ràng buộc thừa** $r$, phải cộng lại:
 
 $$W=3n-(2p_5+p_4)+r-s$$`, hoi: ["Con lăn tự xoay không làm đổi chuyển động của cần, vậy lắp con lăn để làm gì?", ["Để giảm mòn: lăn thay cho trượt", 1, "Đúng. Đầu nhọn trượt trên mặt cam nên mòn nhanh hơn."], ["Để tăng bậc tự do của cần", 0, "Bậc tự do thêm vào là thừa: nó không làm đổi quy luật chuyển động của cần."]], so: v => v.x ? ["W=3\\cdot3-(2\\cdot3+1)-1=1"] : ["W=3\\cdot2-(2\\cdot2+1)=1"] },
-        { ten: "Tách nhóm Atxua", keo: ["t"], bai: String.raw`Để **xếp loại** cơ cấu, em cắt nó thành khâu dẫn và các **nhóm Atxua**: nhóm khâu có bậc tự do bằng 0, không cắt nhỏ hơn được nữa.
+        { ten: "Tách nhóm Atxua", keo: ["t"], tinh: v => v.t > 0, bai: String.raw`Để **xếp loại** cơ cấu, em cắt nó thành khâu dẫn và các **nhóm Atxua**: nhóm khâu có bậc tự do bằng 0, không cắt nhỏ hơn được nữa.
 
 - 2 khâu, 3 khớp: nhóm **loại 2**.
 - 4 khâu, 6 khớp, có khâu cơ sở nối 3 khớp và không có chuỗi kín: nhóm **loại 3**. (Nếu 4 khâu tạo thành chuỗi kín 4 cạnh thì là nhóm loại 4.)

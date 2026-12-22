@@ -178,7 +178,9 @@ Hệ số $f$ thực tế không cố định. Khi rung động, va đập, bôi
 3. $P_1$ ngược chiều quay của trục vít tại chỗ ăn khớp. $P_{a2}$ ngược $P_1$.
 4. Hai lực hướng tâm đi về **trục của mình**.
 
-$$P_{a1}=P_2\qquad P_{a2}=P_1\qquad P_{r1}=P_{r2}=P_2\operatorname{tg}\alpha$$
+$$P_{a1}=P_2\qquad P_{a2}=P_1$$
+
+$$P_{r1}=P_{r2}=P_2\operatorname{tg}\alpha$$
 
 Trên hình: lực lên **trục vít** màu đỏ, lực lên **bánh vít** màu xanh dương; mỗi cặp đỏ – xanh là lực và phản lực, cùng phương, ngược chiều. Công thức $P_r$ bỏ qua ma sát, là công thức gần đúng của giáo trình.`, hoi: ["Đổi chiều quay trục vít thì lực nào **không** đổi chiều?".replace(/\*\*/g, ""), ["Lực hướng tâm", 1, "Đúng. Nó luôn đi về trục của mình."], ["Lực dọc trục", 0, "Lực dọc trục đổi chiều theo chiều quay."]], so: (v, r) => { const h = huong(v.tay ? 1 : -1, !!v.q, !!v.tr); return [`P_{a1}\\;\\text{${h.pa1 > 0 ? "sang phải" : "sang trái"}},\\quad P_2\\;\\text{${h.pa1 > 0 ? "sang trái" : "sang phải"}}`, `\\text{Bánh vít quay ${h.thuan ? "cùng" : "ngược"} chiều kim đồng hồ}`]; } },
       ],

@@ -29,6 +29,9 @@ window.Web = (() => {
   const nghe = [];
   const TAB = { "dai": "hoc", "dai-giao-trinh": "gt", "dai-lam-bai": "lam", "dai-tra-cuu": "tra" };
   function mo() {
+    // Chương 8 nằm ở #dai; gõ #c8 (theo cách gọi các chương khác) thì chuyển sang đó
+    const c8 = location.hash.match(/^#c8(-giao-trinh|-lam-bai|-tra-cuu)?$/);
+    if (c8) { history.replaceState(null, "", "#dai" + (c8[1] || "")); }
     const h = location.hash.slice(1), tab = TAB[h], ch = Chuong.mo(h);
     $("#trang-chu").hidden = !!tab || ch;
     $("#trang-chuong").hidden = !ch;
@@ -80,6 +83,16 @@ window.Web = (() => {
     }
     const v = Math.round(Math.max(sim.classList.contains("to") ? 260 : day, max)) + "px";
     if (sim.style.getPropertyValue("--svg-max") !== v) sim.style.setProperty("--svg-max", v);
+    // Chiều cao tối đa của khung (CSS) và phép tính trên có thể lệch vài px (trình chiếu): bớt hình đúng phần dư,
+    // không đủ thì cho khung nằm trong dòng trang, để khung không bao giờ có thanh cuộn riêng
+    if (!sim.classList.contains("to") && !sim.classList.contains("dai-qua")) {
+      const du = sim.scrollHeight - sim.clientHeight;
+      if (du > 0) {
+        const v2 = svg.getBoundingClientRect().height - du - 1;
+        if (v2 >= day) sim.style.setProperty("--svg-max", Math.floor(v2) + "px");
+        else sim.classList.add("dai-qua");
+      }
+    }
   }
   // Theo dõi cả khung lẫn các phần bên trong (thanh trượt, kết quả đổi chiều cao khi đổi bước, kéo thanh trượt)
   const quanSat = new ResizeObserver(ds => new Set(ds.map(d => d.target.closest(".sim"))).forEach(vua));

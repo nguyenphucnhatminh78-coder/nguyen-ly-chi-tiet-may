@@ -604,10 +604,12 @@ $$m\ge\sqrt[3]{\frac{19{,}1\cdot10^6\,KN}{y\,Z\,\psi_m\,[\sigma]_u\,n}}\tag{9.14
 
 | Loại truyền động | Độ rắn | $\psi_m$ không quá |
 | Bộ truyền chính xác cao, chịu tải trọng lớn; trục, ổ và vỏ có độ cứng cao | HB ≤ 350 | 45 ÷ 30 |
-| Như trên | HB > 350 | 30 ÷ 20 |
+| Như trên | HB ≥ 350 | 30 ÷ 20 |
 | Bộ truyền thông thường trong hộp giảm tốc, trục và ổ tương đối cứng | HB ≤ 350 | 30 ÷ 20 |
-| Như trên | HB > 350 | 20 ÷ 15 |
+| Như trên | HB ≥ 350 | 20 ÷ 15 |
 | Bộ truyền kém chính xác, bộ truyền hở, bộ truyền lắp côngxôn như bánh răng nón, bánh răng di động trong hộp tốc độ | – | 15 ÷ 10 |
+
+**Ghi chú của web:** hai hàng "HB ≤ 350" và "HB ≥ 350" trùng nhau ở HB = 350; bảng 9.5 và 9.6 chia "≤ 350" và "> 350". Chữ trong bảng giữ đúng giáo trình.
 
 ## 9.4. Tính sức bền bộ truyền bánh răng trụ răng nghiêng
 

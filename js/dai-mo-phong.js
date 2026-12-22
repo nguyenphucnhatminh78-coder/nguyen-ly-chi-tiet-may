@@ -6,7 +6,7 @@
   const MK = Ve.M, PI = Math.PI, DO = 180 / PI;   // đổi radian ra độ: 180/π, không dùng 57 trong hình học
   const TT = {   // tên, đơn vị, nhỏ nhất, lớn nhất, bước, giá trị đầu
     D1: ["$D_1$, bánh dẫn", "mm", 80, 400, 5, 160], D2: ["$D_2$, bánh bị dẫn", "mm", 80, 800, 5, 400], A: ["$A$, khoảng cách trục", "mm", 200, 2000, 10, 700],
-    n1: ["$n_1$, số vòng quay bánh dẫn", "vòng/phút", 200, 3000, 10, 1450], N: ["$N$, công suất truyền", "kW", 0.2, 12, 0.1, 3], S0: ["$S_0$, lực căng ban đầu", "N", 100, 1000, 10, 450]
+    n1: ["$n_1$, vòng quay bánh dẫn", "vòng/phút", 200, 3000, 10, 1450], N: ["$N$, công suất truyền", "kW", 0.2, 12, 0.1, 3], S0: ["$S_0$, lực căng ban đầu", "N", 100, 1000, 10, 450]
   };
   const v = Object.assign(Object.fromEntries(Object.entries(TT).map(([k, t]) => [k, t[5]])), doc("dai:so", {}));
   for (const k in TT) if (!(v[k] >= TT[k][2] && v[k] <= TT[k][3])) v[k] = TT[k][5];
@@ -61,7 +61,8 @@
         `\\text{Chính xác: }L=2A\\cos\\beta+\\frac{\\pi}{2}(D_1+D_2)+\\beta\\,(D_2-D_1)${kq(r.Lx, 0)}\\ \\mathrm{mm}`] },
     { ten: "Lực và sự trượt", keo: ["N", "S0", "D1", "n1"], bai: `
       <p>Lúc máy đứng yên, hai nhánh căng như nhau: $S_0$. Khi truyền lực vòng $P$, một nhánh căng thêm $P/2$, nhánh kia chùng đi $P/2$.</p>
-      <div class="f" data-x="P=\\frac{1000\\,N}{v_1}\\qquad S_1=S_0+\\frac{P}{2}\\qquad S_2=S_0-\\frac{P}{2}"></div>
+      <div class="f" data-x="P=\\frac{1000\\,N}{v_1}"></div>
+      <div class="f" data-x="S_1=S_0+\\frac{P}{2}\\qquad S_2=S_0-\\frac{P}{2}"></div>
       <p>Đai có trượt trơn hay không thì xem hệ số kéo, so với trị số tới hạn $\\varphi_0$ (0,6 với đai da và đai vải cao su):</p>
       <div class="f" data-x="\\varphi=\\frac{P}{2S_0}\\le\\varphi_0"></div>
       <p class="small">$N$ tính bằng kW, $v_1$ bằng m/s thì $P$ ra N. Kiểm tra nhanh: $S_1-S_2$ phải bằng $P$.</p>
@@ -176,7 +177,7 @@
   function nhan(r) {
     if (b === 4) {
       if (r.phi <= PHI0) return `<p><b>${chu("$\\varphi\\le\\varphi_0$: chỉ có trượt đàn hồi, bộ truyền làm việc bình thường.")}</b></p>`;
-      if (!r.mat) return `<p><b>${chu(`$\\varphi>\\varphi_0$: quá tải, đai bắt đầu trượt trơn (trượt từng phần), mau mòn. Tăng $S_0$ hoặc giảm $N$.`)}</b></p><p class="small">Mô phỏng minh họa định tính: bánh bị dẫn quay chậm lại.</p>`;
+      if (!r.mat) return `<p><b>${chu(`$\\varphi>\\varphi_0$: quá tải, đai có trượt trơn; $\\varphi$ càng lớn thì càng gần trượt trơn toàn phần. Đai mau mòn. Tăng $S_0$ hoặc giảm $N$.`)}</b></p><p class="small">Mô phỏng minh họa định tính: bánh bị dẫn quay chậm lại.</p>`;
       const banhTruot = v.D1 <= v.D2 ? "bánh dẫn" : "bánh bị dẫn";
       return `<p><b>Trạng thái tính toán không khả thi: vượt phạm vi của mô hình.</b></p><p>${chu(`Tính ra $S_2\\approx ${s(r.S2, 0)}$ N $\\le 0$. Dây đai không chịu nén, nên đây không phải lực thật trong nhánh chùng: công thức (8.4) chỉ dùng khi $S_2>0$, tức $P<2S_0$. Với $S_0=${s(v.S0)}$ N, bộ truyền không truyền được $N=${s(v.N, 1)}$ kW ($P\\approx ${s(r.P, 0)}$ N). Không được lấy $S_2=0$ rồi tính tiếp.`)}</p><p>${chu(`Chuyển động thực tế: đai trượt trơn toàn phần trên ${banhTruot} (góc ôm nhỏ hơn), bánh bị dẫn chậm hẳn hoặc dừng, đai nóng và mòn nhanh. Hình chỉ minh họa định tính trạng thái này.`)}</p><p>${chu(`Muốn làm việc bình thường ($\\varphi\\le\\varphi_0$) cần $S_0\\ge\\frac{P}{2\\varphi_0}\\approx ${s(r.P / (2 * PHI0), 0)}$ N, hoặc giảm $N$, hoặc tăng $v_1$.`)}</p>`;
     }
