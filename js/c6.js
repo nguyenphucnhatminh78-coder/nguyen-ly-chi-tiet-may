@@ -27,7 +27,7 @@
       "6.1a": ["hinh/c6/n1.webp", 760, 480, 380, "Trục có rãnh then, then và bánh răng tách rời"], "6.1b": ["hinh/c6/n2.webp", 760, 480, 380, "Trục then nhiều răng và bánh răng có lỗ then hoa"],
       "6.2": an3("bang", "Mối ghép then bằng cắt một phần tư"), "6.3": ["hinh/c6/ba.webp", 1100, 440, 620, "Bánh răng, đĩa xích, bánh đai có rãnh then trong lỗ"],
       "6.4": k_,
-      "6.5": V => V.khung(430, 230, "Kích thước then bằng: bề rộng b, chiều cao h, chiều dài l", m => { const { L, R, T, dan } = V; return R(40, 30, 190, 44, { f: m.vang }) + L("M64 120H206A24 24 0 0 1 206 168H64A24 24 0 0 1 64 120Z", { f: m.vang }) + R(300, 30, 48, 44, { f: m.vang, r: 5 }) + dp(V, "M40 170V204M230 146V204M300 76V106M348 76V106M350 30H384M350 74H384") + L("M40 198H230", { ...KT, m: hai(m) }) + T(135, 216, "l", { i: 1, b: 1 }) + L("M300 100H348", { ...KT, m: hai(m) }) + T(324, 120, "b", { i: 1, b: 1 }) + L("M378 30V74", { ...KT, m: hai(m) }) + T(392, 57, "h", { i: 1, b: 1 }) + T(135, 20, "nhìn cạnh") + T(135, 150, "nhìn từ trên") + T(324, 20, "nhìn đầu"); }),
+      "6.5": V => V.khung(430, 230, "Kích thước then bằng: bề rộng b, chiều cao h, chiều dài l", m => { const { L, R, T, dan } = V; return R(40, 30, 190, 44, { f: m.vang }) + R(40, 120, 190, 48, { f: m.vang }) + L("M298 150H372A16 16 0 0 1 372 182H298A16 16 0 0 1 298 150Z", { f: m.vang }) + R(300, 30, 48, 44, { f: m.vang, r: 5 }) + dp(V, "M40 170V204M230 170V204M300 76V106M348 76V106M350 30H384M350 74H384") + L("M40 198H230", { ...KT, m: hai(m) }) + T(135, 216, "l", { i: 1, b: 1 }) + L("M300 100H348", { ...KT, m: hai(m) }) + T(324, 120, "b", { i: 1, b: 1 }) + L("M378 30V74", { ...KT, m: hai(m) }) + T(392, 57, "h", { i: 1, b: 1 }) + T(135, 20, "nhìn cạnh") + T(135, 150, "nhìn từ trên (đầu vuông)") + T(335, 206, "loại đầu tròn") + T(324, 20, "nhìn đầu"); }),
       "6.6": an3("bn", "Mối ghép then bán nguyệt cắt một phần tư"),
       "6.7": V => V.khung(430, 180, "Kích thước then bán nguyệt", m => { const { L, R, T, dan, truc } = V; return L("M60 40H240A92 92 0 0 1 60 40Z", { f: m.vang }) + truc("M150 26V126") + dp(V, "M60 40V20M240 40V20M244 40H284M150 113H284") + L("M60 24H240", { ...KT, m: hai(m) }) + T(150, 18, "l", { i: 1, b: 1 }) + L("M276 40V113", { ...KT, m: hai(m) }) + T(288, 80, "h", { i: 1, b: 1 }) + L("M150 42L95 108", { w: 1, m: m.ink }) + T(100, 82, "d₁/2", { i: 1 }) + R(340, 40, 34, 90, { f: m.vang }) + dp(V, "M340 134V158M374 134V158") + L("M340 152H374", { ...KT, m: hai(m) }) + T(357, 172, "b", { i: 1, b: 1 }); }),
       "6.8": an3("vat", "Mối ghép then vát có đầu"), "6.9": an3("ms", "Mối ghép then ma sát, trục không có rãnh"),
@@ -50,7 +50,7 @@
 
     hoc: {
       ten: "Mối ghép then bằng", dong: true,
-      so: { N: ["$N$, công suất", "kW", 1, 40, .5, 8], n: ["$n$, tốc độ trục", "vòng/phút", 60, 1500, 10, 300], d: ["$d$, đường kính trục", "mm", 20, 100, 1, 45], l: ["$l$, chiều dài then", "mm", 0, DAI.length - 1, 1, 14, DAI], Z: ["$Z$, số răng trục then", "răng", 4, 10, 2, 8] },
+      so: { N: ["$N$, công suất", "kW", 1, 40, .5, 8], n: ["$n$, tốc độ trục", "vòng/phút", 60, 1500, 10, 300], d: ["$d$, đường kính trục", "mm", 20, 100, 1, 45], l: ["$l$, chiều dài then (đầu vuông)", "mm", 0, DAI.length - 1, 1, 14, DAI], Z: ["$Z$, số răng trục then", "răng", 4, 10, 2, 8] },
       tinh: v => { const t = THEN.find(q => v.d <= q[0]), M = 9550000 * v.N / v.n, l = DAI[v.l], [, b, h, t1, t2] = t, P = 2 * M / v.d; return { b, h, t1, t2, M, l, P, tc: P / (b * l), sd: 2 * P / (h * l), lc: 2 * M / (b * v.d * 80), ld: 4 * M / (h * v.d * 100), D: 1.16 * v.d }; },
       ve(v, r, b, t, V) {
         const { L, C, T, M, G, R } = V, cx = 130, cy = 130, R0 = 62, k = R0 / (v.d / 2), a = t * 40 * Math.min(2, Math.max(.4, v.n / 400)) % 360;
@@ -153,7 +153,13 @@ Thông số hình học: bề rộng then $b$, chiều cao then $h$, chiều dà
 
 [6.5] Thông số hình học của then bằng
 
+::note Ghi chú của web
+Giáo trình vẽ cả then đầu vuông và then đầu tròn. Hình 6.10 và công thức (6.2), (6.3) tính với then **đầu vuông**: $l$ là chiều dài then, cũng là chiều dài làm việc. Then đầu tròn chỉ tì lên trục và mayơ trên khoảng $l_{lv}\approx l-b$.
+::
+
 Chiều dài $l$ chọn theo dãy tiêu chuẩn: 6, 8, 10, 12, 14, 18, 20, 22, 25, 28, 32, 36, 40, 45, 50, 56, 63, 70, 80, 90, 100, 110, 125, 140, 160, 180, 200, 220, 250, 320, 360, 400, 450, 500 mm.
+
+**Ghi chú của web:** dãy trên giữ đúng bản in. Dãy chiều dài then bằng tiêu chuẩn thường có cả 16 mm và 280 mm; có thể bản in bỏ sót, nên kiểm lại với tiêu chuẩn đang dùng.
 
 Then bằng ký hiệu $b\times h\times l$. Ví dụ trục $d=40$ mm dùng then 12×8×50 nghĩa là $b=12$ mm, $h=8$ mm, $l=50$ mm.
 
@@ -172,6 +178,8 @@ ${bang2()}
 | trên 330 đến 380 | 80 | 40 | 25 | 15,4 |
 | trên 380 đến 440 | 90 | 45 | 28 | 17,4 |
 | trên 440 đến 500 | 100 | 50 | 31 | 19,5 |
+
+**Ghi chú của web:** dòng $b=22$, $h=14$ bản in ghi đường kính trục ">57 ÷ 85"; web sửa thành "trên 75 đến 85" cho liền với dòng trước (trên 65 đến 75).
 
 Bán kính góc lượn $r$ hoặc vát mép S×45° của rãnh (nhỏ nhất đến lớn nhất): 0,08–0,16 khi $d\le 12$; 0,16–0,25 khi $d\le 30$; 0,25–0,4 khi $d\le 65$; 0,4–0,6 khi $d\le 130$; 0,7–1 khi $d\le 230$; 1,2–1,6 khi $d\le 330$; 2–2,5 khi $d\le 500$ mm.
 
@@ -211,11 +219,11 @@ Mặt làm việc của then là **mặt trên và mặt dưới**, có độ h�
 
 Then ghép chặt được vát một mặt với độ nghiêng 1:100, có kiểu có đầu để ép (hình 6.8) và kiểu không đầu, hai đầu mút gọt bằng hoặc gọt tròn. Điển hình là then vát, then ma sát và then tiếp tuyến. Trừ then tiếp tuyến, rãnh then trên mayơ phải có độ dốc phù hợp với độ nghiêng của then.
 
-**Then vát.** Mặt cắt ngang là hình chữ nhật, mặt làm việc là mặt trên và mặt dưới. Độ nghiêng của then và của rãnh mayơ khó khớp cao, thường phải sửa bằng tay nên không thích hợp với sản xuất hàng loạt.
+**Then vát.** Mặt cắt ngang là hình chữ nhật, mặt làm việc là mặt trên và mặt dưới. Độ nghiêng của then và của rãnh mayơ khó khớp cao, thường phải sửa bằng tay nên không thích hợp với sản xuất hàng loạt. Trong sản xuất hiện nay ít sử dụng loại then này.
 
 [6.8] Mối ghép then vát có đầu
 
-**Then ma sát.** Mặt dưới của then là mặt cong cùng đường kính với trục (hình 6.9). Khi đóng then vào, mặt cong này ma sát với bề mặt trục và truyền chuyển động quay. Then ma sát không cần rãnh trên trục nên không làm trục yếu đi, lắp được ở bất cứ vị trí nào, và có thể trượt để bảo đảm an toàn khi quá tải.
+**Then ma sát.** Mặt dưới của then là mặt cong cùng đường kính với trục (hình 6.9). Khi đóng then vào, mặt cong này ma sát với bề mặt trục và truyền chuyển động quay. Then ma sát không cần rãnh trên trục nên không làm trục yếu đi, lắp được ở bất cứ vị trí nào trên trục với góc xoay tùy ý, và có thể trượt để bảo đảm an toàn khi quá tải.
 
 [6.9] Mối ghép then ma sát
 
@@ -231,6 +239,8 @@ $$M_z=\frac{9{,}55\cdot 10^6\cdot N}{n}\tag{6.1}$$
 - $n$: tốc độ quay của trục, vòng/phút.
 - $M_z$: mômen xoắn trên trục, N·mm.
 
+**Ghi chú của web:** bản in viết "Theo điều kiện cân bằng, mối liên hệ giữa $M_z$ và $P$:" nhưng không ghi công thức; web bổ sung $P=\dfrac{2M_z}{d}$ (lực $P$ đặt cách tâm trục khoảng $d/2$).
+
 [6.10] Tính toán then bằng
 
 Then có thể hỏng vì cắt và dập. Điều kiện bền cắt, với $F_c=b\,l$ là diện tích bị cắt:
@@ -243,8 +253,8 @@ $$\sigma_d=\frac{P}{F_d}=\frac{4M_z}{h\,l\,d}\le[\sigma_d]\tag{6.3}$$
 
 Trong đó $d$ là đường kính trục; $b$, $h$, $l$ là bề rộng, chiều cao, chiều dài then.
 
-::note Lưu ý về chiều dài $l$
-Trong (6.2) và (6.3), $l$ là **chiều dài làm việc** của then, tức phần then thật sự tì vào trục và mayơ. Giáo trình lấy bằng chiều dài then, đúng với then đầu vuông. Với then bằng đầu tròn, chiều dài làm việc chỉ khoảng $l_{lv}\approx l-b$, nên then phải dài thêm khoảng $b$.
+::note Ghi chú của web: chiều dài $l$
+Trong (6.2) và (6.3), $l$ là **chiều dài làm việc** của then, tức phần then thật sự tì vào trục và mayơ. Giáo trình lấy bằng chiều dài then và vẽ then đầu vuông ở hình 6.10, các ví dụ cũng tính như vậy. Với then bằng đầu tròn, chiều dài làm việc chỉ khoảng $l_{lv}\approx l-b$, nên then phải dài thêm khoảng $b$.
 ::
 
 #### b) Then bán nguyệt
@@ -371,7 +381,7 @@ $$F_d=0{,}8\,m\,l$$
 ### 6.3.4 Ví dụ tính mối ghép trục then
 
 ::vd Ví dụ 6.3
-Trục then 6×26×30 răng thân khai, môđun $m=4$ mm, truyền $M_z=150$ N·m đến bánh răng. Chiều dài lắp với mayơ $l=50$ mm. $[\sigma_d]=150\ \mathrm{N/mm^2}$. Kiểm tra bền.
+Trục then 6×26×30 răng thân khai, môđun $m=4$ mm, truyền $M_z=150$ N·m đến bánh răng. Chiều dài lắp với mayơ $l=50$ mm. Then làm bằng thép hợp kim với $[\sigma_d]=150$, $[\tau_c]=120\ \mathrm{N/mm^2}$. Kiểm tra bền cho trục then.
 
 **Đọc ký hiệu.** 6×26×30 nghĩa là $Z=6$ răng, $d=26$ mm, $D=30$ mm. Đường kính trung bình $d_{tb}=\dfrac{30+26}{2}=28$ mm.
 
@@ -393,6 +403,14 @@ $$\sigma_d=\frac{2\cdot 150000}{28\cdot 0{,}75\cdot 6\cdot 160}\approx 14{,}9\ \
 3. Phân loại mối ghép then và mối ghép then hoa.
 4. Công thức tính toán mối ghép then bằng.
 5. Công thức tính mối ghép trục then.
+
+::note Ghi chú của web: chỗ web sửa so với bản in
+- Mục 6.2.2 b: bản in trỏ "kiểu có đầu để ép (hình 3.6)" và "then ma sát … (hình 3.8)" → web trỏ hình 6.8 và hình 6.9 (hình 3.6 của bản in là then bán nguyệt, hình 3.8 là then vát).
+- Công thức (6.1): bản in ghi $M_z=9{,}55\cdot 10^6\cdot\frac{N}{n}\le[\tau]_c$ → web bỏ "$\le[\tau]_c$" vì đây là công thức tính mômen, không phải điều kiện bền.
+- Ví dụ 6.1: bản in ghi $\sigma_d=44{,}7\ \mathrm{N/mm^2}$ → web ghi $\approx 44{,}8$ ($573000/12800=44{,}77$).
+- Mục 6.3.3, răng tam giác: bản in ghi $F_d=\frac{D_b-d_a}{2}\,l$ ($D_b$, $d_a$ chưa định nghĩa) → web ghi $\frac{D-d}{2}\,l$, thống nhất với $d_{tb}=\frac{D+d}{2}$.
+- Câu trắc nghiệm về ứng suất dập then 14×12×50: phương án nhiễu bản in ghi 5,55 → web ghi 5,56 N/mm² ($2\cdot 100000/36000=5{,}56$).
+::
 `,
 
     bai: [
@@ -511,7 +529,22 @@ $$\sigma_d=\frac{2\cdot 150000}{28\cdot 0{,}75\cdot 6\cdot 160}\approx 14{,}9\ \
 - Hình b | Then bán nguyệt.
 - Hình c | Then bằng.
 - Hình d | Trục then.
-? Then bằng 14×12×50 mm truyền $M_z=100$ N·m từ trục 60 mm đến bánh răng. Ứng suất cắt là bao nhiêu?
+? Then bằng 14×12×50 mm truyền $M_z=100$ N·m từ trục 60 mm đến bánh răng (kích thước then cho theo đề, không tra bảng). Chiều cao then là bao nhiêu?
+- 14 mm | 14 là bề rộng b.
++ 12 mm | Ký hiệu b × h × l: số thứ hai là chiều cao h. Ghi chú của web: theo bảng 6.1, trục 60 mm ứng với then 18 × 11; câu này giữ kích thước then như bản in.
+- 50 mm | 50 là chiều dài l.
+- 60 mm | 60 là đường kính trục.
+? Cũng then 14×12×50 mm đó. Bề rộng then là bao nhiêu?
++ 14 mm | Số đầu tiên là bề rộng b.
+- 12 mm | 12 là chiều cao h.
+- 50 mm | 50 là chiều dài l.
+- 52 mm | Không có số 52 trong ký hiệu.
+? Cũng then 14×12×50 mm đó. Chiều dài then là bao nhiêu?
+- 14 mm | 14 là bề rộng b.
+- 12 mm | 12 là chiều cao h.
++ 50 mm | Số cuối là chiều dài l.
+- 52 mm | Không có số 52 trong ký hiệu.
+? Cũng then 14×12×50 mm đó, $M_z=100$ N·m, trục 60 mm. Ứng suất cắt là bao nhiêu?
 + 4,76 N/mm² | $\\frac{2\\cdot 100000}{14\\cdot 50\\cdot 60}=4{,}76$.
 - 2,38 N/mm² | Thiếu số 2 trong công thức.
 - 9,5 N/mm² | Dùng nhầm số 4 của công thức dập.
@@ -521,6 +554,11 @@ $$\sigma_d=\frac{2\cdot 150000}{28\cdot 0{,}75\cdot 6\cdot 160}\approx 14{,}9\ \
 - 2,27 N/mm² | Thay số sai.
 + 11,1 N/mm² | $\\frac{4\\cdot 100000}{12\\cdot 50\\cdot 60}=11{,}1$.
 - 22,2 N/mm² | Gấp đôi kết quả đúng.
+? Trục then 8×50×58 mm, dài 70 mm. Số răng của trục then là bao nhiêu?
+- 4 | Số răng là số đầu tiên trong ký hiệu.
+- 6 | Số răng là số đầu tiên trong ký hiệu.
++ 8 | Ký hiệu Z × d × D: số đầu tiên là số răng Z.
+- 7 | Số răng là số đầu tiên trong ký hiệu.
 ? Trục then 8×50×58 mm có đường kính trung bình là bao nhiêu?
 + 54 mm | $\\frac{58+50}{2}=54$.
 - 56 mm | Cộng sai.
@@ -535,7 +573,7 @@ $$\sigma_d=\frac{2\cdot 150000}{28\cdot 0{,}75\cdot 6\cdot 160}\approx 14{,}9\ \
 - 360 mm² | Tính sai.
 - 380 mm² | Tính sai.
 - 300 mm² | Gần đúng nhưng chưa đúng.
-+ 280 mm² | $\\frac{58-50}{2}\\cdot 70=280$.
++ 280 mm² | $\\frac{58-50}{2}\\cdot 70=280$. Ghi chú của web: bản in có các phương án 360, 380, 300, 320 mm², không có số đúng; web thay phương án d bằng 280 mm².
 ? Trục then dài 70 mm, răng thân khai môđun $m=3$ mm. Diện tích chịu dập của một răng?
 + 168 mm² | $0{,}8\\cdot 3\\cdot 70=168$.
 - 148 mm² | Tính sai.

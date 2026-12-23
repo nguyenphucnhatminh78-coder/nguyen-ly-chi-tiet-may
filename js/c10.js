@@ -231,7 +231,7 @@ Bánh vít có thể được làm nguyên khối nhưng thông thường gồm 
 #### a. Ưu điểm
 
 - Truyền với tỉ số truyền lớn và khá rộng, khoảng từ 8 đến 100.
-- Có khả năng tự hãm khi góc vít nhỏ hơn góc ma sát ($\lambda\le\rho$), thường là trục vít một đầu mối.
+- Có khả năng tự hãm. **Ghi chú của web:** tự hãm khi góc vít nhỏ hơn góc ma sát ($\lambda\le\rho$), thường là trục vít một đầu mối.
 - Truyền động êm và ít gây tiếng ồn.
 - Độ chính xác truyền động cao.
 - Truyền mômen xoắn lớn.
@@ -246,7 +246,7 @@ Bánh vít có thể được làm nguyên khối nhưng thông thường gồm 
 
 Vì có hiệu suất thấp nên bộ truyền trục vít – bánh vít thường chỉ dùng khi công suất truyền động không quá lớn. Tỉ số truyền lớn là ưu điểm nổi bật, nên thích hợp sử dụng khi cần sự thay đổi lớn về tốc độ và mômen xoắn giữa 2 trục. Khả năng tự hãm giúp bộ truyền được sử dụng trong các thiết bị, máy móc **nâng chuyển**.
 
-::note Lưu ý
+::note Ghi chú của web: Lưu ý
 Tự hãm chỉ là một tính chất có ích, **không** phải biện pháp an toàn duy nhất. Hệ số ma sát có thể giảm khi rung động, va đập, bôi trơn tốt hoặc ren mòn, làm bộ truyền mất tự hãm. Thiết bị nâng vẫn phải có phanh và các cơ cấu an toàn theo quy định.
 ::
 
@@ -385,6 +385,8 @@ Lực hướng tâm: $P_{r1}=P_{r2}=P_2\operatorname{tg}\alpha$.
 Trong đó $K$ là hệ số tải trọng, $\alpha$ là góc ăn khớp.
 
 ::vd Ví dụ. Tính lực trên bộ truyền
+**Ghi chú của web:** ví dụ này web thêm, không có trong bản in; số liệu lấy từ trắc nghiệm 13–16 của bản in, thêm $N_1$ và $\eta$.
+
 Bộ truyền có $m=5$, $q=10$, $Z_1=2$, $Z_2=30$. Trục vít nhận $N_1=3$ kW, quay $n_1=1500$ vòng/phút, hiệu suất $\eta=0{,}85$, lấy $K=1$, $\alpha=20^\circ$. Tính các lực.
 
 **Đường kính:** $d_1=mq=50$ mm; $d_2=mZ_2=150$ mm.
@@ -460,6 +462,8 @@ Trường hợp bánh vít làm bằng vật liệu tương đối **mềm**, c�
 
 Cột không có dấu *: mặt ren trục vít có độ rắn HRC < 45. Cột có dấu *: HRC ≥ 45.
 
+**Ghi chú của web:** ô $[\sigma]_\text{tx}=100$ của БрОФ10–1 đúc khuôn kim loại (HRC < 45) chép đúng bản in nhưng có thể in nhầm: đúc khuôn kim loại có cơ tính cao hơn khuôn cát ($\sigma_\text{bk}$ 260 so với 180) mà trị số lại thấp hơn 130 của khuôn cát; theo tỉ lệ cột HRC ≥ 45 (225/160) trị số hợp lý vào khoảng 180. Nên kiểm lại trước khi dùng.
+
 Gọi $N$ là số chu kỳ làm việc thực tế của bộ truyền: $N=60nT$.
 
 - Nếu $N<N_0=10^7$: $[\sigma]_\text{tx}=(0{,}75\div0{,}9)\,\sigma_\text{bk}$.
@@ -502,7 +506,7 @@ $$\eta=\frac{\operatorname{tg}\lambda}{\operatorname{tg}(\lambda+\rho)}$$
 
 Trong đó $\rho=\operatorname{arctg}f$ là góc ma sát, $f$ là hệ số ma sát.
 
-::note Khi bánh vít dẫn ngược trục vít
+::note Ghi chú của web: Khi bánh vít dẫn ngược trục vít
 Công thức trên dùng khi **trục vít dẫn**. Nếu bánh vít là khâu dẫn, hiệu suất ăn khớp là $\eta'=\dfrac{\operatorname{tg}(\lambda-\rho)}{\operatorname{tg}\lambda}$. Khi $\lambda\le\rho$ thì $\eta'\le0$: bánh vít không thể quay trục vít, bộ truyền **tự hãm**. Khi đó hiệu suất thuận $\eta<0{,}5$.
 ::
 
@@ -606,17 +610,33 @@ Xác định ứng suất uốn của răng bánh vít rất phức tạp, vì d
 - Hệ số dạng răng $y$ của bánh vít lớn hơn của bánh trụ răng nghiêng khoảng 40%: $y_\text{bv}=1{,}4\,y_\text{br}$.
 - Răng bánh vít bị mài mòn nhanh, nên để tăng tuổi thọ phải tăng ứng suất uốn tính toán lên 1,5 lần.
 
-Ứng suất uốn với $\lambda=\beta$:
+Ứng suất uốn của bộ truyền trục vít – bánh vít với $\lambda=\beta$:
 
-$$\sigma_u=\frac{1{,}5\,P_2\cos^2\beta}{m\,b\,y}\le[\sigma]_u\tag{10.12}$$
+$$\sigma_u=1{,}5\,\frac{P_2}{m\,b\,y}\cos^2\beta$$
 
-Công thức thiết kế môđun $m$:
+Thế chiều dài tiếp xúc $1{,}3d_1$ thay cho $b$, hệ số dạng răng $1{,}4y$, $d_1=mq$, $d_2=mZ_2$ và $P_2=\dfrac{2\cdot9{,}55\cdot10^6\,KN_2}{d_2\,n_2}$:
+
+$$\sigma_u=1{,}5\,\frac{P_2\cos^2\lambda}{m\,(1{,}3d_1)(1{,}4y)}=1{,}5\,\frac{2\cdot9{,}55\cdot10^6\,KN_2\cos^2\lambda}{1{,}3\cdot1{,}4\,m\,(mq)\,y\,(mZ_2)\,n_2}$$
+
+$\lambda=5^\circ\div25^\circ$ nên $\cos\lambda=0{,}996\div0{,}906$, giả sử chọn $\cos\lambda=0{,}95$. Rút gọn ta được:
+
+$$\sigma_u=\frac{15\cdot10^6\,KN_2}{m^3\,q\,y\,Z_2\,n_2}\le[\sigma]_u\tag{10.12}$$
+
+**Ghi chú của web:** thay số,
+
+$$\frac{1{,}5\cdot2\cdot9{,}55\cdot10^6\cdot0{,}95^2}{1{,}3\cdot1{,}4}\approx14{,}2\cdot10^6;$$
+
+Bản in làm tròn lên $15\cdot10^6$ (ứng với $\cos\lambda\approx0{,}98$), thiên về an toàn. Hệ số 247 trong (10.13), (10.14) là $\sqrt[3]{15\cdot10^6}\approx246{,}6$.
+
+Từ công thức (10.12) suy ra công thức thiết kế môđun $m$:
 
 $$m\ge247\sqrt[3]{\frac{KN_2}{q\,y\,Z_2\,n_2\,[\sigma]_u}}\tag{10.13}$$
 
 Hoặc tính theo cả môđun và hệ số đường kính:
 
 $$m\sqrt[3]q\ge247\sqrt[3]{\frac{KN_2}{y\,Z_2\,n_2\,[\sigma]_u}}\tag{10.14}$$
+
+**Ghi chú của web:** bản in ghi (10.14) với $q$ vẫn còn ở mẫu số vế phải; đã chuyển $q$ sang vế trái thành $m\sqrt[3]q$ thì vế phải không còn $q$, nên web bỏ $q$ ở vế phải.
 
 ## 10.10. Câu hỏi ôn tập
 
@@ -633,6 +653,16 @@ $$m\sqrt[3]q\ge247\sqrt[3]{\frac{KN_2}{y\,Z_2\,n_2\,[\sigma]_u}}\tag{10.14}$$
 
 ::note Lời giải câu 8
 [10.13] Chiều quay bánh vít và chiều các lực. Vòng có chấm: hướng ra phía em, vòng có dấu nhân: hướng vào trong
+::
+
+::note Ghi chú của web: chỗ web sửa so với bản in
+- Mục 10.3c: bản in ghi “$d_{f2}$: đường kính vòng chân răng của bánh vít: $d_{f1}=d_1-2{,}4m$” → web “$d_{f2}=d_2-2{,}4m$”.
+- Mục 10.6.1: bản in ghi vật liệu rắn “đồng thanh nhôm sắt, đồng thanh nhôm thiết niken” và vật liệu mềm “đồng thanh nhôm thiết, đồng thanh nhôm thiết niken” → web “đồng thanh nhôm sắt, đồng thanh nhôm sắt niken” (rắn) và “đồng thanh thiếc, đồng thanh thiếc niken” (mềm).
+- Mục 10.7.2, bảng chọn vật liệu theo $v_t=5\div30$ m/s: bản in “đồng thanh thiết hoặc đồng thanh nhôm thiết” → web “đồng thanh thiếc hoặc đồng thanh thiếc niken” (khớp БрОНФ ở bảng 10.2).
+- Mục 10.7.3: bản in ghi $[\sigma]_\text{txqt}=1{,}5\sigma_u$ cho gang → web $1{,}5\sigma_\text{bu}$ (giới hạn bền uốn của gang, như mục 10.7.4).
+- Mục 10.8.2: bản in “Nếu $t>t_0$” → web “Nếu $t>[t]$” (so với nhiệt độ cho phép $[t]=75\div85$ °C).
+- Mục 10.9.2: bản in “lớn hơn bánh trụ răng nghiêng là $1{,}3d_1$ lần” → web “bằng $1{,}3d_1$” (như mục 10.9.1).
+- Trắc nghiệm, câu tốc độ quay của bánh vít: bản in ghi đơn vị “mm” → web “vòng/phút”.
 ::`,
     bai: [
       { ten: "Câu ôn tập 6", loai: "Kích thước, tốc độ, vận tốc trượt", de: String.raw`Bộ truyền trục vít – bánh vít có $m=3$ mm, $q=12$, $Z_1=1$, $Z_2=30$. Trục vít quay $n_1=1450$ vòng/phút.`,
@@ -643,9 +673,9 @@ $$m\sqrt[3]q\ge247\sqrt[3]{\frac{KN_2}{y\,Z_2\,n_2\,[\sigma]_u}}\tag{10.14}$$
         cau: [["$i$", "", 25, 0, "Số răng chia số đầu mối ren.", "i=\\frac{50}{2}=25", [[4.545, "Đó là $d_2/d_1$. Trục vít không dùng tỉ số đường kính."]]], ["$d_1$", "mm", 44, 0, "Dùng $q$.", "d_1=4\\cdot11=44", [[8, "Em lấy $mZ_1$."]]], ["$d_{a1}$", "mm", 52, 0, "Cộng $2m$.", "d_{a1}=44+8=52", []], ["$d_{f1}$", "mm", 34.4, 1, "Trừ $2{,}4m$.", "d_{f1}=44-9{,}6=34{,}4", [[34, "Em dùng $2{,}5m$ của bánh răng."]], [], .005],
           ["$d_2$", "mm", 200, 0, "Như bánh răng.", "d_2=4\\cdot50=200", []], ["$d_{a2}$", "mm", 208, 0, "Cộng $2m$.", "d_{a2}=200+8=208", []], ["$d_{f2}$", "mm", 190.4, 1, "Trừ $2{,}4m$.", "d_{f2}=200-9{,}6=190{,}4", [[190, "Em dùng $2{,}5m$ của bánh răng."]], [], .001], ["$d_n$", "mm", 214, 0, "$Z_1=2$ nên cộng $1{,}5m$.", "d_n=208+1{,}5\\cdot4=214", [[216, "Cộng $2m$ chỉ dùng khi $Z_1=1$."]], [], .002],
           ["$A$", "mm", 122, 0, "Nửa tổng.", "A=\\frac{4\\,(11+50)}{2}=122", []], ["$h$", "mm", 8.8, 1, "$h=2{,}2m$.", "h=2{,}2\\cdot4=8{,}8", [[9, "$2{,}25m$ là của bánh răng."]]], ["$n_2$", "vòng/phút", 58, 0, "Chia cho tỉ số truyền.", "n_2=\\frac{1450}{25}=58", []], ["$v_t$", "m/s", 1450 * 4 * Math.sqrt(125) / 19100, 3, "Dùng công thức (10.5).", "v_t=\\frac{1450\\cdot4\\sqrt{2^2+11^2}}{19100}\\approx3{,}395", []]] },
-      { ten: "Bài thêm 1", loai: "Lực trên bộ truyền", de: String.raw`Bộ truyền $m=4$ mm, $q=11$, $Z_1=2$, $Z_2=50$ (bài 10.1) nhận $N_1=2$ kW ở $n_1=1450$ vòng/phút. Hiệu suất $\eta=0{,}8$; $K=1$; $\alpha=20^\circ$. Tính các lực.`,
+      { ten: "Bài thêm 1", loai: "Lực trên bộ truyền", de: String.raw`Bộ truyền $m=4$ mm, $q=11$, $Z_1=2$, $Z_2=50$ (bài 10.1) nhận $N_1=2$ kW ở $n_1=1450$ vòng/phút. Hiệu suất $\eta=0{,}8$; $K=1$; $\alpha=20^\circ$. Tính các lực.<br>**Ghi chú của web:** bài này web thêm, không có trong bản in.`,
         cau: [["$P_1=P_{a2}$", "N", 2 * 9.55e6 * 2 / (44 * 1450), 2, "Lực vòng trên trục vít dùng $N_1$, $n_1$, $d_1$.", "P_1=\\frac{2\\cdot9{,}55\\cdot10^6\\cdot2}{44\\cdot1450}\\approx598{,}75", []], ["$N_2$", "kW", 1.6, 2, "Một phần công suất mất vì ma sát.", "N_2=0{,}8\\cdot2=1{,}6", []], ["$P_2=P_{a1}$", "N", 2 * 9.55e6 * 1.6 / (200 * 58), 1, "Dùng công suất và tốc độ của bánh vít.", "P_2=\\frac{2\\cdot9{,}55\\cdot10^6\\cdot1{,}6}{200\\cdot58}\\approx2634{,}5", [[3293, "Em quên hiệu suất: phải dùng $N_2$, không dùng $N_1$."], [598.75, "Lực vòng hai bên không bằng nhau. $P_2$ bằng $P_{a1}$."]]], ["$P_r$", "N", 2 * 9.55e6 * 1.6 / (200 * 58) * Math.tan(20 * PI / 180), 1, "Tính từ $P_2$.", "P_r=2634{,}5\\operatorname{tg}20^\\circ\\approx958{,}9", [[217.9, "Lực hướng tâm tính từ $P_2$, không phải $P_1$."]]]] },
-      { ten: "Bài thêm 2", loai: "Hiệu suất và tự hãm", de: String.raw`Trục vít có $Z_1=1$, $q=12$, hệ số ma sát $f=0{,}05$. Tính góc vít, góc ma sát, hiệu suất khi trục vít dẫn và khi bánh vít dẫn ngược (chỉ kể ăn khớp), rồi cho biết có tự hãm không.`,
+      { ten: "Bài thêm 2", loai: "Hiệu suất và tự hãm", de: String.raw`Trục vít có $Z_1=1$, $q=12$, hệ số ma sát $f=0{,}05$. Tính góc vít, góc ma sát, hiệu suất khi trục vít dẫn và khi bánh vít dẫn ngược (chỉ kể ăn khớp), rồi cho biết có tự hãm không.<br>**Ghi chú của web:** bài này web thêm, không có trong bản in.`,
         cau: [["$\\lambda$", "độ", Math.atan(1 / 12) / PI * 180, 2, "Tam giác khai triển một vòng ren.", "\\lambda=\\operatorname{arctg}\\frac{1}{12}\\approx4{,}764^\\circ", []], ["$\\rho$", "độ", Math.atan(.05) / PI * 180, 2, "Góc ma sát.", "\\rho=\\operatorname{arctg}0{,}05\\approx2{,}862^\\circ", []], ["$\\eta$ (trục vít dẫn)", "", (1 / 12) / Math.tan(Math.atan(1 / 12) + Math.atan(.05)), 3, "Thay vào công thức hiệu suất.", "\\eta=\\frac{\\operatorname{tg}4{,}764^\\circ}{\\operatorname{tg}(4{,}764^\\circ+2{,}862^\\circ)}\\approx0{,}622", [[62.24, "Hiệu suất là số nhỏ hơn 1, hoặc ghi kèm dấu %."]]], ["$\\eta'$ (bánh vít dẫn ngược)", "", Math.tan(Math.atan(1 / 12) - Math.atan(.05)) * 12, 3, "Đảo vai: $\\eta'=\\dfrac{\\operatorname{tg}(\\lambda-\\rho)}{\\operatorname{tg}\\lambda}$.", "\\eta'=\\frac{\\operatorname{tg}(4{,}764^\\circ-2{,}862^\\circ)}{\\operatorname{tg}4{,}764^\\circ}\\approx0{,}398", [[(1 / 12) / Math.tan(Math.atan(1 / 12) + Math.atan(.05)), "Đó là hiệu suất khi trục vít dẫn. Khi bánh vít dẫn phải dùng $\\lambda-\\rho$."]]], ["Tự hãm? (1 có, 0 không)", "", 0, 0, "Tự hãm khi $\\lambda\\le\\rho$, tức $\\eta'\\le0$.", "4{,}764^\\circ>2{,}862^\\circ\\;\\Rightarrow\\;\\eta'>0\\;\\Rightarrow\\;\\text{không tự hãm}", [[1, "Góc vít lớn hơn góc ma sát nên bánh vít vẫn quay ngược được trục vít."]]]], ket: "Bộ truyền này không tự hãm: tải trên bánh vít có thể quay ngược trục vít. Ngay cả bộ truyền tự hãm ($\\lambda\\le\\rho$) cũng có thể mất tự hãm khi rung động hoặc hệ số ma sát giảm, nên thiết bị nâng vẫn phải có phanh và cơ cấu an toàn riêng." },
     ],
     tn: String.raw`? {bon} Tên các bộ truyền theo thứ tự từ 1 đến 4 là:
@@ -702,9 +732,9 @@ $$m\sqrt[3]q\ge247\sqrt[3]{\frac{KN_2}{y\,Z_2\,n_2\,[\sigma]_u}}\tag{10.14}$$
 - Có khả năng tự hãm | Đúng nhưng chưa đủ.
 - Tỉ số truyền lớn | Đúng nhưng chưa đủ.
 - Làm việc êm, ít tiếng ồn | Đúng nhưng chưa đủ.
-+ Tất cả đều đúng | Đúng.
++ Tất cả đều đúng | Đúng. Ghi chú của web: đề trên web khác bản in; bản in có phương án c “Kết cấu nhỏ gọn”, web đổi thành “Làm việc êm, ít tiếng ồn” cho khớp các ưu điểm nêu ở mục 10.1.2.
 ? {q12} Trục vít quay như hình (mặt trước đi xuống). Chọn cách phân tích lực đúng:
-+ $P_{a1}$ sang trái, $P_2$ sang phải, bánh vít quay ngược chiều kim đồng hồ | Đúng. Ren trái nên dùng bàn tay trái: ngón cái chỉ sang trái. $P_2$ ngược lại, kéo đáy bánh vít sang phải.
++ $P_{a1}$ sang trái, $P_2$ sang phải, bánh vít quay ngược chiều kim đồng hồ | Đúng. Ren trái nên dùng bàn tay trái: ngón cái chỉ sang trái. $P_2$ ngược lại, kéo đáy bánh vít sang phải. Ghi chú của web: đề trên web khác bản in; bản in cho ba hình phương án a, b, c và phương án d “Tất cả đều sai”, web dùng một hình và phương án bằng chữ.
 - $P_{a1}$ sang phải, $P_2$ sang trái, bánh vít quay cùng chiều kim đồng hồ | Đây là kết quả khi dùng tay phải. Ren trên hình là ren trái.
 - $P_{a1}$ sang trái, $P_2$ sang phải, bánh vít quay cùng chiều kim đồng hồ | $P_2$ sang phải ở đáy bánh vít thì bánh quay ngược chiều kim đồng hồ.
 - Tất cả đều sai | Có một phương án đúng.
@@ -730,12 +760,12 @@ $$m\sqrt[3]q\ge247\sqrt[3]{\frac{KN_2}{y\,Z_2\,n_2\,[\sigma]_u}}\tag{10.14}$$
 - 250 vòng/phút | $i=30/2=15$.
 ? Bộ truyền trục vít – bánh vít tự hãm khi:
 - $\lambda>\rho$ | Dốc hơn góc ma sát thì vật vẫn tuột.
-+ $\lambda\le\rho$ | Đúng. Góc vít không lớn hơn góc ma sát thì bánh vít không dẫn ngược được trục vít.
++ $\lambda\le\rho$ | Đúng. Góc vít không lớn hơn góc ma sát thì bánh vít không dẫn ngược được trục vít. Ghi chú của web: câu này web thêm, không có trong bản in.
 - $Z_1=4$ | Nhiều đầu mối thì góc vít lớn, khó tự hãm.
 - $n_1$ lớn | Tự hãm phụ thuộc $\lambda$ và $\rho$, không phải tốc độ quay. Tốc độ trượt lớn còn làm $f$ giảm, khó tự hãm hơn.
 ? Một tời nâng dùng bộ truyền trục vít tự hãm ($\lambda<\rho$). Phát biểu nào đúng?
 - Tự hãm nên không cần phanh | Tự hãm có thể mất khi rung động, va đập hoặc $f$ giảm. Thiết bị nâng vẫn phải có phanh.
-+ Tự hãm có ích nhưng thiết bị vẫn phải có phanh và cơ cấu an toàn | Đúng. Tự hãm phụ thuộc ma sát nên không được coi là biện pháp an toàn duy nhất.
++ Tự hãm có ích nhưng thiết bị vẫn phải có phanh và cơ cấu an toàn | Đúng. Tự hãm phụ thuộc ma sát nên không được coi là biện pháp an toàn duy nhất. Ghi chú của web: câu này web thêm, không có trong bản in.
 - Tự hãm làm hiệu suất thuận trên 50% | Khi tự hãm thì hiệu suất thuận dưới 50%.
 - Bánh vít vẫn quay ngược được trục vít | Khi $\lambda\le\rho$ thì $\eta'\le0$, bánh vít không dẫn ngược được.`,
     tra: {

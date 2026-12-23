@@ -250,7 +250,7 @@ Chiều của lực:
 
 $$A\ge(i\pm1)\sqrt[3]{\left(\frac{1{,}05\cdot10^6}{[\sigma]_\text{tx}\,i}\right)^2\frac{KN}{\psi_A\,n_2}}$$
 
-Ở đây xét răng thẳng, lấy $K=1{,}4$ và $\psi_A=0{,}4$. Giá trị tính được là **khoảng cách trục nhỏ nhất**; khi thiết kế phải lấy tròn lên rồi chọn theo dãy tiêu chuẩn.
+Ở đây xét răng thẳng, lấy $K=1{,}4$ và $\psi_A=0{,}4$. Trong giáo trình, công suất ở công thức này là $N_2$ (trục bị dẫn, đi cùng $n_2$); mô phỏng bỏ qua tổn thất nên lấy $N_2\approx N$. Giá trị tính được là **khoảng cách trục nhỏ nhất**; khi thiết kế phải lấy tròn lên rồi chọn theo dãy tiêu chuẩn.
 
 Kéo $[\sigma]_\text{tx}$ lên: thép tôi cứng hơn thì hộp nhỏ hẳn lại. Vì vậy hộp số ô tô thường dùng bánh răng thấm than rồi tôi.`, hoi: ["Tốc độ $n$ giảm một nửa, công suất giữ nguyên. Hộp phải to lên hay nhỏ đi?", ["To lên", 1, "Đúng. Quay chậm thì mômen lớn, lực trên răng lớn."], ["Nhỏ đi", 0, "$n_2$ nằm dưới mẫu: $n_2$ giảm thì $A$ tăng."]], so: (v, r) => [`i=\\frac{${v.z2}}{${v.z}}${xb(r.i, 3)};\\quad n_2=\\frac{n_1}{i}${xb(v.n / r.i, 2)}\\;\\text{vòng/phút}`, `A\\ge{(i+1)\\sqrt[3]{\\left(\\frac{1{,}05\\cdot10^6}{${v.s}\\,i}\\right)^2\\frac{1{,}4\\cdot ${v.N}}{0{,}4\\,n_2}}}${xb(r.A, 1)}\\;\\text{mm}`] },
         { ten: "Kiểm tra bền uốn", keo: ["m", "z", "N", "n"], bai: String.raw`Mỗi răng như một cái **thanh ngàm** một đầu, bị đẩy ở ngọn, nên gốc răng chịu uốn. Kiểm tra (răng thẳng):
@@ -261,7 +261,9 @@ $$\sigma_u=\frac{19{,}1\cdot10^6\,KN}{m^2\,b\,y\,Z\,n}\le[\sigma]_u$$
 - $b=\psi_AA$: chiều rộng răng.
 - Ở đây lấy $K=1{,}4$ và $[\sigma]_u=110$ N/mm².
 
-Môđun nằm dưới mẫu với **bình phương**. Răng không đủ bền uốn thì tăng $m$ thường là cách hiệu quả nhất.`, hoi: ["Tăng môđun gấp đôi, giữ nguyên các số khác. Ứng suất uốn còn bao nhiêu?", ["Một nửa", 0, "Trong công thức là $m^2$."], ["Một phần tư", 1, "Đúng. $m^2$ tăng 4 lần. Thực tế $b$ cũng tăng theo nên còn giảm hơn nữa."]], so: (v, r) => ({ ct: [`y${xb(r.y, 3)}\\;(\\text{bảng 9.8})\\qquad b=\\psi_AA=0{,}4\\cdot ${d2(r.At)}${Math.abs(.4 * r.At - r.b) < 1e-9 ? "=" : "\\approx "}${r.b}\\;\\text{mm}`, `\\sigma_u=\\frac{19{,}1\\cdot10^6\\cdot1{,}4\\cdot ${v.N}}{${d2(r.m)}^2\\cdot ${r.b}\\cdot ${d2(r.y, 3)}\\cdot ${v.z}\\cdot ${v.n}}${xb(r.su, 1)}\\;\\text{N/mm}^2`], xau: r.su > 110, loi: r.su > 110 ? "Lớn hơn $[\\sigma]_u=110$ N/mm²: không thỏa điều kiện bền uốn. Nên tăng môđun." : "Không vượt $[\\sigma]_u=110$ N/mm²: thỏa điều kiện bền uốn đang xét." }) },
+Môđun nằm dưới mẫu với **bình phương**. Răng không đủ bền uốn thì tăng $m$ thường là cách hiệu quả nhất.
+
+Trong mô phỏng này $Z_1$, $Z_2$ giữ nguyên, nên $A=m(Z_1+Z_2)/2$ và $b=\psi_AA$ đều **tăng theo** $m$. Mẫu số có $m^2b$, tức tỉ lệ với $m^3$: tăng $m$ gấp đôi thì $\sigma_u$ còn khoảng **một phần tám**. Nếu giữ nguyên $b$ (chỉ đổi $m$ trong công thức) thì $\sigma_u$ còn một phần tư. Giáo trình cũng đặt $b=\psi_m m$ khi lập công thức thiết kế (9.14), nên ở đó $m$ có mũ ba.`, hoi: ["Trong mô phỏng, tăng $m$ từ 3 lên 6 mm (giữ $Z_1$, $Z_2$, $N$, $n$). Ứng suất uốn còn khoảng bao nhiêu?", ["Một nửa", 0, "Trong công thức là $m^2$, lại thêm $b$ tăng theo."], ["Một phần tư", 0, "Đó là khi giữ nguyên $b$. Ở đây $A$ gấp đôi nên $b=\\psi_AA$ cũng gấp đôi."], ["Một phần tám", 1, "Đúng. $m^2$ tăng 4 lần, $b$ tăng 2 lần, nên $m^2b$ tăng 8 lần."]], so: (v, r) => ({ ct: [`y${xb(r.y, 3)}\\;(\\text{bảng 9.8})\\qquad b=\\psi_AA=0{,}4\\cdot ${d2(r.At)}${Math.abs(.4 * r.At - r.b) < 1e-9 ? "=" : "\\approx "}${r.b}\\;\\text{mm}`, `\\sigma_u=\\frac{19{,}1\\cdot10^6\\cdot1{,}4\\cdot ${v.N}}{${d2(r.m)}^2\\cdot ${r.b}\\cdot ${d2(r.y, 3)}\\cdot ${v.z}\\cdot ${v.n}}${xb(r.su, 1)}\\;\\text{N/mm}^2`], xau: r.su > 110, loi: r.su > 110 ? "Lớn hơn $[\\sigma]_u=110$ N/mm²: không thỏa điều kiện bền uốn. Nên tăng môđun." : "Không vượt $[\\sigma]_u=110$ N/mm²: thỏa điều kiện bền uốn đang xét." }) },
       ],
     },
     gt: String.raw`## 9.1. Khái niệm chung
@@ -383,6 +385,8 @@ Góc nghiêng răng $\beta$ thường chọn trong khoảng $8^\circ\le\beta\le2
 
 Dấu **+** dùng cho ăn khớp ngoài, dấu **−** dùng cho ăn khớp trong.
 
+**Ghi chú của web:** bản in ghi khoảng cách trục theo $(Z_1\pm Z_2)$; web viết $(Z_2\pm Z_1)$ vì khi ăn khớp trong bánh 2 là bánh răng trong có $Z_2>Z_1$, viết $Z_1-Z_2$ sẽ ra $A$ âm.
+
 ::note Số răng nhỏ nhất
 Khi cắt bánh răng tiêu chuẩn ($\alpha=20^\circ$, $h_a=m$) bằng dao thanh răng, nếu số răng quá ít thì dao ăn lẹm vào chân răng, gọi là hiện tượng **cắt chân răng**: chân răng yếu đi và đoạn ăn khớp ngắn lại. Điều kiện không cắt chân răng (theo lý thuyết ăn khớp thân khai):
 
@@ -430,7 +434,7 @@ với $K=K_t\cdot K_d$, trong đó:
 
 **Bảng 9.4. Hệ số tập trung tải trọng $K_t$**
 
-| $\psi_d=b/d_1$ | Ổ đối xứng, sát bánh răng | Không đối xứng, trục rất cứng | Không đối xứng, trục ít cứng | Bánh răng côngxôn |
+| $\psi_d=\dfrac{b}{d_1}=\psi_A\dfrac{i\pm1}{2}$ | Ổ đối xứng, sát bánh răng | Không đối xứng, trục rất cứng | Không đối xứng, trục ít cứng | Bánh răng côngxôn |
 | 0,2 | 1,00 | 1,00 | 1,05 | 1,15 |
 | 0,4 | 1,00 | 1,04 | 1,10 | 1,22 |
 | 0,6 | 1,03 | 1,08 | 1,16 | 1,32 |
@@ -440,7 +444,10 @@ với $K=K_t\cdot K_d$, trong đó:
 | 1,4 | 1,19 | 1,29 | 1,45 | – |
 | 1,6 | 1,25 | 1,35 | 1,55 | – |
 
-Trục được coi là ít cứng khi tỉ số khoảng cách hai ổ trục với đường kính trục lớn hơn 3.
+Chú thích:
+
+1. Đối với bộ truyền bánh răng nón $\psi_d=b/d_1$.
+2. Trục được coi là ít cứng khi tỉ số khoảng cách hai ổ trục với đường kính trục lớn hơn 3.
 
 **Bảng 9.5. Hệ số tải trọng động $K_d$ cho bánh răng thẳng và bánh răng nghiêng có $b\le\dfrac{2{,}5m_n}{\sin\beta}$**
 
@@ -532,7 +539,7 @@ $$\sigma_\text{tx}=0{,}418\sqrt{\frac{qE}{\rho}}\tag{9.8}$$
 
 **Tải trọng riêng** $q$ tác dụng lên cặp răng ăn khớp:
 
-$$q=\frac{P_n}{b}=\frac{P}{b\cos\alpha}=\frac{2\cdot9{,}55\cdot10^6\,KN}{b\,d_2\cos\alpha\,n_2}=\frac{9{,}55\cdot10^6\,(i\pm1)\,KN}{b\,A\,i\cos\alpha\,n_2}$$
+$$q=\frac{P_n}{b}=\frac{P}{b\cos\alpha}=\frac{2\cdot9{,}55\cdot10^6\,KN_2}{b\,d_2\cos\alpha\,n_2}=\frac{9{,}55\cdot10^6\,(i\pm1)\,KN_2}{b\,A\,i\cos\alpha\,n_2}$$
 
 **Bán kính cong tương đương** $\rho$ của cặp bánh răng ăn khớp:
 
@@ -550,7 +557,7 @@ với $E_1$, $E_2$ là môđun đàn hồi của vật liệu bánh dẫn, bị 
 
 Với dạng răng tiêu chuẩn $\alpha=20^\circ$, thay $q$, $E$, $\rho$ vào công thức Héc ta được điều kiện bền tiếp xúc:
 
-$$\sigma_\text{tx}=\frac{1{,}05\cdot10^6}{A\,i}\sqrt{\frac{(i\pm1)^3\,KN}{b\,n_2}}\le[\sigma]_\text{tx}\tag{9.9}$$
+$$\sigma_\text{tx}=\frac{1{,}05\cdot10^6}{A\,i}\sqrt{\frac{(i\pm1)^3\,KN_2}{b\,n_2}}\le[\sigma]_\text{tx}\tag{9.9}$$
 
 $K$ là hệ số tải trọng, thường chọn sơ bộ $K=1{,}3\div1{,}5$. Khi thiết kế thường chọn trước **hệ số bề rộng vành răng** $\psi_A=b/A$:
 
@@ -563,7 +570,9 @@ Nếu lấy $\psi_A$ lớn thì kích thước bộ truyền nhỏ gọn, khả 
 
 Thế $\psi_A$ vào (9.9) và biến đổi ta được công thức **thiết kế** tính khoảng cách trục:
 
-$$A\ge(i\pm1)\sqrt[3]{\left(\frac{1{,}05\cdot10^6}{[\sigma]_\text{tx}\,i}\right)^2\frac{KN}{\psi_A\,n_2}}\tag{9.10}$$
+$$A\ge(i\pm1)\sqrt[3]{\left(\frac{1{,}05\cdot10^6}{[\sigma]_\text{tx}\,i}\right)^2\frac{KN_2}{\psi_A\,n_2}}\tag{9.10}$$
+
+**Ghi chú của web:** trong các công thức theo sức bền tiếp xúc (9.9), (9.10), (9.19), (9.20), (9.46), (9.47), $N_2$ là công suất trên trục bị dẫn (kW), đi cùng số vòng quay $n_2$ của trục đó; bỏ qua mất mát thì $N_2\approx N_1$.
 
 ### 9.3.3. Tính theo sức bền uốn
 
@@ -581,6 +590,8 @@ $$\sigma=\sigma_u-\sigma_n=\frac{M_u}{W_u}-\frac{P_c}{F}\tag{9.11}$$
 - $b$, $s$: bề rộng, chiều dày răng tại tiết diện nguy hiểm;
 - $\alpha'$: góc áp lực ở đỉnh răng, thông thường $\alpha'=28^\circ\div30^\circ$;
 - $l$: chiều dài cánh tay đòn của lực uốn.
+
+**Ghi chú của web:** bản in ký hiệu lực gây nén là $P$; web đổi thành $P_c$ để khỏi trùng với lực vòng $P$ dùng ngay bên dưới ($P_n=P/\cos\alpha_w$).
 
 Thay vào (9.11), thế $P_n=P/\cos\alpha_w$, nhân tử và mẫu với môđun $m$:
 
@@ -607,9 +618,9 @@ $$m\ge\sqrt[3]{\frac{19{,}1\cdot10^6\,KN}{y\,Z\,\psi_m\,[\sigma]_u\,n}}\tag{9.14
 | Như trên | HB ≥ 350 | 30 ÷ 20 |
 | Bộ truyền thông thường trong hộp giảm tốc, trục và ổ tương đối cứng | HB ≤ 350 | 30 ÷ 20 |
 | Như trên | HB ≥ 350 | 20 ÷ 15 |
-| Bộ truyền kém chính xác, bộ truyền hở, bộ truyền lắp côngxôn như bánh răng nón, bánh răng di động trong hộp tốc độ | – | 15 ÷ 10 |
+| Bộ truyền kém chính xác, bộ truyền hở, bộ truyền lắp côngxôn như bánh răng nón, bánh răng di động trong hộp giảm tốc | – | 15 ÷ 10 |
 
-**Ghi chú của web:** hai hàng "HB ≤ 350" và "HB ≥ 350" trùng nhau ở HB = 350; bảng 9.5 và 9.6 chia "≤ 350" và "> 350". Chữ trong bảng giữ đúng giáo trình.
+**Ghi chú của web:** hai hàng "HB ≤ 350" và "HB ≥ 350" trùng nhau ở HB = 350; bảng 9.5 và 9.6 chia "≤ 350" và "> 350". Hàng cuối ghi "hộp giảm tốc" đúng bản in; bánh răng di động (bánh răng trượt để đổi số) thường gặp trong hộp tốc độ. Chữ trong bảng giữ đúng giáo trình.
 
 ## 9.4. Tính sức bền bộ truyền bánh răng trụ răng nghiêng
 
@@ -650,17 +661,19 @@ Tính tương tự bộ truyền bánh trụ răng thẳng nhưng chú ý thay c
 
 Đặt $\theta=\dfrac{1}{k_n\cos^2\beta}$, thường lấy $\theta=1{,}15\div1{,}35$:
 
-$$\sigma_\text{tx}=0{,}418\sqrt{\frac{qE}{\rho\,\theta}}=\frac{1{,}05\cdot10^6}{A\,i}\sqrt{\frac{(i\pm1)^3\,KN}{b\,\theta\,n_2}}\le[\sigma]_\text{tx}\tag{9.19}$$
+$$\sigma_\text{tx}=0{,}418\sqrt{\frac{qE}{\rho\,\theta}}=\frac{1{,}05\cdot10^6}{A\,i}\sqrt{\frac{(i\pm1)^3\,KN_2}{b\,\theta\,n_2}}\le[\sigma]_\text{tx}\tag{9.19}$$
 
 Đặt $\psi_A=b/A$, công thức thiết kế khoảng cách trục:
 
-$$A\ge(i\pm1)\sqrt[3]{\left(\frac{1{,}05\cdot10^6}{[\sigma]_\text{tx}\,i}\right)^2\frac{KN}{\psi_A\,\theta\,n_2}}\tag{9.20}$$
+$$A\ge(i\pm1)\sqrt[3]{\left(\frac{1{,}05\cdot10^6}{[\sigma]_\text{tx}\,i}\right)^2\frac{KN_2}{\psi_A\,\theta\,n_2}}\tag{9.20}$$
 
 ### 9.4.3. Tính theo sức bền uốn
 
 Tính tương tự bánh trụ răng thẳng với hai điểm thay đổi. Thứ nhất, hệ số dạng răng $y$ tra bảng 9.8 theo **số răng tương đương**:
 
 $$Z_\text{tđ}=\frac{Z}{\cos^3\beta}$$
+
+Hệ số dạng răng $y$ của bánh răng trụ răng nghiêng lớn hơn $y$ của bánh răng trụ răng thẳng.
 
 Thứ hai, vì đường tiếp xúc nằm chếch trên bề mặt răng, ứng suất nguy hiểm về uốn sinh ra tại tiết diện chéo. Ứng suất tại tiết diện chéo này bằng $\cos^2\beta$ lần ứng suất tại tiết diện đáy răng.
 
@@ -681,6 +694,8 @@ Thứ hai, vì đường tiếp xúc nằm chếch trên bề mặt răng, ứng
 Bánh răng thẳng có $\sigma_u=\dfrac{P}{mby}$, bánh răng nghiêng có $\sigma_u=\dfrac{P\cos^2\beta}{m_tby}$. Thế $m_t=\dfrac{m_n}{\cos\beta}$, $d=\dfrac{m_nZ}{\cos\beta}$ và $P=\dfrac{2\cdot9{,}55\cdot10^6KN}{dn}$ ta được $\sigma_u=\dfrac{19{,}1\cdot10^6KN\cos^4\beta}{m_n^2Zbyn}$. Gộp phần phụ thuộc $\beta$ vào hệ số $\theta'$, lấy $\theta'=1{,}4\div1{,}6$, điều kiện bền uốn là:
 
 $$\sigma_u=\frac{19{,}1\cdot10^6\,KN}{m_n^2\,Z\,b\,y\,n\,\theta'}\le[\sigma]_u\tag{9.21}$$
+
+**Ghi chú của web:** bản in thế $d=m_nZ$ và đặt $\theta'=1/\cos^3\beta$; web sửa thành $d=m_nZ/\cos\beta$ (bảng 9.2) nên thừa số theo $\beta$ là $\cos^4\beta$. Với $\beta=8^\circ\div20^\circ$, cả $1/\cos^3\beta$ ($1{,}03\div1{,}21$) lẫn $1/\cos^4\beta$ ($1{,}04\div1{,}28$) đều nhỏ hơn $\theta'=1{,}4\div1{,}6$ mà bản in khuyên dùng; trị số này có thể đã kể thêm ảnh hưởng của nhiều đôi răng cùng ăn khớp, bản in không nói rõ, nên kiểm lại. Web giữ $\theta'=1{,}4\div1{,}6$ như bản in.
 
 Đặt $\psi_m=b/m_n$ (bảng 9.7), công thức thiết kế môđun pháp:
 
@@ -782,21 +797,21 @@ $$\frac1\rho=\frac1{\rho_1}+\frac1{\rho_2};\quad\rho_1=\frac{d_1\sin\alpha}{2\co
 
 Tải trọng riêng:
 
-$$q=\frac{P_n}{b}=\frac{P}{b\cos\alpha}=\frac{2\cdot9{,}55\cdot10^6KN}{b\cos\alpha\,d_2\,n_2}=\frac{9{,}55\cdot10^6\,KN\sqrt{i^2+1}}{b\cos\alpha\,(R_e-0{,}5b)\,i\,n_2}$$
+$$q=\frac{P_n}{b}=\frac{P}{b\cos\alpha}=\frac{2\cdot9{,}55\cdot10^6KN_2}{b\cos\alpha\,d_2\,n_2}=\frac{9{,}55\cdot10^6\,KN_2\sqrt{i^2+1}}{b\cos\alpha\,(R_e-0{,}5b)\,i\,n_2}$$
 
 Với cặp bánh răng thép ($E=2{,}15\cdot10^5$ N/mm²) và $\alpha=20^\circ$:
 
-$$\sigma_\text{tx}=\frac{1{,}14\cdot10^6}{(R_e-0{,}5b)\,i}\sqrt{\frac{(i^2+1)^{3/2}\,KN}{b\,n_2}}\le[\sigma]_\text{tx}\tag{9.46}$$
+$$\sigma_\text{tx}=\frac{1{,}14\cdot10^6}{(R_e-0{,}5b)\,i}\sqrt{\frac{(i^2+1)^{3/2}\,KN_2}{b\,n_2}}\le[\sigma]_\text{tx}\tag{9.46}$$
 
 Đặt $\psi_R=b/R_e$, công thức thiết kế chiều dài nón:
 
-$$R_e\ge\sqrt{i^2+1}\,\sqrt[3]{\left(\frac{1{,}14\cdot10^6}{(1-0{,}5\psi_R)\,i\,[\sigma]_\text{tx}}\right)^2\frac{KN}{\psi_R\,n_2}}\tag{9.47}$$
+$$R_e\ge\sqrt{i^2+1}\,\sqrt[3]{\left(\frac{1{,}14\cdot10^6}{(1-0{,}5\psi_R)\,i\,[\sigma]_\text{tx}}\right)^2\frac{KN_2}{\psi_R\,n_2}}\tag{9.47}$$
 
 Thường lấy $\psi_R=0{,}3\div0{,}33$.
 
 ### 9.5.4. Tính theo sức bền uốn
 
-Để tiện tính toán thường tính cho **tiết diện trung bình**, công thức cũng được suy từ bộ truyền bánh trụ với hệ số 0,85:
+Cũng tương tự sức bền uốn bộ truyền bánh trụ, sức bền uốn bộ truyền bánh nón không thay đổi trên suốt chiều dài răng. Để tiện tính toán thường tính cho **tiết diện trung bình**, công thức cũng được suy từ bộ truyền bánh trụ với hệ số 0,85:
 
 $$\sigma_u=\frac{P}{0{,}85\,m\,b\,y}$$
 
@@ -836,6 +851,8 @@ Nhiệt luyện bánh răng thường dùng các phương pháp sau:
 - **Thấm nitơ**: bề dày thấm 0,1 ÷ 0,6 mm. Bánh răng nhạy với quá tải và không thích hợp khi có sự mài mòn, dùng cho thép 38CrWVAlA, 38CrAlA…
 - **Thấm nitơ – cacbon**: thấm cacbon trong môi trường khí nitơ, đạt 60 ÷ 63 HRC. Bề dày thấm 0,3 ÷ 0,8 mm, dùng cho thép 25CrMnMo, 25CrMnTi…
 
+**Ghi chú của web:** hai chỗ ở mục này chép đúng bản in nhưng nên kiểm lại: ở tôi thể tích, C45, 40Cr là thép cacbon trung bình (khoảng 0,4 ÷ 0,45% cacbon) chứ chưa phải cacbon cao; ở thấm than, bề dày lớp thấm 0,1 ÷ 0,15 mm là quá mỏng so với thực tế bánh răng (thường vài phần mười milimét đến 1–2 mm, hay lấy theo môđun, cỡ $(0{,}1\div0{,}15)m$), có thể bản in thiếu chữ $m$.
+
 **Bảng 9.9. Cơ tính của một số loại thép**
 
 | Thép, nhiệt luyện | Đường kính phôi, mm | $\sigma_\text{bk}$, N/mm² | $\sigma_\text{ch}$, N/mm² | Độ rắn HB |
@@ -857,6 +874,8 @@ Nhiệt luyện bánh răng thường dùng các phương pháp sau:
 | 50 thường hóa | dưới 100 | 620 | 320 | 180 – 230 |
 | 50 thường hóa | 100 – 300 | 600 | 300 | 180 – 230 |
 | 50 thường hóa | 300 – 500 | 580 | 290 | 180 – 230 |
+
+**Ghi chú của web:** hàng thép 45 tôi cải thiện chép đúng bản in, các khoảng đường kính phôi nhảy từ 90 – 120 sang 180 – 250, không có 120 – 180; có thể bản in sót hoặc in nhầm (ví dụ 120 – 180), nên kiểm lại.
 
 ### 9.6.2. Ứng suất cho phép
 
@@ -886,8 +905,8 @@ Trong đó $[\sigma]_{0\text{tx}}$ là ứng suất tiếp xúc cho phép khi b�
 | Như trên, 320 ÷ 350 HB | 2,3 HB | $2{,}5\cdot10^7$ |
 | Thép hợp kim và thép cacbon trung bình, tôi, HRC 45 ÷ 50 | 17 HRC | $15\cdot10^7$ |
 | Như trên, tôi bằng dòng điện tần số cao, HRC 50 ÷ 55 | (14 ÷ 16) HRC | $20\cdot10^7$ |
-| Thép hợp kim thấm than và tôi, HRC 56 ÷ 62: 15Cr, 20Cr… | (15 ÷ 17) HRC | $25\cdot10^7$ |
-| Thép hợp kim có sức bền cao, thấm than và tôi HRC 56 ÷ 62, HRC lõi ≥ 35 | 19 HRC | $25\cdot10^7$ |
+| Thép hợp kim thấm than và tôi, HRC 56 ÷ 62: 15Cr, 20Cr… ($[\sigma]_{0\text{tx}}$ lớn khi HRC lõi lớn) | (15 ÷ 17) HRC | $25\cdot10^7$ |
+| Thép hợp kim có sức bền cao, thấm than và tôi HRC 56 ÷ 62: 12CrNi3, 20CrNi3, 18CrNiWA và HRC lõi ≥ 35 | 19 HRC | $25\cdot10^7$ |
 | Như trên, HRC lõi < 35 | 17 HRC | $25\cdot10^7$ |
 | Thép thấm nitơ, HRC lõi ≥ 35 | 1300 | $10\cdot10^7$ |
 | Thép thấm nitơ, HRC lõi < 35 | 1200 | $10\cdot10^7$ |
@@ -1007,7 +1026,17 @@ Hai bánh 3 và 5 cùng trên trục II có răng nghiêng ngược nhau nên $P
 9. Công thức tính đường kính vòng chia, vòng đỉnh, vòng chân trên mặt nón lớn và đường kính vòng chia trung bình của bánh răng nón răng thẳng?
 10. Công thức tính chiều dài nón và chiều dài nón trung bình?
 11. Mối liên hệ giữa môđun trên mặt nón lớn $m_e$ và môđun trung bình $m$ của bánh răng nón?
-12. Trình tự tính toán các bộ truyền bánh răng?`,
+12. Trình tự tính toán các bộ truyền bánh răng?
+
+::note Ghi chú của web: chỗ web sửa so với bản in
+- Mục 9.1.1d: bản in “(Nhà Bác học Ơle tìm ra năm 1970)” → web bỏ năm (Ơle mất năm 1783; biên dạng thân khai do ông đề xuất từ thế kỷ 18).
+- Mục 9.1.3a: bản in “đường tiếp xúc chung $N_1N_2$ của hai vòng cơ sở” → web “đường tiếp tuyến chung $N_1N_2$”.
+- Mục 9.4.1: bản in “chiều của lực dọc trục luôn hướng về phía tâm trục” → web “lực hướng tâm hướng về phía tâm trục”.
+- Mục 9.5.4: bản in “$y$ được tra ở bảng 6.7” → web “bảng 9.8”; mục 9.6.2b: bản in “$\sigma_\text{bk}$ tra bảng 6.8” → web “bảng 9.9”.
+- Bảng 9.10: bản in ghi mác thép theo ký hiệu Nga 15X, 20X, 12XH3, 20XH3, 18XHBA → web 15Cr, 20Cr, 12CrNi3, 20CrNi3, 18CrNiWA.
+- Đáp số bài 9.6: bản in “$\delta_1=18{,}43^\circ$; $\delta_1=71{,}57^\circ$” → web “$\delta_2=71{,}57^\circ$”. Đề bài 9.7: bản in “môđun trung bình $m_e=7$ mm” → web “môđun mặt nón lớn $m_e=7$ mm”.
+- Đáp số bài 9.11 câu c: bản in ghi lực cặp 3–4 là “$P_1=P_2=9550$ N; $P_{r1}=P_{r2}=3475{,}92$ N” → web “$P_3=P_4$; $P_{r3}=P_{r4}$”.
+::`,
     bai: [
       { ten: "Bài 9.1", loai: "Tìm môđun", de: String.raw`Bánh răng dẫn không dịch chỉnh có số răng $Z_1=21$, đường kính vòng đỉnh $d_{a1}=126{,}5$ mm. Xác định môđun $m$ của răng.`,
         cau: [["Môđun $m$", "mm", 5.5, 1, "Đề cho đường kính **đỉnh** nên dùng $d_a=mZ+2m=m(Z+2)$, rút $m$ ra.".replace(/\*\*/g, ""), "m=\\frac{d_{a1}}{Z_1+2}=\\frac{126{,}5}{23}=5{,}5\\;\\text{mm}", [[6.02, "Em chia cho $Z$. Số đo là vòng đỉnh, phải chia cho $Z+2$."]]]], ket: "5,5 mm có trong dãy 2 của bảng 9.1." },
@@ -1034,16 +1063,16 @@ Hai bánh 3 và 5 cùng trên trục II có răng nghiêng ngược nhau nên $P
       { ten: "Bài 9.7", loai: "Bánh răng nón", de: String.raw`Bộ truyền bánh răng nón răng thẳng có môđun mặt nón lớn $m_e=7$ mm, chiều rộng vành răng $b=75$ mm, $Z_1=25$, $Z_2=50$. Xác định các góc nón chia, chiều dài nón $R_e$ và môđun trung bình $m$.`,
         cau: [["$\\delta_1$", "độ", 26.57, 2, "Hai trục vuông góc.", "\\delta_1=\\arctan\\frac{25}{50}\\approx26{,}57^\\circ", []], ["$\\delta_2$", "độ", 63.43, 2, "Phụ với $\\delta_1$.", "\\delta_2=90^\\circ-26{,}57^\\circ=63{,}43^\\circ", []], ["$R_e$", "mm", 195.66, 2, "Nửa môđun lớn nhân căn tổng bình phương số răng.", "R_e=\\frac72\\sqrt{25^2+50^2}\\approx195{,}66", [[391.3, "Em quên chia 2."]]],
           ["$m$", "mm", 5.66, 2, "Mặt trung bình cách mặt lớn nửa bề rộng răng, nên môđun nhỏ đi theo tỉ lệ.", "m=7\\cdot\\frac{195{,}66-0{,}5\\cdot75}{195{,}66}\\approx5{,}66", [[4.317, "Em trừ cả $b$. Mặt trung bình chỉ lùi vào nửa $b$."]]]] },
-      { ten: "Bài 9.9a", loai: "Lực trên hai cặp răng nghiêng", hinh: "9.21a", de: String.raw`Tính các lực tác dụng lên các cặp bánh răng theo sơ đồ. $M_1=80$ N·m; $Z_1=20$; $Z_2=40$; $Z_3=18$; $Z_4=54$; $m_n=4$ mm; $\beta=10^\circ$; $\alpha=20^\circ$; hiệu suất bằng 1.`,
+      { ten: "Bài 9.9a", loai: "Lực trên hai cặp răng nghiêng", hinh: "9.21a", de: String.raw`Tính các lực tác dụng lên các cặp bánh răng theo sơ đồ. $M_1=80$ N·m; $Z_1=20$; $Z_2=40$; $Z_3=18$; $Z_4=54$; $m_n=4$ mm; $\beta=10^\circ$; $\alpha=20^\circ$; hiệu suất bằng 1.<br>**Ghi chú của web:** phần bài tập của bản in đánh số 1–7 rồi 9–14, không có bài 8; web giữ số bài như bản in.`,
         cau: [["$P_1=P_2$", "N", 1969.62, 1, "Tính $d_1$ trước. Mômen đổi ra N·mm.", "d_1=\\frac{4\\cdot20}{\\cos10^\\circ}\\approx81{,}234;\\quad P_1=\\frac{2\\cdot80\\,000}{81{,}234}\\approx1969{,}6", [[2000, "Em quên chia $d_1$ cho $\\cos\\beta$."], [1.97, "Mômen phải đổi ra N·mm."]]],
           ["$P_{a1}=P_{a2}$", "N", 347.3, 1, "Lực dọc trục theo góc nghiêng.", "P_{a1}=P_1\\tan10^\\circ\\approx347{,}3", []], ["$P_{r1}=P_{r2}$", "N", 727.94, 1, "Răng nghiêng phải chia cho $\\cos\\beta$.", "P_{r1}=\\frac{P_1\\tan20^\\circ}{\\cos10^\\circ}\\approx727{,}9", [[716.88, "Em quên chia cho $\\cos\\beta$. Sai khác nhỏ nhưng công thức của răng nghiêng có phần này."]]],
           ["$P_3=P_4$", "N", 4376.92, 1, "Trục II quay chậm hơn 2 lần nên mômen lớn hơn 2 lần: $M_2=160$ N·m.", "d_3=\\frac{4\\cdot18}{\\cos10^\\circ}\\approx73{,}111;\\quad P_3=\\frac{2\\cdot160\\,000}{73{,}111}\\approx4376{,}9", [[2188.5, "Em dùng $M_1$. Bánh 3 nằm trên trục II, phải dùng $M_2=iM_1$."]]],
-          ["$P_{a3}=P_{a4}$", "N", 771.77, 1, "Như cặp 1–2.", "P_{a3}=P_3\\tan10^\\circ\\approx771{,}8", []], ["$P_{r3}=P_{r4}$", "N", 1617.64, 1, "Như cặp 1–2.", "P_{r3}=\\frac{P_3\\tan20^\\circ}{\\cos10^\\circ}\\approx1617{,}6", []]], ket: "Lực trên cặp chậm lớn hơn cặp nhanh hơn 2 lần. Vì vậy cấp chậm trong hộp giảm tốc thường phải làm to hơn." },
+          ["$P_{a3}=P_{a4}$", "N", 771.77, 1, "Như cặp 1–2.", "P_{a3}=P_3\\tan10^\\circ\\approx771{,}8", []], ["$P_{r3}=P_{r4}$", "N", 1617.64, 1, "Như cặp 1–2.", "P_{r3}=\\frac{P_3\\tan20^\\circ}{\\cos10^\\circ}\\approx1617{,}6", []]], ket: "Lực trên cặp chậm lớn hơn cặp nhanh hơn 2 lần. Vì vậy cấp chậm trong hộp giảm tốc thường phải làm to hơn.<br><b>Ghi chú của web:</b> đáp số bản in ghi $P_1=P_2=16969{,}62$ N; web sửa thành 1969,62 N (bản in thừa chữ số 6), khớp với $P_{a1}=P_1\\tan10^\\circ=347{,}30$ N của chính bản in." },
       { ten: "Bài 9.9b", loai: "Lực trên cặp nón và cặp trụ thẳng", hinh: "9.21b", de: String.raw`Như bài 9.9a nhưng theo sơ đồ b: cặp 1–2 là bánh răng nón có $m_e=4$ mm, $b=30$ mm; cặp 3–4 là bánh răng trụ răng thẳng $m=4$ mm. $M_1=80$ N·m; $Z_1=20$; $Z_2=40$; $Z_3=18$; $Z_4=54$.`,
         cau: [["Môđun trung bình $m$", "mm", 3.329, 3, "Lực đặt ở giữa bề rộng răng nên phải dùng đường kính trung bình.", "R_e=\\frac42\\sqrt{20^2+40^2}\\approx89{,}443;\\quad m=4\\cdot\\frac{89{,}443-15}{89{,}443}\\approx3{,}329", []],
           ["$P_1=P_2$", "N", 2403, 0, "Dùng $d_1=mZ_1$ với môđun trung bình.", "d_1=mZ_1\\approx66{,}584;\\quad P_1=\\frac{2\\cdot80\\,000}{66{,}584}\\approx2403{,}0", [[2000, "Em dùng $m_e$. Lực tính ở mặt trung bình, dùng $m$."]]],
           ["$P_{r1}=P_{a2}$", "N", 782.28, 1, "Bánh nhỏ có góc nón nhỏ nên phần hướng tâm lớn.", "\\delta_1=\\arctan\\frac{20}{40}\\approx26{,}57^\\circ;\\quad P_{r1}=P_1\\tan20^\\circ\\cos\\delta_1\\approx782{,}3", [[391.14, "Đó là $P_{a1}$, dùng sin."]]], ["$P_{a1}=P_{r2}$", "N", 391.14, 1, "Dùng sin của góc nón.", "P_{a1}=P_1\\tan20^\\circ\\sin\\delta_1\\approx391{,}1", []],
-          ["$P_3=P_4$", "N", 4444.4, 1, "$M_2=2M_1=160$ N·m, răng thẳng nên $d_3=mZ_3$.", "P_3=\\frac{2\\cdot160\\,000}{4\\cdot18}\\approx4444{,}4", []], ["$P_{r3}=P_{r4}$", "N", 1617.6, 1, "Răng thẳng: không chia $\\cos\\beta$, không có lực dọc trục.", "P_{r3}=P_3\\tan20^\\circ\\approx1617{,}6", []]] },
+          ["$P_3=P_4$", "N", 4444.4, 1, "$M_2=2M_1=160$ N·m, răng thẳng nên $d_3=mZ_3$.", "P_3=\\frac{2\\cdot160\\,000}{4\\cdot18}\\approx4444{,}4", []], ["$P_{r3}=P_{r4}$", "N", 1617.6, 1, "Răng thẳng: không chia $\\cos\\beta$, không có lực dọc trục.", "P_{r3}=P_3\\tan20^\\circ\\approx1617{,}6", []]], ket: "<b>Ghi chú của web:</b> đáp số bản in ghi $P_{a3}=P_{r4}=723{,}43$ N, $P_{r3}=P_{a4}=1446{,}86$ N, tức tính cặp 3–4 như bánh nón với góc nón của cặp 1–2. Hình 9.21b vẽ cặp 3–4 là bánh trụ răng thẳng nên web tính $P_{r3}=P_{r4}=P_3\\tan20^\\circ\\approx1617{,}6$ N và cặp này không có lực dọc trục." },
       { ten: "Bài 9.10", loai: "Tốc độ các trục", hinh: "9.22", de: String.raw`Hệ thống truyền chuyển động từ động cơ sang bộ truyền đai, hộp giảm tốc khai triển, bộ truyền bánh răng nón để hở, bộ truyền xích rồi đến máy công tác. $n_\text{đc}=968$ vòng/phút; đai: $D_1=180$, $D_2=360$ mm; $Z_1=17$; $Z_2=34$; $Z_3=20$; $Z_4=60$; $Z_5=18$; $Z_6=36$. Tính tốc độ các trục I, II, III, IV.`,
         cau: [["$n_\\text{I}$", "vòng/phút", 484, 0, "Bộ truyền đai: bánh to quay chậm hơn.", "n_\\text{I}=968\\cdot\\frac{180}{360}=484", [[1936, "Bánh đai trên trục I to hơn nên phải quay chậm hơn."]]], ["$n_\\text{II}$", "vòng/phút", 242, 0, "Cặp 1–2.", "n_\\text{II}=484\\cdot\\frac{17}{34}=242", []], ["$n_\\text{III}$", "vòng/phút", 80.67, 2, "Cặp 3–4.", "n_\\text{III}=242\\cdot\\frac{20}{60}\\approx80{,}67", []], ["$n_\\text{IV}$", "vòng/phút", 40.33, 2, "Cặp bánh răng nón 5–6.", "n_\\text{IV}=n_\\text{III}\\cdot\\frac{18}{36}\\approx40{,}33", []]] },
       { ten: "Bài 9.11", loai: "Hộp giảm tốc đồng trục", hinh: "9.23", de: String.raw`Hộp giảm tốc hai cấp đồng trục nhận $N_1=5$ kW ở $n_1=500$ vòng/phút. Cặp nhanh 1–2 răng nghiêng $i_{12}=4$, cặp chậm 3–4 răng thẳng $i_{34}=5$; $m_n=m=4$ mm; $A=240$ mm; $8^\circ\le\beta\le20^\circ$. Tính số răng, $\beta$ và các lực.`,
@@ -1113,7 +1142,7 @@ Hai bánh 3 và 5 cùng trên trục II có răng nghiêng ngược nhau nên $P
 - 106,45 mm | Tính lại: $4\cdot32/\cos17^\circ$.
 - 68,21 mm | Tính lại: $4\cdot32/\cos17^\circ$.
 - 128 mm | Em quên chia cho $\cos\beta$.
-+ 133,85 mm | Đúng. $128/0{,}9563=133{,}85$.
++ 133,85 mm | Đúng. $128/0{,}9563=133{,}85$. Ghi chú của web: bản in ghi phương án này là 133,76 mm, không khớp phép tính; web sửa thành 133,85 mm.
 ? Cùng bộ truyền trên ($m_n=4$). Chiều cao răng $h$ là:
 - 7,5 mm | $h=2{,}25m_n$.
 - 9,4 mm | Chiều cao răng không chia cho $\cos\beta$.
@@ -1170,17 +1199,17 @@ Hai bánh 3 và 5 cùng trên trục II có răng nghiêng ngược nhau nên $P
 - Hai trục chéo nhau | Dùng trục vít – bánh vít hoặc bánh răng trụ chéo.
 - Cả ba trường hợp trên | Bánh răng nón thường dùng cho hai trục cắt nhau.
 ? {9.19} Bánh $Z_1$ là bánh dẫn, răng nhìn từ trước như hình. Lực tác dụng lên $Z_1$ tại chỗ ăn khớp:
-+ $P_1$ hướng vào trong, $P_{r1}$ hướng lên, $P_{a1}$ sang trái | Đúng. Phía dưới bánh 1 đang đi ra nên $P_1$ hướng vào; $P_{r1}$ về tâm; răng nghiêng phải nên dùng tay phải, ngón cái chỉ sang trái.
++ $P_1$ hướng vào trong, $P_{r1}$ hướng lên, $P_{a1}$ sang trái | Đúng. Phía dưới bánh 1 đang đi ra nên $P_1$ hướng vào; $P_{r1}$ về tâm; răng nghiêng phải nên dùng tay phải, ngón cái chỉ sang trái. Ghi chú của web: đề trên web khác bản in; bản in cho 4 phương án là 4 hình vẽ lực (hình 6.19), web đổi thành phương án bằng chữ.
 - $P_1$ hướng ra ngoài, $P_{r1}$ hướng lên, $P_{a1}$ sang trái | Bánh dẫn: lực vòng ngược chiều chuyển động của răng.
 - $P_1$ hướng vào trong, $P_{r1}$ hướng xuống, $P_{a1}$ sang trái | Lực hướng tâm của bánh 1 phải đi về trục của bánh 1.
 - $P_1$ hướng vào trong, $P_{r1}$ hướng lên, $P_{a1}$ sang phải | Sai chiều lực dọc trục: răng nghiêng phải thì dùng bàn tay phải.
 ? {9.20} Bánh $Z_1$ là bánh dẫn. Lực tác dụng lên bánh nón $Z_2$ tại chỗ ăn khớp:
 - $P_2$ hướng ra ngoài, $P_{r2}$ hướng lên, $P_{a2}$ sang phải | Bánh bị dẫn: lực vòng cùng chiều chuyển động của răng, tức là đi vào.
-+ $P_2$ hướng vào trong, $P_{r2}$ hướng lên, $P_{a2}$ sang phải | Đúng. Bên phải bánh 1 đi vào; $P_{r2}$ về trục 2; $P_{a2}$ đẩy ra xa đỉnh nón.
++ $P_2$ hướng vào trong, $P_{r2}$ hướng lên, $P_{a2}$ sang phải | Đúng. Bên phải bánh 1 đi vào; $P_{r2}$ về trục 2; $P_{a2}$ đẩy ra xa đỉnh nón. Ghi chú của web: đề trên web khác bản in; bản in cho 4 phương án là 4 hình vẽ lực (hình 6.20), web đổi thành phương án bằng chữ.
 - $P_2$ hướng vào trong, $P_{r2}$ hướng xuống, $P_{a2}$ sang phải | Trục của bánh 2 ở phía trên chỗ ăn khớp.
 - $P_2$ hướng vào trong, $P_{r2}$ hướng lên, $P_{a2}$ sang trái | Lực dọc trục luôn đẩy ra xa đỉnh nón, không kéo vào.
 ? Vì sao độ rắn bánh nhỏ thường chọn cao hơn bánh lớn 25 ÷ 30 HB (khi HB ≤ 350)?
-+ Vì mỗi răng của bánh nhỏ ăn khớp nhiều lần hơn | Đúng. Bánh nhỏ quay nhanh hơn nên mau mỏi hơn.
++ Vì mỗi răng của bánh nhỏ ăn khớp nhiều lần hơn | Đúng. Bánh nhỏ quay nhanh hơn nên mau mỏi hơn. Ghi chú của web: câu này web thêm, không có trong bản in.
 - Vì bánh nhỏ chịu lực vòng lớn hơn | Lực vòng trên hai bánh bằng nhau.
 - Vì bánh nhỏ dễ gia công hơn | Độ rắn cao thì khó gia công hơn.`,
     tra: {
@@ -1196,7 +1225,7 @@ Mômen xoắn | M=9\,550\,000\,\frac Nn | N·mm, $N$: kW, $n$: vòng/phút
 Lực vòng | P=\frac{2M_1}{d_1} | N
 Lực hướng tâm | P_r=\frac{P\tan20^\circ}{\cos\beta} | N, răng thẳng: $\beta=0$
 Lực dọc trục | P_a=P\tan\beta | N
-Thiết kế khoảng cách trục | A\ge(i\pm1)\sqrt[3]{\left(\frac{1{,}05\cdot10^6}{[\sigma]_\text{tx}i}\right)^2\frac{KN}{\psi_A\theta n_2}} | mm, răng thẳng: $\theta=1$
+Thiết kế khoảng cách trục | A\ge(i\pm1)\sqrt[3]{\left(\frac{1{,}05\cdot10^6}{[\sigma]_\text{tx}i}\right)^2\frac{KN_2}{\psi_A\theta n_2}} | mm, răng thẳng: $\theta=1$
 Kiểm tra uốn | \sigma_u=\frac{19{,}1\cdot10^6KN}{m^2byZn\,\theta'}\le[\sigma]_u | N/mm², răng thẳng: $\theta'=1$
 Góc nón chia | \delta_1=\arctan\frac{Z_1}{Z_2}\qquad\delta_2=90^\circ-\delta_1 | độ
 Chiều dài nón | R_e=\frac{m_e}{2}\sqrt{Z_1^2+Z_2^2} | mm

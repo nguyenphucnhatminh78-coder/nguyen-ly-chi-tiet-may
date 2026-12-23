@@ -506,9 +506,11 @@ Muốn thực hiện bôi trơn thủy động cần thỏa mãn 3 điều kiệ
 2. Dầu phải có **độ nhớt** nhất định và liên tục chảy vào khe hở.
 3. **Vận tốc** tương đối giữa ngõng trục và lót ổ phải đủ lớn, có phương chiều cuốn dầu vào chỗ hẹp.
 
+**Ghi chú của web:** bản in nêu "3 điều kiện" nhưng chỉ liệt kê hai điều kiện đầu; điều kiện 3 do web bổ sung.
+
 ## 13.3. Ổ lăn
 
-Khác với dạng tiếp xúc trượt của ổ trượt, ổ lăn cho phép sự **tiếp xúc lăn** giữa các bề mặt. Đây là dạng ổ có ưu điểm nổi bật do ma sát thấp, chúng còn được gọi là ổ chống ma sát.
+Ổ lăn được dùng để trợ lực trong khi thực hiện chuyển động quay giữa hai chi tiết máy. Khác với dạng tiếp xúc trượt của ổ trượt, ổ lăn cho phép sự **tiếp xúc lăn** giữa các bề mặt. Đây là dạng ổ có ưu điểm nổi bật do ma sát thấp, chúng còn được gọi là ổ chống ma sát.
 
 ### 13.3.1. Khái niệm chung
 
@@ -577,11 +579,13 @@ Khuyết điểm:
 
 [13.13] Ổ đũa tang trống 2 dãy
 
-**Ổ đũa trụ dài một dãy đỡ**: ký hiệu cơ bản **4000**, chủ yếu dùng để chịu lực hướng tâm, không chịu lực dọc trục, cấu tạo đơn giản, $f=0{,}006$. **Ổ kim** là biến thể của ổ đũa trụ dài, không có vòng cách, chịu được lực hướng tâm lớn, kích thước đường kính nhỏ, giá tương đối rẻ. Nhược điểm là hệ số ma sát lớn $f=0{,}008$, tuổi thọ thấp. Ổ kim có thể có hoặc không có vòng trong, vòng ngoài (hình 13.14).
+**Ổ đũa trụ dài một dãy đỡ**: ký hiệu cơ bản **4000**, chủ yếu dùng để chịu lực hướng tâm, không chịu lực dọc trục, không tiêu chuẩn, có cấu tạo đơn giản, $f=0{,}006$. **Ổ kim** là biến thể của ổ đũa trụ dài, không có vòng cách, chịu được lực hướng tâm lớn, kích thước đường kính nhỏ, giá tương đối rẻ. Nhược điểm là hệ số ma sát lớn $f=0{,}008$, tuổi thọ thấp. Ổ kim có thể có hoặc không có vòng trong, vòng ngoài (hình 13.14).
 
 [13.14] Ổ đũa kim
 
-**Ổ đũa trụ xoắn đỡ**: ký hiệu cơ bản **5000**. Con lăn là hình trụ rỗng bằng thép mỏng cuốn lại nên có tính đàn hồi rất cao, ổ có khả năng chịu tải trọng va đập, khả năng chịu tải thấp hơn ổ đũa đỡ cùng kích thước.
+**Ổ đũa trụ xoắn đỡ**: ký hiệu cơ bản **5000**. Con lăn là hình trụ rỗng bằng thép mỏng cuốn lại nên có tính đàn hồi rất cao, ổ có khả năng chịu tải trọng va đập, khả năng chịu tải thấp hơn ổ đũa đỡ cùng kích thước, hệ số ma sát $f=0{,}0006$.
+
+**Ghi chú của web:** trị số $f=0{,}0006$ nhỏ hơn cả ổ bi ($f=0{,}0012\div0{,}0035$, mục c); có thể in nhầm, nên kiểm lại.
 
 **Ổ bi đỡ chặn (ổ bi tiếp xúc góc)**: ký hiệu cơ bản **6000**, dùng để chịu lực hướng tâm lẫn lực dọc trục, khả năng chịu lực hướng tâm lớn hơn ổ bi đỡ một dãy cùng kích thước khoảng 40%. Khả năng chịu lực dọc trục phụ thuộc vào góc tiếp xúc tiêu chuẩn $\alpha$. Ổ này được sử dụng rất rộng rãi trong ngành chế tạo máy, trong ô tô, xe máy… (hình 13.15).
 
@@ -590,9 +594,11 @@ Khuyết điểm:
 | 26° | 46000 | 150% |
 | 36° | 66000 | 200% |
 
+**Ghi chú của web:** theo các bảng ổ bi đỡ chặn thông dụng, loạt 36000 có $\alpha=12^\circ$ (bảng 13.8 cũng bắt đầu từ $\alpha=12^\circ$); số 16° có thể in nhầm, nên kiểm lại.
+
 [13.15] Ổ bi đỡ chặn 1 dãy (đường đỏ: phương lực qua viên bi)
 
-**Ổ đũa côn đỡ chặn 1 dãy**: ký hiệu cơ bản **7000**, dùng để chịu lực hướng tâm lẫn lực dọc trục, khả năng chịu lực hướng tâm lớn hơn 1,9 lần so với ổ bi đỡ 1 dãy cùng kích thước. Ổ này sử dụng rộng rãi trong ngành chế tạo máy, ô tô… vì tháo lắp đơn giản, điều chỉnh khe hở và bù được lượng mòn thuận tiện. $f=0{,}02$ khi chịu cả lực dọc trục. Để khi làm việc con lăn không trượt trên rãnh lăn, đỉnh côn của đũa và của bề mặt rãnh phải **trùng nhau**, góc nghiêng $\alpha=10^\circ\div16^\circ$ (hình 13.16).
+**Ổ đũa côn đỡ chặn 1 dãy**: ký hiệu cơ bản **7000**, dùng để chịu lực hướng tâm lẫn lực dọc trục, khả năng chịu lực hướng tâm lớn hơn 1,9 lần so với ổ bi đỡ 1 dãy cùng kích thước. Ổ này sử dụng rộng rãi trong ngành chế tạo máy, ô tô… vì tháo lắp đơn giản, điều chỉnh khe hở và bù được lượng mòn thuận tiện. Hệ số ma sát $f=0{,}0008$ khi không chịu lực dọc trục, $f=0{,}02$ khi chịu cả lực dọc trục (**ghi chú của web:** trị số 0,0008 nhỏ hơn cả ổ bi, có thể in nhầm, nên kiểm lại). Để khi làm việc con lăn không trượt trên rãnh lăn, đỉnh côn của đũa và của bề mặt rãnh phải **trùng nhau**, góc nghiêng $\alpha=10^\circ\div16^\circ$ (hình 13.16).
 
 [13.16] Ổ đũa côn đỡ chặn 1 dãy
 
@@ -631,12 +637,14 @@ Theo TCVN 3776:2009 ổ lăn được ký hiệu bằng dãy số, **đọc từ
 ::vd Ví dụ đọc ký hiệu theo TCVN
 **7207**: 07 → $d=07\cdot5=35$ mm; 2 → cỡ nhẹ; 7 → ổ đũa côn đỡ chặn.
 
-**6201**: 01 → $d=12$ mm; 2 → cỡ nhẹ; 6 → ổ bi đỡ chặn 1 dãy.
+**6201** (ảnh ổ trong bản in ghi 6201RS): 01 → $d=12$ mm; 2 → cỡ nhẹ; 6 → ổ bi đỡ chặn 1 dãy.
 
-**6088**: chữ số thứ ba là 0 nên $d<10$ mm. Số cuối 8 → $d=8$ mm; 8 → cỡ siêu nhẹ; 6 → ổ bi đỡ chặn.
+**688** (ảnh ổ trong bản in ghi 688Z): 8 → $d=8$ mm; 8 → cỡ siêu nhẹ; 6 → ổ bi đỡ chặn.
+
+**Ghi chú của web:** hai ổ 6201RS và 688Z trong ảnh của bản in mang ký hiệu của hãng (ISO), chữ RS, Z chỉ phớt và nắp che. Theo mã hãng, số 6 là ổ bi đỡ một dãy (xem khung dưới), nên kết luận "ổ bi đỡ chặn" chỉ đúng khi ký hiệu là của TCVN; nên kiểm lại. Theo TCVN, ổ $d<10$ mm có số 0 ở vị trí thứ ba (bảng 13.1), tức viết là 6088.
 ::
 
-::note TCVN và các hãng dùng số khác nhau
+::note Ghi chú của web: TCVN và các hãng dùng số khác nhau
 Cùng số **6** và số **7** nhưng nghĩa khác nhau:
 
 | Số chỉ loại | TCVN, GOST | SKF, NSK, NTN, FAG (ISO) |
@@ -673,6 +681,8 @@ Các chữ và số còn lại ký hiệu đặc tính của ổ.
 **HR 30207 J**: HR khả năng tải cao; 3 ổ côn; 0 loạt chiều rộng 0; 2 loạt đường kính 2 (cỡ nhẹ); 07 → $d=35$ mm; J góc và đường kính vòng ngoài theo ISO.
 
 **240/1000 M K30 E4 C3**: 2 ổ đũa lòng cầu 2 dãy; 4 loạt chiều rộng 4; 0 loạt đường kính 0; /1000 → $d=1000$ mm; M vòng cách đồng gia công; K30 lỗ côn 1:30; E4 vòng ngoài có rãnh và lỗ dầu; C3 khe hở hướng tâm C3.
+
+**Ghi chú của web:** ở ví dụ này bản in ghi "cỡ nặng"; web bỏ chữ này vì loạt đường kính 0 là cỡ đặc biệt nhẹ.
 ::
 
 **Bảng 13.3. Đường kính trong của ổ lăn tiêu chuẩn**
@@ -774,16 +784,22 @@ $$S_i=e'R\tag{13.2}$$
 
 $$P_a+P_{a1}-P_{a2}=0\tag{13.3}$$
 
+**Ghi chú của web:** bản in ghi $P_a-P_{a1}-P_{a2}=0$; web sửa dấu cho khớp bảng 13.5 ($P_{a2}=P_{a1}+P_a$ khi $P_a$ hướng về ổ 2, hình 13.25).
+
 Vì $P_{a2}$ và $P_{a1}$ không bằng nhau, cần thêm một điều kiện. Lực dọc trục phụ có tác dụng làm tách các vòng ổ theo phương dọc trục. Để hiện tượng này không xảy ra thì $P_{a1}\ge S_1$ và $P_{a2}\ge S_2$.
 
 [13.25] Sơ đồ bố trí ổ lăn trên trục
 
-**Bảng 13.5. Tính lực dọc trục trong các trường hợp** ($P_a$ hướng về ổ 2)
+**Bảng 13.5. Tính lực dọc trục trong các trường hợp**
 
 | Tỉ lệ giữa các lực | Lực dọc trục |
 | $S_1\ge S_2$ và $P_a>0$ | $P_{a1}=S_1$; $P_{a2}=S_1+P_a$ |
 | $S_1<S_2$ và $P_a>S_2-S_1$ | $P_{a1}=S_1$; $P_{a2}=S_1+P_a$ |
 | $S_1\le S_2$ và $P_a\le S_2-S_1$ | $P_{a1}=S_2-P_a$; $P_{a2}=S_2$ |
+
+Ngoài ra trong hai ổ phải có giá trị $P_{ai}=S_i$. Sau khi sử dụng phương pháp thử ta xác định các giá trị $P_{a2}$ và $P_{a1}$ theo bảng 13.5 theo sơ đồ hình 13.25.
+
+**Ghi chú của web:** bảng 13.5 lập cho trường hợp $P_a$ hướng về ổ 2 như hình 13.25.
 
 **Tải trọng quy ước $Q$ tác dụng lên ổ.** Đối với ổ đỡ và ổ đỡ chặn, $Q$ là tải trọng hướng tâm không đổi $Q_r$. Đối với ổ chặn và ổ chặn đỡ, $Q$ là tải trọng dọc trục không đổi $Q_a$:
 
@@ -802,10 +818,10 @@ $$Q=Q_a=(X\,R+Y\,P_a)\,K_n\,K_t\tag{13.5}$$
 | Thiết bị vận hành ngắn hoặc không liên tục: thiết bị gia dụng, cần trục lắp máy và máy xây dựng, máy kéo | 1,0 ÷ 1,1 |
 | Các thiết bị hoạt động đều đặn do tay con người điều khiển: máy nông nghiệp, máy công nghiệp | 1,1 ÷ 1,2 |
 | Máy làm việc một ca, nhưng không đủ tải: động cơ điện tiêu chuẩn, hộp giảm tốc, máy bay | 1,2 ÷ 1,3 |
-| Máy làm việc một ca, đủ tải: máy cắt kim loại và gia công gỗ, máy in, máy dệt, cần trục, quạt | 1,3 ÷ 1,4 |
-| Máy làm việc liên tục: hệ thống dẫn động băng tải, máy nén khí, đầu máy xe lửa… | 1,5 ÷ 1,7 |
-| Máy cán, lò quay, hệ thống thiết bị thủy lực, máy ép, máy va đập… | 1,7 ÷ 2,0 |
-| Các thiết bị quan trọng làm việc suốt ngày đêm: máy phát điện, guồng nước, lò, máy chế biến giấy, máy bơm hầm mỏ… | 2,0 ÷ 2,5 |
+| Máy làm việc một ca, đủ tải: máy cắt kim loại và gia công gỗ, máy in, máy dệt, cầu trục, guồng, quạt | 1,3 ÷ 1,4 |
+| Máy làm việc liên tục: hệ thống dẫn động băng tải, máy nén khí, đầu máy, xe lửa… | 1,5 ÷ 1,7 |
+| Máy cán, lăn, lò chuyển động quay, hệ thống thiết bị thủy lực, máy ép, máy va đập… | 1,7 ÷ 2,0 |
+| Các thiết bị quan trọng làm việc suốt ngày đêm: máy phát điện, guồng nước, lò, máy và thiết bị chế biến giấy, máy động khí, máy bơm hầm mỏ… | 2,0 ÷ 2,5 |
 
 **Bảng 13.7. Hệ số nhiệt độ $K_n$**
 
@@ -852,6 +868,8 @@ Khi $\dfrac{P_a}{VR}\le e$: với mọi ổ đỡ và đỡ chặn, $X=1$; $Y=0$
 
 (*) Chọn theo 0,014 nếu $P_a/C_0<0{,}014$. Khi $P_a/(VR)<e$ thì tải trọng dọc trục $P_a$ không ảnh hưởng đến khả năng tải của ổ.
 
+**Ghi chú của web:** trong bản in, cột $\alpha$ của ổ bi đỡ chặn và các nhãn loạt 36000, 46000, 66000 in lệch dòng ("12" nằm ở dòng 0,057, "18 ÷ 20" ở dòng 0,11…). Web sắp lại theo cấu trúc bảng $X$, $Y$: $\alpha=12^\circ$ ứng với chín dòng $P_a/C_0$, mỗi góc từ 18° trở lên một dòng; số trong các ô giữ nguyên.
+
 **Tính toán ổ lăn theo tuổi thọ.** Tuổi thọ tính bằng triệu vòng quay $L$ hoặc tính theo giờ $L_h$:
 
 $$L=\frac{60\,n\,L_h}{10^6}\qquad\text{hoặc}\qquad L_h=\frac{10^6L}{60\,n}\tag{13.6}$$
@@ -860,7 +878,7 @@ trong đó $n$ là số vòng quay của ổ (vòng/phút). Tuổi thọ tính t
 
 $$L=\left(\frac CQ\right)^m\tag{13.7}$$
 
-::note Ý nghĩa thống kê của $L$ và $C$
+::note Ghi chú của web: Ý nghĩa thống kê của $L$ và $C$
 $L$ tính theo (13.7) là **tuổi thọ danh nghĩa** $L_{10}$ (triệu vòng), ứng với **độ tin cậy 90%**: trong một nhóm lớn ổ giống nhau làm việc cùng điều kiện, khoảng 90% số ổ đạt hoặc vượt tuổi thọ này, khoảng 10% có thể hỏng do mỏi sớm hơn. Đây không phải lời bảo đảm rằng từng ổ chắc chắn chạy đủ $L$. Khả năng tải động $C$ là tải không đổi mà với nó tuổi thọ danh nghĩa bằng 1 triệu vòng. Vì $L$ tỉ lệ với $Q^{-m}$, các điều kiện khác giữ nguyên, tải tăng gấp đôi thì tuổi thọ ổ **bi** ($m=3$) còn $1/8=12{,}5\%$, ổ **đũa** ($m=10/3$) còn khoảng $9{,}92\%$.
 ::
 
@@ -904,6 +922,8 @@ $$L=\frac{60\cdot500\cdot9600}{10^6}=288\;\text{triệu vòng quay}$$
 $$C_\text{tt}=1050\cdot288^{1/3}\approx6934\;\text{N}<C=10\,400\;\text{N}$$
 
 Vậy điều kiện thỏa, chọn ổ bi đỡ một dãy ký hiệu 106.
+
+**Ghi chú của web:** bản in ghi trong đề "góc $\alpha=12^\circ$", ký hiệu "0106" và kết luận "$C_\text{tt}=6934{,}05<C=22\,000$ N". Web bỏ góc $\alpha$ (ổ bi đỡ một dãy không có góc tiếp xúc), viết ký hiệu 106 và so với $C=10\,400$ N của chính ổ 106 đã chọn; kết luận chọn ổ không đổi.
 ::
 
 ::vd Ví dụ 13.2. Chọn ổ đũa côn
@@ -921,20 +941,28 @@ $$Q=0{,}4\cdot2100+1{,}6\cdot1733\approx3613\;\text{N}$$
 
 $$L=\frac{60\cdot1000\cdot4000}{10^6}=240\;\text{triệu vòng};\qquad C_\text{tt}=3613\cdot240^{3/10}\approx18\,704\;\text{N}$$
 
-Chọn ổ đũa côn cỡ nhẹ ký hiệu 7206 có $C=31\,000$ N. Tuổi thọ của ổ đã chọn:
+**Ghi chú của web:** bản in ghi $Y=0{,}4\operatorname{cotg}12^\circ$ (đề cho $\alpha=14^\circ$; 1,6 đúng với 14°) và $C_\text{tt}=Q\,L^{10/3}$ (số mũ đúng là $1/m=3/10$; số 18 704 N đúng với mũ 3/10).
+
+Chọn ổ đũa côn cỡ nhẹ ký hiệu 7206 có $C=31\,000$ N. Bản in ghi thêm: số vòng quay tới hạn khi bôi trơn bằng mỡ là $n_\text{th}=8500$ vòng/phút (**ghi chú của web:** đọc theo nhãn cột của bản in; theo nhãn cột web đã đổi ở bảng 13.10, 8500 vòng/phút là khi bôi trơn bằng dầu, bằng mỡ là 6300 vòng/phút; cả hai đều lớn hơn $n=1000$ vòng/phút). Tuổi thọ của ổ đã chọn:
 
 $$L=\left(\frac{31\,000}{3613}\right)^{10/3}\approx1293\;\text{triệu vòng};\qquad L_h=\frac{10^6\cdot1293}{60\cdot1000}\approx21\,550\;\text{giờ}$$
 ::
 
-**Bảng 13.9. Ổ bi đỡ chặn theo TCVN** (kích thước mm; $C$, $C_0$: N; $n$: số vòng quay cho phép khi bôi trơn bằng mỡ, vòng/phút; dấu *: ổ không khuyên dùng)
+**Bảng 13.9. Ổ bi đỡ chặn theo TCVN** (kích thước mm; $C$, $C_0$: N; $n$: số vòng quay cho phép khi bôi trơn bằng mỡ, vòng/phút)
 
 | Ký hiệu | $d$ | $D$ | $B$ | $r$ | $r_1$ | $D_w$ | $Z$ | $C$ | $C_0$ | $n$ |
 ${B9}
+
+**Ghi chú của web:** bản in xếp hai loạt 36000 và 46000 thành hai cột ký hiệu và có chỗ lệch cột (các ổ 463xx nằm ở cột 36000; 66311, 66314, 66322, 66330 ở cột 46000; hàng 46226 lệch một ô); web tách mỗi ổ một dòng theo đúng loạt. Ổ 36219 bản in ghi $C=10\,000$ N, web ghi 100 000 N (thiếu một chữ số 0, $C_0=104\,000$ N). Ổ 46320 bản in ghi $C=67\,000$ N, có thể thiếu chữ số; web ghi 167 000 N theo $C_0=180\,000$ N và ổ 46318, số này không có trong bản in, nên kiểm lại.
 
 **Bảng 13.10. Ổ đũa côn (TCVN 1509-85 và TCVN 1513-85)** (kích thước mm; $C$, $C_0$: N; số vòng quay tới hạn vòng/phút)
 
 | Ký hiệu | $d$ | $D$ | $T$ | $B$ | $C$ (rộng) | $r$ | $r_1$ | $C$ (N) | $C_0$ (N) | $e$ | $Y$ | $Y_0$ | $n$, mỡ | $n$, dầu |
 ${B10}
+
+**Ghi chú của web:** bản in ghi cột số vòng quay tới hạn thứ nhất là "bằng dầu", cột thứ hai là "bằng mỡ". Web giữ nguyên số và đổi nhãn thành mỡ, dầu vì cột thứ hai luôn lớn hơn và bôi trơn bằng dầu cho phép quay nhanh hơn bằng mỡ; nên kiểm lại với catalog khi dùng.
+
+**Ghi chú của web:** một số ô bản in ghi khác: 7212 $Y_0=0{,}04$, 7528 $Y_0=0{,}01$ (web 0,94; 1,01 theo $Y_0\approx0{,}55Y$); 7305 cột vòng quay thứ hai 90 000 (web 9000); 7307 $Y=1{,}38$ (web 1,88 theo $Y=0{,}6/e$); 7615, 7618 $Y_0=1{,}20$ (web 1,10). Ổ 7606 ($T=28{,}75$; $B=29$) và 7519 ($T=45{,}50$; $B=45{,}5$) có $B\ge T$, có thể in nhầm; web chép nguyên, nên kiểm lại.
 
 [13.26] Kích thước ổ bi đỡ một dãy
 
@@ -943,22 +971,37 @@ ${B10}
 | Ký hiệu | $d$ (mm) | $D$ (mm) | $B$ (mm) | $r$ (mm) | $C$ (kN) | $C_0$ (kN) |
 ${B11}
 
+**Ghi chú của web:** web chép đúng bản in, nhưng một số ô có thể in nhầm, nên kiểm lại: ổ 119 ghi $d=100$ mm (theo quy tắc ký hiệu phải là $d=95$ mm) và $C=C_0=42{,}3$ kN; $C_0$ của 316 (71,7) nhỏ hơn của 315 (72,8); 409 và 410 cùng $C_0=53$ kN.
+
 ## 13.4. Câu hỏi ôn tập
 
 1. So sánh khuyết điểm của ổ lăn và ổ trượt? Nêu phạm vi sử dụng của từng loại.
 2. Nêu các yêu cầu về vật liệu làm lót ổ?
 3. Nêu các dạng hỏng của ổ trượt và các phương pháp bôi trơn ổ trượt?
-4. Trình bày phương pháp tính ổ lăn theo hệ số khả năng làm việc $C$. Nếu $C_\text{tt}>[C]$ thì giải quyết như thế nào?`,
+4. Trình bày phương pháp tính ổ lăn theo hệ số khả năng làm việc $C$. Nếu $C_\text{tt}>[C]$ thì giải quyết như thế nào?
+
+::note Ghi chú của web: chỗ web sửa so với bản in
+- Mục 13.2.1c, gốm kim loại: bản in "đồng thanh – grafit, sắt, grafit chất dẻo" → "đồng thanh – grafit, sắt – grafit, chất dẻo".
+- Mục 13.2.3a: bản in "nếu dùng ổ lăn có nhiều ưu điểm hơn ổ lăn" → "dùng ổ trượt có nhiều ưu điểm hơn ổ lăn".
+- Mục 13.3.1a, mác thép: bản in "ШJ15, ШJ15Cr" (vòng ổ) và "ШJX6, ШJX9, ШJX10" (con lăn) → ШХ15 và ШХ6, ШХ9, ШХ10; web bỏ mác thứ hai của vòng ổ vì không đọc được chắc chắn.
+- Mục 13.3.1b: bản in "chia ra làm 8 loại" nhưng chỉ kể 7 loại → web bỏ con số.
+- Hình 13.18: bản in "2 số đầu '12' biểu thị đường kính trong" → "hai số cuối 16".
+- Ký hiệu của hãng: bản in "nếu đường kính > 500 mm ta ký hiệu /d" → "từ 500 mm trở lên", cho khớp bảng 13.2.
+- Mục 13.3.4a: bản in "ổ lăn khi chế tạo nhà máy đã có sẵn mỡ … mà không cần chú ý đến vấn đề bôi trơn" → "nhiều ổ lăn đã có sẵn mỡ từ nhà máy", vì ổ không có mặt bít vẫn phải bôi trơn (câu sau).
+- Công thức (13.1): bản in "$R_x$, $R_{xy}$ là phản lực" → $R_x$, $R_y$.
+- Bảng 13.6: bản in "cấu trục guồng" → "cầu trục, guồng" (có thể in nhầm).
+- Trình tự chọn ổ khi $P_a\ne0$, bước 6: bản in "xác định tuổi thọ $L$ theo công thức (10.4); (10.5) tính tải trọng quy ước $Q$" → tính $Q$ theo (13.4) hoặc (13.5), xác định $L$ theo (13.6).
+::`,
     bai: [
       { ten: "Ví dụ 13.1", loai: "Kiểm tra ổ bi đỡ", de: String.raw`Ổ bi đỡ 106 ($d=30$ mm, $C=10{,}4$ kN, $C_0=7{,}02$ kN) chịu $R=1050$ N, $P_a=200$ N, $n=500$ vòng/phút, cần làm việc 9600 giờ. $K_t=K_n=V=1$. Ổ có đạt không? (Tự làm lại ví dụ trong giáo trình.)`,
         cau: [["$P_a/C_0$", "", .0285, 3, "Đổi $C_0=7020$ N.", "\\frac{200}{7020}\\approx0{,}0285", [[28.5, "Đổi kN ra N."]], [], .03], ["$P_a/(VR)$", "", .19, 2, "So sánh với $e=0{,}22$: nhỏ hơn nên $X=1$, $Y=0$.", "\\frac{200}{1050}\\approx0{,}19", [], [], .02], ["$Q$", "N", 1050, 0, "Bỏ qua được lực dọc trục.", "Q=1\\cdot1\\cdot1050=1050", [[986, "Tỉ số nhỏ hơn $e$ thì không dùng $X=0{,}56$."], [1250, "Không cộng thẳng hai lực."]]], ["$L$", "triệu vòng", 288, 0, "Đổi giờ ra phút rồi nhân số vòng.", "L=\\frac{60\\cdot500\\cdot9600}{10^6}=288", [[4.8, "Quên nhân 60 phút."]]], ["$C_\\text{tt}$ (khả năng tải động cần có)", "N", 1050 * Math.cbrt(288), 0, "Ổ bi: $m=3$, khai căn bậc ba. Đây là giá trị nhỏ nhất ổ phải đạt.", "C_\\text{tt}=1050\\cdot\\sqrt[3]{288}\\approx6934{,}05", [[1050 * Math.sqrt(288), "Em khai căn bậc hai."], [100800, "Phải khai căn bậc ba của 288 chứ không chia 3."]], [], .01, { gh: "min" }]], ket: "$C_\\text{tt}\\approx6934$ N $<C=10\\,400$ N: ổ 106 thỏa điều kiện chọn ổ." },
       { ten: "Ví dụ 13.2", loai: "Chọn ổ đũa côn", hinh: "13.25", de: String.raw`Cặp ổ đũa côn $\alpha=14^\circ$; $P_a=1050$ N hướng về ổ 2; $R_1=2200$ N; $R_2=2100$ N; $n=1000$ vòng/phút; $L_h=4000$ giờ; $K_t=K_n=V=1$. Tính tải trọng quy ước trên ổ 2 và khả năng tải động cần thiết.`,
         cau: [["$e$", "", 1.5 * Math.tan(14 * PI / 180), 3, "Ổ đũa côn: $e=1{,}5\\,\\operatorname{tg}\\alpha$.", "e=1{,}5\\,\\operatorname{tg}14^\\circ\\approx0{,}374", []], ["$S_1$", "N", .83 * 1.5 * Math.tan(14 * PI / 180) * 2200, 0, "Lực dọc trục phụ do $R_1$.", "S_1=0{,}83\\cdot0{,}374\\cdot2200\\approx683", [[823, "Quên hệ số 0,83."]]], ["$S_2$", "N", .83 * 1.5 * Math.tan(14 * PI / 180) * 2100, 0, "Lực dọc trục phụ do $R_2$.", "S_2=0{,}83\\cdot0{,}374\\cdot2100\\approx652", []], ["$P_{a2}$", "N", .83 * 1.5 * Math.tan(14 * PI / 180) * 2200 + 1050, 0, "$S_1>S_2$ nên $P_{a2}=S_1+P_a$.", "P_{a2}=683+1050=1733", [[1702, "Bảng 13.5: cộng $S_1$, không phải $S_2$."], [1050, "Phải cộng lực dọc trục phụ của ổ bên kia."]]], ["$Q_2$", "N", .4 * 2100 + .4 / Math.tan(14 * PI / 180) * (.83 * 1.5 * Math.tan(14 * PI / 180) * 2200 + 1050), 0, "$1733/2100=0{,}83>e$ nên $X=0{,}4$; $Y=0{,}4\\,\\operatorname{cotg}14^\\circ\\approx1{,}604$.", "Q=0{,}4\\cdot2100+1{,}604\\cdot1733\\approx3620", [[2100, "Tỉ số lớn hơn $e$ thì phải tính cả $P_a$."]], [[3613, "Giáo trình làm tròn $Y=1{,}6$."]]], ["$C_\\text{tt}$ (khả năng tải động cần có)", "N", (.4 * 2100 + .4 / Math.tan(14 * PI / 180) * (.83 * 1.5 * Math.tan(14 * PI / 180) * 2200 + 1050)) * 240 ** .3, 0, "Ổ đũa: $m=10/3$ nên số mũ là 3/10. $L=240$ triệu vòng. Đây là giá trị nhỏ nhất ổ phải đạt.", "C_\\text{tt}=3620\\cdot240^{0{,}3}\\approx18\\,741", [[22496, "Đó là khi dùng $m=3$ của ổ bi."]], [[18704, "Giáo trình làm tròn $Y=1{,}6$."]], .01, { gh: "min" }]], ket: "Chọn ổ 7206, $C=31\\,000\\;\\text{N}\\ge C_\\text{tt}$." },
-      { ten: "Bài 13.1", loai: "Ổ bi đỡ chặn", de: String.raw`Trục $d=20$ mm quay $n=1000$ vòng/phút. Ổ bi đỡ chặn loại 46000 ($\alpha=26^\circ$: $e=0{,}68$) chịu $R=4000$ N, $P_a=2200$ N, thời gian làm việc 10 000 giờ, nhiệt độ 100 °C ($K_n=1$), va đập nhẹ (lấy $K_t=1{,}2$), $V=1$. Tính $C_\text{tt}$ rồi so với các ổ $d=20$ mm trong bảng 13.9.`,
+      { ten: "Bài 13.1", loai: "Ổ bi đỡ chặn", de: String.raw`Trục $d=20$ mm quay $n=1000$ vòng/phút. Ổ bi đỡ chặn loại 46000 ($\alpha=26^\circ$: $e=0{,}68$) chịu $R=4000$ N, $P_a=2200$ N, thời gian làm việc 10 000 giờ, nhiệt độ 100 °C ($K_n=1$), va đập nhẹ (lấy $K_t=1{,}2$), $V=1$. Tính $C_\text{tt}$ rồi so với các ổ $d=20$ mm trong bảng 13.9.<br>**Ghi chú của web:** đề trên web khác bản in: bản in không cho loại ổ, góc $\alpha$ và $K_t$ (đáp số "tùy vào cách chọn cỡ ổ"); web lấy loạt 46000, $K_t=1{,}2$ để có đáp số chấm tự động.`,
         cau: [["$P_a/(VR)$", "", .55, 2, "Nhỏ hơn $e=0{,}68$ nên $X=1$; $Y=0$.", "\\frac{2200}{4000}=0{,}55", []], ["$Q$", "N", 4800, 0, "$X=1$, $Y=0$.", "Q=4000\\cdot1\\cdot1{,}2=4800", [[4265, "$0{,}55<0{,}68$ thì không dùng $X=0{,}41$."], [4000, "Quên $K_t$."]]], ["$L$", "triệu vòng", 600, 0, "Đổi giờ ra phút.", "L=\\frac{60\\cdot1000\\cdot10\\,000}{10^6}=600", []], ["$C_\\text{tt}$ (khả năng tải động cần có)", "N", 4800 * Math.cbrt(600), 0, "Ổ bi: căn bậc ba. Đây là giá trị nhỏ nhất ổ phải đạt.", "C_\\text{tt}=4800\\cdot\\sqrt[3]{600}\\approx40\\,484{,}7", [], [], .01, { gh: "min" }], ["$L_h$ nếu dùng 46304 ($C=14\\,000$ N)", "giờ", 413.5, 0, "Ổ lớn nhất trong bảng có $d=20$ mm. Tính ngược tuổi thọ.", "L=\\left(\\frac{14\\,000}{4800}\\right)^3\\approx24{,}81;\\;L_h=\\frac{10^6\\cdot24{,}81}{60\\cdot1000}\\approx413{,}5", [], [], .02]],
         ket: "Không ổ $d=20$ mm nào trong bảng đạt 40 485 N. Phải tăng đường kính ngõng trục, ví dụ $d=45$ mm dùng 46309 ($C=48\\,100$ N), hoặc lắp nhiều ổ, hoặc chấp nhận thay ổ thường xuyên." },
-      { ten: "Bài 13.2", loai: "Ổ quạt công nghiệp", de: String.raw`Động cơ điện kéo quạt công nghiệp, làm việc **một ca, đủ tải**: trục $d=25$ mm, $R=2200$ N, không có lực dọc trục, $n=1500$ vòng/phút. Mỗi ca 6 giờ, mỗi năm 300 ngày, trong 5 năm. Theo bảng 13.6, quạt lấy $K_t=1{,}3$; $K_n=V=1$. Chọn ổ bi đỡ.`,
-        cau: [["$L_h$", "giờ", 9000, 0, "Nhân giờ mỗi ca, số ngày, số năm.", "L_h=6\\cdot300\\cdot5=9000", [[1800, "Quên nhân 5 năm."], [30, "Quên nhân 300 ngày."]]], ["$L$", "triệu vòng", 810, 0, "Đổi giờ ra phút: nhân 60.", "L=\\frac{60\\cdot1500\\cdot9000}{10^6}=810", [[13.5, "Quên nhân 60 để đổi giờ ra phút."]]], ["$Q$", "N", 2860, 0, "Không có lực dọc trục: $X=1$, $Y=0$.", "Q=X\\,V\\,R\\,K_n\\,K_t=1\\cdot1\\cdot2200\\cdot1\\cdot1{,}3=2860", [[2200, "Quên $K_t=1{,}3$ của quạt (bảng 13.6)."]]], ["$C_\\text{tt}$ (khả năng tải động cần có)", "kN", 2.86 * Math.cbrt(810), 2, "Ổ bi: căn bậc ba. Đây là giá trị nhỏ nhất ổ phải đạt.", "C_\\text{tt}=2860\\cdot\\sqrt[3]{810}\\approx26\\,660\\;\\text{N},\\;\\text{tức}\\approx26{,}66\\;\\text{kN}", [[2860 * Math.cbrt(810), "Ô này hỏi kN, chia 1000."], [2.2 * Math.cbrt(810), "Quên $K_t=1{,}3$."]], [], .01, { gh: "min" }], ["Đường kính ngoài $D$ của ổ chọn", "mm", 80, 0, "Tra bảng 13.11, $d=25$ mm: 1000905 (5,74), 700105 (6,57), 105 (7,9), 205 (11), 305 (17,6), 405 (29,2 kN). Chỉ 405 đạt.", "405:\\;C=29{,}2\\ge26{,}66\\;\\text{kN}", [[62, "Ổ 305 chỉ có $C=17{,}6$ kN, không đủ."], [52, "Ổ 205 chỉ có $C=11$ kN, không đủ."]]]] },
+      { ten: "Bài 13.2", loai: "Ổ quạt công nghiệp", de: String.raw`Động cơ điện truyền tải cho quạt công nghiệp: trục $d=25$ mm, $R=2200$ N, ổ không chịu tải dọc trục, $n=1500$ vòng/phút. Làm việc 6 giờ/ca, 2 ca, trong 5 năm, mỗi năm 300 ngày. Điều kiện tải: tải tĩnh. Lấy $K_n=V=1$. Chọn ổ bi đỡ.`,
+        cau: [["$L_h$", "giờ", 18000, 0, "Nhân giờ mỗi ca, số ca, số ngày, số năm.", "L_h=6\\cdot2\\cdot300\\cdot5=18\\,000", [[9000, "Quên nhân 2 ca."], [3600, "Quên nhân 5 năm."], [60, "Quên nhân 300 ngày."]]], ["$L$", "triệu vòng", 1620, 0, "Đổi giờ ra phút: nhân 60.", "L=\\frac{60\\cdot1500\\cdot18\\,000}{10^6}=1620", [[27, "Quên nhân 60 để đổi giờ ra phút."], [810, "Em dùng 9000 giờ (một ca). Đề cho 2 ca."]]], ["$Q$", "N", 2200, 0, "Không có lực dọc trục: $X=1$, $Y=0$. Tải tĩnh nên $K_t=1$.", "Q=X\\,V\\,R\\,K_n\\,K_t=1\\cdot1\\cdot2200\\cdot1\\cdot1=2200", [[2860, "Đề cho tải tĩnh nên $K_t=1$, không lấy 1,3 theo dòng quạt của bảng 13.6."]]], ["$C_\\text{tt}$ (khả năng tải động cần có)", "kN", 2.2 * Math.cbrt(1620), 2, "Ổ bi: căn bậc ba. Đây là giá trị nhỏ nhất ổ phải đạt.", "C_\\text{tt}=2200\\cdot\\sqrt[3]{1620}\\approx25\\,840\\;\\text{N},\\;\\text{tức}\\approx25{,}84\\;\\text{kN}", [[2200 * Math.cbrt(1620), "Ô này hỏi kN, chia 1000."], [2.2 * Math.cbrt(810), "Em dùng $L=810$ triệu vòng (một ca). Đề cho 2 ca."]], [], .01, { gh: "min" }], ["Đường kính ngoài $D$ của ổ chọn", "mm", 80, 0, "Tra bảng 13.11, $d=25$ mm: 1000905 (5,74), 700105 (6,57), 105 (7,9), 205 (11), 305 (17,6), 405 (29,2 kN). Chỉ 405 đạt.", "405:\\;C=29{,}2\\ge25{,}84\\;\\text{kN}", [[62, "Ổ 305 chỉ có $C=17{,}6$ kN, không đủ."], [52, "Ổ 205 chỉ có $C=11$ kN, không đủ."]]]] },
     ],
     tn: String.raw`? Theo dạng ma sát ổ trục được chia thành:
 - Ổ bi và ổ đũa | Đó là chia theo hình dáng con lăn.
@@ -981,18 +1024,18 @@ ${B11}
 - Ổ bi đỡ, cỡ trung bình rộng, $d=40$ mm | Số thứ ba là 0 thì không nhân 5.
 - Ổ bi đỡ chặn, cỡ trung bình, $d=40$ mm | Sai cả loại ổ lẫn đường kính.
 ? Mua ngoài cửa hàng một ổ SKF 6205. Đó là:
-+ Ổ bi đỡ một dãy, $d=25$ mm | Đúng. Mã SKF: 6 là bi đỡ một dãy.
++ Ổ bi đỡ một dãy, $d=25$ mm | Đúng. Mã SKF: 6 là bi đỡ một dãy. (Câu web thêm.)
 - Ổ bi đỡ chặn, $d=25$ mm | Đúng nếu đọc theo TCVN, nhưng SKF dùng số 7 cho bi đỡ chặn.
 - Ổ đũa côn, $d=25$ mm | Mã SKF của ổ côn là số 3.
 - Ổ bi đỡ một dãy, $d=5$ mm | Hai số cuối nhân 5.
 ? {con} Hình bên là loại ổ nào?
 - Ổ bi đỡ | Con lăn không phải bi.
 - Ổ đũa trụ ngắn | Con lăn nằm nghiêng và có dạng côn.
-+ Ổ đũa côn đỡ chặn | Đúng. Con lăn hình côn, mặt lăn nghiêng nên chịu cả hai lực.
++ Ổ đũa côn đỡ chặn | Đúng. Con lăn hình côn, mặt lăn nghiêng nên chịu cả hai lực. (Câu web thêm.)
 - Ổ đũa kim | Đũa kim rất nhỏ và dài.
 ? {chan} Hình bên là loại ổ nào, chịu lực gì?
 - Ổ bi đỡ, chịu lực hướng tâm | Hai vòng xếp chồng lên nhau, không lồng vào nhau.
-+ Ổ bi chặn, chịu lực dọc trục | Đúng. Lực ép dọc theo trục đi qua các viên bi.
++ Ổ bi chặn, chịu lực dọc trục | Đúng. Lực ép dọc theo trục đi qua các viên bi. (Câu web thêm.)
 - Ổ đũa chặn, chịu lực dọc trục | Con lăn trong hình là bi.
 - Ổ bi đỡ chặn, chịu cả hai lực | Ổ này không giữ được lực hướng tâm.
 ? Cấu tạo của ổ trượt gồm:
@@ -1022,22 +1065,22 @@ ${B11}
 - Cả ba đều sai | Có một đáp án đúng.
 ? {troc} Rãnh lăn của vòng trong bị các hố như hình. Nguyên nhân chính là:
 - Mòn vì bụi | Mòn tạo vệt đều quanh vòng, không tạo hố.
-+ Mỏi do ứng suất thay đổi | Đúng. Con lăn chạy qua nhiều triệu lần làm bề mặt nứt rồi tróc.
++ Mỏi do ứng suất thay đổi | Đúng. Con lăn chạy qua nhiều triệu lần làm bề mặt nứt rồi tróc. (Câu web thêm.)
 - Lắp quá lỏng | Lắp lỏng làm vòng ổ xoay trên trục.
 - Dùng sai loại dầu | Dầu kém làm mau mòn, còn hố tróc là do mỏi.
 ? Ổ bi, các điều kiện khác giữ nguyên, tăng tải $Q$ lên gấp đôi thì tuổi thọ:
 - Giảm một nửa | Có lũy thừa 3.
 - Giảm 4 lần | Số mũ là 3, không phải 2.
-+ Giảm 8 lần, còn 12,5% | Đúng. $L=(C/Q)^3$. Với ổ đũa ($m=10/3$) còn khoảng 9,92%.
++ Giảm 8 lần, còn 12,5% | Đúng. $L=(C/Q)^3$. Với ổ đũa ($m=10/3$) còn khoảng 9,92%. (Câu web thêm.)
 - Không đổi | Tải càng lớn càng mau mỏi.
 ? Tính ra $C_\text{tt}>C$ của ổ đang chọn thì phải:
-+ Chọn cỡ nặng hơn cùng đường kính trong | Đúng, nếu cỡ nặng hơn đủ $C$. Ví dụ từ 206 lên 306, vẫn lắp vừa trục. Cỡ nặng nhất vẫn thiếu thì tăng $d$ hoặc đổi loại ổ.
++ Chọn cỡ nặng hơn cùng đường kính trong | Đúng, nếu cỡ nặng hơn đủ $C$. Ví dụ từ 206 lên 306, vẫn lắp vừa trục. Cỡ nặng nhất vẫn thiếu thì tăng $d$ hoặc đổi loại ổ. (Câu web thêm.)
 - Chọn ổ có đường kính trong nhỏ hơn | Không lắp vừa trục, mà $C$ còn nhỏ hơn.
 - Tăng tốc độ quay | Quay nhanh hơn thì ổ càng mau hỏng.
 - Dùng luôn vì chênh lệch không quan trọng | Không thỏa điều kiện chọn ổ: tuổi thọ danh nghĩa nhỏ hơn số giờ yêu cầu.
 ? Tuổi thọ danh nghĩa $L_{10}$ của một loại ổ là 500 triệu vòng. Hiểu thế nào là đúng?
 - Mỗi ổ chắc chắn chạy được đúng 500 triệu vòng | $L_{10}$ là con số thống kê, không bảo đảm cho từng ổ.
-+ Trong nhóm lớn ổ giống nhau, cùng điều kiện, khoảng 90% số ổ đạt hoặc vượt 500 triệu vòng | Đúng. Độ tin cậy 90%; khoảng 10% có thể hỏng sớm hơn.
++ Trong nhóm lớn ổ giống nhau, cùng điều kiện, khoảng 90% số ổ đạt hoặc vượt 500 triệu vòng | Đúng. Độ tin cậy 90%; khoảng 10% có thể hỏng sớm hơn. (Câu web thêm.)
 - Chỉ 10% số ổ đạt 500 triệu vòng | Ngược lại: khoảng 90% đạt hoặc vượt.
 - Ổ hỏng ngay khi chạy đủ 500 triệu vòng | Nhiều ổ chạy lâu hơn nhiều so với $L_{10}$.`,
     tra: {
