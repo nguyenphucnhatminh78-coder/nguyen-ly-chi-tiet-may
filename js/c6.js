@@ -27,7 +27,7 @@
       "6.1a": ["hinh/c6/n1.webp", 760, 480, 380, "Trục có rãnh then, then và bánh răng tách rời"], "6.1b": ["hinh/c6/n2.webp", 760, 480, 380, "Trục then nhiều răng và bánh răng có lỗ then hoa"],
       "6.2": an3("bang", "Mối ghép then bằng cắt một phần tư"), "6.3": ["hinh/c6/ba.webp", 1100, 440, 620, "Bánh răng, đĩa xích, bánh đai có rãnh then trong lỗ"],
       "6.4": k_,
-      "6.5": V => V.khung(430, 230, "Kích thước then bằng: bề rộng b, chiều cao h, chiều dài l", m => { const { L, R, T, dan } = V; return R(40, 30, 190, 44, { f: m.vang }) + L("M64 120H206A24 24 0 0 1 206 168H64A24 24 0 0 1 64 120Z", { f: m.vang }) + R(300, 30, 48, 44, { f: m.vang, r: 5 }) + dp(V, "M40 170V204M230 146V204M300 76V106M348 76V106M350 30H384M350 74H384") + L("M40 198H230", { ...KT, m: hai(m) }) + T(135, 216, "l", { i: 1, b: 1 }) + L("M300 100H348", { ...KT, m: hai(m) }) + T(324, 120, "b", { i: 1, b: 1 }) + L("M378 30V74", { ...KT, m: hai(m) }) + T(392, 57, "h", { i: 1, b: 1 }) + T(135, 20, "nhìn cạnh") + T(135, 150, "nhìn từ trên") + T(324, 20, "nhìn đầu"); }),
+      "6.5": V => V.khung(430, 230, "Kích thước then bằng đầu tròn: bề rộng b, chiều cao h, chiều dài l", m => { const { L, R, T, dan } = V; return R(40, 30, 190, 44, { f: m.vang }) + L("M64 120H206A24 24 0 0 1 206 168H64A24 24 0 0 1 64 120Z", { f: m.vang }) + R(300, 30, 48, 44, { f: m.vang, r: 5 }) + dp(V, "M40 170V204M230 146V204M300 76V106M348 76V106M350 30H384M350 74H384") + L("M40 198H230", { ...KT, m: hai(m) }) + T(135, 216, "l", { i: 1, b: 1 }) + L("M300 100H348", { ...KT, m: hai(m) }) + T(324, 120, "b", { i: 1, b: 1 }) + L("M378 30V74", { ...KT, m: hai(m) }) + T(392, 57, "h", { i: 1, b: 1 }) + T(135, 20, "nhìn cạnh") + T(135, 150, "nhìn từ trên") + T(324, 20, "nhìn đầu"); }),
       "6.6": an3("bn", "Mối ghép then bán nguyệt cắt một phần tư"),
       "6.7": V => V.khung(430, 180, "Kích thước then bán nguyệt", m => { const { L, R, T, dan, truc } = V; return L("M60 40H240A92 92 0 0 1 60 40Z", { f: m.vang }) + truc("M150 26V126") + dp(V, "M60 40V20M240 40V20M244 40H284M150 113H284") + L("M60 24H240", { ...KT, m: hai(m) }) + T(150, 18, "l", { i: 1, b: 1 }) + L("M276 40V113", { ...KT, m: hai(m) }) + T(288, 80, "h", { i: 1, b: 1 }) + L("M150 42L95 108", { w: 1, m: m.ink }) + T(100, 82, "d₁/2", { i: 1 }) + R(340, 40, 34, 90, { f: m.vang }) + dp(V, "M340 134V158M374 134V158") + L("M340 152H374", { ...KT, m: hai(m) }) + T(357, 172, "b", { i: 1, b: 1 }); }),
       "6.8": an3("vat", "Mối ghép then vát có đầu"), "6.9": an3("ms", "Mối ghép then ma sát, trục không có rãnh"),
@@ -50,7 +50,7 @@
 
     hoc: {
       ten: "Mối ghép then bằng", dong: true,
-      so: { N: ["$N$, công suất", "kW", 1, 40, .5, 8], n: ["$n$, tốc độ trục", "vòng/phút", 60, 1500, 10, 300], d: ["$d$, đường kính trục", "mm", 20, 100, 1, 45], l: ["$l$, chiều dài then", "mm", 0, DAI.length - 1, 1, 14, DAI], Z: ["$Z$, số răng trục then", "răng", 4, 10, 2, 8] },
+      so: { N: ["$N$, công suất", "kW", 1, 40, .5, 8], n: ["$n$, tốc độ trục", "vòng/phút", 60, 1500, 10, 300], d: ["$d$, đường kính trục", "mm", 20, 100, 1, 45], l: ["$l$, chiều dài then (đầu vuông)", "mm", 0, DAI.length - 1, 1, 14, DAI], Z: ["$Z$, số răng trục then", "răng", 4, 10, 2, 8] },
       tinh: v => { const t = THEN.find(q => v.d <= q[0]), M = 9550000 * v.N / v.n, l = DAI[v.l], [, b, h, t1, t2] = t, P = 2 * M / v.d; return { b, h, t1, t2, M, l, P, tc: P / (b * l), sd: 2 * P / (h * l), lc: 2 * M / (b * v.d * 80), ld: 4 * M / (h * v.d * 100), D: 1.16 * v.d }; },
       ve(v, r, b, t, V) {
         const { L, C, T, M, G, R } = V, cx = 130, cy = 130, R0 = 62, k = R0 / (v.d / 2), a = t * 40 * Math.min(2, Math.max(.4, v.n / 400)) % 360;
@@ -152,6 +152,10 @@ Mặt làm việc của then là **hai mặt bên**, có độ hở hướng kí
 Thông số hình học: bề rộng then $b$, chiều cao then $h$, chiều dài then $l$.
 
 [6.5] Thông số hình học của then bằng
+
+::note Ghi chú của web
+Hình vẽ then bằng đầu tròn. Khi tính bền ở mục 6.2.3, $l$ là chiều dài làm việc; giáo trình lấy bằng chiều dài then, tức tính như then đầu vuông.
+::
 
 Chiều dài $l$ chọn theo dãy tiêu chuẩn: 6, 8, 10, 12, 14, 18, 20, 22, 25, 28, 32, 36, 40, 45, 50, 56, 63, 70, 80, 90, 100, 110, 125, 140, 160, 180, 200, 220, 250, 320, 360, 400, 450, 500 mm.
 
