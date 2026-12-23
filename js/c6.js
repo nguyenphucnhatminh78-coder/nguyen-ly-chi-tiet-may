@@ -27,7 +27,7 @@
       "6.1a": ["hinh/c6/n1.webp", 760, 480, 380, "Trục có rãnh then, then và bánh răng tách rời"], "6.1b": ["hinh/c6/n2.webp", 760, 480, 380, "Trục then nhiều răng và bánh răng có lỗ then hoa"],
       "6.2": an3("bang", "Mối ghép then bằng cắt một phần tư"), "6.3": ["hinh/c6/ba.webp", 1100, 440, 620, "Bánh răng, đĩa xích, bánh đai có rãnh then trong lỗ"],
       "6.4": k_,
-      "6.5": V => V.khung(430, 230, "Kích thước then bằng đầu tròn: bề rộng b, chiều cao h, chiều dài l", m => { const { L, R, T, dan } = V; return R(40, 30, 190, 44, { f: m.vang }) + L("M64 120H206A24 24 0 0 1 206 168H64A24 24 0 0 1 64 120Z", { f: m.vang }) + R(300, 30, 48, 44, { f: m.vang, r: 5 }) + dp(V, "M40 170V204M230 146V204M300 76V106M348 76V106M350 30H384M350 74H384") + L("M40 198H230", { ...KT, m: hai(m) }) + T(135, 216, "l", { i: 1, b: 1 }) + L("M300 100H348", { ...KT, m: hai(m) }) + T(324, 120, "b", { i: 1, b: 1 }) + L("M378 30V74", { ...KT, m: hai(m) }) + T(392, 57, "h", { i: 1, b: 1 }) + T(135, 20, "nhìn cạnh") + T(135, 150, "nhìn từ trên") + T(324, 20, "nhìn đầu"); }),
+      "6.5": V => V.khung(430, 230, "Kích thước then bằng: bề rộng b, chiều cao h, chiều dài l", m => { const { L, R, T, dan } = V; return R(40, 30, 190, 44, { f: m.vang }) + R(40, 120, 190, 48, { f: m.vang }) + L("M298 150H372A16 16 0 0 1 372 182H298A16 16 0 0 1 298 150Z", { f: m.vang }) + R(300, 30, 48, 44, { f: m.vang, r: 5 }) + dp(V, "M40 170V204M230 170V204M300 76V106M348 76V106M350 30H384M350 74H384") + L("M40 198H230", { ...KT, m: hai(m) }) + T(135, 216, "l", { i: 1, b: 1 }) + L("M300 100H348", { ...KT, m: hai(m) }) + T(324, 120, "b", { i: 1, b: 1 }) + L("M378 30V74", { ...KT, m: hai(m) }) + T(392, 57, "h", { i: 1, b: 1 }) + T(135, 20, "nhìn cạnh") + T(135, 150, "nhìn từ trên (đầu vuông)") + T(335, 206, "loại đầu tròn") + T(324, 20, "nhìn đầu"); }),
       "6.6": an3("bn", "Mối ghép then bán nguyệt cắt một phần tư"),
       "6.7": V => V.khung(430, 180, "Kích thước then bán nguyệt", m => { const { L, R, T, dan, truc } = V; return L("M60 40H240A92 92 0 0 1 60 40Z", { f: m.vang }) + truc("M150 26V126") + dp(V, "M60 40V20M240 40V20M244 40H284M150 113H284") + L("M60 24H240", { ...KT, m: hai(m) }) + T(150, 18, "l", { i: 1, b: 1 }) + L("M276 40V113", { ...KT, m: hai(m) }) + T(288, 80, "h", { i: 1, b: 1 }) + L("M150 42L95 108", { w: 1, m: m.ink }) + T(100, 82, "d₁/2", { i: 1 }) + R(340, 40, 34, 90, { f: m.vang }) + dp(V, "M340 134V158M374 134V158") + L("M340 152H374", { ...KT, m: hai(m) }) + T(357, 172, "b", { i: 1, b: 1 }); }),
       "6.8": an3("vat", "Mối ghép then vát có đầu"), "6.9": an3("ms", "Mối ghép then ma sát, trục không có rãnh"),
@@ -154,7 +154,7 @@ Thông số hình học: bề rộng then $b$, chiều cao then $h$, chiều dà
 [6.5] Thông số hình học của then bằng
 
 ::note Ghi chú của web
-Hình vẽ then bằng đầu tròn. Khi tính bền ở mục 6.2.3, $l$ là chiều dài làm việc; giáo trình lấy bằng chiều dài then, tức tính như then đầu vuông.
+Giáo trình vẽ cả then đầu vuông và then đầu tròn. Hình 6.10 và công thức (6.2), (6.3) tính với then **đầu vuông**: $l$ là chiều dài then, cũng là chiều dài làm việc. Then đầu tròn chỉ tì lên trục và mayơ trên khoảng $l_{lv}\approx l-b$.
 ::
 
 Chiều dài $l$ chọn theo dãy tiêu chuẩn: 6, 8, 10, 12, 14, 18, 20, 22, 25, 28, 32, 36, 40, 45, 50, 56, 63, 70, 80, 90, 100, 110, 125, 140, 160, 180, 200, 220, 250, 320, 360, 400, 450, 500 mm.
@@ -248,7 +248,7 @@ $$\sigma_d=\frac{P}{F_d}=\frac{4M_z}{h\,l\,d}\le[\sigma_d]\tag{6.3}$$
 Trong đó $d$ là đường kính trục; $b$, $h$, $l$ là bề rộng, chiều cao, chiều dài then.
 
 ::note Lưu ý về chiều dài $l$
-Trong (6.2) và (6.3), $l$ là **chiều dài làm việc** của then, tức phần then thật sự tì vào trục và mayơ. Giáo trình lấy bằng chiều dài then, đúng với then đầu vuông. Với then bằng đầu tròn, chiều dài làm việc chỉ khoảng $l_{lv}\approx l-b$, nên then phải dài thêm khoảng $b$.
+Trong (6.2) và (6.3), $l$ là **chiều dài làm việc** của then, tức phần then thật sự tì vào trục và mayơ. Giáo trình lấy bằng chiều dài then và vẽ then đầu vuông ở hình 6.10, các ví dụ cũng tính như vậy. Với then bằng đầu tròn, chiều dài làm việc chỉ khoảng $l_{lv}\approx l-b$, nên then phải dài thêm khoảng $b$.
 ::
 
 #### b) Then bán nguyệt
