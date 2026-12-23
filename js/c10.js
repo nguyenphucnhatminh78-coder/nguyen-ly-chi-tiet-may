@@ -622,7 +622,11 @@ $\lambda=5^\circ\div25^\circ$ nên $\cos\lambda=0{,}996\div0{,}906$, giả sử 
 
 $$\sigma_u=\frac{15\cdot10^6\,KN_2}{m^3\,q\,y\,Z_2\,n_2}\le[\sigma]_u\tag{10.12}$$
 
-**Ghi chú của web:** thay số, $1{,}5\cdot2\cdot9{,}55\cdot10^6\cdot0{,}95^2/(1{,}3\cdot1{,}4)\approx14{,}2\cdot10^6$; bản in làm tròn lên $15\cdot10^6$ (ứng với $\cos\lambda\approx0{,}98$), thiên về an toàn. Hệ số 247 trong (10.13), (10.14) là $\sqrt[3]{15\cdot10^6}\approx246{,}6$.
+**Ghi chú của web:** thay số,
+
+$$\frac{1{,}5\cdot2\cdot9{,}55\cdot10^6\cdot0{,}95^2}{1{,}3\cdot1{,}4}\approx14{,}2\cdot10^6;$$
+
+Bản in làm tròn lên $15\cdot10^6$ (ứng với $\cos\lambda\approx0{,}98$), thiên về an toàn. Hệ số 247 trong (10.13), (10.14) là $\sqrt[3]{15\cdot10^6}\approx246{,}6$.
 
 Từ công thức (10.12) suy ra công thức thiết kế môđun $m$:
 
