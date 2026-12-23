@@ -223,7 +223,7 @@ Tùy chi tiết dùng để siết, có mối ghép bu lông (hình 7.1a), mối
 
 $$d_2\approx\frac{d+d_1}{2},\qquad D_2\approx\frac{D+D_1}{2}\tag{7.1}$$
 
-Công thức (7.1) chỉ gần đúng; trị số chính xác của $d_2$, $d_1$ tra bảng 7.1. Ví dụ M12: $d_2=10{,}863$ mm, còn $\frac{12+10{,}106}{2}\approx 11{,}05$ mm.
+**Ghi chú của web:** bản in ghi (7.1) với dấu "="; công thức này chỉ gần đúng, trị số chính xác của $d_2$, $d_1$ tra bảng 7.1. Ví dụ M12: $d_2=10{,}863$ mm, còn $\frac{12+10{,}106}{2}\approx 11{,}05$ mm.
 
 - $p$: **bước ren**, khoảng cách theo chiều trục giữa hai vòng ren kề nhau.
 - $S$: **bước xoắn**, khoảng cách theo chiều trục giữa hai vòng kề nhau của cùng một mối ren. Với $Z$ là số đầu mối (hình 7.3):
@@ -236,13 +236,13 @@ $$S=Z\cdot p\tag{7.2}$$
 
 $$\tan\lambda=\frac{S}{\pi d_2}\tag{7.3}$$
 
-**Điều kiện tự hãm.** Ren tự hãm (lực dọc trục không làm đai ốc tự quay lỏng) khi góc nâng không lớn hơn góc ma sát tương đương:
+::note Ghi chú của web: điều kiện tự hãm
+Bản in không có mục này. Ren tự hãm (lực dọc trục không làm đai ốc tự quay lỏng) khi góc nâng không lớn hơn góc ma sát tương đương:
 
 $$\lambda\le\rho',\qquad \rho'=\arctan f',\qquad f'=\frac{f}{\cos(\alpha/2)}$$
 
-với $f$ là hệ số ma sát trên ren. Ren hệ mét bước lớn trong bảng 7.1 có $\lambda$ khoảng 2°–3,5°, còn $\rho'$ khoảng 6°–13° khi $f=0{,}1$–$0{,}2$, nên thường tự hãm khi chịu tải tĩnh. Khi rung động, va đập, đai ốc vẫn có thể tự lỏng (mục 7.3.1).
-
-**Ghi chú của web:** tính từ bảng 7.1, $\lambda=\operatorname{arctg}\frac{p}{\pi d_2}$ lớn nhất ở M4, khoảng 3,6°; kết luận về tự hãm không đổi.
+với $f$ là hệ số ma sát trên ren. Ren hệ mét bước lớn trong bảng 7.1 có $\lambda=\operatorname{arctg}\frac{p}{\pi d_2}$ khoảng 2°–3,6° (lớn nhất ở M4), còn $\rho'$ khoảng 6°–13° khi $f=0{,}1$–$0{,}2$, nên thường tự hãm khi chịu tải tĩnh. Khi rung động, va đập, đai ốc vẫn có thể tự lỏng (mục 7.3.1).
+::
 
 [7.3] Số đầu mối ren (mỗi màu là một đầu mối)
 
@@ -312,11 +312,11 @@ với $f$ là hệ số ma sát trên ren. Ren hệ mét bước lớn trong b�
 
 Vật liệu chủ yếu là thép carbon và thép hợp kim. Cấp bền của bu lông, vít, vít cấy bằng thép được ký hiệu bằng hai số: 3.6; 4.6; 4.8; 5.6; 5.8; 6.6; 6.9; 8.8; 10.9; 12.9. Số đầu nhân với 100 là giới hạn bền nhỏ nhất (MPa). Số thứ hai chia cho 10 là tỷ số giữa giới hạn chảy và giới hạn bền $\sigma_{ch}/\sigma_b$.
 
-::note Ví dụ đọc cấp bền 8.8
+::note Ghi chú của web: ví dụ đọc cấp bền 8.8
 Giới hạn bền: 8 · 100 = 800 MPa. Giới hạn chảy: 0,8 · 800 = 640 MPa.
 ::
 
-- **Thép carbon chất lượng thường** như CT3…: biến dạng tốt, dễ dập nguội và lăn ren, dùng cho mối ghép chịu tải nhỏ, ít va đập.
+- **Thép carbon chất lượng thường** như CT3, CT10…: biến dạng tốt, dễ dập nguội và lăn ren, dùng cho mối ghép chịu tải nhỏ, ít va đập.
 - **Thép carbon chất lượng tốt** như C20, C30, C35, C45…: dùng cho mối ghép chịu tải trung bình, yêu cầu lắp ghép chính xác.
 - **Thép hợp kim** như 30CrNi, 35Cr, 40Cr, 40Mn2…: dùng cho mối ghép chịu tải lớn, chi tiết quan trọng có va đập, môi trường có thay đổi nhiệt độ.
 
@@ -354,6 +354,8 @@ Theo $d_1$ vừa tìm, chọn bu lông tiêu chuẩn theo bảng 7.1.
 
 | $d$ | $d_2$ | $d_1$ | Bước $p$ |
 ${bang}
+
+**Ghi chú của web:** ở bảng 4.1 của bản in, sáu dòng có $d_2$ từ 5,350 đến 10,026 ghi cột $d$ lệch một hàng (5,5; 6; 7; 8; 9; 10) và dòng $d=12$ lặp lại ở cuối nửa trái. Web ghi lại $d$ = 6; 7; 8; 9; 10; 11 cho khớp với $d_2$, $d_1$, $p$ của ren hệ mét tiêu chuẩn và bỏ dòng lặp.
 
 #### b) Chịu tải trọng ngang
 
@@ -419,6 +421,8 @@ $$\sigma_{td}=\sqrt{\sigma_k^2+3\tau_z^2}=\frac{4V}{\pi d_1^2}\sqrt{1+12\left[\t
 Với bu lông tiêu chuẩn lấy gần đúng $d_2=1{,}12d_1$, $\lambda=2^\circ30'$, $f'=0{,}15$–$0{,}2$ thì (7.7) cho $\sigma_{td}\approx(1{,}25\text{–}1{,}38)\,\sigma_k$; giáo trình lấy tròn $\sigma_{td}\approx 1{,}3\sigma_k$. Điều kiện bền:
 
 $$\sigma_{td}=1{,}3\,\frac{4V}{\pi d_1^2}\le[\sigma_k]\tag{7.8}$$
+
+**Ghi chú của web:** bản in lấy $f'=0{,}2$ và ghi kết quả $\sigma_{td}=1{,}3\sigma_k$. Tính đúng theo (7.7) với $f'=0{,}2$ được khoảng $1{,}38\sigma_k$, nên web ghi $f'=0{,}15$–$0{,}2$ (cho $1{,}25$–$1{,}38$) và coi 1,3 là trị số lấy tròn của giáo trình.
 
 #### b) Chịu ngoại lực không đổi dọc trục bu lông
 
@@ -519,6 +523,14 @@ Tra bảng 7.1 chọn $d=30$ mm.
 3. Kể các loại ren thông dụng.
 4. Trình bày các biện pháp chống tự lỏng của đai ốc, cho ví dụ.
 5. Bu lông được chế tạo bằng vật liệu gì? Ý nghĩa của ký hiệu cấp bền bu lông?
+
+::note Ghi chú của web: chỗ web sửa so với bản in
+- Mục 7.1.1: bản in chỉ ghi "do có hiện tượng tự hãm trong mối ghép ren" → web thêm "khi chịu tải trọng tĩnh" và chỉ tới điều kiện tự hãm.
+- Mục 7.3.2: bản in ghi "bu lông nền … (hình 4.13)" → web bỏ chỉ dẫn này vì hình 7.13 là bu lông chịu tải trọng ngang.
+- Công thức (7.7): bản in ghi $\tan(\lambda+\rho)$ → web ghi $\tan(\lambda+\rho')$, thống nhất với (7.6c).
+- Ví dụ 7.1, bền dập: bản in ghi $d\ge 8{,}1$ mm → web ghi $\approx 8{,}0$ mm ($16667/2080=8{,}01$).
+- Câu trắc nghiệm 2: phương án b bản in ghi "Ngoài" → web ghi "Bước", vì với bu lông $d$ cũng là đường kính ngoài nên phương án "Ngoài" dễ gây hiểu nhầm.
+::
 `,
 
     bai: (() => {
@@ -537,13 +549,13 @@ Tra bảng 7.1 chọn $d=30$ mm.
             ["Ghép lỏng: $d$ theo bền cắt", "mm", c2, 2, "Hai tấm đệm kẹp hai phía nên $i=2$.", "d\\ge\\sqrt{\\frac{4\\cdot 50000}{2\\cdot\\pi\\cdot 150}}\\approx 14{,}57\\ \\mathrm{mm}", [[c2 * Math.SQRT2, "Có hai tấm đệm nên i = 2."]], [], .01, { gh: "min" }],
             ["Ghép lỏng: $d$ theo bền dập", "mm", 50000 / 1440, 1, "Hai tấm đệm cộng lại dày $2\\delta_2=8$ mm, mỏng hơn tấm chính 10 mm, nên tính theo tấm đệm.", "d\\ge\\frac{P_1}{2\\delta_2[\\sigma_d]}=\\frac{50000}{8\\cdot 180}\\approx 34{,}72\\ \\mathrm{mm}", [[50000 / 720, "Lực chia cho hai tấm đệm. Bề dày chịu dập là 2 · 4 = 8 mm."], [50000 / 1800, "Hai tấm đệm cộng lại 8 mm, mỏng hơn tấm chính 10 mm."]], [], .01, { gh: "min" }],
             ["Ghép chặt: $d$", "mm", t2 / .8, 1, "Có $i=2$ mặt ma sát.", "d_1\\ge\\sqrt{\\frac{1{,}3\\cdot 4\\cdot 1{,}5\\cdot 50000}{\\pi\\cdot 2\\cdot 0{,}3\\cdot 200}}\\approx 32{,}16\\ \\mathrm{mm}\\;\\Rightarrow\\;d\\ge\\frac{d_1}{0{,}8}\\approx 40{,}205\\ \\mathrm{mm}", [[t2, "Đó là d₁. Còn phải chia cho 0,8 để ra d."], [t2 / .8 * Math.SQRT2, "Có hai mặt ma sát: i = 2."]], [], .01, { gh: "min" }]
-          ], ket: "Để thỏa điều kiện bền trong cả hai trường hợp: $d\\ge 40{,}205$ mm. Bu lông này quá to so với tấm rộng 100 mm, nên thực tế phải tăng số bu lông hoặc bề rộng tấm." },
+          ], ket: "Để thỏa điều kiện bền trong cả hai trường hợp: $d\\ge 40{,}205$ mm. Bu lông này quá to so với tấm rộng 100 mm, nên thực tế phải tăng số bu lông hoặc bề rộng tấm.<br><b>Ghi chú của web:</b> bản in cho đáp số $d\\ge 69{,}44$ mm, tức $\\frac{50000}{4\\cdot 180}$: chỉ lấy bề dày một tấm đệm. Hai tấm đệm cùng chịu dập nên bề dày tính dập là $\\min(\\delta_1,2\\delta_2)=8$ mm, cho $d\\ge 34{,}72$ mm; kết quả chung do ghép chặt chi phối." },
         { ten: "Bài tập 7.3", loai: "Bu lông nắp bình khí nén", hinh: "7.21", de: "Khí nén đẩy nắp bình với lực $P=66000$ N, dùng $n=12$ bu lông, $[\\sigma_k]=65\\ \\mathrm{N/mm^2}$, $\\chi=0{,}5$, $k=1{,}5$.",
           cau: [
             ["Lực ngoài lên một bu lông $P_1$", "N", 5500, 0, "Chia đều cho 12 bu lông.", "P_1=\\frac{P}{n}=\\frac{66000}{12}=5500\\ \\mathrm{N}", [[66000, "Đó là tổng lực P lên cả nắp. Mỗi bu lông chỉ chịu P₁ = P/n."]]],
             ["Tổng lực tính toán $P_\\Sigma$", "N", PS, 0, "Có siết trước và có ngoại lực dọc trục nên dùng (7.10b), tính cho một bu lông với $P_1$: lực siết $V=k(1-\\chi)P_1$, phần ngoại lực vào bu lông $\\chi P_1$.", "P_\\Sigma=1{,}3V+\\chi P_1=[1{,}3\\cdot 1{,}5(1-0{,}5)+0{,}5]\\cdot 5500=1{,}475\\cdot 5500=8112{,}5\\ \\mathrm{N}", [[1.25 * 5500, "Em quên nhân 1,3 cho phần lực siết V."], [1.475 * 66000, "Phải dùng lực trên một bu lông P₁ = 5500 N, không dùng tổng lực P."], [1.3 * 1.475 * 5500, "Chỉ nhân 1,3 cho V, không nhân cho χP₁."]]],
             ["Đường kính chân ren $d_1$ nhỏ nhất", "mm", d3, 1, "Bu lông bị kéo nên tính theo chân ren.", "d_1\\ge\\sqrt{\\frac{4\\cdot 8112{,}5}{\\pi\\cdot 65}}\\approx 12{,}61\\ \\mathrm{mm}", [], [], .01, { gh: "min" }]
-          ], ket: "Tra bảng 7.1: M16 có $d_1=13{,}835$ mm $>12{,}61$ mm, nên chọn M16. M14 chỉ có $d_1=11{,}835$ mm, chưa thỏa." }
+          ], ket: "Tra bảng 7.1: M16 có $d_1=13{,}835$ mm $>12{,}61$ mm, nên chọn M16. M14 chỉ có $d_1=11{,}835$ mm, chưa thỏa.<br><b>Ghi chú của web:</b> bản in ghi đáp số $d\\ge 12{,}6$ mm; số này là đường kính chân ren $d_1$, không phải đường kính danh nghĩa $d$." }
       ];
     })(),
 
@@ -599,7 +611,7 @@ Tra bảng 7.1 chọn $d=30$ mm.
       ct: String.raw`
 Bước xoắn | S=Z\cdot p | mm
 Góc nâng | \tan\lambda=\frac{S}{\pi d_2} | S, d₂: mm
-Tự hãm | \lambda\le\rho'=\arctan\frac{f}{\cos(\alpha/2)} | ren hệ mét α = 60°
+Tự hãm | \lambda\le\rho'=\arctan\frac{f}{\cos(\alpha/2)} | ren hệ mét α = 60° (web thêm)
 Lực lên một bu lông | P_1=\frac{P}{n} | N
 Ghép lỏng, dọc trục | \sigma_k=\frac{4P}{\pi d_1^2}\le[\sigma_k] | dùng d₁
 Ghép lỏng, ngang: cắt | \tau_c=\frac{4P_1}{i\,\pi d^2}\le[\tau_c] | dùng d
@@ -608,7 +620,7 @@ Ghép chặt, chỉ siết | \sigma_{td}=1{,}3\frac{4V}{\pi d_1^2}\le[\sigma_k] 
 Ghép chặt, ngang | V=\frac{kP_1}{i\,f} | f = 0,15–0,2
 Ghép chặt, ngang: bền | \sigma_{td}=1{,}3\frac{4kP_1}{\pi d_1^2\,i\,f}\le[\sigma_k] | k = 1,3–1,5
 Ghép chặt, dọc: lực siết | V=k(1-\chi)P_1 | P₁ = P/n
-Ghép chặt, dọc: phần thêm vào bu lông | \Delta P_b=\chi P_1 | χ = 0,2–0,3 (tấm thép, gang); có đệm mềm thì lớn hơn
+Ghép chặt, dọc: phần thêm vào bu lông | \Delta P_b=\chi P_1 | χ = 0,2–0,3 (tấm thép, gang); ghi chú của web: có đệm mềm thì lớn hơn
 Ghép chặt, dọc trục | P_\Sigma=1{,}3V+\chi P_1=[1{,}3k(1-\chi)+\chi]P_1 | 1,3 chỉ nhân cho V
 Đường kính chân ren nhỏ nhất | d_1\ge\sqrt{\frac{4P_\Sigma}{\pi[\sigma_k]}} | tra bảng: d₁ bảng ≥ d₁ tính
 Tải lệch tâm | \sigma_{td}=\frac{4P_k}{\pi d_1^2}+\frac{32P_k\,e}{\pi d_1^3}\le[\sigma_k] | e: mm`,

@@ -253,11 +253,17 @@ Có bộ phận đàn hồi là lò xo bằng thép uốn lượn quanh các ră
 | Nối trục ống | …………… | …………… |
 | …………… | …………… | …………… |
 | | …………… | …………… |
-| | | …………… |`,
+| | | …………… |
+
+::note Ghi chú của web: chỗ web sửa so với bản in
+- Mục 14.2.2: bản in "lệch góc và không động trục" → "không đồng trục".
+- Mục 14.2.2a, nối trục răng: bản in không đánh số mối ghép bu lông; web ghi "(3)" theo hình 14.4 của web.
+- Mục 14.3, câu hỏi ôn tập: bản in đánh câu thứ sáu là "4" → web đánh số 6.
+::`,
     bai: [
       { ten: "Bài 14.1", loai: "Bài thêm: mômen tính toán", hinh: "14.1", de: String.raw`Động cơ điện $N=5$ kW, $n=1960$ vòng/phút kéo băng tải. Tính mômen để chọn khớp nối giữa động cơ và trục I, lấy $K=1{,}3$.`,
         cau: [["$M_z$", "N·mm", 9550000 * 5 / 1960, 0, "Công suất kW, tốc độ vòng/phút thì mômen ra N·mm.", "M_z=\\frac{9\\,550\\,000\\cdot5}{1960}\\approx24\\,362", [[24.362, "Đó là N·m. Ô này hỏi N·mm."]]], ["$M_t$", "N·mm", 1.3 * 9550000 * 5 / 1960, 0, "Nhân hệ số tải trọng $K$ vì lúc mở máy mômen lớn hơn bình thường.", "M_t=1{,}3\\cdot24\\,362\\approx31\\,671", [[18740, "Phải nhân $K$ chứ không chia."]]]] },
-      { ten: "Bài 14.2", loai: "Bài thêm: kiểm tra then của khớp nối", hinh: "14.3", de: String.raw`Nối trục đĩa nối trục III với trục tang băng tải: $N=4{,}64$ kW, $n=326{,}6$ vòng/phút, $K=1{,}4$. Trục $d=45$ mm, then bằng đầu vuông 14 × 9 × 63. $[\tau_c]=100$ N/mm², $[\sigma_d]=120$ N/mm². Then có đủ bền không?`,
+      { ten: "Bài 14.2", loai: "Bài thêm: kiểm tra then của khớp nối", hinh: "14.3", de: String.raw`Nối trục đĩa nối trục III với trục tang băng tải: $N=4{,}64$ kW, $n=326{,}6$ vòng/phút, $K=1{,}4$. Trục $d=45$ mm, then bằng đầu vuông 14 × 9 × 63. $[\tau_c]=100$ N/mm², $[\sigma_d]=120$ N/mm². Then có đủ bền không?<br>**Ghi chú của web:** đề trên web khác bản in: số liệu mượn từ bài 1 phần bài tập hệ thống truyền động của bản in, nhưng web lấy $K=1{,}4$ (bản in $K=1{,}3$) và đặt then ở nối trục của trục III (bản in kiểm tra then lắp bánh răng $Z_1$ trên trục I).`,
         cau: [["$M_t$", "N·mm", 9550000 * 1.4 * 4.64 / 326.6, 0, "Tính mômen trên trục rồi nhân $K$.", "M_t=\\frac{9\\,550\\,000\\cdot1{,}4\\cdot4{,}64}{326{,}6}\\approx189\\,947", [[135677, "Quên nhân $K$."]]], ["$\\tau_c$", "N/mm²", 2 * 9550000 * 1.4 * 4.64 / 326.6 / (45 * 14 * 63), 2, "Cắt hai bê: chiều rộng $b=14$.", "\\tau_c=\\frac{2\\cdot189\\,947}{45\\cdot14\\cdot63}\\approx9{,}57", [[14.89, "Cắt dùng $b=14$, không dùng $h=9$."]]], ["$\\sigma_d$", "N/mm²", 4 * 9550000 * 1.4 * 4.64 / 326.6 / (45 * 9 * 63), 2, "Dập bốn hát: chiều cao $h=9$.", "\\sigma_d=\\frac{4\\cdot189\\,947}{45\\cdot9\\cdot63}\\approx29{,}78", [[19.14, "Dập dùng $h=9$, không dùng $b=14$."], [14.89, "Dập là 4M, cắt mới là 2M."]]]], ket: "$\\tau_c\\approx9{,}57<100$ và $\\sigma_d\\approx29{,}78<120$ N/mm²: then thỏa điều kiện bền, còn dư nhiều." },
       { ten: "Bài 14.3", loai: "Bài thêm: động cơ đốt trong", de: String.raw`Động cơ diesel $N=8$ kW, $n=1500$ vòng/phút kéo bơm ly tâm. Theo bảng 14.1 lấy $K=1{,}5$, sau đó tăng thêm 50% vì là động cơ đốt trong. Tính mômen để chọn khớp nối.`,
         cau: [["$K$ sau khi tăng", "", 2.25, 2, "Tăng 50% là nhân 1,5.", "K=1{,}5\\cdot1{,}5=2{,}25", [[2, "Tăng 50% là nhân 1,5, không phải cộng 0,5."]]], ["$M_z$", "N·mm", 9550000 * 8 / 1500, 0, "Mômen trên trục.", "M_z=\\frac{9\\,550\\,000\\cdot8}{1500}\\approx50\\,933", []], ["$M_t$", "N·mm", 114600, 0, "Nhân $K$ đã tăng.", "M_t=2{,}25\\cdot50\\,933{,}3\\approx114\\,600", [[76400, "Em dùng $K=1{,}5$, quên tăng cho động cơ đốt trong."]]]] },
@@ -309,31 +315,31 @@ Có bộ phận đàn hồi là lò xo bằng thép uốn lượn quanh các ră
 - Nối trục với đĩa đàn hồi hình sao | Loại này có miếng cao su hình cánh quạt.
 ? {lop} Bộ phận đàn hồi của nối trục trong hình là:
 - Lò xo thép | Không có lò xo trong hình.
-+ Vỏ cao su | Đúng. Vỏ mòn hay chai thì thay vỏ mới.
++ Vỏ cao su | Đúng. Vỏ mòn hay chai thì thay vỏ mới. (Câu web thêm.)
 - Vòng cao su bọc chốt | Đó là nối trục vòng đệm đàn hồi.
 - Đĩa hình sao | Đĩa hình sao nằm xen giữa các vấu.
 ? Trục động cơ quay 1450 vòng/phút nối với hộp giảm tốc bằng nối trục đĩa. Trục vào của hộp giảm tốc quay:
 - 725 vòng/phút | Khớp nối không giảm tốc.
-+ 1450 vòng/phút | Đúng. Hai trục nối với nhau quay cùng tốc độ.
++ 1450 vòng/phút | Đúng. Hai trục nối với nhau quay cùng tốc độ. (Câu web thêm.)
 - 2900 vòng/phút | Khớp nối không tăng tốc.
 - Tùy đường kính đĩa | Đường kính đĩa không ảnh hưởng tới tốc độ.
 ? Động cơ điện kéo băng tải có $K=1{,}2\div1{,}5$. Thay bằng động cơ đốt trong thì $K$:
 - Giữ nguyên | Động cơ đốt trong quay không đều.
 - Giảm một nửa | Phải tăng, không giảm.
-+ Tăng thêm 50 ÷ 70% | Đúng.
++ Tăng thêm 50 ÷ 70% | Đúng. (Câu web thêm.)
 - Bằng 1 | $K=1$ là không kể tới tải trọng động.`,
     tra: {
       ct: String.raw`Mômen trên trục | M_z=\frac{9\,550\,000\,N}{n} | N·mm, $N$ bằng kW, $n$ bằng vòng/phút
 Mômen tính toán cho khớp nối | M_t=K\,M_z | N·mm
-Kiểm tra cắt then trong khớp nối (chương 6), $l$ là chiều dài làm việc: then đầu vuông lấy $l$, đầu tròn lấy $l-b$ | \tau_c=\frac{2M_t}{d\,b\,l}\le[\tau_c] | N/mm²
-Kiểm tra dập then trong khớp nối (chương 6), $l$ là chiều dài làm việc: then đầu vuông lấy $l$, đầu tròn lấy $l-b$ | \sigma_d=\frac{4M_t}{d\,h\,l}\le[\sigma_d] | N/mm²`,
+Kiểm tra cắt then trong khớp nối (web thêm theo chương 6, chương này của giáo trình không có), $l$ là chiều dài làm việc: then đầu vuông lấy $l$, đầu tròn lấy $l-b$ | \tau_c=\frac{2M_t}{d\,b\,l}\le[\tau_c] | N/mm²
+Kiểm tra dập then trong khớp nối (web thêm theo chương 6, chương này của giáo trình không có), $l$ là chiều dài làm việc: then đầu vuông lấy $l$, đầu tròn lấy $l-b$ | \sigma_d=\frac{4M_t}{d\,h\,l}\le[\sigma_d] | N/mm²`,
       them: String.raw`## Hệ số tải trọng $K$ (động cơ điện)
 
 | Máy | $K$ |
-| Băng tải, quạt gió, máy tiện | 1,2 ÷ 1,5 |
-| Xích tải, vít tải, bơm ly tâm | 1,5 ÷ 2 |
-| Máy bào, máy có đảo chiều | 1,5 ÷ 2,5 |
-| Bơm pittông, máy nén khí, máy búa, máy cán | 2 ÷ 3 |
+| Băng tải, quạt gió, máy cắt kim loại có chuyển động liên tục không đảo chiều | 1,2 ÷ 1,5 |
+| Xích tải, vít tải, máng cào, bơm ly tâm | 1,5 ÷ 2 |
+| Máy cắt kim loại có chuyển động tịnh tiến đảo chiều | 1,5 ÷ 2,5 |
+| Bơm pittông, máy nén khí kiểu pittông, máy nghiền, máy búa, máy cắt tấm, máy cán thép | 2 ÷ 3 |
 | Guồng tải, máy trục, thang máy | 3 ÷ 4 |
 
 Động cơ đốt trong: tăng thêm 50 ÷ 70%.

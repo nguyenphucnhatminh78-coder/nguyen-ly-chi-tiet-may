@@ -269,7 +269,7 @@ Số mắt xích $X$ nên lấy **số chẵn** để dễ dàng nối với nha
 
 $$X=\frac{L}{p_t}=\frac{Z_1+Z_2}{2}+\frac{2A}{p_t}+\left(\frac{Z_2-Z_1}{2\pi}\right)^2\frac{p_t}{A}\tag{11.6}$$
 
-Sau khi lấy $X$ chẵn, tính lại khoảng cách trục bằng cách giải ngược (11.6), với $a=X-\dfrac{Z_1+Z_2}{2}$:
+**Ghi chú của web:** sau khi lấy $X$ chẵn, tính lại khoảng cách trục bằng cách giải ngược (11.6), với $a=X-\dfrac{Z_1+Z_2}{2}$:
 
 $$A=\frac{p_t}{4}\left[a+\sqrt{a^2-8\left(\frac{Z_2-Z_1}{2\pi}\right)^2}\right]$$
 
@@ -379,14 +379,18 @@ $$P=\frac{[p_0]\,F}{K}\tag{11.13}$$
 
 $$N=\frac{PV}{1000}=\frac{[p_0]\,F}{1000\,K}\cdot\frac{n\,Z\,p_t}{60\cdot1000}\tag{11.14}$$
 
+**Ghi chú của web:** bản in ghi vế đầu là $\dfrac{PV}{1000\,K}$ và ký hiệu $[P]_0$; web viết $\dfrac{PV}{1000}$ vì lực vòng $P$ ở (11.13) đã chia cho $K$, và dùng $[p_0]$ cho thống nhất với (11.12).
+
 Gọi $[N]$ là công suất cho phép của bộ truyền cơ sở, $N_t=N\,K\,K_Z\,K_n$ là **công suất tính toán**, thì:
 
 $$N_t=N\,K\,K_Z\,K_n\le[N]\tag{11.15}$$
 
 - $K_Z=\dfrac{Z_{01}}{Z_1}$: hệ số phụ thuộc số răng đĩa dẫn; $Z_{01}=25$ là số răng đĩa dẫn cơ sở.
-- $K_n=\dfrac{n_{01}}{n_1}$: hệ số phụ thuộc vào số vòng quay đĩa dẫn; $n_{01}$ là số vòng quay đĩa dẫn cơ sở, chọn trong bảng 11.2 giá trị **gần** $n_1$ nhất.
+- $K_n=\dfrac{n_{01}}{n_1}$: hệ số phụ thuộc vào số vòng quay đĩa dẫn; $n_{01}$ là số vòng quay đĩa dẫn cơ sở, **Ghi chú của web:** chọn trong bảng 11.2 giá trị **gần** $n_1$ nhất, như lời giải ví dụ 11.2 của bản in.
 
 Sau khi tính được $N_t$, tra bảng 11.2 sẽ tìm được bước xích $p_t$. Với bước xích này, xác định số vòng quay giới hạn $n_\text{gh}$ và kiểm nghiệm điều kiện $n_1\le n_\text{gh}$.
+
+**Ghi chú của web:** bản in ghi "tra bảng 8.3 để xác định số vòng quay giới hạn cho phép", nhưng bảng 8.3 (bảng 11.3 trên web) là bảng áp suất $[p_0]$; giáo trình không có bảng $n_\text{gh}$. Khi thiết kế nên tra $n_\text{gh}$ trong sổ tay thiết kế chi tiết máy; các ô "–" ở bảng 11.2, 11.3 cũng cho thấy xích bước lớn không dùng ở tốc độ cao.
 
 Nếu dùng xích ống con lăn 1 dãy không thỏa thì dùng xích nhiều dãy. Gọi $x$ là số dãy xích:
 
@@ -397,6 +401,8 @@ $$N_t\le x\,[N]\tag{11.16}$$
 | $p_t$ (mm) | $F$ (mm²) | $n_{01}=50$ | 200 | 400 | 600 | 800 | 1000 | 1200 | 1600 |
 ${BUOC.map(b => `| ${goc(b[0])} | ${goc(b[1])} | ${b[2].map((n, i) => n ? goc(n) : "–").join(" | ")} |`).join("\n")}
 
+**Ghi chú của web:** ô $p_t=31{,}75$ mm, $n_{01}=1000$ vòng/phút bản in ghi 5,2; số này nằm giữa 51,3 và 62,4 nên chắc chắn in sai. Bản in không cho giá trị đúng nên web để trống (–).
+
 **Bảng 11.3. Áp suất cho phép $[p_0]$ của bản lề xích (N/mm²)**
 
 | $p_t$ (mm) | $n_1<50$ | 200 | 400 | 600 | 800 | 1000 | 1200 | 1600 |
@@ -404,6 +410,8 @@ ${BUOC.map(b => `| ${goc(b[0])} | ${goc(b[1])} | ${b[2].map((n, i) => n ? goc(n)
 | 19,05 ÷ 25,4 | 35 | 30 | 26 | 23,5 | 22 | 19 | 17,5 | 15 |
 | 30 ÷ 38,1 | 35 | 29 | 24 | 21 | 18,5 | 16,5 | 15 | – |
 | 40 ÷ 50,8 | 35 | 26 | 21 | 17,5 | 15 | – | – | – |
+
+**Ghi chú của web:** ô hàng 40 ÷ 50,8, cột 800 bản in ghi 5; web ghi 15 vì hàng giảm dần 35, 26, 21, 17,5 nên số 5 có thể in nhầm. Số 15 không có trong bản in, nên kiểm lại khi dùng.
 
 ### 11.4.2. Kiểm nghiệm số lần va đập trong 1 giây
 
@@ -418,7 +426,7 @@ $$u=\frac{n\,Z}{15X}\le[u]\tag{11.17}$$
 
 ## 11.5. Trình tự thiết kế bộ truyền xích
 
-Các số liệu cho trước giống như thiết kế bộ truyền bánh răng. Yêu cầu tính toán, chọn loại xích, định bước xích, số dãy xích, khoảng cách giữa 2 trục, số mắt xích $X$ và lực tác dụng lên bộ truyền. Trình tự gồm 6 bước:
+Các số liệu cho trước giống như thiết kế bộ truyền bánh răng. Yêu cầu tính toán, chọn loại xích, định bước xích, số dãy xích, bước răng đĩa xích, khoảng cách giữa 2 trục, số mắt xích $X$ và lực tác dụng lên bộ truyền. Trình tự gồm 6 bước:
 
 1. Chọn loại xích.
 2. Chọn số răng đĩa xích nhỏ theo bảng 11.1, sau đó tính $Z_2=iZ_1$.
@@ -430,7 +438,7 @@ Các số liệu cho trước giống như thiết kế bộ truyền bánh răn
 $$R=K_t\,P=\frac{6\cdot10^7\,K_t\,N}{Z\,p_t\,n}\tag{11.18}$$
 
 - $R$: lực tác dụng lên trục, N.
-- $K_t$: hệ số xét đến tác dụng của trọng lượng xích lên trục. Bộ truyền nằm ngang hoặc nghiêng dưới 40°: $K_t=1{,}15$. Thẳng đứng hoặc nghiêng trên 40°: $K_t=1{,}05$. (Không nhầm với hệ số tải trọng $K_t$ ở mục 11.4.)
+- $K_t$: hệ số xét đến tác dụng của trọng lượng xích lên trục. Bộ truyền nằm ngang hoặc nghiêng dưới 40°: $K_t=1{,}15$. Thẳng đứng hoặc nghiêng trên 40°: $K_t=1{,}05$. (Ghi chú của web: không nhầm với hệ số tải trọng $K_t$ ở mục 11.4.)
 - $N$: công suất, kW; $p_t$: bước xích, mm; $n$: số vòng quay đĩa xích, vòng/phút.
 
 ::vd Ví dụ 11.1. Số mắt xích và đường kính đĩa
@@ -465,15 +473,26 @@ Chọn $X=146$.
 2. Trình bày cấu tạo của xích ống con lăn.
 3. Trình bày các thông số hình học của bộ truyền xích.
 4. Các phương pháp bôi trơn, hiệu suất của bộ truyền xích?
-5. Trình bày các bước tính toán thiết kế bộ truyền xích.`,
+5. Trình bày các bước tính toán thiết kế bộ truyền xích.
+
+::note Ghi chú của web: chỗ web sửa so với bản in
+- Hình 11.1: bản in đánh hai hình cùng số "8.1d" (máy vận chuyển, máy cưa gỗ), xích ống con lăn là "8.1e", xích răng là "8.1f" → web đánh lại 11.1d, 11.1e, 11.1f, 11.1g.
+- Mục 11.3.2a, bôi trơn định kỳ bằng mỡ: bản in "nhúng toàn bộ xích vào trong dầu ngâm từ (2 ÷ 3) giờ" → web bỏ chữ "trong dầu" vì đang nói ngâm trong mỡ nấu chảy.
+- Mục 11.4.1, $[p_0]$: bản in "cho trong bảng 8-5" → bảng 11.3.
+- Mục 11.4.1: bản in "Từ công thức (8-13) trên suy ra" → "Từ công thức trên suy ra" (công thức ngay trên là (11.12)).
+- Bảng 11.3, hàng đầu: bản in "12 ÷ 15,78" → "12 ÷ 15,875" (bước xích tiêu chuẩn).
+- Mục 11.5, bước 3: bản in "tra bảng (8.3) để tìm bước xích" → tra bảng 11.2 (bảng $[N]$).
+- Ví dụ 11.2: bản in "$[N]$ cho trong bảng 8.3", "chọn $n_{01}$ … ở bảng 8-4" → bảng 11.2.
+- Bài 11.3 (bài tập 3 bản in): "sử dụng bảng tra 8-3 chọn số răng $Z_1$" → bảng 11.1.
+::`,
     bai: [
       { ten: "Bài 11.1", loai: "Số mắt xích, đường kính đĩa", de: String.raw`Bộ truyền xích ống con lăn có $p_t=12{,}7$ mm, $A=500$ mm, $Z_1=21$ răng, $n_1=1000$ vòng/phút, $n_2=500$ vòng/phút. Xác định số mắt xích $X$ và đường kính vòng chia đĩa bị dẫn.`,
         cau: [["$Z_2$", "răng", 42, 0, "Tỉ số tốc độ bằng tỉ số răng.", "Z_2=\\frac{21\\cdot1000}{500}=42", [[10.5, "Em chia ngược. Đĩa bị dẫn quay chậm hơn nên nhiều răng hơn."]]], ["$X$ (số chẵn)", "mắt", 110, 0, "Tính theo (11.6) rồi lấy số chẵn gần nhất.", "X\\approx 31{,}5+78{,}74+0{,}28\\approx 110{,}5\\;\\Rightarrow\\;\\text{chọn }110", [[110.52, "Số mắt xích phải là số nguyên chẵn: 110,5 làm tròn về số chẵn gần nhất là 110."], [111, "111 là số lẻ, khó nối xích."]], [], 1e-4], ["$D_2$", "mm", 169.94, 1, "Đa giác nội tiếp vòng chia nên dùng sin.", "D_2=\\frac{12{,}7}{\\sin(180^\\circ/42)}\\approx 169{,}9", [[9.73e3, "Máy tính đang ở chế độ độ mà em nhập $\\pi/42$. Đổi thành $180^\\circ/42$."], [85.2, "Đó là $D_1$."]]]] },
       { ten: "Bài 11.2", loai: "Chọn bước xích", de: String.raw`Bộ truyền xích con lăn một dãy truyền $N=4{,}2$ kW; $n_1=200$ vòng/phút; $n_2=50$ vòng/phút; $Z_1=25$. Tải trọng tĩnh; $A=40p_t$; nằm ngang; bôi trơn nhỏ giọt; làm việc 1 ca; trục điều chỉnh được. Xác định $p_t$ và $X$.`,
         cau: [["$K$", "", 1, 0, "Cả sáu hệ số đều bằng 1 theo điều kiện của đề.", "K=1\\cdot1\\cdot1\\cdot1\\cdot1\\cdot1=1", []], ["$N_t$", "kW", 4.2, 1, "$K_Z=25/25=1$, $K_n=200/200=1$.", "N_t=4{,}2\\cdot1\\cdot1\\cdot1=4{,}2", []], ["$p_t$", "mm", 19.05, 2, "Tra bảng 11.2, cột 200 vòng/phút, lấy cỡ nhỏ nhất có $[N]\\ge4{,}2$.", "[N]=5\\ge4{,}2\\;\\Rightarrow\\;p_t=19{,}05", [[15.875, "Cỡ này chỉ chịu được 2,8 kW ở 200 vòng/phút."], [25.4, "Chịu được nhưng thừa. Lấy cỡ nhỏ nhất đủ bền."]]], ["$X$ (số chẵn)", "mắt", 146, 0, "$Z_2=100$, $A=762$ mm.", "X\\approx 62{,}5+80+3{,}56\\approx 146{,}06\\;\\Rightarrow\\;\\text{chọn }146", [[146.06, "Số mắt xích phải là số nguyên chẵn: chọn 146."], [147, "147 là số lẻ, khó nối xích."]], [], 1e-4]] },
-      { ten: "Bài 11.3", loai: "Chọn số răng và bước xích", de: String.raw`Bộ truyền xích ống con lăn truyền $N=5{,}2$ kW; $n_1=420$ vòng/phút; $n_2=210$ vòng/phút. Tải trọng va đập nhẹ (lấy $K_t=1{,}2$); $A=40p_t$; bộ truyền thẳng đứng; bôi trơn liên tục; làm việc 2 ca; trục đĩa xích điều chỉnh được (không dùng đĩa căng). Chọn $Z_1$ theo bảng 11.1 (lấy $Z_1=27$), tính $Z_2$ và tìm $p_t$.`,
+      { ten: "Bài 11.3", loai: "Chọn số răng và bước xích", de: String.raw`Bộ truyền xích ống con lăn truyền $N=5{,}2$ kW; $n_1=420$ vòng/phút; $n_2=210$ vòng/phút. Tải trọng va đập nhẹ (lấy $K_t=1{,}2$); $A=40p_t$; bộ truyền thẳng đứng; bôi trơn liên tục; làm việc 2 ca; trục đĩa xích điều chỉnh được (không dùng đĩa căng). Chọn $Z_1$ theo bảng 11.1 (lấy $Z_1=27$), tính $Z_2$ và tìm $p_t$.<br>**Ghi chú của web:** đề trên web khác bản in: bản in để tự chọn $Z_1$ và không cho trị số $K_t$; web lấy $Z_1=27$, $K_t=1{,}2$ để có đáp số chấm tự động.`,
         cau: [["$Z_2$", "răng", 54, 0, "$i=420/210=2$.", "Z_2=2\\cdot27=54", []], ["$K$", "", 1.5, 2, "Nhân sáu hệ số: va đập 1,2; $A=40p_t$: 1; thẳng đứng 1,25; liên tục 0,8; hai ca 1,25; điều chỉnh được 1.", "K=1{,}2\\cdot1\\cdot1{,}25\\cdot0{,}8\\cdot1{,}25\\cdot1=1{,}5", [[1.2, "Em quên hệ số nghiêng 1,25 của bộ truyền thẳng đứng."], [1.875, "Bôi trơn liên tục thì $K_b=0{,}8$."]]], ["$N_t$", "kW", 6.88, 2, "$n_{01}=400$ là giá trị trong bảng gần 420 nhất.", "N_t=5{,}2\\cdot1{,}5\\cdot\\frac{25}{27}\\cdot\\frac{400}{420}\\approx 6{,}88", [[7.8, "Em quên $K_Z$ và $K_n$."]]], ["$p_t$", "mm", 19.05, 2, "Cột 400 vòng/phút.", "[N]=8{,}7\\ge6{,}88\\;\\Rightarrow\\;p_t=19{,}05", [[15.875, "Cỡ này chỉ chịu được 5,1 kW ở 400 vòng/phút."]]]] },
-      { ten: "Bài 11.4", loai: "Từ số mắt tìm khoảng cách trục", de: String.raw`Bộ truyền xích ống con lăn truyền $N=6{,}3$ kW; $n_1=480$ vòng/phút; $i=3$; $p_t=25{,}4$ mm; dây xích có 140 mắt. Bảng 11.1 cho $Z_1=25\div27$, ở đây lấy $Z_1=25$. Tính $Z_2$, vận tốc xích, các đường kính, chiều dài xích và khoảng cách trục.`,
+      { ten: "Bài 11.4", loai: "Từ số mắt tìm khoảng cách trục", de: String.raw`Bộ truyền xích ống con lăn truyền $N=6{,}3$ kW; $n_1=480$ vòng/phút; $i=3$; $p_t=25{,}4$ mm; dây xích có 140 mắt. Bảng 11.1 cho $Z_1=25\div27$, ở đây lấy $Z_1=25$. Tính $Z_2$, vận tốc xích, các đường kính, chiều dài xích và khoảng cách trục.<br>**Ghi chú của web:** đề trên web khác bản in: bản in để tự chọn $Z_1$; web lấy $Z_1=25$ để có đáp số chấm tự động.`,
         cau: [["$Z_2$", "răng", 75, 0, "$Z_2=iZ_1$.", "Z_2=3\\cdot25=75", []], ["$V$", "m/s", 5.08, 2, "Mỗi phút đĩa ăn $Z_1n_1$ mắt.", "V=\\frac{25\\cdot480\\cdot25{,}4}{60\\,000}=5{,}08", [[5080, "Em quên chia 1000 để đổi mm ra m."]]], ["$D_1$", "mm", 202.66, 1, "Dùng sin.", "D_1=\\frac{25{,}4}{\\sin7{,}2^\\circ}\\approx 202{,}7", []], ["$D_2$", "mm", 606.56, 1, "Dùng sin.", "D_2=\\frac{25{,}4}{\\sin2{,}4^\\circ}\\approx 606{,}6", []], ["$L$", "mm", 3556, 0, "Số mắt nhân bước.", "L=140\\cdot25{,}4=3556", []],
           ["$A$", "mm", 1124.8, 0, "Rút $A$ từ (11.6). Nhân hai vế với $A$ được phương trình bậc hai, lấy nghiệm lớn.", "A=\\frac{p_t}{4}\\left[90+\\sqrt{90^2-8\\left(\\frac{50}{2\\pi}\\right)^2}\\right]\\approx 1125", [], [[1143, "Em bỏ qua số hạng cuối, kết quả gần đúng, chấp nhận được. Tính đủ là 1125 mm."]]]], ket: "Đường kính đỉnh với $k=0{,}5$: $D_{a1}=213{,}8$ mm, $D_{a2}=618{,}7$ mm." },
       { ten: "Bài 11.5", loai: "Lực tác dụng lên trục", de: String.raw`Bộ truyền xích ống con lăn truyền 6,3 kW; đĩa dẫn 26 răng quay 480 vòng/phút; tỉ số truyền 3; $p_t=25{,}4$ mm. Hai trục cách nhau 1 m, xích nghiêng 60°. Tính $Z_2$, $n_2$, $V$, các đường kính chia, số mắt, chiều dài xích và lực tác dụng lên trục.`,
@@ -490,7 +509,7 @@ Chọn $X=146$.
 + Dây xích, hai đĩa xích | Đúng.
 - Dây xích, hai đĩa xích, dụng cụ căng dây xích | Thiết bị căng xích là phụ, không bắt buộc.
 ? Bộ truyền xích có ưu điểm:
-- Tỉ số truyền trung bình không đổi (không trượt) | Đúng nhưng chưa đủ.
+- Tỉ số truyền trung bình không đổi (không trượt) | Đúng nhưng chưa đủ. Ghi chú của web: bản in ghi "Tỉ số truyền ổn định"; web sửa vì tỉ số truyền tức thời của xích thay đổi (mục 11.2.7).
 - Lực tác dụng lên ổ nhỏ | Đúng nhưng chưa đủ.
 - Có thể truyền đến nhiều đĩa xích | Đúng nhưng chưa đủ.
 + Cả ba ý trên đều đúng | Đúng.
@@ -522,7 +541,7 @@ Chọn $X=146$.
 ? {loai} Hình nào là xích kéo?
 - Hình 1 | Đó là xích truyền động.
 - Hình 2 | Đó là xích truyền động.
-+ Hình 3 | Đúng. Tấm gạt gắn trên xích để đẩy vật liệu.
++ Hình 3 | Đúng. Tấm gạt gắn trên xích để đẩy vật liệu. Ghi chú của web: bốn hình của câu này trong bản in không có hình xích kéo nên web dùng bộ hình riêng.
 - Hình 4 | Xích mắt tròn dùng để nâng, treo.
 ? {loai} Hình nào là xích trục?
 - Hình 1 | Đó là xích ống con lăn.
@@ -542,27 +561,27 @@ Chọn $X=146$.
 ? Cùng bộ truyền trên ($Z_2=18$, $n_2=1000$, $p_t=19{,}05$). Vận tốc xích là:
 - 1,5 m/s | Tính lại $Znp_t/60\,000$.
 - 3 m/s | Tính lại $Znp_t/60\,000$.
-+ 5,7 m/s | Đúng. $18\cdot1000\cdot19{,}05/60\,000\approx5{,}715$, làm tròn 5,7.
++ 5,7 m/s | Đúng. $18\cdot1000\cdot19{,}05/60\,000\approx5{,}715$, làm tròn 5,7. Ghi chú của web: bản in cho phương án c là 5 m/s, không đúng với kết quả 5,7 m/s.
 - 7 m/s | Tính lại $Znp_t/60\,000$.
 ? Cùng bộ truyền trên ($Z_1=36$, $Z_2=18$, $p_t=19{,}05$, $A=700$). Số mắt xích là:
 - 150 | $27+73{,}5+0{,}2$ bằng bao nhiêu?
 - 120 | $27+73{,}5+0{,}2$ bằng bao nhiêu?
-+ 100 | Đúng. $X=100{,}7$, số chẵn gần nhất là 100.
++ 100 | Đúng. $X=100{,}7$, số chẵn gần nhất là 100. Ghi chú của web: bản in cho 150, 120, 105, 96, không có phương án đúng; web thay 105 bằng 100.
 - 96 | $27+73{,}5+0{,}2$ bằng bao nhiêu?
 ? Cùng bộ truyền trên ($X=100$ mắt, $p_t=19{,}05$). Chiều dài xích là:
 - 1829,6 mm | Khoảng 96 mắt.
-+ 1905 mm | Đúng. $100\cdot19{,}05=1905$.
++ 1905 mm | Đúng. $100\cdot19{,}05=1905$. Ghi chú của web: bản in cho 1829,6; 2398,3; 3395,2; 4487,2 mm, không có phương án đúng; web thay 4487,2 bằng 1905.
 - 2398,3 mm | Khoảng 126 mắt.
 - 3395,2 mm | Khoảng 178 mắt.
 ? Dạng hỏng chủ yếu dùng để tính toán bộ truyền xích là:
 - Đứt xích vì mỏi | Ít xảy ra.
-+ Mòn bản lề | Đúng. Bản lề mòn làm bước xích dài ra, xích trật khớp với răng.
++ Mòn bản lề | Đúng. Bản lề mòn làm bước xích dài ra, xích trật khớp với răng. (Câu web thêm.)
 - Gãy răng đĩa xích | Răng đĩa thường mòn nhọn chứ ít khi gãy.
 - Dính răng | Đó là dạng hỏng của bánh răng và trục vít.
 ? Xích chạy ở $V=10$ m/s nên bôi trơn bằng cách:
 - Định kỳ | Dùng khi $V\le3\div4$ m/s.
 - Nhỏ giọt | Dùng khi $V=5\div8$ m/s.
-+ Liên tục, ngâm hoặc phun dầu | Đúng. Dùng khi $V\ge8$ m/s.
++ Liên tục, ngâm hoặc phun dầu | Đúng. Dùng khi $V\ge8$ m/s. (Câu web thêm.)
 - Không cần bôi trơn | Bản lề sẽ mòn rất nhanh.`,
     tra: {
       ct: String.raw`Tỉ số truyền | i=\frac{n_1}{n_2}=\frac{Z_2}{Z_1} | không đơn vị

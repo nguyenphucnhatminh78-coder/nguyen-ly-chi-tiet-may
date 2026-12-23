@@ -197,6 +197,8 @@ Mối hàn chịu kéo:
 
 $$\sigma_k=\frac{P}{F}=\frac{P}{\delta\,b}\le[\sigma_k]\tag{5.1}$$
 
+**Ghi chú của web:** bản in ghi $\sigma_k=\frac{M_u}{W_u}=\frac{P}{\delta.b}$; vế $\frac{M_u}{W_u}$ thuộc trường hợp chịu uốn (5.2) nên web bỏ, thay bằng $\frac{P}{F}$.
+
 Mối hàn chịu uốn:
 
 $$\sigma_u=\frac{M_u}{W_u}=\frac{6M_u}{b\,\delta^2}\le[\sigma_u]\tag{5.2}$$
@@ -211,8 +213,8 @@ Tùy phương của đường hàn so với phương của lực, mối hàn ch�
 
 Mặt cắt đường hàn là tam giác vuông cân cạnh $\delta$. Tiết diện nguy hiểm n–n nằm trên đường phân giác của góc vuông (hình 5.17), bề dày tính toán $k=\delta\cos 45^\circ\approx 0{,}7\delta$.
 
-::note Lưu ý về ký hiệu
-Giáo trình lấy cạnh mối hàn bằng bề dày tấm $\delta$ và gọi chiều dày tính toán là $k=0{,}7\delta$. Nhiều tài liệu khác ký hiệu **cạnh** mối hàn là $k$ và chiều dày tính toán là $0{,}7k$. Hai cách viết cùng một ý: chiều dày tính toán bằng khoảng 0,7 lần cạnh mối hàn. Khi cạnh mối hàn nhỏ hơn $\delta$, dùng cạnh thật thay cho $\delta$.
+::note Ghi chú của web: về ký hiệu
+Bản in chỉ ghi $k=(\cos 45^\circ)\cdot\delta=0{,}7\delta$; câu tả mặt cắt tam giác vuông cân ở trên là web viết thêm để giải thích hệ số 0,7. Giáo trình lấy cạnh mối hàn bằng bề dày tấm $\delta$ và gọi chiều dày tính toán là $k=0{,}7\delta$. Nhiều tài liệu khác ký hiệu **cạnh** mối hàn là $k$ và chiều dày tính toán là $0{,}7k$. Hai cách viết cùng một ý: chiều dày tính toán bằng khoảng 0,7 lần cạnh mối hàn. Khi cạnh mối hàn nhỏ hơn $\delta$, dùng cạnh thật thay cho $\delta$.
 ::
 
 [5.17] Tiết diện nguy hiểm của đường hàn góc
@@ -253,6 +255,10 @@ $$\tau_c=\frac{M_u}{W_u}=\frac{6M_u}{0{,}7\,\delta\,l_n^2}\le[\tau_c]\tag{5.8}$$
 
 $$\tau_c=\frac{P}{2\cdot 0{,}7\,\delta\,l_n}+\frac{6M_u}{0{,}7\,\delta\,l_n^2}\le[\tau_c]\tag{5.9}$$
 
+**Ghi chú của web:** (5.7) tính lực kéo cho cả hai đường hàn ngang ($2\cdot 0{,}7\delta l_n$), còn (5.8), (5.9) tính phần uốn như chỉ có một đường hàn ($W_u=0{,}7\delta l_n^2/6$). Nếu cả hai đường hàn ở hình 5.15 cùng chịu mômen thì $W_u$ có thể lớn hơn, nên phần uốn của (5.8), (5.9) có thể đã thiên về an toàn; nên kiểm lại theo sơ đồ đặt tải cụ thể.
+
+**Ghi chú của web:** bản in kể bốn loại mối hàn chồng nhưng chỉ trình bày hàn dọc và hàn ngang. Đoạn "Mối hàn xiên", mục c), công thức (5.10) và hình 5.16, 5.17 là phần web thêm, không có trong bản in.
+
 **Mối hàn xiên.** Đường hàn nghiêng một góc so với phương lực. Trong tính toán gần đúng, mối hàn xiên chịu kéo cũng được tính theo cắt trên tiết diện $0{,}7\delta\cdot l_x$, với $l_x$ là chiều dài đường hàn xiên.
 
 #### c) Mối hàn hỗn hợp
@@ -269,18 +275,28 @@ $$\tau_c=\frac{P}{0{,}7\,\delta(2l_d+l_n)}+\frac{M_u}{0{,}7\,\delta\left(l_d\,l_
 2. Các cách phân loại mối ghép hàn.
 3. Kể các biện pháp khắc phục khi mối ghép hàn không đảm bảo bền.
 4. Vật liệu thường dùng trong mối ghép hàn.
+
+::note Ghi chú của web: chỗ web sửa so với bản in
+- Mục 5.1.2 b: bản in ghi "với máy hàn tự động, thì các khuyết điểm kể trên có thể được khắc phục" → web ghi "có thể khắc phục phần nào", vì máy hàn tự động không làm mất khó khăn kiểm tra khuyết tật bên trong.
+- Công thức (5.2): bản in ghi $b.d^2$ → web ghi $b\,\delta^2$ (bề dày tấm là $\delta$, như (5.3)).
+- Công thức (5.7): bản in ghi $2.0{,}7.d.l_n$ → web ghi $2\cdot 0{,}7\,\delta\,l_n$.
+- Công thức (5.8): bản in ghi $\frac{M_u}{d.l_n^2/6}=\frac{6M_u}{0{,}7.d.l_n^2}$ (dùng $d$, vế giữa thiếu 0,7) → web ghi $\frac{6M_u}{0{,}7\,\delta\,l_n^2}$.
+- Câu trắc nghiệm 1–3: bản in ghi tiêu chí "theo điều kiện làm việc", "theo trạng thái vật liệu hàn", "theo vị trí của tấm ghép hàn" → web ghi "theo công dụng", "theo hình thức công nghệ", "theo hình dáng mối ghép", cho khớp mục 5.1.1 b.
+- Câu trắc nghiệm 12 và 13 của bản in giống hệt nhau ("Hãy lựa chọn mối hàn góc…", mỗi câu một đáp án) → web gộp thành một câu, đáp án "Hình a và hình c" (góc chữ T và chữ L).
+::
 `,
 
     bai: [
       { ten: "Bài tập 5.1", loai: "Lực kéo lớn nhất", hinh: "5.13", de: "Hai tấm thép CT3 tiết diện $b\\times\\delta=200\\times 12\\ \\mathrm{mm^2}$ nối bằng hàn giáp mối, chịu lực kéo $P$ (không có mômen uốn). $[\\sigma_k]=160\\ \\mathrm{N/mm^2}$. Tính lực kéo lớn nhất.",
-        cau: [["Lực kéo lớn nhất $P$", "kN", 384, 1, "Hàn giáp mối chịu kéo nên dùng công thức (5.1), tiết diện là cả $b\\cdot\\delta$, không nhân 0,7.", "P\\le b\\,\\delta[\\sigma_k]=200\\cdot 12\\cdot 160=384000\\ \\mathrm{N}=384\\ \\mathrm{kN}", [[384 * .7, "0,7 chỉ dùng cho hàn chồng. Hàn giáp mối dùng cả bề dày."], [384000, "Số đúng nhưng đang là N; ô này cần kN."]], [], .01, { gh: "max" }]] },
-      { ten: "Bài tập 5.2", loai: "Mối hàn hỗn hợp chịu kéo và uốn", hinh: "5.16", de: "Mối hàn gồm hai đường dọc $l_d=180$ mm và một đường ngang $l_n=200$ mm. Tấm thép CT3 dày $\\delta=10$ mm, $P=336$ kN, $M_u=2{,}88$ kN·m, $[\\tau_c]=96\\ \\mathrm{N/mm^2}$. Kiểm tra bền.",
+        cau: [["Lực kéo lớn nhất $P$", "kN", 384, 1, "Hàn giáp mối chịu kéo nên dùng công thức (5.1), tiết diện là cả $b\\cdot\\delta$, không nhân 0,7.", "P\\le b\\,\\delta[\\sigma_k]=200\\cdot 12\\cdot 160=384000\\ \\mathrm{N}=384\\ \\mathrm{kN}", [[384 * .7, "0,7 chỉ dùng cho hàn chồng. Hàn giáp mối dùng cả bề dày."], [384000, "Số đúng nhưng đang là N; ô này cần kN."]], [], .01, { gh: "max" }]],
+        ket: "$P_{max}=384000$ N $=384$ kN.<br><b>Ghi chú của web:</b> bản in ghi $P=384\\cdot 10^6$ N; đúng là $200\\cdot 12\\cdot 160=384\\cdot 10^3$ N." },
+      { ten: "Bài tập 5.2", loai: "Mối hàn hỗn hợp chịu kéo và uốn", hinh: "5.16", de: "Mối hàn gồm hai đường dọc $l_d=180$ mm và một đường ngang $l_n=200$ mm. Tấm thép CT3 dày $\\delta=10$ mm, $P=336$ kN, $M_u=2{,}88$ kN·m, $[\\tau_c]=96\\ \\mathrm{N/mm^2}$. Kiểm tra bền.<br>**Ghi chú của web:** đề trên web khác bản in. Bản in cho $P=336\\cdot 10^2$ N, $M_u=288\\cdot 10^3$ N·m, $\\delta=10$ mm, thép CT3 $\\sigma_k=160\\ \\mathrm{N/mm^2}$ và yêu cầu xác định $l_d$, $l_n$ (không có đáp số). Web cho sẵn $l_d$, $l_n$ để bài có một đáp số, đổi số liệu tải ($M_u$ của bản in có vẻ in sai đơn vị, quá lớn với tấm dày 10 mm) và lấy $[\\tau_c]=0{,}6\\cdot 160=96\\ \\mathrm{N/mm^2}$.",
         cau: [
           ["Ứng suất do lực kéo", "N/mm²", 336000 / (7 * 560), 1, "Lực kéo chia cho toàn bộ chiều dài hàn $2l_d+l_n=560$ mm.", "\\tau_P=\\frac{P}{0{,}7\\delta(2l_d+l_n)}=\\frac{336000}{0{,}7\\cdot 10\\cdot 560}\\approx 85{,}71\\ \\mathrm{N/mm^2}", [[336000 / (7 * 380), "Có hai đường dọc: 2·180 + 200 = 560 mm."], [60, "Em quên nhân 0,7: đường hàn góc được tính trên tiết diện dày 0,7δ."]]],
           ["Ứng suất do mômen uốn", "N/mm²", 2.88e6 / (7 * (36000 + 40000 / 6)), 2, "Đổi $2{,}88$ kN·m $=2{,}88\\cdot 10^6$ N·mm. Hai đường dọc tạo ngẫu lực với cánh tay đòn $l_n$, đường ngang chịu uốn như dầm.", "\\tau_M=\\frac{2880000}{0{,}7\\cdot 10\\left(180\\cdot 200+\\frac{200^2}{6}\\right)}\\approx 9{,}64\\ \\mathrm{N/mm^2}", [[2.88e6 / (7 * 36000), "Em quên phần đường hàn ngang: cộng thêm lₙ²/6."]]],
           ["Ứng suất tổng", "N/mm²", 336000 / (7 * 560) + 2.88e6 / (7 * (36000 + 40000 / 6)), 1, "Kéo và uốn xảy ra đồng thời nên cộng lại.", "\\tau_c=\\tau_P+\\tau_M\\approx 85{,}71+9{,}64\\approx 95{,}36\\ \\mathrm{N/mm^2}\\le 96"]
         ], ket: "$\\tau_c\\approx 95{,}4<[\\tau_c]=96\\ \\mathrm{N/mm^2}$: thỏa điều kiện bền; ứng suất đạt khoảng 99% giá trị cho phép." },
-      { ten: "Bài tập 5.3", loai: "Kiểm tra mối hàn ngang", hinh: "5.15", de: "Hai tấm thép CT2 tiết diện $b\\times\\delta=200\\times 10$ mm hàn chồng bằng hai đường hàn ngang, hàn tay, que hàn Э42, chỉ chịu lực kéo $P=300$ kN. Thép CT2 có $[\\sigma_k]=140\\ \\mathrm{N/mm^2}$; hàn tay que Э42 lấy $[\\tau_c]=0{,}6[\\sigma_k]$.",
+      { ten: "Bài tập 5.3", loai: "Kiểm tra mối hàn ngang", hinh: "5.15", de: "Hai tấm thép CT2 tiết diện $b\\times\\delta=200\\times 10$ mm hàn chồng bằng hai đường hàn ngang, hàn tay, que hàn Э42, chỉ chịu lực kéo $P=300$ kN. Thép CT2 có $[\\sigma_k]=140\\ \\mathrm{N/mm^2}$; hàn tay que Э42 lấy $[\\tau_c]=0{,}6[\\sigma_k]$.<br>**Ghi chú của web:** đề trên web khác bản in. Bản in không cho ứng suất cho phép và chỉ yêu cầu kiểm tra an toàn; web thêm $[\\sigma_k]=140\\ \\mathrm{N/mm^2}$ (CT2), quy ước $[\\tau_c]=0{,}6[\\sigma_k]$ và câu 3 (hàn thêm hai đường dọc).",
         cau: [
           ["Ứng suất cắt cho phép $[\\tau_c]$", "N/mm²", 84, 1, "Ứng suất cắt cho phép của mối hàn tay nhỏ hơn ứng suất kéo cho phép của thép tấm, nên nhân hệ số 0,6.", "[\\tau_c]=0{,}6\\cdot 140=84\\ \\mathrm{N/mm^2}"],
           ["Ứng suất cắt trong mối hàn", "N/mm²", 300000 / 2800, 1, "Hai đường hàn, mỗi đường dài bằng bề rộng tấm: $l_n=b=200$ mm.", "\\tau_c=\\frac{300000}{2\\cdot 0{,}7\\cdot 10\\cdot 200}\\approx 107{,}1\\ \\mathrm{N/mm^2}", [[300000 / 1400, "Hình có hai đường hàn, phải chia cho 2."], [75, "Em quên nhân 0,7 cho bề dày đường hàn."]]],
@@ -370,8 +386,8 @@ Hàn dọc, kéo | \tau_c=\frac{P}{2\cdot 0{,}7\,\delta\,l_d}\le[\tau_c] | hai �
 Hàn dọc, uốn | \tau_c=\frac{M_u}{0{,}7\,\delta\,l_d\,l_n}\le[\tau_c] | lₙ: cánh tay đòn
 Hàn ngang, kéo | \tau_c=\frac{P}{2\cdot 0{,}7\,\delta\,l_n}\le[\tau_c] | hai đường hàn
 Hàn ngang, uốn | \tau_c=\frac{6M_u}{0{,}7\,\delta\,l_n^2}\le[\tau_c] | Mᵤ: N·mm
-Hàn hỗn hợp | \tau_c=\frac{P}{0{,}7\delta(2l_d+l_n)}+\frac{M_u}{0{,}7\delta(l_dl_n+l_n^2/6)}\le[\tau_c] | 2 đường dọc, 1 đường ngang
-Hàn xiên, kéo (gần đúng) | \tau_c=\frac{P}{0{,}7\,\delta\,l_x}\le[\tau_c] | lₓ: chiều dài đường hàn xiên
+Hàn hỗn hợp | \tau_c=\frac{P}{0{,}7\delta(2l_d+l_n)}+\frac{M_u}{0{,}7\delta(l_dl_n+l_n^2/6)}\le[\tau_c] | 2 đường dọc, 1 đường ngang (web thêm)
+Hàn xiên, kéo (gần đúng) | \tau_c=\frac{P}{0{,}7\,\delta\,l_x}\le[\tau_c] | lₓ: chiều dài đường hàn xiên (web thêm)
 Giới hạn hàn dọc | l_d\le 50\,\delta | mm`,
       loi: `
 Quên 0,7 khi hàn chồng | Đường hàn góc được tính trên tiết diện hẹp nhất n–n, dày khoảng 0,7δ.

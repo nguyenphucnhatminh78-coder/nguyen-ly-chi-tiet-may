@@ -24,7 +24,7 @@
     const D = 200, n = 1200, F = 400, S0 = 4000, v = vt(D, n), P = 4000 / v, S1 = S0 + P / 2, S2 = S0 - P / 2, u = v / 1.5;
     return {
       ten: "Bài tập 8.2", loai: "Lực căng và ứng suất kéo",
-      de: "Bộ truyền đai dẹt truyền công suất $N_1=4$ kW. Bánh dẫn có $D_1=200$ mm, $n_1=1200$ vòng/phút. Tiết diện đai rộng $b=40$ mm, dày $\\delta=10$ mm. Ứng suất căng ban đầu $\\sigma_0=10\\ \\mathrm{N/mm^2}$. Chiều dài đai $L=1500$ mm.",
+      de: "Bộ truyền đai dẹt truyền công suất $N_1=4$ kW. Bánh dẫn có $D_1=200$ mm, $n_1=1200$ vòng/phút. Tiết diện đai rộng $b=40$ mm, dày $\\delta=10$ mm. Ứng suất căng ban đầu $\\sigma_0=10\\ \\mathrm{N/mm^2}$. Chiều dài đai $L=1500$ mm.<br><span class=\"small\"><b>Ghi chú của web:</b> đề chép đúng bản in $\\sigma_0=10\\ \\mathrm{N/mm^2}$. Mục 8.4.1 khuyên đai dẹt lấy $\\sigma_0=1{,}8$–$2\\ \\mathrm{N/mm^2}$, nên trị số này có thể in nhầm (nên kiểm lại); web vẫn giải theo số của đề.</span>",
       cau: [
         ["Lực vòng $P$", "N", P, 1, ["Biết công suất và vận tốc thì ra lực. $N$ là kW nên nhân 1000 để đổi ra W.", `v_1=\\frac{\\pi\\cdot 200\\cdot 1200}{60\\cdot 1000}${kq(v)}\\ \\mathrm{m/s}\\qquad P=\\frac{1000\\cdot 4}{v_1}${kq(P, 1)}\\ \\mathrm{N}`], [[P / 1000, "Em quên nhân 1000 để đổi kW ra W."], [P / 2, "Đây là P/2. Ô này hỏi cả lực vòng P."]]],
         ["Lực nhánh căng $S_1$", "N", S1, 1, ["Tìm lực căng ban đầu từ ứng suất ban đầu, rồi cộng $P/2$ cho nhánh căng.", `S_0=\\sigma_0\\cdot b\\cdot\\delta=10\\cdot 40\\cdot 10=4000\\ \\mathrm{N}\\qquad S_1=S_0+\\frac{P}{2}${kq(S1, 1)}\\ \\mathrm{N}`], [[S0 + P, "Em cộng cả P. Mỗi nhánh chỉ thay đổi P/2."]], [], .002],
@@ -33,7 +33,7 @@
         ["Ứng suất kéo nhánh căng $\\sigma_{k1}$", "N/mm²", S1 / F, 2, ["Ứng suất kéo bằng lực chia diện tích tiết diện đai $F=b\\cdot\\delta=400\\ \\mathrm{mm^2}$.", `\\sigma_{k1}=\\frac{S_1}{F}\\approx\\frac{${s(S1, 1)}}{400}${kq(S1 / F)}\\ \\mathrm{N/mm^2}`], []],
         ["Ứng suất kéo nhánh chùng $\\sigma_{k2}$", "N/mm²", S2 / F, 2, ["Cùng tiết diện, chỉ thay lực $S_2$.", `\\sigma_{k2}=\\frac{S_2}{F}\\approx\\frac{${s(S2, 1)}}{400}${kq(S2 / F)}\\ \\mathrm{N/mm^2}`], [[S0 / F - P / F, "Nhánh chùng chỉ giảm σₚ/2, không phải cả σₚ."]]]
       ],
-      ket: `Kiểm tra: $S_1-S_2\\approx ${s(P, 1)}$ N, đúng bằng lực vòng $P$. $S_2>0$ nên nhánh chùng vẫn còn căng. Riêng $u\\approx ${s(u)}>[u]=3$–$5$ của đai dẹt: đai mau mỏi, nên dùng đai dài hơn.`
+      ket: `Kiểm tra: $S_1-S_2\\approx ${s(P, 1)}$ N, đúng bằng lực vòng $P$. $S_2>0$ nên nhánh chùng vẫn còn căng. Riêng $u\\approx ${s(u)}>[u]=3$–$5$ của đai dẹt: đai mau mỏi, nên dùng đai dài hơn.<br><b>Ghi chú của web:</b> đáp số bản in ghi $\\sigma_{k2}=9{,}2\\ \\mathrm{N/mm^2}$; web sửa thành $\\sigma_{k2}\\approx ${s(S2 / F)}\\ \\mathrm{N/mm^2}$ vì chính bản in cho $S_2=3840{,}75$ N và $F=400\\ \\mathrm{mm^2}$.`
     };
   })();
   const B3 = (() => {
@@ -55,7 +55,7 @@
         ["Ứng suất kéo nhánh chùng $\\sigma_{k2}$", "N/mm²", S2 / F, 2, ["Cùng tiết diện, thay lực $S_2$.", `\\sigma_{k2}=\\frac{S_2}{F}\\approx\\frac{${s(S2, 1)}}{81}${kq(S2 / F)}\\ \\mathrm{N/mm^2}`], []],
         ["Số vòng chạy đai $u$", "vòng/s", u, 2, ["Đổi $L$ ra mét. Đai thang có $[u]=10$.", `u=\\frac{v_1}{L}\\approx\\frac{${s(v)}}{${s(L / 1000, 3)}}${kq(u)}\\ \\text{vòng/giây}`], [[u / 1000, "L phải đổi ra mét."]]]
       ],
-      ket: `$u\\approx ${s(u)}<[u]=10$ nên bộ truyền thỏa điều kiện số vòng chạy (tính theo độ bền lâu).`
+      ket: `$u\\approx ${s(u)}<[u]=10$ nên bộ truyền thỏa điều kiện số vòng chạy (tính theo độ bền lâu).<br><b>Ghi chú của web:</b> đáp số bản in ghi $i=3$, $n_2=300$ vòng/phút (bỏ qua trượt dù đề cho $\\xi=0{,}02$) và $u=4{,}2$. Web kể trượt theo công thức ở mục 8.3.4 nên $i\\approx ${s(i)}$, $n_2=294$ vòng/phút (vẫn nhận 3 và 300), và tính lại $u\\approx ${s(u)}$; kết luận $u<[u]$ không đổi.`
     };
   })();
   const BAI = [B1, B2, B3];
@@ -109,6 +109,7 @@
     ["Kiểu truyền động nào đai thang không dùng?", ["Chéo, thường, nửa chéo", "Góc, nửa chéo, thường", "Thường, góc, chéo", "Góc, chéo, nửa chéo"], [3], ["Truyền động thường là kiểu đai thang dùng nhiều nhất.", "Truyền động thường là kiểu đai thang dùng nhiều nhất.", "Truyền động thường là kiểu đai thang dùng nhiều nhất.", "Ba kiểu này làm dây bị xoắn hoặc cọ nhau; đai thang dày và nằm trong rãnh nên thường không dùng."]],
     ["Kiểu truyền động nào có hai trục cắt nhau?", ["Góc", "Chéo", "Nửa chéo", "Cả ba câu trên đều sai"], [0], ["Truyền động góc: hai trục cắt nhau, thường 90°, cần hai bánh phụ.", "Truyền động chéo có hai trục song song, quay ngược chiều.", "Nửa chéo có hai trục chéo nhau (không cắt nhau).", "Có phương án đúng: truyền động góc."]],
     ["Cách nối đai nào dùng khi đai làm việc với vận tốc thấp (v < 10 m/s)?", ["Dán", "Khâu", "Vật nối", "Cả ba câu trên đều sai"], [2], ["Mối dán làm việc được với vận tốc cao.", "Mối khâu làm việc được với vận tốc cao.", "Vật nối nặng và cứng hơn phần đai nguyên, chạy nhanh sẽ sinh tải trọng động.", "Có phương án đúng: vật nối."]],
+    ["Đối với đai thang thì lượng tăng hệ số ma sát so với đai dẹt là bao nhiêu?", ["$\\dfrac{f}{\\sin\\varphi}$", "$\\dfrac{1}{\\sin\\varphi}$", "$f$", "$3f$"], [0], ["Mục 8.1.2b: đai chêm vào rãnh nên hệ số ma sát tăng lên $f'=\\dfrac{f}{\\sin\\varphi}$, với $\\varphi=\\alpha/2$ là nửa góc rãnh.", "$\\dfrac{1}{\\sin\\varphi}$ là số lần tăng $f'/f$, chưa phải hệ số ma sát của đai thang.", "$f$ là hệ số ma sát của đai dẹt, chưa kể tác dụng chêm của rãnh.", "Số 3–3,5 lần trong giáo trình nói về lực ma sát, không phải công thức của hệ số ma sát."]],
     ["$\\Delta S$ là lực tăng thêm hay giảm bớt trên mỗi nhánh đai. $\\Delta S$ bằng gì?", ["$S_0/2$", "$P/2$", "$S_1/2$", "Cả b và c"], [1], ["$S_0$ là lực căng ban đầu, có sẵn từ khi chưa quay.", "Từ $S_1-S_2=P$ mà một nhánh tăng, một nhánh giảm bằng nhau, nên mỗi nhánh đổi $P/2$.", "$S_1$ đã gồm cả $S_0$.", "Chỉ có b đúng."]],
     ["Bộ truyền đai truyền chuyển động chủ yếu nhờ yếu tố nào?", ["Cơ cấu bánh răng", "Ma sát giữa bánh đai và dây đai", "Áp suất dầu", "Lực từ trường"], [1], ["Đó là truyền động bánh răng.", "Dây được ép vào bánh nên có ma sát kéo dây đi.", "Đó là truyền động thủy lực.", "Bộ truyền đai không dùng từ trường."]],
     ["Loại đai nào có tiết diện hình chữ nhật?", ["Đai thang", "Đai tròn", "Đai dẹt", "Đai răng"], [2], ["Đai thang có tiết diện hình thang.", "Đai tròn có tiết diện hình tròn.", "Đai dẹt mỏng và rộng, tiết diện chữ nhật.", "Đai răng có răng ở mặt trong."]],
@@ -128,7 +129,7 @@
     ["Tăng chiều dài dây đai có tác dụng chính nào?", ["Tăng hiệu suất", "Tăng lực căng đai", "Giảm số vòng chạy $u$", "Giảm ứng suất kéo"], [2], ["Chiều dài không quyết định hiệu suất.", "Lực căng do ta chỉnh khi lắp.", "$u=v_1/L$: $L$ tăng thì $u$ giảm, đai lâu mỏi hơn.", "Ứng suất kéo phụ thuộc lực và tiết diện."]],
     ["Vật liệu làm đai cần đặc tính nào để lực tác dụng lên ổ nhỏ?", ["Độ dẻo cao", "Hệ số ma sát lớn", "Trọng lượng riêng nhỏ", "Độ cứng cao"], [1], ["Độ dẻo giúp uốn dễ, không làm giảm lực lên ổ.", "Ma sát lớn thì chỉ cần căng đai ít mà vẫn kéo được tải, nên ổ chịu lực nhỏ.", "Trọng lượng riêng nhỏ làm giảm lực ly tâm, không phải lực căng ép lên ổ.", "Đai cứng khó uốn, không giúp giảm lực."]]
   ];
-  let tl = doc("dai:tn", {});
+  let tl = doc("dai:tn22", {});
   const diem = () => { const k = Object.keys(tl); $("#tn-diem").textContent = k.length ? `Đúng ${k.filter(i => Q[i][2].includes(tl[i])).length} trên ${k.length} câu đã làm (${Q.length} câu)` : `${Q.length} câu`; };
   $("#tn").innerHTML = Q.map((q, i) => `<div class="ask" id="q${i}"><b>Câu ${i + 1}. ${chu(q[0])}</b><div class="opt">${q[1].map((o, j) => `<button type="button">${"abcd"[j]}.&nbsp;<span>${chu(o)}</span></button>`).join("")}</div><p class="fb" aria-live="polite"></p></div>`).join("");
   const hien = i => {
@@ -140,7 +141,7 @@
     fb.className = "fb " + (ok ? "dung" : "sai");
     fb.innerHTML = (ok ? "✔ " : "✘ ") + chu(q[3][j]) + (ok ? "" : ` Đáp án ${q[2].map(k => "abcd"[k]).join(" hoặc ")}: ${chu(q[3][q[2][0]])}`);
   };
-  Q.forEach((_, i) => { [...$("#q" + i).querySelectorAll("button")].forEach((e, j) => { e.onclick = () => { tl[i] = j; luu("dai:tn", tl); hien(i); diem(); }; }); hien(i); });
-  $("#tn-lai").onclick = () => { tl = {}; luu("dai:tn", tl); Q.forEach((_, i) => hien(i)); diem(); };
+  Q.forEach((_, i) => { [...$("#q" + i).querySelectorAll("button")].forEach((e, j) => { e.onclick = () => { tl[i] = j; luu("dai:tn22", tl); hien(i); diem(); }; }); hien(i); });
+  $("#tn-lai").onclick = () => { tl = {}; luu("dai:tn22", tl); Q.forEach((_, i) => hien(i)); diem(); };
   diem();
 }
