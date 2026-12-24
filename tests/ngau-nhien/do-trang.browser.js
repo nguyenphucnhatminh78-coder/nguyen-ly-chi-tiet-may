@@ -47,8 +47,8 @@ window.__DO = (() => {
           if (!svg.contains(e) || e === svg) { if (e === svg) break; continue; }
           if (e === a.t || a.t.contains(e)) { duoi = true; if (vien) break; continue; }
           if (e.closest("text") || !e.getScreenCTM) continue;
-          const st = bac(e), p = new DOMPoint(x, y).matrixTransform(e.getScreenCTM().inverse());
-          if (!mo(st.stroke, st.strokeOpacity) && parseFloat(st.strokeWidth) > 0 && st.opacity !== "0" && e.isPointInStroke?.(p)) { trung = e; break; }
+          const st = bac(e), ma = e.getScreenCTM(), dayNet = parseFloat(st.strokeWidth) * Math.sqrt(Math.abs(ma.a * ma.d - ma.b * ma.c)), p = new DOMPoint(x, y).matrixTransform(e.getScreenCTM().inverse());
+          if (!mo(st.stroke, st.strokeOpacity) && parseFloat(st.strokeWidth) > 0 && st.opacity !== "0" && e.isPointInStroke?.(p)) { if (duoi && dayNet >= a.h) break; trung = e; break; }   // nét dày hơn cả nhãn là thân vật (tay gạt, đai) làm nền cho chữ, không phải đường gạch qua
           if (!mo(st.fill, st.fillOpacity) && +st.opacity > .6 && !/rgba/.test(st.fill)) { if (duoi) break; }        // nền đục che mọi thứ bên dưới
         }
         if (trung) { const st = bac(trung); bao("net-qua-chu", `nét ${trung.tagName} màu ${st.stroke}, dày ${so1(parseFloat(st.strokeWidth))} đi qua nhãn "${a.chu}"`, { nhan: a.chu, net: `${trung.tagName} ${st.stroke}` }); break; }
@@ -85,12 +85,13 @@ window.__DO = (() => {
     const L = [];
     try {
       const V = vung(); V.lai.click(); lamTT(c.tt);
+      if (window.__RONG > 860) { await khung(); await khung(); }        // máy tính: trang thu hình cho vừa màn hình sau một khung hình
       if (V.mp.getBoundingClientRect().top < 0 || V.mp.getBoundingClientRect().bottom > innerHeight) V.mp.scrollIntoView({ block: "center", behavior: "instant" });
       const luu = JSON.parse(localStorage.getItem("nlmctm-v1:" + (dai() ? "dai:so" : "c" + c.chuong + ":so"))), lech = Object.keys(c.v).filter(k => luu?.[k] !== undefined && Math.abs(luu[k] - c.v[k]) > 1e-9 || c.tt.some(t => t.k === k) && luu?.[k] === undefined);
       if (lech.length) L.push({ loai: "phien", chiTiet: `số lưu trong máy khác số đã kéo: ${lech.map(k => `${k} = ${luu?.[k]} (kéo ${c.v[k]})`).join(", ")}` });
-      const chu = $$(":scope > *", V.live).map(chuGoc).join(" "), cs = chu.replace(/\D/g, "");
+      const chu = $$(":scope > div", V.live).map(chuGoc).join(" "), cs = chu.replace(/\D/g, "");   // chỉ so dòng thay số; câu nhận xét đã kiểm trong Node
       if (c.cs !== undefined && cs !== c.cs) L.push({ loai: "phien", chiTiet: `dòng thay số trên trang khác bản kiểm trong Node: ${chu.slice(0, 160)}` });
-      const h = chu.match(/NaN|undefined|Infinity/); if (h || V.live.querySelector(".katex-error")) L.push({ loai: h ? "chuoi-hong" : "katex", chiTiet: chu.slice(0, 160) });
+      const h = V.live.textContent.match(/NaN|undefined|Infinity/); if (h || V.live.querySelector(".katex-error")) L.push({ loai: h ? "chuoi-hong" : "katex", chiTiet: chu.slice(0, 160) });
       const svg = V.mp.querySelector("svg"), kq = svg ? doNhan(svg, L) : (L.push({ loai: "js", chiTiet: "không có hình mô phỏng" }), {});
       if (V.live.scrollWidth > V.live.clientWidth + 1 && !coGoiY(V.live)) await nghi(60);        // gợi ý kéo ngang do trang thêm sau một khung hình
       doCat(V.live, L); cuon(L);

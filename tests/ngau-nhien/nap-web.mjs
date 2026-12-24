@@ -95,7 +95,7 @@ function moPhongDai(web, moPhong, ketQua, thanh) {
     chay(v, b) {
       if (dang !== b) { ghi = []; D.mo(b); dang = b; }
       ghi = []; D.dat(v);
-      const ct = ghi.filter(s => s.startsWith("\\displaystyle ")).map(s => s.slice(14));
+      const ct = D.dongSo ? [...D.dongSo()] : ghi.filter(s => s.startsWith("\\displaystyle ")).map(s => s.slice(14));   // bản web cũ không có dongSo
       return { r: D.tinh(), ct, loi: ketQua.innerHTML.replace(/<div>.*?<\/div>/gs, "").replace(/\u0001/g, "…").replace(/<[^>]+>/g, " ").trim(), xau: ketQua.classList.contains("xau"), svg: moPhong.innerHTML };
     },
     ngungGhi() { ghi = null; }

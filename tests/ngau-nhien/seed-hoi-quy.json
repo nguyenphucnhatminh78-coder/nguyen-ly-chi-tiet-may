@@ -11,9 +11,14 @@
   { "chuong": 13, "buoc": 5, "soLieu": { "Q": 2900, "C": 1, "n": 2600 }, "vi": "bảng 1.1: in 941 giờ, bấm máy 941,7" },
   { "chuong": 13, "buoc": 6, "soLieu": { "d": 20, "Q": 2700, "n": 1650, "Lh": 10500 }, "vi": "bảng 1.1: in 27 351, bấm máy 27 355" },
   { "chuong": 14, "buoc": 2, "soLieu": { "N": 1, "n": 2960, "K": 12 }, "vi": "bảng 1.1: 1,2·3 226 in 3 872, bấm máy 3 871,2" },
-  { "chuong": 2, "buoc": 5, "soLieu": {}, "vi": "ω₃ tính lại từ v_B3 và BP đã in ra số khác", "seed": 4 },
+  { "chuong": 2, "buoc": 5, "soLieu": { "a": 265, "w": 5 }, "vi": "ω₃ tính lại từ v_B3 và BP đã in ra số khác" },
   { "chuong": 3, "buoc": 2, "soLieu": { "n": 0, "k": 0 }, "vi": "n₁ = 0 in thành −0" },
-  { "chuong": 8, "buoc": 5, "soLieu": {}, "vi": "P = 1 000·N/v₁ tính lại từ v₁ đã in ra số khác", "seed": 2 },
-  { "chuong": 11, "buoc": 3, "soLieu": {}, "vi": "P = 1 000·N/V tính lại từ V đã in ra số khác" }
+  { "chuong": 8, "buoc": 5, "soLieu": { "n1": 200, "D1": 80, "D2": 245, "N": 0.2, "S0": 1000 }, "vi": "P = 1 000·N/v₁ tính lại từ v₁ đã in ra số khác" },
+  { "chuong": 11, "buoc": 3, "soLieu": {}, "vi": "P = 1 000·N/V tính lại từ V đã in ra số khác" },
+  { "chuong": 11, "buoc": 6, "soLieu": { "z1": 30, "n": 100, "N": 1, "k": 12 }, "vi": "nhãn [N] = 0,45 in thành 0,5 nên thanh tô không đạt dù N_t = 0,50 trông vừa đủ" },
+  { "chuong": 11, "buoc": 6, "soLieu": { "z1": 25, "n": 100, "N": 3, "k": 22 }, "vi": "N_t = 3,3 đúng bằng [N] = 3,3: phải chọn được cỡ 25,4" },
+  { "chuong": 11, "buoc": 4, "soLieu": { "a": 1100, "p": 0 }, "vi": "câu cảnh báo viết 80·pt, chỉ số dưới viết liền" },
+  { "chuong": 6, "buoc": 6, "soLieu": { "d": 33, "l": 26 }, "vi": "F_d tính lại từ D đã in ra số khác (d và l kéo ở bước khác)" },
+  { "chuong": 12, "buoc": 2, "soLieu": { "N": 1, "n": 1260, "C": 120 }, "vi": "d ≥ 11,1: giáo trình có cỡ 11,5, web chọn 12 (chờ thầy quyết)" }
  ]
 }

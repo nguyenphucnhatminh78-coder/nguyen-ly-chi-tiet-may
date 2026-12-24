@@ -97,7 +97,7 @@
     N.net([A, Bq], 1.7); N.net([Bq, Cq], 1.7); N.net([Cq, E], 1.7); N.tron(6, A, Bq, Cq, E, cx, cg, Bp, Bs); N.hcn([A[0] - 3, A[1] + 16], 18, 12); N.hcn([E[0] - 3, E[1] + 16], 18, 12);
     g += V.th([A, Bq], { s: V.M.dan }) + V.th([Bq, Cq], { s: V.M.tg }) + V.th([Cq, E], { s: V.M.bd }) + V.gd(...A) + V.gd(...E) + kh_(V, Bq, Cq) + [cx, cg, Bp, Bs].map(z => V.C(...z, 4, { f: V.M.luc, s: V.M.luc })).join("");
     g += V.nhan(68, 256, 24, 312, "quỹ đạo của B", "start", { c: V.M.dan }) + V.nhan((cg[0] + cx[0]) / 2 - 26, 84, 440, 30, "quỹ đạo của C: cung C′C″", "middle", { c: V.M.bd }); N.net([[68, 256], [24, 312]], .6); N.net([[(cg[0] + cx[0]) / 2 - 26, 84], [440, 30]], .6); N.hcn([82, 317], 60, 8); N.hcn([440, 15], 90, 8);
-    g += N.chon(cx, "C″", { c: V.M.luc, b: 1 }, 0, 16) + N.chon(cg, "C′", { c: V.M.luc, b: 1 }, PI, 16) + N.chon(Bp, "B′", { c: V.M.luc, b: 1 }, PI * .75, 16) + N.chon(Bs, "B″", { c: V.M.luc, b: 1 }, 0, 16);
+    g += N.chon(cx, "C″", { c: V.M.luc, b: 1 }, 0, 16) + N.chon(cg, "C′", { c: V.M.luc, b: 1 }, PI, 16) + N.chon(Bp, "B′", { c: V.M.luc, b: 1 }, PI * .75, 16) + N.chon(Bs, "B″", { c: V.M.luc, b: 1, nen: 1 }, 0, 16);
     Bs8.forEach((B, i) => { g += N.chon(B, V.sub("B", i + 1), { z: 13 }, Math.atan2(B[1] - A[1], B[0] - A[0]), 15); });
     return g + N.chon(A, "A", { i: 1 }, PI * 1.1, 18) + N.chon(E, "D", { i: 1 }, 0, 18) + N.chon(Bq, "B", { i: 1 }, -PI / 2, 15) + N.chon(Cq, "C", { i: 1 }, -PI / 2, 15);
   });
@@ -207,7 +207,7 @@
           if (b === 0) { // họa đồ vị trí: tỉ lệ tự co để con trượt không ra khỏi khung
             const k = Math.min(.27, 220 / (v.r + v.l)), f = T_(90, 140, k), a = t * 1.4, q = tqct(v.r, v.l, a, 1); let d = "", dd = []; for (let i = 0; i <= 60; i++) { const z = tqct(v.r, v.l, i * PI / 30, 1), P = f(cong(z.B, tru(z.C, z.B), .5)); dd.push(P); d += (i ? "L" : "M") + V.S(P); }
             const M1 = f(cong(q.B, tru(q.C, q.B), .5)), x1 = 90 + (v.l - v.r) * k, x2 = 90 + (v.l + v.r) * k; N.net(dd, 1); N.net([[x1, 140], [x2, 140]], 3); N.cung([90, 140], v.r * k, 0, 2 * PI, 24, 1);
-            return V.C(90, 140, v.r * k, { s: M.dan, d: "7 5" }) + V.L(d, { s: M.tg, d: "7 5", w: 2 }) + V.L(`M${V.f(x1)} 140H${V.f(x2)}`, { s: M.bd, w: 6, o: .35 }) + tq(q, f, 1) + V.C(...M1, 4.5, { f: M.tg, s: M.tg }) + (() => { const B1 = f(q.B), C1 = f(q.C), l = Math.hypot(C1[0] - B1[0], C1[1] - B1[1]), n = [(C1[1] - B1[1]) / l, -(C1[0] - B1[0]) / l], s1 = n[1] > 0 ? -1 : 1; return N.dat([M1[0] + s1 * 15 * n[0], M1[1] + s1 * 15 * n[1]], "M", { i: 1 }); })() + T(180, 274, `con trượt chạy một đoạn 2 · AB = ${2 * v.r} mm`, { z: 13 }); }
+            return V.C(90, 140, v.r * k, { s: M.dan, d: "7 5" }) + V.L(d, { s: M.tg, d: "7 5", w: 2 }) + V.L(`M${V.f(x1)} 140H${V.f(x2)}`, { s: M.bd, w: 6, o: .35 }) + tq(q, f, 1) + V.C(...M1, 4.5, { f: M.tg, s: M.tg }) + (() => { const B1 = f(q.B), C1 = f(q.C), l = Math.hypot(C1[0] - B1[0], C1[1] - B1[1]), n = [(C1[1] - B1[1]) / l, -(C1[0] - B1[0]) / l], s1 = n[1] > 0 ? -1 : 1; return N.dat([M1[0] + s1 * 15 * n[0], M1[1] + s1 * 15 * n[1]], "M", { i: 1 }); })() + T(180, 274, `con trượt chạy một đoạn 2 · AB = ${2 * v.r} mm`, { z: 14 }); }
           if (b === 1) { const k = .3, f = T_(150, 145, k), A = [150, 145], B = f(r.q.B), u = [r.q.vB[0] / r.vB, -r.q.vB[1] / r.vB], L = 20 + 60 * r.vB / 3000, e = [B[0] + u[0] * L, B[1] + u[1] * L], g = (B[0] - A[0]) / v.r / k, h = (B[1] - A[1]) / v.r / k;
             N.net([A, B], 2.5); N.net([B, e], 1.5); N.tron(6, A, B); N.hcn([A[0] - 3, A[1] + 16], 18, 12); N.cung(A, 26, -v.a * D - .2, -v.a * D - 1.6); N.cung(A, v.r * k, 0, 2 * PI, 32, .6);
             return V.C(...A, v.r * k, { s: M.phu, d: "7 5" }) + V.gd(...A) + V.th([A, B], { w: 5, s: M.dan }) + V.kq(...B) + V.L(`M${V.S(B)}L${V.S(e)}`, { s: M.vt, w: 3, m: m.vt }) + quay(V, ...A, 26, -v.a * D - .2, -v.a * D - 1.6, m)
@@ -271,7 +271,7 @@ $$\vec v_{B3}=\vec v_{B2}+\vec v_{B3B2}$$
 - $\vec v_{B3B2}$ **song song** thanh BC, vì trượt dọc thanh.
 - $\vec v_{B3}$ **vuông góc** BC, vì thanh quay quanh C.
 
-Rồi tính tốc độ góc thanh lắc: $\omega_3=\dfrac{v_{B3}}{BC}$. Ở đây AC = 350 mm.`, hoi: ["Ở bước trước vận tốc tương đối vuông góc BC, ở đây lại song song. Vì sao?", ["Vì ở đây hai điểm trượt lên nhau, không quay quanh nhau", 1, "Đúng. Quay thì vuông góc, trượt thì song song."], ["Vì con trượt nằm ngang", 0, "Con trượt nghiêng theo thanh."]], so: (v, r) => [`v_{B3}${eq(dai(r.c.v3), 0)}\\ \\mathrm{mm/s}`, `\\omega_3=\\frac{${s(dai(r.c.v3), 0)}}{${s(r.c.l, 0)}}${eq(Math.abs(r.c.w3), 2)}\\ \\mathrm{rad/s}`] },
+Rồi tính tốc độ góc thanh lắc: $\omega_3=\dfrac{v_{B3}}{BC}$. Ở đây AC = 350 mm.`, hoi: ["Ở bước trước vận tốc tương đối vuông góc BC, ở đây lại song song. Vì sao?", ["Vì ở đây hai điểm trượt lên nhau, không quay quanh nhau", 1, "Đúng. Quay thì vuông góc, trượt thì song song."], ["Vì con trượt nằm ngang", 0, "Con trượt nghiêng theo thanh."]], so: (v, r) => { const v3 = dai(r.c.v3), w3 = Math.abs(r.c.w3), k = Web.duSo({ v3: [v3, 0], l: [r.c.l, 0], w3: [w3, 2] }, [["w3", q => q.v3 / q.l]]); return [`v_{B3}${eq(v3, k.v3)}\\ \\mathrm{mm/s}`, `\\omega_3=\\frac{${s(v3, k.v3)}}{${s(r.c.l, k.l)}}${eq(w3, k.w3)}\\ \\mathrm{rad/s}`]; } },
         { ten: "Họa đồ gia tốc", keo: ["a", "w"], bai: String.raw`Điểm quay có **gia tốc pháp** hướng về tâm. Tay quay quay đều nên $a_B$ chỉ có phần này:
 
 $$a_B=\omega^2\cdot AB$$

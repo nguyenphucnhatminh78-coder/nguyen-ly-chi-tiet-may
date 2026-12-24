@@ -87,21 +87,21 @@ Lực vòng $P$ coi như đặt ở mặt trục, cách tâm $\\frac{d}{2}$, nê
 $$P=\\frac{2M_z}{d}$$
 
 Chú ý đơn vị: $M_z$ tính bằng N·mm, $d$ bằng mm thì $P$ ra N.`,
-          hoi: ["Cùng công suất, trục quay chậm đi một nửa thì lực lên then thế nào?", ["Gấp đôi", 1, "Đúng. $n$ giảm một nửa thì $M_z$ gấp đôi, $P$ cũng gấp đôi."], ["Giảm một nửa", 0, "$n$ nằm ở mẫu số: quay chậm thì mômen lớn."], ["Không đổi", 0, "Mômen phụ thuộc cả công suất và tốc độ."]], so: (v, r) => [`M_z=\\frac{9\\,550\\,000\\cdot ${s(v.N, 1)}}{${v.n}}${bs(r.M, 0)}\\ \\mathrm{N\\cdot mm}`, `P=\\frac{2M_z}{d}=\\frac{2\\cdot ${s(r.M, 0)}}{${v.d}}${bs(r.P, 0)}\\ \\mathrm{N}`] },
+          hoi: ["Cùng công suất, trục quay chậm đi một nửa thì lực lên then thế nào?", ["Gấp đôi", 1, "Đúng. $n$ giảm một nửa thì $M_z$ gấp đôi, $P$ cũng gấp đôi."], ["Giảm một nửa", 0, "$n$ nằm ở mẫu số: quay chậm thì mômen lớn."], ["Không đổi", 0, "Mômen phụ thuộc cả công suất và tốc độ."]], so: (v, r) => { const k = Web.duSo({ M: [r.M, 0], P: [r.P, 0] }, [["P", q => 2 * q.M / v.d]]); return [`M_z=\\frac{9\\,550\\,000\\cdot ${s(v.N, 1)}}{${v.n}}${bs(r.M, k.M)}\\ \\mathrm{N\\cdot mm}`, `P=\\frac{2M_z}{d}=\\frac{2\\cdot ${s(r.M, k.M)}}{${v.d}}${bs(r.P, k.P)}\\ \\mathrm{N}`]; } },
         { ten: "Then bị cắt", keo: ["N", "d", "l"], bai: `Trục đẩy nửa dưới then sang một bên, mayơ bánh răng giữ nửa trên. Then chịu **cắt** ở mặt phân cách giữa trục và mayơ, diện tích $b\\cdot l$:
 
 $$\\tau_c=\\frac{P}{b\\,l}=\\frac{2M_z}{b\\,l\\,d}\\le[\\tau_c]$$
 
 Ở đây lấy $[\\tau_c]=80\\ \\mathrm{N/mm^2}$. Mẹo nhớ: **cắt hai bê** (số 2, chữ b).`,
           hoi: ["Diện tích bị cắt của then là gì?", ["$b\\cdot l$", 1, "Đúng. Mặt cắt nằm ngang, rộng $b$ và dài $l$."], ["$h\\cdot l$", 0, "$h\\cdot l$ là mặt bên, dùng cho dập."], ["$b\\cdot h$", 0, "Đó là đầu then, không bị cắt."]],
-          so: (v, r) => ({ ct: [`\\tau_c=\\frac{2\\cdot ${s(r.M, 0)}}{${r.b}\\cdot ${r.l}\\cdot ${v.d}}${bs(r.tc, 1)}\\ \\mathrm{N/mm^2}`], xau: r.tc > 80, loi: r.tc > 80 ? "$\\tau_c>[\\tau_c]=80\\ \\mathrm{N/mm^2}$: không thỏa điều kiện bền cắt." : "$\\tau_c\\le[\\tau_c]=80\\ \\mathrm{N/mm^2}$: thỏa điều kiện bền cắt." }) },
+          so: (v, r) => { const k = Web.duSo({ M: [r.M, 0], tc: [r.tc, 1] }, [["tc", q => 2 * q.M / (r.b * r.l * v.d)]]); return { ct: [`\\tau_c=\\frac{2\\cdot ${s(r.M, k.M)}}{${r.b}\\cdot ${r.l}\\cdot ${v.d}}${bs(r.tc, k.tc)}\\ \\mathrm{N/mm^2}`], xau: r.tc > 80, loi: r.tc > 80 ? "$\\tau_c>[\\tau_c]=80\\ \\mathrm{N/mm^2}$: không thỏa điều kiện bền cắt." : "$\\tau_c\\le[\\tau_c]=80\\ \\mathrm{N/mm^2}$: thỏa điều kiện bền cắt." }; } },
         { ten: "Then bị dập", keo: ["N", "d", "l"], bai: `Trục chỉ tì vào **một nửa** chiều cao then, nên diện tích chịu dập là $\\frac{h}{2}\\cdot l$:
 
 $$\\sigma_d=\\frac{P}{\\frac{h}{2}l}=\\frac{4M_z}{h\\,l\\,d}\\le[\\sigma_d]$$
 
 Ở đây lấy $[\\sigma_d]=100\\ \\mathrm{N/mm^2}$. Mẹo nhớ: **dập bốn hát** (số 4, chữ h).`,
           hoi: ["Tại sao công thức dập có số 4 mà cắt chỉ có số 2?", ["Vì chỉ nửa chiều cao then chịu ép", 1, "Đúng. Chia cho $\\frac{h}{2}$ nên số 2 thành số 4."], ["Vì then có 4 mặt", 0, "Số mặt không liên quan. Số 4 đến từ $2:\\frac12$."]],
-          so: (v, r) => ({ ct: [`\\sigma_d=\\frac{4\\cdot ${s(r.M, 0)}}{${r.h}\\cdot ${r.l}\\cdot ${v.d}}${bs(r.sd, 1)}\\ \\mathrm{N/mm^2}`], xau: r.sd > 100, loi: r.sd > 100 ? "$\\sigma_d>[\\sigma_d]=100\\ \\mathrm{N/mm^2}$: không thỏa điều kiện bền dập." : "$\\sigma_d\\le[\\sigma_d]=100\\ \\mathrm{N/mm^2}$: thỏa điều kiện bền dập." }) },
+          so: (v, r) => { const k = Web.duSo({ M: [r.M, 0], sd: [r.sd, 1] }, [["sd", q => 4 * q.M / (r.h * r.l * v.d)]]); return { ct: [`\\sigma_d=\\frac{4\\cdot ${s(r.M, k.M)}}{${r.h}\\cdot ${r.l}\\cdot ${v.d}}${bs(r.sd, k.sd)}\\ \\mathrm{N/mm^2}`], xau: r.sd > 100, loi: r.sd > 100 ? "$\\sigma_d>[\\sigma_d]=100\\ \\mathrm{N/mm^2}$: không thỏa điều kiện bền dập." : "$\\sigma_d\\le[\\sigma_d]=100\\ \\mathrm{N/mm^2}$: thỏa điều kiện bền dập." }; } },
         { ten: "Chọn chiều dài then", keo: ["N", "n", "d", "l"], bai: `Biết mômen và trục, tính ngược ra chiều dài then:
 
 $$l\\ge\\frac{2M_z}{b\\,d\\,[\\tau_c]}\\qquad l\\ge\\frac{4M_z}{h\\,d\\,[\\sigma_d]}$$
@@ -117,7 +117,7 @@ Các răng không chịu đều nhau, nên nhân hệ số $\\psi=0{,}75$. Chỉ
 
 $$\\sigma_d=\\frac{2M_z}{d_{tb}\\,\\psi\\,Z\\,F_d}\\le[\\sigma_d]$$`,
           hoi: ["Trục then ký hiệu 8 × 40 × 48. Số 40 là gì?", ["Số răng", 0, "Số răng đứng đầu: 8."], ["Đường kính trong $d$", 1, "Đúng. Thứ tự là $Z\\times d\\times D$."], ["Chiều dài", 0, "Ký hiệu này không ghi chiều dài."]],
-          so: (v, r) => { const F = (r.D - v.d) / 2 * r.l, dt = (r.D + v.d) / 2, x = 2 * r.M / (dt * .75 * v.Z * F); return { ct: [`Z=${v.Z},\\ d=${v.d},\\ D\\approx 1{,}16d${bs(r.D, 1)},\\ l=${r.l}\\ \\mathrm{mm}`, `F_d=\\frac{D-d}{2}\\,l${bs(F, 0)}\\ \\mathrm{mm^2},\\quad \\sigma_d${bs(x, 1)}\\ \\mathrm{N/mm^2}`], loi: `Ví dụ minh họa: lấy $D\\approx 1{,}16d$, bỏ qua vát đỉnh răng. Then bằng cùng chiều dài: $\\sigma_d${bs(r.sd, 1)}\\ \\mathrm{N/mm^2}$.` }; } }
+          so: (v, r) => { const F = (r.D - v.d) / 2 * r.l, dt = (r.D + v.d) / 2, x = 2 * r.M / (dt * .75 * v.Z * F), k = Web.duSo({ D: [r.D, 1], F: [F, 0] }, [["F", q => (q.D - v.d) / 2 * r.l]]); return { ct: [`Z=${v.Z},\\ d=${v.d},\\ D\\approx 1{,}16d${bs(r.D, k.D)},\\ l=${r.l}\\ \\mathrm{mm}`, `F_d=\\frac{D-d}{2}\\,l${bs(F, k.F)}\\ \\mathrm{mm^2},\\quad \\sigma_d${bs(x, 1)}\\ \\mathrm{N/mm^2}`], loi: `Ví dụ minh họa: lấy $D\\approx 1{,}16d$, bỏ qua vát đỉnh răng. Then bằng cùng chiều dài: $\\sigma_d${bs(r.sd, 1)}\\ \\mathrm{N/mm^2}$.` }; } }
       ]
     },
 

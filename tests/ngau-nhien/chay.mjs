@@ -60,8 +60,11 @@ export async function tangTinh(goc, o) {
   const web = napWeb(goc), viec = [], A = {};
   for (let n = 1; n <= 14; n++) for (let b = 0; b < web.MP[n].buoc.length; b++) {
     if (o.chuong && o.chuong !== n || o.buoc && o.buoc !== b + 1) continue;
-    const N = soToHop(web.MP[n], b), het = o.het && N < NGUONG_CHAY_HET, tu = het ? 0 : o.seedDau, den = het ? Math.max(N, 1) : tu + (o.het || N >= o.so ? o.so : Math.max(o.so, N)), khuc = n === 2 ? 400 : 4000;
-    for (let i = tu; i < den; i += khuc) viec.push({ chuong: n, buoc: b, tu: i, den: Math.min(den, i + khuc), dong: o.dong });
+    // Bước nhỏ: seed 0 … N−1 là mọi tổ hợp của các thanh ở bước đó; seed từ N trở lên có kéo thêm thanh ở bước khác.
+    // Chạy hết (--het) thì đi hết N tổ hợp rồi thêm một phần tư số ca kiểu sau; không chạy hết thì chia đôi hai kiểu.
+    const N = soToHop(web.MP[n], b), nho = N < NGUONG_CHAY_HET, khuc = n === 2 ? 400 : 4000, d = o.seedDau, them = Math.max(100, Math.ceil(o.so / 4));
+    const doan = nho && o.het ? [[0, N], [N + d, N + d + them]] : nho && N > o.so ? [[0, o.so / 2 | 0], [N + d, N + d + (o.so - (o.so / 2 | 0))]] : nho ? [[0, N], [N + d, N + d + o.so - N]] : [[d, d + o.so]];
+    for (const [tu, den] of doan) for (let i = tu; i < den; i += khuc) viec.push({ chuong: n, buoc: b, tu: i, den: Math.min(den, i + khuc), dong: o.dong });
   }
   viec.sort((a, b) => (b.chuong === 2) - (a.chuong === 2));   // chương 2 vẽ lâu nhất nên làm trước
   const so = Math.min(o.luong, viec.length);

@@ -10,6 +10,29 @@ window.Web = (() => {
   const nhom = (t, g) => t.replace(/^(-?)(\d{4,})/, (m, a, n) => a + n.replace(/\B(?=(\d{3})+$)/g, g));
   const so = (x, d = 2) => nhom((Math.round(x * 10 ** d) / 10 ** d).toFixed(d).replace(/\.?0+$/, m => m[0] === "." ? "" : m), NGHIN).replace("-", "−").replace(".", ",");
   const soTex = (x, d) => so(x, d).replace("−", "-").replace(",", "{,}").replace(/\u202F/g, "\\,");
+  /* Số trung gian in vừa đủ chữ số (dùng chung cho mọi chương). Dòng thay số in số trung gian đã làm tròn; in ít chữ số quá thì
+     bấm máy theo đúng các số đã in lại ra kết quả khác số in ở dòng sau.
+     bang: { tên: [trị số, số chữ số lẻ thường dùng] } cho các số in ra trong bước;
+     tinh: [[tên kết quả, hàm tính kết quả đó từ các số đã làm tròn], …].
+     Trả về { tên: số chữ số lẻ cần in }: giữ số lẻ thường dùng, chỉ in thêm chữ số ở số trung gian nào cần. Không đổi trị số nào.
+     Kết quả nằm sát ranh giới làm tròn (7 812,5 hay 262 989,503) thì in thêm một số lẻ ở chính kết quả đó. */
+  // Số lẻ cần in để x không trông bằng đúng giới hạn khi thật ra khác (φ = 0,6001 in 0,6001 chứ không in 0,600 > 0,6)
+  const leKhac = (x, moc, k) => { while (k < 8 && moc.some(m => Math.abs(x - m) > 1e-9 && Math.abs(lamTron(x, k) - m) < 1e-12)) k++; return k; };
+  const lamTron = (x, k) => Math.round(x * 10 ** k) / 10 ** k;
+  function duSo(bang, tinh) {
+    const k = {}, q = {}, ten = Object.keys(bang), THEM = 6, sat = (x, d) => Math.abs(Math.abs(x) * 10 ** d % 1 - .5) < .01;
+    for (const t of ten) { k[t] = bang[t][1] + (tinh.some(d => d[0] === t) && sat(...bang[t]) ? 1 : 0); q[t] = lamTron(bang[t][0], k[t]); }
+    const lech = ([kq, f]) => Math.abs(f(q) - q[kq]) > .5 * 10 ** -k[kq] * (1 + 1e-7) + 1e-10 * Math.max(1, Math.abs(q[kq]));
+    for (let i = 0; i < 99; i++) {
+      const d = tinh.find(lech); if (!d) break;
+      // Thêm một chữ số cho số trung gian đang làm lệch kết quả nhiều nhất
+      const y = d[1](q); let chon = "", nhieu = 1e-12 * Math.abs(y);
+      for (const t of ten) if (t !== d[0] && k[t] < bang[t][1] + THEM) { const cu = q[t]; q[t] = bang[t][0]; const e = Math.abs(d[1](q) - y); q[t] = cu; if (e > nhieu) { nhieu = e; chon = t; } }
+      if (!chon) { tinh = tinh.filter(x => x !== d); continue; }
+      k[chon]++; q[chon] = lamTron(bang[chon][0], k[chon]);
+    }
+    return k;
+  }
   // KaTeX tách chữ có dấu (ố = o + ˆ + ´, ắ, ề, ẫ…) thành chữ gốc + dấu toán học, dấu đặt lệch và chồng sai.
   // Đổi mỗi chữ Latin có dấu thành {\char"XXXX} để KaTeX giữ nguyên chữ dựng sẵn, phông Be Vietnam Pro hiện đúng dấu.
   const giuDau = s => s.replace(/[\u00C0-\u024F\u1E00-\u1EFF]/g, c => `{\\char"${c.codePointAt(0).toString(16).toUpperCase()}}`);
@@ -25,6 +48,59 @@ window.Web = (() => {
     const h = tex(t.replace(/&lt;/g, "<").replace(/&gt;/g, ">") + (u ? "\\," + dvTex(u) : ""));
     return d ? `<span class="lien">${h}${d}</span>` : h;
   });
+
+  /* ---- Dòng thay số dưới hình (.live), dùng cho cả 14 chương ----
+     Câu chữ \text{…} in bằng chữ HTML thường để tự xuống dòng trên điện thoại; chữ là đơn vị đứng sau số vẫn ở trong công thức.
+     Công thức cắt trước các dấu =, ≈, ≤, ≥, <, >, ⇒ nằm ngoài ngoặc: màn hình hẹp thì xuống dòng ở đó, đủ rộng thì vẫn một dòng.
+     Chỉ đổi cách trình bày: chữ, số và ký hiệu giữ nguyên. */
+  const LA_DV = new RegExp(`^(?:${DV}|vòng/giây|triệu vòng|mắt)$`, "u"), QH = /^(?:=|<|>|\\approx|\\leq?|\\geq?|\\Rightarrow)$/;
+  const DAU_CACH = /^(?:\\[;,: ]|\s)+/, CUOI_CACH = /(?:\\[;,: ]|\s)+$/;
+  const laChu = t => t.startsWith("\\text{") && t.slice(6, -1).trim().length > 1 && !LA_DV.test(t.slice(6, -1).trim());
+  const anToan = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  function dongThaySo(x) {
+    const M = x.match(/\\text\{[^{}]*\}|\\[a-zA-Z]+|\\[^]|[^]/gu) || [];
+    let ra = "", m = "", sau = 0;
+    // In phần công thức đang gom; khoảng cách ở hai đầu thành dấu cách thường để ngắt dòng được
+    const day = () => {
+      let t = m; m = "";
+      if (DAU_CACH.test(t)) { ra += " "; t = t.replace(DAU_CACH, ""); }
+      const cuoi = CUOI_CACH.test(t); t = t.replace(CUOI_CACH, "");
+      if (ra && /^[,;:.]/.test(t)) { ra = ra.trimEnd() + t[0]; t = t.slice(1); if (DAU_CACH.test(t)) { ra += " "; t = t.replace(DAU_CACH, ""); } }
+      const dau = (t.match(/^(?:\\[a-zA-Z]+|[^])/) || [""])[0], noi = ra && QH.test(dau);
+      if (t) ra += (noi ? "<wbr>" : "") + tex("\\displaystyle " + (/^[+-]$/.test(t) ? `{}${t}{}` : noi ? "{}" + t : t));
+      if (cuoi) ra += " ";
+    };
+    for (let i = 0; i < M.length; i++) {
+      const t = M[i];
+      if (!sau) {
+        if (t === "\\text{}") continue;
+        if (laChu(t) && !/[_^]$/.test(m)) {   // chữ ở chỉ số dưới (M_tđ, σ_bđ) thuộc về ký hiệu, để nguyên
+          let s = t.slice(6, -1); const dv = s.match(/^(\S+) (\(.*)$/);
+          if (dv && LA_DV.test(dv[1])) { m += `\\text{${dv[1]}}`; s = " " + dv[2]; }   // "mắt (số chẵn gần nhất)": đơn vị đi với số, phần trong ngoặc là chữ
+          day(); ra += anToan(s); continue;
+        }
+        if (t === "\\quad" || t === "\\qquad") { day(); ra = ra.trimEnd() + '<span class="ho"></span> '; continue; }
+        if (QH.test(t) && m) day();
+        if (t === "(") {   // ngoặc có câu chữ bên trong: hai dấu ngoặc cũng là chữ thường
+          let k = i, d = 0;
+          do { if (M[k] === "(") d++; else if (M[k] === ")") d--; k++; } while (d && k < M.length);
+          if (M.slice(i + 1, k - 1).some(laChu)) { day(); ra += `(${dongThaySo(M.slice(i + 1, k - 1).join(""))})`; i = k - 1; continue; }
+        }
+      }
+      if (t === "\\left" || t === "\\right") { sau += t === "\\left" ? 1 : -1; m += t + (M[++i] || ""); continue; }
+      if ("{([".includes(t)) sau++; else if ("})]".includes(t)) sau--;
+      m += t;
+    }
+    day(); return ra.trim();
+  }
+  // Bước đang mở lưu trong máy: số nguyên từ 0 tới n − 1, khác đi thì về bước đầu
+  const soBuoc = (x, n) => Number.isInteger(x) && x >= 0 ? Math.min(x, n - 1) : 0;
+  // Số lưu trong máy còn dùng được cho thanh kéo không: là số, trong khoảng, đúng vạch. d = [tên, đơn vị, nhỏ nhất, lớn nhất, bước]
+  const trenThanh = (x, d) => typeof x === "number" && x >= d[2] && x <= d[3] && Math.abs((x - d[2]) / d[4] - Math.round((x - d[2]) / d[4])) < 1e-6;
+
+  /* Lời nhắc riêng cho đáp số sai (dùng chung cho js/chuong.js và js/dai-bai-tap.js). loi: [[trị số sai, lời nhắc], …]; x: các cách hiểu số em nhập.
+     Hai trị số sai có thể nằm sát nhau (110,52 và 111 mắt): lấy lời nhắc của trị số gần nhất, trong phạm vi 1 %. */
+  const loiGanNhat = (loi, x) => loi.flatMap(([g, l]) => x.map(q => [Math.abs(q - g), Math.abs(g) * .01 + 1e-9, l])).filter(q => q[0] <= q[1]).sort((a, b) => a[0] - b[0])[0]?.[2];
 
   /* ---- Đọc đáp số em nhập vào ô (dùng chung cho js/chuong.js và js/dai-bai-tap.js) ----
      docDapSo(chuỗi, đơn vị của câu) → { so: [các cách hiểu] } hoặc { loi: "lời nhắc" }.
@@ -190,7 +266,7 @@ window.Web = (() => {
     bang.forEach(d => bg(d).classList.remove(...GON));
     if (may) bang.filter(tran).forEach(d => { for (const g of GON) { bg(d).classList.add(g); if (!tran(d)) break; } });
     // Công thức
-    const ct = $$(".f, .giai .ct").filter(e => e.offsetParent);
+    const ct = $$(".f, .giai .ct, .live").filter(e => e.offsetParent);
     ct.forEach(e => { e.style.removeProperty("font-size"); e.classList.remove("keo"); });   // .keo thêm khoảng trống cuối: bỏ trước khi đo
     // KaTeX không co giãn đúng tỉ lệ (khoảng cách, nét tính bằng px): thu tối đa ba lần cho tới khi vừa
     if (may) ct.filter(e => e.classList.contains("f") && tran(e)).forEach(e => {
@@ -202,12 +278,16 @@ window.Web = (() => {
       }
     });
     ct.forEach(e => e.classList.toggle("keo", tran(e)));
-    nhacKeo(bang);
+    // Hình rộng hơn khung: ghi nhắc kéo ngang ở chú thích (web.css); hình không có chú thích thì ghi một dòng ngay trên hình
+    const hv = $$("figure > div").filter(d => d.offsetParent && d.querySelector(":scope > svg"));
+    hv.forEach(d => d.parentElement.classList.toggle("keo-hinh", tran(d)));
+    nhacKeo(hv.filter(d => !d.parentElement.querySelector("figcaption")), "Hình rộng: kéo ngang để xem hết hình →");
+    nhacKeo(bang, "Bảng rộng: kéo ngang để xem hết các cột →");
   }
   // Bảng rộng hơn khung (điện thoại): ghi một dòng nhắc kéo ngang ngay trên bảng, để không bỏ sót cột bị khuất
-  const nhacKeo = bang => bang.forEach(d => {
+  const nhacKeo = (khoi, loi) => khoi.forEach(d => {
     const tr = tran(d), p = d.previousElementSibling, co = p && p.classList.contains("keo-ngang");
-    if (tr && !co) d.insertAdjacentHTML("beforebegin", '<p class="keo-ngang">Bảng rộng: kéo ngang để xem hết các cột →</p>');
+    if (tr && !co) d.insertAdjacentHTML("beforebegin", `<p class="keo-ngang">${loi}</p>`);
     else if (!tr && co) p.remove();
   });
   let henKeo = 0;
@@ -290,5 +370,5 @@ window.Web = (() => {
     mo();
   });
 
-  return { $, $$, so, soTex, tex, chu, docDapSo, luu, doc, khiMo: f => nghe.push(f), itChuyenDong, NUT_PHONG, theoSim, theoBuoc, vua, phongTo };
+  return { $, $$, so, soTex, duSo, leKhac, dongThaySo, trenThanh, soBuoc, loiGanNhat, tex, chu, docDapSo, luu, doc, khiMo: f => nghe.push(f), itChuyenDong, NUT_PHONG, theoSim, theoBuoc, vua, phongTo };
 })();

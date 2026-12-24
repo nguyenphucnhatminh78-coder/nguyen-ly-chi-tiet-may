@@ -8,8 +8,7 @@
     D1: ["$D_1$, bánh dẫn", "mm", 80, 400, 5, 160], D2: ["$D_2$, bánh bị dẫn", "mm", 80, 800, 5, 400], A: ["$A$, khoảng cách trục", "mm", 200, 2000, 10, 700],
     n1: ["$n_1$, vòng quay bánh dẫn", "vòng/phút", 200, 3000, 10, 1450], N: ["$N$, công suất truyền", "kW", 0.2, 12, 0.1, 3], S0: ["$S_0$, lực căng ban đầu", "N", 100, 1000, 10, 450]
   };
-  const v = Object.assign(Object.fromEntries(Object.entries(TT).map(([k, t]) => [k, t[5]])), doc("dai:so", {}));
-  for (const k in TT) if (!(v[k] >= TT[k][2] && v[k] <= TT[k][3])) v[k] = TT[k][5];
+  const cu = doc("dai:so", {}), v = Object.fromEntries(Object.entries(TT).map(([k, t]) => [k, Web.trenThanh(cu?.[k], t) ? cu[k] : t[5]]));
   // Hai bánh không được chạm nhau, và góc ôm phải còn ý nghĩa
   const aMin = () => Math.ceil(Math.max((v.D1 + v.D2) / 2 + 30, Math.abs(v.D2 - v.D1)) / 10) * 10;
   v.A = Math.max(v.A, aMin());
@@ -17,7 +16,7 @@
   const tinh = () => {
     const v1 = PI * v.D1 * v.n1 / 6e4, P = 1000 * v.N / v1, L = 2 * v.A + PI / 2 * (v.D1 + v.D2) + (v.D2 - v.D1) ** 2 / (4 * v.A);
     const be = Math.asin((v.D2 - v.D1) / (2 * v.A));   // nửa góc giữa hai nhánh, hình học chính xác
-    const S1 = v.S0 + P / 2, S2 = v.S0 - P / 2, phi = P / (2 * v.S0);
+    const S1 = v.S0 + P / 2, S2 = v.S0 - P / 2, phi = +(P / (2 * v.S0)).toPrecision(12);   // bỏ sai số dấu phẩy động để φ đúng bằng φ₀ vẫn tính là "≤"
     return { v1, P, L, be, i: v.D2 / (v.D1 * (1 - XI)), n2: v.n1 * v.D1 * (1 - XI) / v.D2,
       a1: 180 - (v.D2 - v.D1) / v.A * 57,                     // công thức gần đúng (8.1) của giáo trình
       a1x: 180 - 2 * be * DO,                                  // chính xác
@@ -69,9 +68,11 @@
       <p class="note"><b>Lưu ý:</b> dây đai chỉ chịu kéo, không chịu nén. Nếu tính ra $S_2\\le 0$ (tức $P\\ge 2S_0$) thì kết quả đã vượt phạm vi khả thi của mô hình: lực âm đó không có thật. Thực tế đai trượt trơn toàn phần trên bánh, bánh bị dẫn chậm hẳn hoặc dừng. Kéo thử $N=12$ kW, $S_0=100$ N.</p>`,
       hoi: ["Máy đang chạy tốt, sau vài tháng đai bị dãn nên $S_0$ giảm. Chuyện gì dễ xảy ra?", [["Đai trượt trơn", 1, "Đúng. $P$ giữ nguyên mà $S_0$ giảm thì $\\varphi$ tăng, vượt $\\varphi_0$ là đai trượt. Kéo thử $S_0$ xuống."], ["Đai bền hơn vì đỡ căng", 0, "Lực trên trục có giảm, nhưng đai trượt sẽ nóng và mòn rất nhanh."], ["Không đổi gì", 0, "$\\varphi$ có $S_0$ ở mẫu số nên thay đổi ngay."]]],
       so: r => {
-        const P2 = r.P / 2, ct = [`P=\\frac{1\\,000\\cdot ${s(v.N, 1)}}{${s(r.v1)}}${kq(r.P, 0)}\\ \\mathrm{N},\\quad \\frac{P}{2}${kq(P2, 0)}\\ \\mathrm{N}`,
-          `S_1=${s(v.S0)}+${s(P2, 0)}${kq(r.S1, 0)}\\ \\mathrm{N},\\quad S_2=${s(v.S0)}-${s(P2, 0)}${kq(r.S2, 0)}\\ \\mathrm{N}${r.mat ? "\\le 0" : ""}`,
-          `\\varphi=\\frac{${s(r.P, 0)}}{2\\cdot ${s(v.S0)}}${kq(r.phi, 3)}\\ ${r.phi <= PHI0 ? "\\le" : ">"}\\ \\varphi_0=0{,}6`];
+        const P2 = r.P / 2, k = Web.duSo({ v1: [r.v1, 2], P: [r.P, 0], P2: [P2, 0], S1: [r.S1, 0], S2: [r.S2, 0], phi: [r.phi, Web.leKhac(r.phi, [PHI0], 3)] },
+          [["phi", q => q.P / (2 * v.S0)], ["S1", q => v.S0 + q.P2], ["S2", q => v.S0 - q.P2], ["P2", q => q.P / 2], ["P", q => 1000 * v.N / q.v1]]);
+        const ct = [`P=\\frac{1\\,000\\cdot ${s(v.N, 1)}}{${s(r.v1, k.v1)}}${kq(r.P, k.P)}\\ \\mathrm{N},\\quad \\frac{P}{2}${kq(P2, k.P2)}\\ \\mathrm{N}`,
+          `S_1=${s(v.S0)}+${s(P2, k.P2)}${kq(r.S1, k.S1)}\\ \\mathrm{N},\\quad S_2=${s(v.S0)}-${s(P2, k.P2)}${kq(r.S2, k.S2)}\\ \\mathrm{N}${r.mat ? "\\le 0" : ""}`,
+          `\\varphi=\\frac{${s(r.P, k.P)}}{2\\cdot ${s(v.S0)}}${kq(r.phi, k.phi)}\\ ${r.phi <= PHI0 ? "\\le" : ">"}\\ \\varphi_0=0{,}6`];
         return ct;
       } },
     { ten: "Số vòng chạy u", keo: ["n1", "D1", "A"], bai: `
@@ -80,10 +81,10 @@
       <p>$[u]$ = 3 ÷ 5 với đai dẹt, $[u]$ = 10 với đai thang.</p>
       <p class="note"><b>Dễ sai:</b> $v_1$ là m/s nên $L$ phải đổi ra <b>mét</b>. Quên đổi thì $u$ nhỏ đi 1 000 lần.</p>`,
       hoi: ["$u$ vượt quá $[u]$. Cách sửa nào hợp lý?", [["Dùng dây dài hơn", 1, "Đúng. $L$ ở mẫu số: dây dài hơn thì mỗi giây chạy ít vòng hơn. Tăng $A$ để dùng dây dài hơn."], ["Dùng dây ngắn hơn", 0, "Dây ngắn thì mỗi giây chạy nhiều vòng hơn, mau mỏi hơn."], ["Tăng công suất", 0, "Công suất không có trong công thức $u$."]]],
-      so: r => [`u=\\frac{v_1}{L}=\\frac{${s(r.v1)}}{${s(r.L / 1000, 3)}}${kq(r.u)}\\ \\text{vòng/giây}`] }
+      so: r => { const k = Web.duSo({ v1: [r.v1, 2], L: [r.L / 1000, 3], u: [r.u, 2] }, [["u", q => q.v1 / q.L]]); return [`u=\\frac{v_1}{L}=\\frac{${s(r.v1, k.v1)}}{${s(r.L / 1000, k.L)}}${kq(r.u, k.u)}\\ \\text{vòng/giây}`]; } }
   ];
 
-  let cao = 0, b = Math.min(doc("dai:dang", 0), 5), xong = doc("dai:buoc", {}), goc = 0, gocDai = 0, gocLon = 0, truoc = 0, rong = 600, chay = !itChuyenDong, hien = false, khung = 0;
+  let cao = 0, b = Web.soBuoc(doc("dai:dang", 0), 6), xong = doc("dai:buoc", {}), goc = 0, gocDai = 0, gocLon = 0, truoc = 0, rong = 600, chay = !itChuyenDong, hien = false, khung = 0;
   const hinh = $("#mo-phong");
 
   /* Đặt nhãn chữ không đè nét: thử lần lượt các vị trí, lấy vị trí đầu tiên không chạm bánh, nhánh đai, mép khung.
@@ -163,7 +164,7 @@
     // Chú giải bước 4: đủ chỗ thì hai mục cùng một dòng, cách nhau rõ; khung hẹp (điện thoại) thì xuống hai dòng để không đè nhau
     const chuGiai = W => { const g1 = "— đoạn thẳng", g2 = "— cung ôm trên bánh"; return (g1.length + g2.length + 4) * 14 * .6 <= W - 12 ? `<text x="${(W / 2).toFixed(1)}" y="20" text-anchor="middle"><tspan style="fill:${MK.tg}">${g1}</tspan><tspan style="fill:${MK.dan}" dx="22">${g2}</tspan></text>` : mau(MK.tg, g1, W / 2, 16) + mau(MK.dan, g2, W / 2, 34); };
     hinh.innerHTML = `<svg width="${W}" height="${Ht}" viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Bộ truyền đai vẽ theo tỉ lệ: bánh dẫn ${so(v.D1)} mm, bánh bị dẫn ${so(v.D2)} mm, khoảng cách trục ${so(v.A)} mm${mat ? "; nhánh chùng mất căng" : ""}">
-      ${banh("s1", x1, r1 - tw / 2, 3, MK.dan, "#fbe7cc")}${banh("s2", x2, r2 - tw / 2, 5, MK.bd, "#dfe8fb")}
+      ${banh("s1", x1, Math.max(1.5, r1 - tw / 2), 3, MK.dan, "#fbe7cc")}${banh("s2", x2, Math.max(1.5, r2 - tw / 2), 5, MK.bd, "#dfe8fb")}
       <path d="${vong}" fill="none" stroke="#2b3442" stroke-width="${tw + 2}"/>
       ${b === 0 || b === 4 ? `<path d="${tren}" fill="none" stroke="${mat ? "#cbd5e1" : MK.phu}" stroke-width="${tw - 1}"${mat ? ' stroke-dasharray="7 5"' : ""}/><path d="${duoi}" fill="none" stroke="${MK.luc}" stroke-width="${tw + 3}"/>` : ""}
       ${b === 3 ? `<path d="${tren}${duoi}" fill="none" stroke="${MK.tg}" stroke-width="${tw + 1}"/><path d="${cung1}${cung2}" fill="none" stroke="${MK.dan}" stroke-width="${tw + 1}"/>` : ""}
@@ -174,12 +175,12 @@
     hinh._ = { r1, r2 };
     xoay();
     const o = $("#ket-qua");
-    o.innerHTML = BUOC[b].so(r).map(t => `<div>${tex("\\displaystyle " + t)}</div>`).join("") + nhan(r);
+    o.innerHTML = BUOC[b].so(r).map(t => `<div>${Web.dongThaySo(t)}</div>`).join("") + nhan(r);
     o.classList.toggle("xau", r.mat || (b === 4 && r.phi > PHI0) || (b === 5 && r.u > 10));
   }
   function nhan(r) {
     if (b === 4) {
-      if (r.phi <= PHI0) return `<p><b>${chu("$\\varphi\\le\\varphi_0$: chỉ có trượt đàn hồi, bộ truyền làm việc bình thường.")}</b></p>` + (r.v1 > 30 ? `<p>${chu(`Lưu ý: $v_1\\approx ${s(r.v1, 1)}$ m/s vượt mức thường dùng (khoảng 25–30 m/s). Lực ly tâm khi đó đáng kể, các công thức này không còn đủ.`)}</p>` : "");
+      if (r.phi <= PHI0) return `<p><b>${chu("$\\varphi\\le\\varphi_0$: chỉ có trượt đàn hồi, bộ truyền làm việc bình thường.")}</b></p>` + (r.v1 > 30 ? `<p>${chu(`Lưu ý: $v_1\\approx ${s(r.v1, 1)}$ m/s vượt mức thường dùng (khoảng 25 ÷ 30 m/s). Lực ly tâm khi đó đáng kể, các công thức này không còn đủ.`)}</p>` : "");
       if (!r.mat) return `<p><b>${chu(`$\\varphi>\\varphi_0$: quá tải, đai có trượt trơn; $\\varphi$ càng lớn thì càng gần trượt trơn toàn phần. Đai mau mòn. Tăng $S_0$ hoặc giảm $N$.`)}</b></p><p class="small">Mô phỏng minh họa định tính: bánh bị dẫn quay chậm lại.</p>`;
       const banhTruot = v.D1 <= v.D2 ? "bánh dẫn" : "bánh bị dẫn";
       // Gọn để hình, thanh trượt, công thức và cảnh báo cùng nằm trong một màn hình; giải thích đầy đủ ở khung lưu ý của bài và giáo trình (8.4)
@@ -256,5 +257,5 @@
   const sim = hinh.closest(".sim");
   if (sim) new MutationObserver(() => { const g = parseFloat(sim.style.getPropertyValue("--svg-max")) || 1e9; if (g !== cao) ve(); }).observe(sim, { attributes: true, attributeFilter: ["style"] });
   khiMo(t => { hien = t === "hoc"; if (hien) ve(); tiep(); });
-  window.DAI_MP = { v, tinh, ve, mo: i => mo(i), dat: o => { Object.assign(v, o); thanh(); ve(); } };   // cho kiểm thử
+  window.DAI_MP = { v, tinh, ve, mo: i => mo(i), dongSo: () => BUOC[b].so(tinh()), dat: o => { Object.assign(v, o); thanh(); ve(); } };   // cho kiểm thử
 }

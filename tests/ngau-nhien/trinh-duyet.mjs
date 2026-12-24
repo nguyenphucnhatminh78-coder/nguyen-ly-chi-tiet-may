@@ -12,7 +12,7 @@ const DAY = path.dirname(fileURLToPath(import.meta.url));
 export const CO = [[320, 568, 1], [390, 844, 1], [768, 1024, 2], [1366, 768, 0]];       // 1: điện thoại, 2: máy tính bảng (chạm, không giả lập di động), 0: máy tính
 const KIEU = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".glb": "model/gltf-binary" };
 const mayChu = goc => new Promise(ok => { const s = http.createServer((q, r) => { let f = path.normalize(path.join(goc, decodeURIComponent(new URL(q.url, "http://x").pathname))); if (!f.startsWith(goc)) { r.writeHead(403); return r.end(); } if (f.endsWith(path.sep)) f += "index.html"; fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { "content-type": KIEU[path.extname(f)] || "application/octet-stream", "cache-control": "max-age=600" }); r.end(d); }); }).listen(0, "127.0.0.1", () => ok(s)); });
-const chuSo = (ct, loi) => (ct.join(" ") + " " + loi).replace(/\D/g, "");
+const chuSo = ct => ct.join(" ").replace(/\D/g, "");
 
 export async function tangTrinhDuyet(goc, o) {
   let chromium; try { ({ chromium } = await import("playwright")); } catch { return null; }
@@ -46,8 +46,8 @@ export async function tangTrinhDuyet(goc, o) {
       if (o.buoc && o.buoc !== b + 1) continue;
       // Tầng này lấy seed riêng theo bước và cỡ để bốn cỡ không lặp lại cùng số liệu; ca đầu luôn là số ban đầu
       const N = soToHop(mp, b), ds = [], goc0 = o.seed ?? (o.seedDau || 0) + 1000 * w; const seeds = o.seed !== undefined ? [o.seed] : Array.from({ length: Math.min(so, Math.max(N, 1)) }, (_, i) => N <= so ? i : goc0 + i);
-      for (const s of seeds) { const de = sinhDe(mp, n, b, s), r = mp.chay({ ...de.v }, b, 0, false); ds.push({ chuong: n, buoc: b, seed: s, v: de.v, tt: [{ b: 0 }, { goc: 1 }, ...de.thaoTac], cs: chuSo(r.ct, r.loi) }); }
-      if (o.seed === undefined) { const v = macDinh(mp); mp.chan(v, "", b); const r = mp.chay({ ...v }, b, 0, false); ds.unshift({ chuong: n, buoc: b, seed: "ban đầu", v, tt: [{ b: 0 }, { goc: 1 }, { b }], cs: chuSo(r.ct, r.loi) }); }
+      for (const s of seeds) { const de = sinhDe(mp, n, b, s), r = mp.chay({ ...de.v }, b, 0, false); ds.push({ chuong: n, buoc: b, seed: s, v: de.v, tt: [{ b: 0 }, { goc: 1 }, ...de.thaoTac], cs: chuSo(r.ct) }); }
+      if (o.seed === undefined) { const v = macDinh(mp); mp.chan(v, "", b); const r = mp.chay({ ...v }, b, 0, false); ds.unshift({ chuong: n, buoc: b, seed: "ban đầu", v, tt: [{ b: 0 }, { goc: 1 }, { b }], cs: chuSo(r.ct) }); }
       for (let i = 0; i < ds.length; i += 20) {
         const lo = ds.slice(i, i + 20), dong = i === 0 || o.seed !== undefined, R = await trang.evaluate(([d, o]) => window.__DO.loat(d, o), [lo, { dong }]);
         for (let j = 0; j < lo.length; j++) { KQ.ca++; KQ.dem.nhan += R[j].nhan || 0; if (dong) KQ.dem.hoatHinh += 8; if (R[j].nho) { const k = `${n}.${b + 1} ${w}`; KQ.nhoNhat[k] = Math.min(KQ.nhoNhat[k] ?? 99, R[j].nho); } for (const l of R[j].L) await ghi(trang, { chuong: n, buoc: b + 1, seed: lo[j].seed, coManHinh: coT, soLieu: lo[j].v, ...l }, lo[j]); }

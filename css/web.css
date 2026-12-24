@@ -143,6 +143,7 @@ a.card .st { color: var(--blue); font-weight: 600; }
 /* Khối .live là phép thế số theo thông số đang chọn (khác công thức tổng quát .f trong bài, nền xám, canh giữa) */
 .live::before { content: "Thay số theo thông số đang chọn"; display: block; font-size: .75rem; font-weight: 600; letter-spacing: .02em; color: #3b5a9a; margin-bottom: 4px; }
 .live > * + * { margin-top: 8px; }
+.live .ho { display: inline-block; width: 1em; }   /* khoảng cách giữa hai công thức trên cùng một dòng */
 .live:empty { display: none; }
 .live > p { padding-top: 6px; border-top: 1px dashed #b9c9ea; }
 .live.xau { border-left-color: var(--bad); }
@@ -254,7 +255,6 @@ footer p + p { margin-top: 6px; }
   .tl { grid-template-columns: minmax(0, 1fr); }
   .katex-display > .katex > .katex-html > .tag { position: static; margin-left: 1.5em; }
   .ct .katex, .vd .scroll .katex { line-height: 2.5; }
-  figure:has(.rong) figcaption::after { content: " (kéo ngang để xem hết hình)"; }
   .stk thead { display: none; }
   .stk tr { display: grid; padding: 10px 0; border-bottom: 1px solid #e3e9f2; }
   .stk td { border: 0; padding: 2px 0; }
@@ -369,12 +369,13 @@ html .sim.dai-qua:not(.to) { position: relative; top: auto; max-height: none; ov
 .sim.to > .live { min-height: max-content; }
 /* Khung KaTeX của chỉ số dưới cao hơn dòng chữ: không để nó chặn chạm vào phương án ngay trên */
 .fb .katex, .opt .katex { pointer-events: none; }
+figure.keo-hinh figcaption::after { content: " (kéo ngang để xem hết hình)"; }
 .keo-ngang { font-size: .82rem; color: var(--muted); margin: 0 0 4px; }
 
 /* Khối rộng (chung.js, vuaKhoi). Máy tính: hình, bảng, công thức không cuộn ngang trong khung bài */
 .chieu .doc { --dp: 16px; }   /* trình chiếu: .chieu .box có lề 16 px */
 @media (min-width: 861px) {
-  figure svg.rong { min-width: 0 !important; }
+  figure svg { min-width: 0 !important; }
   .two.xep { grid-template-columns: minmax(0, 1fr); }
   .mcq > .ask.ca-hang { grid-column: 1 / -1; }
   .doc > .tran { margin-inline: calc(8px - var(--dp)); }
@@ -394,7 +395,7 @@ html .sim.dai-qua:not(.to) { position: relative; top: auto; max-height: none; ov
     radial-gradient(farthest-side at 100% 50%, rgba(43, 52, 66, .22), rgba(43, 52, 66, 0)) right center / 14px 100% no-repeat scroll;
   background-color: #f3f6fb;
 }
-.f.keo::after, .giai .ct.keo::after { content: "Công thức dài: kéo ngang để xem hết →"; display: block; position: sticky; left: 0; margin-top: 2px; font-size: .75rem; font-weight: 400; color: var(--muted); text-align: left; white-space: nowrap; }
+.f.keo::after, .giai .ct.keo::after, .live.keo::after { content: "Công thức dài: kéo ngang để xem hết →"; display: block; position: sticky; left: 0; margin-top: 2px; font-size: .75rem; font-weight: 400; color: var(--muted); text-align: left; white-space: nowrap; }
 .f.keo::after { margin-bottom: -4px; }
 /* Công thức tràn: chừa một khoảng sau ký tự cuối để kéo hết cỡ không sát mép khung */
 .f.keo .katex-display > .katex > .katex-html::after { content: ""; display: inline-block; width: 12px; }

@@ -33,11 +33,11 @@ export function sinhDe(mp, chuong, buoc, seed) {
   const chonNac = k => nac(mp.so[k], g.n(soNac(mp.so[k])));
   const mut = k => nac(mp.so[k], g.r() < .5 ? 0 : soNac(mp.so[k]) - 1);
   // Bước nhỏ: seed 0 … N−1 đi hết mọi tổ hợp, mỗi tổ hợp đúng một lần, các thanh khác ở số ban đầu.
-  // Bước lớn, hoặc seed từ N trở lên: 30 % số ca có kéo thêm thanh ở bước khác trước rồi mới sang bước này.
+  // Bước lớn, hoặc seed từ N trở lên: 60 % số ca có kéo thêm thanh ở bước khác trước rồi mới sang bước này (số đó vẫn giữ và có khi được dùng ở bước này).
   const het = nho && seed < N;
-  if (!het && g.r() < .3) {
+  if (!het && g.r() < .6) {
     const ngoai = mp.buoc.flatMap((x, b) => b === buoc ? [] : x.keo.filter(k => !keo.includes(k)).map(k => ({ b, k })));
-    if (ngoai.length) for (let i = 1 + g.n(3); i--;) { const { b, k } = g.chon(ngoai); tt.push({ b }, { k, x: chonNac(k) }); }
+    if (ngoai.length) for (let i = 1 + g.n(4); i--;) { const { b, k } = g.chon(ngoai); tt.push({ b }, { k, x: chonNac(k) }); }
   }
   tt.push({ b: buoc });
   if (het) {

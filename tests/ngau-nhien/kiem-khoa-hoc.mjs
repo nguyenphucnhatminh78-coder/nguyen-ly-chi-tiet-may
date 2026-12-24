@@ -24,7 +24,18 @@ const khungKatex = new Map();   // mỗi khuôn LaTeX (thay mọi số bằng 1)
 function katexHong(web, tex) {
   const k = tex.replace(/\d+/g, "1"); if (khungKatex.has(k)) return khungKatex.get(k);
   let loi = null; try { const h = web.katexThat(tex); if (/katex-error/.test(h)) loi = "katex-error"; } catch (e) { loi = e.message.slice(0, 120); }
-  khungKatex.set(k, loi); return loi;
+  khungKatex.set(k, loi ||= tachDong(web, tex)); return loi;
+}
+/* Web cắt mỗi dòng thay số thành câu chữ và từng khối công thức (Web.dongThaySo): từng khối phải dựng được, và ghép lại phải đủ chữ, đủ số như dòng gốc. */
+function tachDong(web, tex) {
+  if (!web.Web.dongThaySo) return null;
+  const K = web.katex, cu = K.renderToString, khoi = []; K.renderToString = s => { khoi.push(s); return `@#${khoi.length - 1}#@`; };
+  let h; try { h = web.Web.dongThaySo(tex); } catch (e) { return "dongThaySo: " + e.message.slice(0, 100); } finally { K.renderToString = cu; }
+  const goc = khoi.map(s => s.replace(/^\\displaystyle /, "").replace(/\{\\char"([0-9A-F]+)\}/g, (_, x) => String.fromCodePoint(parseInt(x, 16))));
+  for (const s of goc) try { if (/katex-error/.test(web.katexThat(s))) return "katex-error ở khối " + s; } catch (e) { return `khối ${s}: ${e.message.slice(0, 80)}`; }
+  const gon = s => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/\\(?:text|mathrm|q?quad)\b|\\[;,: ]|[{}\s]/g, "");
+  const ghep = gon(h.replace(/<[^>]*>/g, "").replace(/@#(\d+)#@/g, (_, i) => goc[i]));
+  return ghep === gon(tex) ? null : `dòng cắt ra không còn đủ như dòng gốc: ${ghep.slice(0, 120)}`;
 }
 
 export function kiemCa(web, de, tuy = {}) {
