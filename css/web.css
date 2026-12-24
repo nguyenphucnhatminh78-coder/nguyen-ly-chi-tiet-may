@@ -143,7 +143,7 @@ a.card .st { color: var(--blue); font-weight: 600; }
 /* Khối .live là phép thế số theo thông số đang chọn (khác công thức tổng quát .f trong bài, nền xám, canh giữa) */
 .live::before { content: "Thay số theo thông số đang chọn"; display: block; font-size: .75rem; font-weight: 600; letter-spacing: .02em; color: #3b5a9a; margin-bottom: 4px; }
 .live > * + * { margin-top: 8px; }
-.live .ho { display: inline-block; width: 1em; }   /* khoảng cách giữa hai công thức trên cùng một dòng */
+.live > div > .katex { display: inline-block; max-width: 100%; margin-block: 3px; }   /* mỗi khối công thức xuống dòng nguyên khối; chừa khe để phân số ở hai dòng không chạm nhau */
 .live:empty { display: none; }
 .live > p { padding-top: 6px; border-top: 1px dashed #b9c9ea; }
 .live.xau { border-left-color: var(--bad); }

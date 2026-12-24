@@ -49,7 +49,7 @@ window.Chuong = (() => {
   function hoc(c, o) {
     const H = c.hoc, B = H.buoc, K = c.ma, v = {}, cu = doc(K + ":so", {});
     for (const k in H.so) v[k] = Web.trenThanh(cu?.[k], H.so[k]) ? cu[k] : H.so[k][5];
-    let b = Web.soBuoc(doc(K + ":dang", 0), B.length), t = 0, chay = !!H.dong && !itChuyenDong, khung = 0, truoc = 0, song = true;
+    let b = Web.soBuoc(doc(K + ":dang", 0), B.length), t = 0, chay = !!H.dong && !itChuyenDong, khung = 0, truoc = 0, song = true, khungCu;
     const xong = doc(K + ":buoc", {});
     luu(K + ":tong", B.length);   // trang chủ đọc để hiện "Đã học n/tổng bước"
     o.innerHTML = `<div class="wrap"><div class="steps" aria-label="Các bước của bài học"></div><div class="lab">
@@ -66,6 +66,7 @@ window.Chuong = (() => {
       if (nut) { nut.disabled = tinh; nut.title = tinh ? (B[b].goiTinh || "Bước này là hình tĩnh, không có chuyển động") : ""; nut.textContent = tinh ? "Chạy" : chay ? "Dừng" : "Chạy"; }
       q(".live").className = "live" + (ds.xau ? " xau" : "");
       q(".live").innerHTML = (ds.ct || []).map(x => `<div>${Web.dongThaySo(x)}</div>`).join("") + (ds.loi ? `<p><b>${chu(ds.loi)}</b></p>` : "");
+      const vb = mp.querySelector("svg")?.getAttribute("viewBox"); if (vb !== khungCu) { khungCu = vb; Web.vua(q(".sim")); }   // khung vẽ cao lên (nhiều đinh, tấm rộng…): tính lại mức thu hình
     };
     const buoc = ts => { khung = 0; if (!song || !chay || o.hidden) return; t += Math.min(ts - truoc, 50) / 1000; truoc = ts; veHinh(H.tinh(v)); khung = requestAnimationFrame(buoc); };
     const tiep = () => { if (song && chay && !o.hidden && !khung) { truoc = performance.now(); khung = requestAnimationFrame(buoc); } };

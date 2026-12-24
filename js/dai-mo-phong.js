@@ -156,7 +156,7 @@
     }
     if (b === 1) {
       const t1 = `${so(v.n1, 0)} vòng/phút`, t2 = `${so(r.n2, 0)} vòng/phút`, quanh = (x, q) => [[x, y - q - 16], [x, y + q + 28], [x, y - q - 34], [x, y + q + 46]];
-      const p1 = datNhan(t1, 14, quanh(x1, r1), vc, W, Ht), p2 = datNhan(t2, 14, quanh(x2, r2), vc, W, Ht);
+      const p1 = datNhan(t1, 14, quanh(x1, r1), vc, W, Ht), tranh = p1 ? Array.from({ length: 13 }, (_, i) => [p1[0] + (i - 6) * t1.length * .7, p1[1] - 5]) : [], p2 = datNhan(t2, 14, quanh(x2, r2), { ...vc, diem: diem.concat(tranh) }, W, Ht);   // nhãn thứ hai tránh cả nhãn thứ nhất
       if (p1 && p2) them += mau(MK.dan, t1, p1[0], p1[1]) + mau(MK.bd, t2, p2[0], p2[1]);
       else if (`n₁ = ${t1} · n₂ ≈ ${t2}`.length * 14 * .6 <= W - 12) bang1 = `<text x="${(W / 2).toFixed(1)}" y="20" text-anchor="middle"><tspan style="fill:${MK.dan}">n₁ = ${t1}</tspan><tspan style="fill:${MK.phu}"> · </tspan><tspan style="fill:${MK.bd}">n₂ ≈ ${t2}</tspan></text>`;   // hết chỗ cạnh bánh thì ghi ở dải trên
       else bang1 = mau(MK.dan, `n₁ = ${t1}`, W / 2, 16) + mau(MK.bd, `n₂ ≈ ${t2}`, W / 2, 34);   // khung hẹp: hai dòng, không co chữ

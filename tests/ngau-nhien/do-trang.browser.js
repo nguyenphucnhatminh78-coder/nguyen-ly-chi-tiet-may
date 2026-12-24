@@ -66,6 +66,10 @@ window.__DO = (() => {
     let n = 0;
     for (const e of [goc.matches?.(".live") ? goc : null, ...$$(".live, .f, .scroll, .giai .ct, figure > div", goc)].filter(Boolean)) {
       if (!e.clientWidth || !e.offsetParent) continue; n++;
+      if (e.classList.contains("live")) { // dòng thay số: đo từng dòng so với lòng khung (trừ lề), như số đo trong lệnh ("rộng 452 px trong khung 297 px")
+        const tran = $$(":scope > div, :scope > p", e).filter(x => x.scrollWidth > x.clientWidth + 1).sort((a, b) => b.scrollWidth - a.scrollWidth)[0];
+        if (tran && !coGoiY(e)) L.push({ loai: "cat-mep", chiTiet: `dòng thay số rộng ${tran.scrollWidth} px trong khung ${tran.clientWidth} px, không có gợi ý kéo ngang: ${chuGoc(tran).replace(/\s+/g, " ").slice(0, 130)}`, ...them }); continue;
+      }
       if (e.scrollWidth <= e.clientWidth + 1) continue;
       if (coGoiY(e)) continue;
       const con = $$(":scope > *", e).map(x => { const k = x.querySelector(".katex-html, .katex"); return [Math.max(x.scrollWidth, k ? k.getBoundingClientRect().width : 0), x]; }).sort((a, b) => b[0] - a[0])[0];
@@ -95,7 +99,7 @@ window.__DO = (() => {
       let svg = V.mp.querySelector("svg"), kq = {};
       if (!svg) L.push({ loai: "js", chiTiet: "không có hình mô phỏng" });
       else { let N = []; kq = doNhan(svg, N); if (window.__RONG > 860 && N.some(l => l.loai === "chu-nho")) { await nghi(150); svg = V.mp.querySelector("svg"); N = []; kq = doNhan(svg, N); } L.push(...N); }   // máy tính: đo lại khi khung hình đã đứng yên
-      if (V.live.scrollWidth > V.live.clientWidth + 1 && !coGoiY(V.live)) await nghi(60);        // gợi ý kéo ngang do trang thêm sau một khung hình
+      if ([V.live, ...V.live.children].some(x => x.scrollWidth > x.clientWidth + 1) && !coGoiY(V.live)) await nghi(60);        // gợi ý kéo ngang do trang thêm sau một khung hình
       doCat(V.live, L); cuon(L);
       if (o.dong && !dai() && V.chay && !V.chay.disabled) { // hoạt hình: 8 thời điểm trong một chu kỳ, gọi đúng hàm vẽ của trang
         const H = Chuong.DS[c.chuong].hoc, r = H.tinh(c.v), cu = V.mp.innerHTML; for (const t of [.4, .9, 1.5, 2.2, 3, 3.9, 4.9, 6]) { V.mp.innerHTML = H.ve(c.v, r, c.buoc, t, Ve); const s = V.mp.querySelector("svg"); if (s) doNhan(s, L, { t }); } V.mp.innerHTML = cu;

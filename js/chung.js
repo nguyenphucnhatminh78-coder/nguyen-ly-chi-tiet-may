@@ -68,7 +68,7 @@ window.Web = (() => {
       if (ra && /^[,;:.]/.test(t)) { ra = ra.trimEnd() + t[0]; t = t.slice(1); if (DAU_CACH.test(t)) { ra += " "; t = t.replace(DAU_CACH, ""); } }
       const dau = (t.match(/^(?:\\[a-zA-Z]+|[^])/) || [""])[0], noi = ra && QH.test(dau);
       if (t) ra += (noi ? "<wbr>" : "") + tex("\\displaystyle " + (/^[+-]$/.test(t) ? `{}${t}{}` : noi ? "{}" + t : t));
-      if (cuoi) ra += " ";
+      if (cuoi || QH.test(t)) ra += " ";   // dấu ⇒ đứng ngay trước câu chữ vẫn cách ra
     };
     for (let i = 0; i < M.length; i++) {
       const t = M[i];
@@ -79,7 +79,7 @@ window.Web = (() => {
           if (dv && LA_DV.test(dv[1])) { m += `\\text{${dv[1]}}`; s = " " + dv[2]; }   // "mắt (số chẵn gần nhất)": đơn vị đi với số, phần trong ngoặc là chữ
           day(); ra += anToan(s); continue;
         }
-        if (t === "\\quad" || t === "\\qquad") { day(); ra = ra.trimEnd() + '<span class="ho"></span> '; continue; }
+        if (t === "\\quad" || t === "\\qquad") { day(); ra = ra.trimEnd() + "\u2003"; continue; }
         if (QH.test(t) && m) day();
         if (t === "(") {   // ngoặc có câu chữ bên trong: hai dấu ngoặc cũng là chữ thường
           let k = i, d = 0;
@@ -277,7 +277,7 @@ window.Web = (() => {
         e.style.fontSize = co.toFixed(2) + "px";
       }
     });
-    ct.forEach(e => e.classList.toggle("keo", tran(e)));
+    ct.forEach(e => e.classList.toggle("keo", tran(e) || (e.classList.contains("live") && [...e.children].some(tran))));
     // Hình rộng hơn khung: ghi nhắc kéo ngang ở chú thích (web.css); hình không có chú thích thì ghi một dòng ngay trên hình
     const hv = $$("figure > div").filter(d => d.offsetParent && d.querySelector(":scope > svg"));
     hv.forEach(d => d.parentElement.classList.toggle("keo-hinh", tran(d)));

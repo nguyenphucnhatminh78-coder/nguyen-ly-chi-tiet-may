@@ -34,12 +34,13 @@ export const LOI_CAI = [
   ["Ô nhập: nới sai số chấm từ 1 % lên 4 %", "js/chuong.js", "x.find(q => gan(q, dung, ss))", "x.find(q => gan(q, dung, ss * 4))", 9, 0, N, ["sai-duoc-nhan"]],
   ["Ô nhập: không đọc được nhóm nghìn", "js/chung.js", `so = so.replace(/[\\s\\u00A0\\u202F]/g, "");`, `return { loi: KHONG_SO };`, 12, 0, N, ["so-in-bi-tu-choi", "dung-bi-tu-choi"]],
   ["Xóa một lời nhắc riêng (bài 4.1, 14 mm)", "js/c4.js", /\[\[14, "Đúng, 14 mm[^\]]*\]\]/, "[]", 4, 0, N, ["loi-nhac-mat"]],
-  ["Đẩy một nhãn ra ngoài khung", "js/c13.js", "T(180, 258, `Lh ≈", "T(330, 258, `Lh ≈", 13, 5, D, ["nhan-ngoai-khung"]],
+  ["Đẩy một nhãn ra ngoài khung", "js/c13.js", "T(180, 258, `${V.sub(\"L\", \"h\")}", "T(330, 258, `${V.sub(\"L\", \"h\")}", 13, 5, D, ["nhan-ngoai-khung"]],
   ["Hai nhãn chồng lên nhau", "js/c12.js", "T(180, 256, `d ≥", "T(180, 230, `d ≥", 12, 2, D, ["nhan-chong"]],
   ["Chữ trong hình thu còn 8 px", "css/web.css", "@media (max-width: 860px) {\n  .sim .mp svg text { font-size: 14px; }", "@media (max-width: 860px) {\n  .sim .mp svg text { font-size: 8px !important; }", 3, 1, D, ["chu-nho"]],
-  ["Nét gạch ngang qua nhãn", "js/c14.js", "return V.khung(360, 270, \"Mô phỏng", "return V.L(\"M0 0\") + V.khung(360, 270, \"Mô phỏng", 14, 1, D, ["net-qua-chu"]],
+  ["Nét gạch ngang qua nhãn", "js/c14.js", "T(180, 212, `nhân K", "V.L(\"M20 207H340\", { w: 1.4 }) + T(180, 212, `nhân K", 14, 2, D, ["net-qua-chu"]],
   ["Quên lưu số vừa kéo", "js/chuong.js", "ghi(); luu(K + \":so\", v); ve(); }; });", "ghi(); ve(); }; });", 5, 2, D, ["phien"]],
-  ["Khối trang rộng hơn màn hình điện thoại", "css/web.css", ".live:empty { display: none; }", ".live:empty { display: none; } .sim { min-width: 700px; } body { overflow-x: visible !important; }", 6, 1, D, ["cuon-ngang"]]
+  ["Khối trang rộng hơn màn hình điện thoại", "css/web.css", ".live:empty { display: none; }", ".live:empty { display: none; } .sim { min-width: 700px; } body { overflow-x: visible !important; }", 6, 1, D, ["cuon-ngang"]],
+  ["Dòng thay số không xuống dòng, mất lời nhắc kéo ngang", [["js/chung.js", "function dongThaySo(x) {", "function dongThaySo(x) { return tex(\"\\\\displaystyle \" + x);"], ["css/web.css", ", .live.keo::after {", " {"]], "", "", 14, 3, D, ["cat-mep"]]
 ];
 
 function thu(goc, chuong, buoc, tang) {
@@ -53,10 +54,11 @@ for (const [ten, tep, tu, thanh, chuong, buoc, tang, cho] of LOI_CAI) {
   if (tang === D && !CO_TD) continue;
   const khoa = [chuong, buoc, tang].join(); if (!goc0.has(khoa)) goc0.set(khoa, thu(GOC, chuong, buoc, tang).L);
   const tam = fs.mkdtempSync(path.join(os.tmpdir(), "ban-sao-")); fs.cpSync(GOC, tam, { recursive: true, filter: f => !/[\\/](\.git|tests|node_modules)$/.test(f) });
-  const f = path.join(tam, tep), s = fs.readFileSync(f, "utf8"), m = s.replace(tu, () => thanh); let kq, vi = "";
-  if (m === s) { kq = "KHÔNG CÀI ĐƯỢC"; vi = "không tìm thấy đoạn mã cần đổi"; }
+  let kq, vi = "", caiDuoc = true;
+  for (const [t, x, y] of Array.isArray(tep) ? tep : [[tep, tu, thanh]]) { const f = path.join(tam, t), s = fs.readFileSync(f, "utf8"), m = s.replace(x, () => y); if (m === s) caiDuoc = false; else fs.writeFileSync(f, m); }
+  if (!caiDuoc) { kq = "KHÔNG CÀI ĐƯỢC"; vi = "không tìm thấy đoạn mã cần đổi"; }
   else {
-    fs.writeFileSync(f, m); const A = goc0.get(khoa), B = thu(tam, chuong, buoc, tang);
+    const A = goc0.get(khoa), B = thu(tam, chuong, buoc, tang);
     if (!A || !B.L) { kq = "KHÔNG CHẠY"; vi = B.dong.slice(0, 160); }
     else { const them = Object.keys(B.L).filter(x => B.L[x].so > (A[x]?.so || 0)), dung = them.filter(x => cho.includes(x)); kq = dung.length ? "ĐỎ" : them.length ? "ĐỎ (loại khác)" : "LỌT"; const x = dung[0] || them[0]; vi = x ? `${them.join(", ")}: ${B.L[x].vd.slice(0, 120)}` : ""; }
   }
