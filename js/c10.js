@@ -3,6 +3,8 @@
 (() => {
   const PI = Math.PI, D = PI / 180, A = "hinh/c10/";
   const F1 = "#a9c6f5", F2 = "#f2d9a6", s_ = (V, a, b) => V.sub(a, b);
+  // Nền trắng dưới chữ (viền trắng vẽ trước nét chữ) để nhãn không lẫn vào nét vẽ phía sau
+  const nen = s => s.replace(/<text /g, '<text paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round" ');
   const MQ = [[2, 13], [3, 12], [4, 11], [5, 10], [6, 9], [8, 8]];
   const d2 = (x, k = 2) => Web.so(x, k).replace(",", "{,}");
   // Dấu "=" chỉ khi số hiển thị đúng bằng giá trị thật; nếu đã làm tròn thì dùng "≈"
@@ -62,8 +64,8 @@
     return `<clipPath id="${cl}"><rect x="0" y="0" width="470" height="400"/></clipPath><g clip-path="url(#${cl})">${g.s}` + V.C(x, y2, g.r2, { s: V.M.blue, w: 1.5, d: "12 3 2 3" }) + `</g>` + V.L(`M20 ${y}H440`, { w: 1, d: "12 3 2 3" }) + V.L(`M${x - W / 2} ${y - r1}H${x + W / 2}M${x - W / 2} ${y + r1}H${x + W / 2}`, { s: V.M.blue, w: 1.5, d: "12 3 2 3" })
       + V.L(`M${x - W / 2} ${y - ra}V14M${x + W / 2} ${y - ra}V14`, { w: .8 }) + V.do(x - W / 2, 20, x + W / 2, 20, "L", m, { b: 1, i: 1, dy: -4 }) + V.do(x - p * 1.5, 40, x - p * .5, 40, "p", m, { b: 1, i: 1, dy: -4 }) + V.do(x + p * .5, 40, x + 2.5 * p, 40, "S = 2p", m, { b: 1, dy: -4 }) + V.L([-1.5, -.5, .5, 2.5].map(k => `M${x + k * p} ${y - ra + 2}V36`).join(""), { w: .8 })
       // mặt cắt ngang bên phải
-      + (() => { const X = 590, w = 62, h1 = 34, bx = X - w, R = ra + 5; return V.L(`M${bx} 400V${y + 34}A${R} ${R} 0 0 0 ${X + w} ${y + 34}V400`, { f: m.gacho, w: 1.8 }) + V.C(X, y, ra, { f: "#dbe7fb", w: 1.8 }) + V.C(X, y, r1, { s: V.M.blue, w: 1.4, d: "12 3 2 3" }) + V.C(X, y, rf, { f: m.gach, w: 1.4 }) + V.L(`M${X} 22V408M${X - 88} ${y}H${X + 78}`, { w: 1, d: "12 3 2 3" }) + V.L(`M${X} ${y}L${bx - 2} ${y + 36}M${X} ${y}L${X + w + 2} ${y + 36}`, { w: 1, s: V.M.green }) + V.cung(X, y, 30, PI - .53, .53, { s: V.M.green, w: 1.8 }) + V.T(X, y + 48, "2γ", { b: 1, i: 1, c: V.M.green }) + V.do(bx, 384, X + w, 384, "B", m, { b: 1, i: 1, dx: 14 })
-        + V.L([[ra, 700], [r1, 684], [rf, 668]].map(([r, xx]) => `M${X} ${y - r}H${xx + 4}M${X} ${y + r}H${xx + 4}`).join(""), { w: .7 }) + [[ra, 700, "d", "a1"], [r1, 684, "d", 1], [rf, 668, "d", "f1"]].map(([r, xx, a, b], i) => V.L(`M${xx} ${y - r}V${y + r}`, { w: 1.1, m: m.hai }) + V.T(xx, y + ra + 18 + i * 17, s_(V, a, b), { b: 1, i: 1 })).join("") + V.L(`M${bx - 30} ${y}V340`, { w: 1.1, m: m.hai }) + V.T(bx - 40, 250, "A", { b: 1, i: 1, a: "end" }) + V.L(`M${bx - 36} 344H${bx + 4}`, { w: .8 }) + V.T(bx - 6, 364, "tới trục bánh vít", { z: 13, a: "end" }); })()
+      + (() => { const X = 590, w = 62, h1 = 34, bx = X - w, R = ra + 5; return V.L(`M${bx} 400V${y + 34}A${R} ${R} 0 0 0 ${X + w} ${y + 34}V400`, { f: m.gacho, w: 1.8 }) + V.C(X, y, ra, { f: "#dbe7fb", w: 1.8 }) + V.C(X, y, r1, { s: V.M.blue, w: 1.4, d: "12 3 2 3" }) + V.C(X, y, rf, { f: m.gach, w: 1.4 }) + V.L(`M${X} 22V408M${X - 88} ${y}H${X + 78}`, { w: 1, d: "12 3 2 3" }) + V.L(`M${X} ${y}L${bx - 2} ${y + 36}M${X} ${y}L${X + w + 2} ${y + 36}`, { w: 1, s: V.M.green }) + V.cung(X, y, 30, PI - .53, .53, { s: V.M.green, w: 1.8 }) + nen(V.T(X, y + 25, "2γ", { b: 1, i: 1, c: V.M.green })) + V.do(bx, 384, X + w, 384, "B", m, { b: 1, i: 1, dx: 14 })
+        + V.L([[ra, 700], [r1, 684], [rf, 668]].map(([r, xx]) => `M${X} ${y - r}H${xx + 4}M${X} ${y + r}H${xx + 4}`).join(""), { w: .7 }) + [[ra, 700, "d", "a1"], [r1, 684, "d", 1], [rf, 668, "d", "f1"]].map(([r, xx, a, b], i) => V.L(`M${xx} ${y - r}V${y + r}`, { w: 1.1, m: m.hai }) + V.T(xx, y + ra + 18 + i * 17, s_(V, a, b), { b: 1, i: 1 })).join("") + V.L(`M${bx - 30} ${y}V340`, { w: 1.1, m: m.hai }) + V.T(bx - 40, 250, "A", { b: 1, i: 1, a: "end" }) + V.L(`M${bx - 36} 344H${bx + 4}`, { w: .8 }) + nen(V.T(bx - 29, 361, "tới trục", { z: 13 }) + V.T(bx - 29, 376, "bánh vít", { z: 13 })); })()
       + [[-2.0, g.r2 - 1.2 * mo, "f2"], [-1.86, g.r2, 2], [-1.28, g.r2 + mo, "a2"]].map(([a, r, b], i) => { const P = V.P(x, y2, r, a), Q = [[70, 372], [150, 388], [330, 388]][i]; return V.L(`M${V.S(P)}L${V.S(Q)}`, { w: 1.1 }) + V.C(...P, 2.6, { f: V.M.ink }) + V.T(Q[0], Q[1] + 18, s_(V, "d", b) + "/2", { b: 1, i: 1, c: i === 1 ? V.M.blue : V.M.ink }); }).join("")
       + V.nhan(x - W / 2 + 26, y - r1 - 6, 60, 26, s_(V, "h", "a") + " = m", "middle") + V.nhan(x + 70, y + 10, 420, 200, "λ: góc vít", "middle", { c: V.M.green });
   }, { y: 0 });
@@ -138,7 +140,7 @@ $$d_1=mq\qquad d_2=mZ_2\qquad A=\frac{m\,(q+Z_2)}{2}$$`, hoi: ["Trục vít có 
 
 $$i=\frac{n_1}{n_2}=\frac{Z_2}{Z_1}$$
 
-$Z_1$ chỉ từ 1 đến 4, còn $Z_2$ có thể vài chục răng, nên $i$ lớn, khoảng 8 đến 100, chỉ với **một cặp**. Muốn tỉ số truyền như vậy, bộ truyền bánh răng trụ thường phải dùng 2 – 3 cấp.
+$Z_1$ chỉ từ 1 đến 4, còn $Z_2$ có thể vài chục răng, nên $i$ lớn, khoảng 8 đến 100, chỉ với **một cặp**. Muốn tỉ số truyền như vậy, bộ truyền bánh răng trụ thường phải dùng 2 ÷ 3 cấp.
 
 **Không** được lấy $d_2/d_1$: ở đây hai tỉ số đó khác nhau.`, hoi: ["Muốn bánh vít quay chậm hơn nữa, chọn trục vít mấy đầu mối?", ["1 đầu mối", 1, "Đúng. $Z_1$ nhỏ nhất thì $i$ lớn nhất."], ["4 đầu mối", 0, "4 đầu mối thì mỗi vòng đẩy 4 răng, bánh vít quay nhanh hơn."]], so: (v, r) => [`i=\\frac{${v.z2}}{${v.z1}}${eq(r.i)}${d2(r.i)}`, `n_2=\\frac{n_1Z_1}{Z_2}=\\frac{${v.n}\\cdot ${v.z1}}{${v.z2}}${eq(r.n2)}${d2(r.n2)}\\;\\text{vòng/phút}`] },
         { ten: "Góc vít", keo: ["z1", "m"], bai: String.raw`Lấy tờ giấy quấn quanh trục vít, vẽ theo đường ren rồi trải ra: ta được một **tam giác vuông**.
@@ -151,7 +153,7 @@ $$\operatorname{tg}\lambda=\frac{S}{\pi d_1}=\frac{Z_1}{q}$$
 Càng nhiều đầu mối ren, dốc càng đứng.`, hoi: ["Bước ren $p$ và bước xoắn $S$ bằng nhau khi nào?", ["Khi $Z_1=1$", 1, "Đúng. Một đầu mối thì quay một vòng đi đúng một bước ren."], ["Luôn luôn", 0, "Ren 2 đầu mối đi được 2 bước ren mỗi vòng."]], so: (v, r) => [`\\operatorname{tg}\\lambda=\\frac{${v.z1}}{${r.q}}${eq(v.z1 / r.q, 4)}${d2(v.z1 / r.q, 4)}\\;\\Rightarrow\\;\\lambda\\approx${d2(r.lam / D)}^\\circ`] },
         { ten: "Vận tốc trượt", keo: ["n", "m", "z1"], bai: String.raw`Răng bánh răng lăn lên nhau. Còn ren trục vít thì **trượt** trên răng bánh vít như con dao miết trên bàn. Vận tốc trượt lớn hơn cả $v_1$:
 
-$$v_1=\frac{\pi d_1n_1}{60\cdot1000}\qquad v_t=\frac{v_1}{\cos\lambda}\;\text{(m/s)}$$
+$$v_1=\frac{\pi d_1n_1}{60\cdot1\,000}\qquad v_t=\frac{v_1}{\cos\lambda}\;\text{(m/s)}$$
 
 Trượt nhiều thì nóng và mòn. Vì vậy vành bánh vít thường làm bằng **đồng thanh** (khi $v_t<2$ m/s có thể dùng gang), và chọn vật liệu theo $v_t$.`, hoi: ["Vì sao vành bánh vít thường làm bằng đồng mà không làm bằng thép?", ["Đồng cứng hơn thép", 0, "Đồng mềm hơn thép."], ["Đồng trượt trên thép ít ma sát, khó dính", 1, "Đúng. Thép trượt trên thép dễ dính và xước."]], so: (v, r) => [`v_1=\\frac{\\pi\\cdot ${r.d1}\\cdot ${v.n}}{60\\,000}\\approx${d2(r.v1, 3)}\\;\\text{m/s}`, `v_t=\\frac{v_1}{\\cos\\lambda}=\\frac{${d2(r.v1, 3)}}{\\cos ${d2(r.lam / D)}^\\circ}\\approx${d2(r.vt, 3)}\\;\\text{m/s}`] },
         { ten: "Hiệu suất, tự hãm", keo: ["z1", "f", "m"], bai: String.raw`Ren trượt trên răng nên ma sát lớn, một phần công suất biến thành **nhiệt**. Chỉ kể ma sát ăn khớp, khi **trục vít dẫn**:
@@ -326,9 +328,9 @@ $$A=\frac{d_1+d_2}{2}=\frac{m\,(q+Z_2)}{2}$$
 
 Vận tốc $v_1$ của 1 điểm trên mặt trụ chia trục vít và $v_2$ của 1 điểm trên vòng chia bánh vít có phương **vuông góc** nhau và có giá trị không bằng nhau.
 
-$$v_1=\frac{n_1\,\pi\,d_1}{60\cdot1000}\;\text{(m/s)}\tag{10.1}$$
+$$v_1=\frac{n_1\,\pi\,d_1}{60\cdot1\,000}\;\text{(m/s)}\tag{10.1}$$
 
-$$v_2=\frac{n_2\,\pi\,d_2}{60\cdot1000}\;\text{(m/s)}\tag{10.2}$$
+$$v_2=\frac{n_2\,\pi\,d_2}{60\cdot1\,000}\;\text{(m/s)}\tag{10.2}$$
 
 Trong đó $n_1$, $n_2$ là tốc độ quay của trục vít, bánh vít, vòng/phút; $d_1$, $d_2$ là đường kính chia, mm.
 
@@ -354,13 +356,13 @@ Vận tốc $v_1$ của trục vít và $v_2$ của bánh vít có phương vuô
 
 $$v_t=\sqrt{v_1^2+v_2^2}\qquad\text{hoặc}\qquad v_t=\frac{v_1}{\cos\lambda}$$
 
-Trong đó $v_1=\dfrac{n_1\pi d_1}{60\cdot1000}$ và $\cos\lambda=\dfrac{1}{\sqrt{\operatorname{tg}^2\lambda+1}}=\dfrac{q}{\sqrt{Z_1^2+q^2}}$. Thay vào công thức trên:
+Trong đó $v_1=\dfrac{n_1\pi d_1}{60\cdot1\,000}$ và $\cos\lambda=\dfrac{1}{\sqrt{\operatorname{tg}^2\lambda+1}}=\dfrac{q}{\sqrt{Z_1^2+q^2}}$. Thay vào công thức trên:
 
-$$v_t=\frac{n_1\,\pi\,d_1\sqrt{Z_1^2+q^2}}{60\cdot1000\cdot q}=\frac{n_1\,\pi\,m\sqrt{Z_1^2+q^2}}{60\cdot1000}$$
+$$v_t=\frac{n_1\,\pi\,d_1\sqrt{Z_1^2+q^2}}{60\cdot1\,000\cdot q}=\frac{n_1\,\pi\,m\sqrt{Z_1^2+q^2}}{60\cdot1\,000}$$
 
 Lấy $\pi=3{,}14$ ta được:
 
-$$v_t=\frac{n_1\,m\sqrt{Z_1^2+q^2}}{19100}\;\text{(m/s)}\tag{10.5}$$
+$$v_t=\frac{n_1\,m\sqrt{Z_1^2+q^2}}{19\,100}\;\text{(m/s)}\tag{10.5}$$
 
 ## 10.5. Lực tác dụng lên bộ truyền
 
@@ -387,21 +389,21 @@ Trong đó $K$ là hệ số tải trọng, $\alpha$ là góc ăn khớp.
 ::vd Ví dụ. Tính lực trên bộ truyền
 **Ghi chú của web:** ví dụ này web thêm, không có trong bản in; số liệu lấy từ trắc nghiệm 13–16 của bản in, thêm $N_1$ và $\eta$.
 
-Bộ truyền có $m=5$, $q=10$, $Z_1=2$, $Z_2=30$. Trục vít nhận $N_1=3$ kW, quay $n_1=1500$ vòng/phút, hiệu suất $\eta=0{,}85$, lấy $K=1$, $\alpha=20^\circ$. Tính các lực.
+Bộ truyền có $m=5$, $q=10$, $Z_1=2$, $Z_2=30$. Trục vít nhận $N_1=3$ kW, quay $n_1=1\,500$ vòng/phút, hiệu suất $\eta=0{,}85$, lấy $K=1$, $\alpha=20^\circ$. Tính các lực.
 
 **Đường kính:** $d_1=mq=50$ mm; $d_2=mZ_2=150$ mm.
 
-**Bánh vít:** $n_2=\dfrac{1500}{15}=100$ vòng/phút. Công suất qua ma sát còn lại $N_2=\eta N_1=0{,}85\cdot3=2{,}55$ kW.
+**Bánh vít:** $n_2=\dfrac{1\,500}{15}=100$ vòng/phút. Công suất qua ma sát còn lại $N_2=\eta N_1=0{,}85\cdot3=2{,}55$ kW.
 
 **Lực vòng trên trục vít:**
 
-$$P_1=\frac{2\cdot9{,}55\cdot10^6\cdot3}{50\cdot1500}=764\;\text{N}=P_{a2}$$
+$$P_1=\frac{2\cdot9{,}55\cdot10^6\cdot3}{50\cdot1\,500}=764\;\text{N}=P_{a2}$$
 
 **Lực vòng trên bánh vít**, dùng $N_2$ và $n_2$:
 
-$$P_2=\frac{2\cdot9{,}55\cdot10^6\cdot2{,}55}{150\cdot100}=3247\;\text{N}=P_{a1}$$
+$$P_2=\frac{2\cdot9{,}55\cdot10^6\cdot2{,}55}{150\cdot100}=3\,247\;\text{N}=P_{a1}$$
 
-**Lực hướng tâm:** $P_{r1}=P_{r2}=3247\operatorname{tg}20^\circ\approx1182$ N.
+**Lực hướng tâm:** $P_{r1}=P_{r2}=3\,247\operatorname{tg}20^\circ\approx1\,182$ N.
 
 Lực dọc trục trên trục vít lớn hơn lực vòng hơn 4 lần, vì vậy ổ của trục vít phải là loại chịu được lực dọc trục.
 ::
@@ -493,7 +495,7 @@ Số chu kỳ cơ sở $N_0=10^6$. Trường hợp $N<N_0$:
 
 Nếu bánh vít làm việc với trục vít tôi có độ cứng HRC ≥ 45 và được mài thì ứng suất uốn cho phép được lấy tăng thêm khoảng 25%.
 
-- Nếu $10^6<N<25\cdot10^7$: nhân với hệ số $K'_N=\sqrt[8]{\dfrac{10^6}{N}}$.
+- Nếu $10^6<N<25\cdot10^7$: nhân với hệ số $K'_N=\sqrt[8]{\dfrac{10^6}{N}}$. **Ghi chú của web:** căn bậc 8 chép đúng bản in (tr. 131). Nhiều tài liệu thiết kế khác dùng căn bậc 9 với $N_0=10^6$, tức $K'_N=\sqrt[9]{10^6/N}$; số mũ này nên kiểm lại theo sổ tay trước khi dùng.
 - Nếu $N>25\cdot10^7$: lấy $N=25\cdot10^7$ và tính tương tự.
 
 ## 10.8. Hiệu suất và bôi trơn
@@ -513,19 +515,21 @@ Công thức trên dùng khi **trục vít dẫn**. Nếu bánh vít là khâu d
 **Bảng 10.4. Trị số hệ số ma sát $f$ và góc ma sát $\rho$ (trục vít thép, răng bánh vít đồng thanh)**
 
 | $v_t$ (m/s) | $f$ | $\rho$ |
-| 0,01 | 0,11 – 0,12 | 6°17′ – 6°51′ |
-| 0,1 | 0,08 – 0,09 | 4°34′ – 5°09′ |
-| 0,25 | 0,065 – 0,075 | 3°43′ – 4°17′ |
-| 0,5 | 0,055 – 0,065 | 3°09′ – 3°43′ |
-| 1 | 0,045 – 0,055 | 2°35′ – 3°09′ |
-| 1,5 | 0,04 – 0,05 | 2°17′ – 2°52′ |
-| 2 | 0,035 – 0,045 | 2°00′ – 2°35′ |
-| 2,5 | 0,03 – 0,04 | 1°43′ – 2°17′ |
-| 3 | 0,028 – 0,035 | 1°36′ – 2°00′ |
-| 4 | 0,023 – 0,03 | 1°26′ – 1°43′ |
-| 7 | 0,018 – 0,026 | 1°02′ – 1°29′ |
-| 10 | 0,016 – 0,024 | 0°55′ – 1°22′ |
-| 15 | 0,014 – 0,020 | 0°48′ – 1°09′ |
+| 0,01 | 0,11 ÷ 0,12 | 6°17′ ÷ 6°51′ |
+| 0,1 | 0,08 ÷ 0,09 | 4°34′ ÷ 5°09′ |
+| 0,25 | 0,065 ÷ 0,075 | 3°43′ ÷ 4°17′ |
+| 0,5 | 0,055 ÷ 0,065 | 3°09′ ÷ 3°43′ |
+| 1 | 0,045 ÷ 0,055 | 2°35′ ÷ 3°09′ |
+| 1,5 | 0,04 ÷ 0,05 | 2°17′ ÷ 2°52′ |
+| 2 | 0,035 ÷ 0,045 | 2°00′ ÷ 2°35′ |
+| 2,5 | 0,03 ÷ 0,04 | 1°43′ ÷ 2°17′ |
+| 3 | 0,028 ÷ 0,035 | 1°36′ ÷ 2°00′ |
+| 4 | 0,023 ÷ 0,03 | 1°19′ ÷ 1°43′ |
+| 7 | 0,018 ÷ 0,026 | 1°02′ ÷ 1°29′ |
+| 10 | 0,016 ÷ 0,024 | 0°55′ ÷ 1°22′ |
+| 15 | 0,014 ÷ 0,020 | 0°48′ ÷ 1°09′ |
+
+**Ghi chú của web:** hàng $v_t=4$ m/s: bản in ghi $\rho$ = 1°26′ cho $f=0{,}023$; tính lại $\rho=\operatorname{arctg}0{,}023\approx1{,}318^\circ$, tức 1°19′ (trị 1°26′ ứng với $f=0{,}025$), nên web ghi 1°19′. Các hàng khác khớp với $\rho=\operatorname{arctg}f$.
 
 Nếu kể cả công suất mất mát do ma sát trong ổ và do khuấy dầu:
 
@@ -534,7 +538,7 @@ $$\eta=(0{,}96\div0{,}98)\,\frac{\operatorname{tg}\lambda}{\operatorname{tg}(\la
 Nếu kích thước bộ truyền chưa được biết trước thì hiệu suất được chọn gần đúng theo số đầu mối ren của trục vít:
 
 | $Z_1$ | 1 | 2 | 3 | 4 |
-| $\eta$ | 0,70 – 0,75 | 0,75 – 0,82 | 0,82 – 0,87 | 0,87 – 0,92 |
+| $\eta$ | 0,70 ÷ 0,75 | 0,75 ÷ 0,82 | 0,82 ÷ 0,87 | 0,87 ÷ 0,92 |
 
 ### 10.8.2. Bôi trơn
 
@@ -542,7 +546,7 @@ Vì bộ truyền trục vít – bánh vít làm việc với ma sát lớn, nh
 
 Nhiệt lượng **sinh ra** trong 1 giờ:
 
-$$Q_1=3600\,(1-\eta)\,N_1\;\text{(kJ/h)}\quad\text{hoặc}\quad Q_1=860\,(1-\eta)\,N_1\;\text{(kcal/h)}$$
+$$Q_1=3\,600\,(1-\eta)\,N_1\;\text{(kJ/h)}\quad\text{hoặc}\quad Q_1=860\,(1-\eta)\,N_1\;\text{(kcal/h)}$$
 
 Nhiệt lượng **thoát ra** qua vỏ hộp trong 1 giờ:
 
@@ -554,7 +558,7 @@ $$Q_2=K_tF_t\,(t-t_0)$$
 
 Nhiệt sinh ra bằng nhiệt thoát đi, $Q_1=Q_2$, suy ra:
 
-$$t=t_0+\frac{3600\,(1-\eta)\,N_1}{K_tF_t}\le[t]\qquad(K_t:\text{kJ/m}^2\text{h·độ})$$
+$$t=t_0+\frac{3\,600\,(1-\eta)\,N_1}{K_tF_t}\le[t]\qquad(K_t:\text{kJ/m}^2\text{h·độ})$$
 
 $$t=t_0+\frac{860\,(1-\eta)\,N_1}{K_tF_t}\le[t]\qquad(K_t:\text{kcal/m}^2\text{h·độ})$$
 
@@ -590,11 +594,11 @@ $$\sigma_\text{tx}=\frac{1{,}45\cdot10^6}{d_2}\sqrt{\frac{KN_2}{n_2d_1}}\le[\sig
 
 Thế $d_1=mq$, $d_2=mZ_2$ và $m=\dfrac{2A}{q+Z_2}$:
 
-$$\sigma_\text{tx}=\frac{512000}{Z_2/q}\sqrt{\left(\frac{Z_2/q+1}{A}\right)^3\frac{KN_2}{n_2}}\le[\sigma]_\text{tx}\tag{10.9}$$
+$$\sigma_\text{tx}=\frac{512\,000}{Z_2/q}\sqrt{\left(\frac{Z_2/q+1}{A}\right)^3\frac{KN_2}{n_2}}\le[\sigma]_\text{tx}\tag{10.9}$$
 
 Công thức thiết kế tính khoảng cách trục $A$:
 
-$$A\ge\left(\frac{Z_2}{q}+1\right)\sqrt[3]{\left(\frac{512000}{(Z_2/q)\,[\sigma]_\text{tx}}\right)^2\frac{KN_2}{n_2}}\tag{10.10}$$
+$$A\ge\left(\frac{Z_2}{q}+1\right)\sqrt[3]{\left(\frac{512\,000}{(Z_2/q)\,[\sigma]_\text{tx}}\right)^2\frac{KN_2}{n_2}}\tag{10.10}$$
 
 Muốn xác định được $A$ cần phải chọn trước $q$, nhưng lúc này chưa biết môđun nên chỉ có thể chọn sơ bộ $q_\text{sb}$. Sau khi tính được $m$, phải tra bảng 10.1 để xem $q$ và $m$ có thích hợp hay không. Nếu không thích hợp phải chọn lại $q$ và tính lại $A$. Để tiện cho tính toán thiết kế, thường sử dụng công thức (10.11) thay cho (10.10):
 
@@ -645,7 +649,7 @@ $$m\sqrt[3]q\ge247\sqrt[3]{\frac{KN_2}{y\,Z_2\,n_2\,[\sigma]_u}}\tag{10.14}$$
 3. Tại sao tính toán cho bộ truyền trục vít – bánh vít thường chỉ tính cho bánh vít?
 4. Trình bày công thức kiểm nghiệm bền theo ứng suất tiếp xúc và ứng suất uốn. Giải thích ý nghĩa của các đại lượng trong công thức đó.
 5. Nêu ý nghĩa các thông số $L$, $p$, $h_a$, $h_f$, $h$, $d_{f1}$, $d_1$, $d_{a1}$ của trục vít (hình 10.8).
-6. Cho bộ truyền: $m=3$, $q=12$, $Z_1=1$, $Z_2=30$, $n_1=1450$ vòng/phút. Xác định các đường kính, khoảng cách trục, chiều cao răng, tốc độ bánh vít và vận tốc trượt (làm ở mục Làm bài).
+6. Cho bộ truyền: $m=3$, $q=12$, $Z_1=1$, $Z_2=30$, $n_1=1\,450$ vòng/phút. Xác định các đường kính, khoảng cách trục, chiều cao răng, tốc độ bánh vít và vận tốc trượt (làm ở mục Làm bài).
 7. Nêu ý nghĩa các thông số $B$, $d_{f2}$, $d_2$, $d_{a2}$, $d_n$ của bánh vít.
 8. Phân tích lực lên các bộ truyền trục vít – bánh vít ở hình 10.12.
 
@@ -660,21 +664,22 @@ $$m\sqrt[3]q\ge247\sqrt[3]{\frac{KN_2}{y\,Z_2\,n_2\,[\sigma]_u}}\tag{10.14}$$
 - Mục 10.6.1: bản in ghi vật liệu rắn “đồng thanh nhôm sắt, đồng thanh nhôm thiết niken” và vật liệu mềm “đồng thanh nhôm thiết, đồng thanh nhôm thiết niken” → web “đồng thanh nhôm sắt, đồng thanh nhôm sắt niken” (rắn) và “đồng thanh thiếc, đồng thanh thiếc niken” (mềm).
 - Mục 10.7.2, bảng chọn vật liệu theo $v_t=5\div30$ m/s: bản in “đồng thanh thiết hoặc đồng thanh nhôm thiết” → web “đồng thanh thiếc hoặc đồng thanh thiếc niken” (khớp БрОНФ ở bảng 10.2).
 - Mục 10.7.3: bản in ghi $[\sigma]_\text{txqt}=1{,}5\sigma_u$ cho gang → web $1{,}5\sigma_\text{bu}$ (giới hạn bền uốn của gang, như mục 10.7.4).
+- Bảng 10.4, hàng $v_t=4$ m/s: bản in ghi $\rho$ từ “1°26′” → web “1°19′” ($\operatorname{arctg}0{,}023\approx1{,}318^\circ$, tức 1°19′).
 - Mục 10.8.2: bản in “Nếu $t>t_0$” → web “Nếu $t>[t]$” (so với nhiệt độ cho phép $[t]=75\div85$ °C).
 - Mục 10.9.2: bản in “lớn hơn bánh trụ răng nghiêng là $1{,}3d_1$ lần” → web “bằng $1{,}3d_1$” (như mục 10.9.1).
 - Trắc nghiệm, câu tốc độ quay của bánh vít: bản in ghi đơn vị “mm” → web “vòng/phút”.
 ::`,
     bai: [
-      { ten: "Câu ôn tập 6", loai: "Kích thước, tốc độ, vận tốc trượt", de: String.raw`Bộ truyền trục vít – bánh vít có $m=3$ mm, $q=12$, $Z_1=1$, $Z_2=30$. Trục vít quay $n_1=1450$ vòng/phút.`,
+      { ten: "Câu ôn tập 6", loai: "Kích thước, tốc độ, vận tốc trượt", de: String.raw`Bộ truyền trục vít – bánh vít có $m=3$ mm, $q=12$, $Z_1=1$, $Z_2=30$. Trục vít quay $n_1=1\,450$ vòng/phút.`,
         cau: [["$d_1$", "mm", 36, 0, "Trục vít dùng hệ số đường kính $q$, không dùng $Z_1$.", "d_1=mq=3\\cdot12=36", [[3, "Em lấy $mZ_1$. Trục vít phải dùng $q$."]]], ["$d_{a1}$", "mm", 42, 0, "Đỉnh ren cao $1m$ mỗi bên.", "d_{a1}=36+2\\cdot3=42", []], ["$d_{f1}$", "mm", 28.8, 1, "Chân ren sâu $1{,}2m$ mỗi bên, nên trừ $2{,}4m$.", "d_{f1}=36-2{,}4\\cdot3=28{,}8", [[28.5, "Em dùng $2{,}5m$ của bánh răng. Trục vít là $2{,}4m$."]], [], .004],
           ["$d_2$", "mm", 90, 0, "Bánh vít tính như bánh răng.", "d_2=mZ_2=3\\cdot30=90", []], ["$d_{a2}$", "mm", 96, 0, "Cộng $2m$.", "d_{a2}=90+6=96", []], ["$d_{f2}$", "mm", 82.8, 1, "Trừ $2{,}4m$.", "d_{f2}=90-7{,}2=82{,}8", [[82.5, "Em dùng $2{,}5m$ của bánh răng."]], [], .002], ["$d_n$", "mm", 102, 0, "$Z_1=1$ nên cộng $2m$.", "d_n=96+2\\cdot3=102", []],
-          ["$A$", "mm", 63, 0, "Nửa tổng hai đường kính chia.", "A=\\frac{3\\,(12+30)}{2}=63", [[126, "Em quên chia 2."]]], ["$h$", "mm", 6.6, 1, "Chiều cao ren và răng đều là $2{,}2m$.", "h=2{,}2\\cdot3=6{,}6", [[6.75, "$2{,}25m$ là của bánh răng."]], [], .01], ["$n_2$", "vòng/phút", 48.33, 2, "Tỉ số truyền $i=Z_2/Z_1=30$.", "n_2=\\frac{1450}{30}\\approx48{,}33", [[580, "Em dùng tỉ số $d_2/d_1$. Trục vít phải dùng $Z_2/Z_1$."]]], ["$v_t$", "m/s", 1450 * 3 * Math.sqrt(145) / 19100, 2, "Trượt dọc theo đường ren nên lớn hơn $v_1$ một chút.", "v_t=\\frac{1450\\cdot3\\sqrt{1^2+12^2}}{19100}\\approx2{,}74", []]], ket: "Vận tốc trượt ≈ 2,74 m/s (trong khoảng 2 ÷ 5 m/s): dùng vành đồng thanh nhôm sắt." },
-      { ten: "Bài 10.1", loai: "Kích thước, tốc độ, vận tốc trượt", de: String.raw`Bộ truyền trục vít – bánh vít có $m=4$ mm, $q=11$, $Z_1=2$, $Z_2=50$. Trục vít quay $n_1=1450$ vòng/phút.`,
+          ["$A$", "mm", 63, 0, "Nửa tổng hai đường kính chia.", "A=\\frac{3\\,(12+30)}{2}=63", [[126, "Em quên chia 2."]]], ["$h$", "mm", 6.6, 1, "Chiều cao ren và răng đều là $2{,}2m$.", "h=2{,}2\\cdot3=6{,}6", [[6.75, "$2{,}25m$ là của bánh răng."]], [], .01], ["$n_2$", "vòng/phút", 48.33, 2, "Tỉ số truyền $i=Z_2/Z_1=30$.", "n_2=\\frac{1\\,450}{30}\\approx48{,}33", [[580, "Em dùng tỉ số $d_2/d_1$. Trục vít phải dùng $Z_2/Z_1$."]]], ["$v_t$", "m/s", 1450 * 3 * Math.sqrt(145) / 19100, 2, "Trượt dọc theo đường ren nên lớn hơn $v_1$ một chút.", "v_t=\\frac{1\\,450\\cdot3\\sqrt{1^2+12^2}}{19\\,100}\\approx2{,}74", []]], ket: "Vận tốc trượt ≈ 2,74 m/s (trong khoảng 2 ÷ 5 m/s): dùng vành đồng thanh nhôm sắt." },
+      { ten: "Bài 10.1", loai: "Kích thước, tốc độ, vận tốc trượt", de: String.raw`Bộ truyền trục vít – bánh vít có $m=4$ mm, $q=11$, $Z_1=2$, $Z_2=50$. Trục vít quay $n_1=1\,450$ vòng/phút.`,
         cau: [["$i$", "", 25, 0, "Số răng chia số đầu mối ren.", "i=\\frac{50}{2}=25", [[4.545, "Đó là $d_2/d_1$. Trục vít không dùng tỉ số đường kính."]]], ["$d_1$", "mm", 44, 0, "Dùng $q$.", "d_1=4\\cdot11=44", [[8, "Em lấy $mZ_1$."]]], ["$d_{a1}$", "mm", 52, 0, "Cộng $2m$.", "d_{a1}=44+8=52", []], ["$d_{f1}$", "mm", 34.4, 1, "Trừ $2{,}4m$.", "d_{f1}=44-9{,}6=34{,}4", [[34, "Em dùng $2{,}5m$ của bánh răng."]], [], .005],
           ["$d_2$", "mm", 200, 0, "Như bánh răng.", "d_2=4\\cdot50=200", []], ["$d_{a2}$", "mm", 208, 0, "Cộng $2m$.", "d_{a2}=200+8=208", []], ["$d_{f2}$", "mm", 190.4, 1, "Trừ $2{,}4m$.", "d_{f2}=200-9{,}6=190{,}4", [[190, "Em dùng $2{,}5m$ của bánh răng."]], [], .001], ["$d_n$", "mm", 214, 0, "$Z_1=2$ nên cộng $1{,}5m$.", "d_n=208+1{,}5\\cdot4=214", [[216, "Cộng $2m$ chỉ dùng khi $Z_1=1$."]], [], .002],
-          ["$A$", "mm", 122, 0, "Nửa tổng.", "A=\\frac{4\\,(11+50)}{2}=122", []], ["$h$", "mm", 8.8, 1, "$h=2{,}2m$.", "h=2{,}2\\cdot4=8{,}8", [[9, "$2{,}25m$ là của bánh răng."]]], ["$n_2$", "vòng/phút", 58, 0, "Chia cho tỉ số truyền.", "n_2=\\frac{1450}{25}=58", []], ["$v_t$", "m/s", 1450 * 4 * Math.sqrt(125) / 19100, 3, "Dùng công thức (10.5).", "v_t=\\frac{1450\\cdot4\\sqrt{2^2+11^2}}{19100}\\approx3{,}395", []]] },
-      { ten: "Bài thêm 1", loai: "Lực trên bộ truyền", de: String.raw`Bộ truyền $m=4$ mm, $q=11$, $Z_1=2$, $Z_2=50$ (bài 10.1) nhận $N_1=2$ kW ở $n_1=1450$ vòng/phút. Hiệu suất $\eta=0{,}8$; $K=1$; $\alpha=20^\circ$. Tính các lực.<br>**Ghi chú của web:** bài này web thêm, không có trong bản in.`,
-        cau: [["$P_1=P_{a2}$", "N", 2 * 9.55e6 * 2 / (44 * 1450), 2, "Lực vòng trên trục vít dùng $N_1$, $n_1$, $d_1$.", "P_1=\\frac{2\\cdot9{,}55\\cdot10^6\\cdot2}{44\\cdot1450}\\approx598{,}75", []], ["$N_2$", "kW", 1.6, 2, "Một phần công suất mất vì ma sát.", "N_2=0{,}8\\cdot2=1{,}6", []], ["$P_2=P_{a1}$", "N", 2 * 9.55e6 * 1.6 / (200 * 58), 1, "Dùng công suất và tốc độ của bánh vít.", "P_2=\\frac{2\\cdot9{,}55\\cdot10^6\\cdot1{,}6}{200\\cdot58}\\approx2634{,}5", [[3293, "Em quên hiệu suất: phải dùng $N_2$, không dùng $N_1$."], [598.75, "Lực vòng hai bên không bằng nhau. $P_2$ bằng $P_{a1}$."]]], ["$P_r$", "N", 2 * 9.55e6 * 1.6 / (200 * 58) * Math.tan(20 * PI / 180), 1, "Tính từ $P_2$.", "P_r=2634{,}5\\operatorname{tg}20^\\circ\\approx958{,}9", [[217.9, "Lực hướng tâm tính từ $P_2$, không phải $P_1$."]]]] },
+          ["$A$", "mm", 122, 0, "Nửa tổng.", "A=\\frac{4\\,(11+50)}{2}=122", []], ["$h$", "mm", 8.8, 1, "$h=2{,}2m$.", "h=2{,}2\\cdot4=8{,}8", [[9, "$2{,}25m$ là của bánh răng."]]], ["$n_2$", "vòng/phút", 58, 0, "Chia cho tỉ số truyền.", "n_2=\\frac{1\\,450}{25}=58", []], ["$v_t$", "m/s", 1450 * 4 * Math.sqrt(125) / 19100, 3, "Dùng công thức (10.5).", "v_t=\\frac{1\\,450\\cdot4\\sqrt{2^2+11^2}}{19\\,100}\\approx3{,}395", []]] },
+      { ten: "Bài thêm 1", loai: "Lực trên bộ truyền", de: String.raw`Bộ truyền $m=4$ mm, $q=11$, $Z_1=2$, $Z_2=50$ (bài 10.1) nhận $N_1=2$ kW ở $n_1=1\,450$ vòng/phút. Hiệu suất $\eta=0{,}8$; $K=1$; $\alpha=20^\circ$. Tính các lực.<br>**Ghi chú của web:** bài này web thêm, không có trong bản in.`,
+        cau: [["$P_1=P_{a2}$", "N", 2 * 9.55e6 * 2 / (44 * 1450), 2, "Lực vòng trên trục vít dùng $N_1$, $n_1$, $d_1$.", "P_1=\\frac{2\\cdot9{,}55\\cdot10^6\\cdot2}{44\\cdot1\\,450}\\approx598{,}75", []], ["$N_2$", "kW", 1.6, 2, "Một phần công suất mất vì ma sát.", "N_2=0{,}8\\cdot2=1{,}6", []], ["$P_2=P_{a1}$", "N", 2 * 9.55e6 * 1.6 / (200 * 58), 1, "Dùng công suất và tốc độ của bánh vít.", "P_2=\\frac{2\\cdot9{,}55\\cdot10^6\\cdot1{,}6}{200\\cdot58}\\approx2\\,634{,}5", [[3293, "Em quên hiệu suất: phải dùng $N_2$, không dùng $N_1$."], [598.75, "Lực vòng hai bên không bằng nhau. $P_2$ bằng $P_{a1}$."]]], ["$P_r$", "N", 2 * 9.55e6 * 1.6 / (200 * 58) * Math.tan(20 * PI / 180), 1, "Tính từ $P_2$.", "P_r=2\\,634{,}5\\operatorname{tg}20^\\circ\\approx958{,}9", [[217.9, "Lực hướng tâm tính từ $P_2$, không phải $P_1$."]]]] },
       { ten: "Bài thêm 2", loai: "Hiệu suất và tự hãm", de: String.raw`Trục vít có $Z_1=1$, $q=12$, hệ số ma sát $f=0{,}05$. Tính góc vít, góc ma sát, hiệu suất khi trục vít dẫn và khi bánh vít dẫn ngược (chỉ kể ăn khớp), rồi cho biết có tự hãm không.<br>**Ghi chú của web:** bài này web thêm, không có trong bản in.`,
         cau: [["$\\lambda$", "độ", Math.atan(1 / 12) / PI * 180, 2, "Tam giác khai triển một vòng ren.", "\\lambda=\\operatorname{arctg}\\frac{1}{12}\\approx4{,}764^\\circ", []], ["$\\rho$", "độ", Math.atan(.05) / PI * 180, 2, "Góc ma sát.", "\\rho=\\operatorname{arctg}0{,}05\\approx2{,}862^\\circ", []], ["$\\eta$ (trục vít dẫn)", "", (1 / 12) / Math.tan(Math.atan(1 / 12) + Math.atan(.05)), 3, "Thay vào công thức hiệu suất.", "\\eta=\\frac{\\operatorname{tg}4{,}764^\\circ}{\\operatorname{tg}(4{,}764^\\circ+2{,}862^\\circ)}\\approx0{,}622", [[62.24, "Hiệu suất là số nhỏ hơn 1, hoặc ghi kèm dấu %."]]], ["$\\eta'$ (bánh vít dẫn ngược)", "", Math.tan(Math.atan(1 / 12) - Math.atan(.05)) * 12, 3, "Đảo vai: $\\eta'=\\dfrac{\\operatorname{tg}(\\lambda-\\rho)}{\\operatorname{tg}\\lambda}$.", "\\eta'=\\frac{\\operatorname{tg}(4{,}764^\\circ-2{,}862^\\circ)}{\\operatorname{tg}4{,}764^\\circ}\\approx0{,}398", [[(1 / 12) / Math.tan(Math.atan(1 / 12) + Math.atan(.05)), "Đó là hiệu suất khi trục vít dẫn. Khi bánh vít dẫn phải dùng $\\lambda-\\rho$."]]], ["Tự hãm? (1 có, 0 không)", "", 0, 0, "Tự hãm khi $\\lambda\\le\\rho$, tức $\\eta'\\le0$.", "4{,}764^\\circ>2{,}862^\\circ\\;\\Rightarrow\\;\\eta'>0\\;\\Rightarrow\\;\\text{không tự hãm}", [[1, "Góc vít lớn hơn góc ma sát nên bánh vít vẫn quay ngược được trục vít."]]]], ket: "Bộ truyền này không tự hãm: tải trên bánh vít có thể quay ngược trục vít. Ngay cả bộ truyền tự hãm ($\\lambda\\le\\rho$) cũng có thể mất tự hãm khi rung động hoặc hệ số ma sát giảm, nên thiết bị nâng vẫn phải có phanh và cơ cấu an toàn riêng." },
     ],
@@ -738,7 +743,7 @@ $$m\sqrt[3]q\ge247\sqrt[3]{\frac{KN_2}{y\,Z_2\,n_2\,[\sigma]_u}}\tag{10.14}$$
 - $P_{a1}$ sang phải, $P_2$ sang trái, bánh vít quay cùng chiều kim đồng hồ | Đây là kết quả khi dùng tay phải. Ren trên hình là ren trái.
 - $P_{a1}$ sang trái, $P_2$ sang phải, bánh vít quay cùng chiều kim đồng hồ | $P_2$ sang phải ở đáy bánh vít thì bánh quay ngược chiều kim đồng hồ.
 - Tất cả đều sai | Có một phương án đúng.
-? Bộ truyền có $m=5$, $q=10$, $Z_1=2$, $Z_2=30$, $n_1=1500$ vòng/phút. Đường kính mặt trụ lăn của trục vít:
+? Bộ truyền có $m=5$, $q=10$, $Z_1=2$, $Z_2=30$, $n_1=1\,500$ vòng/phút. Đường kính mặt trụ lăn của trục vít:
 - 30 mm | $d_1=mq$.
 - 40 mm | $d_1=mq$.
 + 50 mm | Đúng. $5\cdot10=50$.
@@ -753,8 +758,8 @@ $$m\sqrt[3]q\ge247\sqrt[3]{\frac{KN_2}{y\,Z_2\,n_2\,[\sigma]_u}}\tag{10.14}$$
 + 100 mm | Đúng. $5(10+30)/2=100$.
 - 150 mm | Đó là $d_2$.
 - 200 mm | Em quên chia 2.
-? Cùng bộ truyền trên ($Z_1=2$, $Z_2=30$, $n_1=1500$). Tốc độ quay của bánh vít:
-+ 100 vòng/phút | Đúng. $1500/15=100$.
+? Cùng bộ truyền trên ($Z_1=2$, $Z_2=30$, $n_1=1\,500$). Tốc độ quay của bánh vít:
++ 100 vòng/phút | Đúng. $1\,500/15=100$.
 - 150 vòng/phút | $i=30/2=15$.
 - 200 vòng/phút | $i=30/2=15$.
 - 250 vòng/phút | $i=30/2=15$.
@@ -777,14 +782,14 @@ Khoảng cách trục | A=\frac{m(q+Z_2)}{2} | mm
 Góc vít | \operatorname{tg}\lambda=\frac{Z_1}{q} | độ
 Bước ren, bước xoắn | p=\pi m\qquad S=Z_1p | mm
 Tỉ số truyền | i=\frac{n_1}{n_2}=\frac{Z_2}{Z_1} | không đơn vị
-Vận tốc trượt | v_t=\frac{v_1}{\cos\lambda}=\frac{n_1m\sqrt{Z_1^2+q^2}}{19100} | m/s
+Vận tốc trượt | v_t=\frac{v_1}{\cos\lambda}=\frac{n_1m\sqrt{Z_1^2+q^2}}{19\,100} | m/s
 Lực vòng trục vít | P_1=\frac{2\cdot9\,550\,000\,N_1}{d_1n_1}=P_{a2} | N, nhân thêm $K$ nếu đề cho
 Lực vòng bánh vít | P_2=\frac{2\cdot9\,550\,000\,N_2}{d_2n_2}=P_{a1} | N, $N_2=\eta N_1$
 Lực hướng tâm | P_{r1}=P_{r2}=P_2\operatorname{tg}\alpha | N
 Hiệu suất (trục vít dẫn) | \eta=\frac{\operatorname{tg}\lambda}{\operatorname{tg}(\lambda+\rho)} | $\rho=\operatorname{arctg}f$
 Hiệu suất (bánh vít dẫn ngược) | \eta'=\frac{\operatorname{tg}(\lambda-\rho)}{\operatorname{tg}\lambda} | $\eta'\le0$: không dẫn ngược được
 Điều kiện tự hãm | \lambda\le\rho | độ; vẫn phải có phanh ở thiết bị nâng
-Nhiệt độ dầu | t=t_0+\frac{3600(1-\eta)N_1}{K_tF_t}\le[t] | °C, $[t]=75\div85$`.replace(/\*\*/g, ""),
+Nhiệt độ dầu | t=t_0+\frac{3\,600(1-\eta)N_1}{K_tF_t}\le[t] | °C, $[t]=75\div85$`.replace(/\*\*/g, ""),
       them: String.raw`## Môđun và hệ số đường kính (ưu tiên)
 
 | $m$ | 3 | 4 | 5 | 6 | 7 | 8 | 10 | 12 | 16 | 20 |
@@ -793,7 +798,7 @@ Nhiệt độ dầu | t=t_0+\frac{3600(1-\eta)N_1}{K_tF_t}\le[t] | °C, $[t]=75\
 ## Hiệu suất sơ bộ
 
 | $Z_1$ | 1 | 2 | 3 | 4 |
-| $\eta$ | 0,70 – 0,75 | 0,75 – 0,82 | 0,82 – 0,87 | 0,87 – 0,92 |
+| $\eta$ | 0,70 ÷ 0,75 | 0,75 ÷ 0,82 | 0,82 ÷ 0,87 | 0,87 ÷ 0,92 |
 
 ## Tìm chiều lực (trục vít dẫn)
 

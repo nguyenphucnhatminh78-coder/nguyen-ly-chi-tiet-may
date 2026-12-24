@@ -27,7 +27,7 @@
   const hop = (V, coD) => V.khung(430, 300, coD ? "Mối hàn hỗn hợp: hai đường dọc và một đường ngang" : "Mối hàn chồng dọc: hai đường hàn song song với lực", m => {
     const { R, L, T } = V;
     return R(80, 62, 190, 24, { f: m.gach }) + R(170, 38, 190, 24, { f: m.gachx }) + (coD ? L("M170 38V62H146Z", { f: MH }) : "") + keo(76, 74, 364, 50, V, m) + T(322, 32, "δ", { i: 1 }) + L("M310 20V37M310 80V63", { ...KT, m: hai(m) })
-      + R(80, 140, 200, 140, { f: "#e6ebf4" }) + R(170, 162, 190, 96, { f: "#d3e2fa" }) + vay(170, 144, 110, 18, V) + vay(170, 258, 110, 18, V) + (coD ? vay(152, 162, 18, 96, V, 1) : "") + L("M170 212H280", { ...KT, m: hai(m) }) + T(226, 206, "l", { i: 1 }) + T(233, 210, "d", { i: 1, s: 10 }) + L("M322 162V258", { ...KT, m: hai(m) }) + T(332, 214, "lₙ", { a: "start", i: 1 }) + uon(74, 366, 122, V, m);
+      + R(80, 140, 200, 140, { f: "#e6ebf4" }) + R(170, 162, 190, 96, { f: "#d3e2fa" }) + vay(170, 144, 110, 18, V) + vay(170, 258, 110, 18, V) + (coD ? vay(152, 162, 18, 96, V, 1) : "") + L("M170 212H280", { ...KT, m: hai(m) }) + T(226, 206, V.sub("l", "d"), { i: 1 }) + L("M322 162V258", { ...KT, m: hai(m) }) + T(332, 214, V.sub("l", "n"), { a: "start", i: 1 }) + uon(74, 366, 122, V, m);
   });
   const TC = 96;
 
@@ -158,7 +158,7 @@ Hàn là quá trình ghép hai hoặc nhiều tấm (thường là kim loại ho
 
 #### a) Ưu điểm
 
-- Kết cấu hàn nhẹ hơn mối ghép đinh tán: giảm được khoảng 15–30% kim loại so với đinh tán, tiết kiệm khoảng 30–50% so với đúc.
+- Kết cấu hàn nhẹ hơn mối ghép đinh tán: giảm được khoảng 15 ÷ 30% kim loại so với đinh tán, tiết kiệm khoảng 30 ÷ 50% so với đúc.
 - Đảm bảo sức bền đều, vật liệu được sử dụng hợp lý.
 - Có thể phục hồi một phần chi tiết bị mòn hoặc bị gãy.
 
@@ -288,19 +288,19 @@ $$\tau_c=\frac{P}{0{,}7\,\delta(2l_d+l_n)}+\frac{M_u}{0{,}7\,\delta\left(l_d\,l_
 
     bai: [
       { ten: "Bài tập 5.1", loai: "Lực kéo lớn nhất", hinh: "5.13", de: "Hai tấm thép CT3 tiết diện $b\\times\\delta=200\\times 12\\ \\mathrm{mm^2}$ nối bằng hàn giáp mối, chịu lực kéo $P$ (không có mômen uốn). $[\\sigma_k]=160\\ \\mathrm{N/mm^2}$. Tính lực kéo lớn nhất.",
-        cau: [["Lực kéo lớn nhất $P$", "kN", 384, 1, "Hàn giáp mối chịu kéo nên dùng công thức (5.1), tiết diện là cả $b\\cdot\\delta$, không nhân 0,7.", "P\\le b\\,\\delta[\\sigma_k]=200\\cdot 12\\cdot 160=384000\\ \\mathrm{N}=384\\ \\mathrm{kN}", [[384 * .7, "0,7 chỉ dùng cho hàn chồng. Hàn giáp mối dùng cả bề dày."], [384000, "Số đúng nhưng đang là N; ô này cần kN."]], [], .01, { gh: "max" }]],
-        ket: "$P_{max}=384000$ N $=384$ kN.<br><b>Ghi chú của web:</b> bản in ghi $P=384\\cdot 10^6$ N; đúng là $200\\cdot 12\\cdot 160=384\\cdot 10^3$ N." },
+        cau: [["Lực kéo lớn nhất $P$", "kN", 384, 1, "Hàn giáp mối chịu kéo nên dùng công thức (5.1), tiết diện là cả $b\\cdot\\delta$, không nhân 0,7.", "P\\le b\\,\\delta[\\sigma_k]=200\\cdot 12\\cdot 160=384\\,000\\ \\mathrm{N}=384\\ \\mathrm{kN}", [[384 * .7, "0,7 chỉ dùng cho hàn chồng. Hàn giáp mối dùng cả bề dày."], [384000, "Số đúng nhưng đang là N; ô này cần kN."]], [], .01, { gh: "max" }]],
+        ket: "$P_{max}=384\\,000$ N $=384$ kN.<br><b>Ghi chú của web:</b> bản in ghi $P=384\\cdot 10^6$ N; đúng là $200\\cdot 12\\cdot 160=384\\cdot 10^3$ N." },
       { ten: "Bài tập 5.2", loai: "Mối hàn hỗn hợp chịu kéo và uốn", hinh: "5.16", de: "Mối hàn gồm hai đường dọc $l_d=180$ mm và một đường ngang $l_n=200$ mm. Tấm thép CT3 dày $\\delta=10$ mm, $P=336$ kN, $M_u=2{,}88$ kN·m, $[\\tau_c]=96\\ \\mathrm{N/mm^2}$. Kiểm tra bền.<br>**Ghi chú của web:** đề trên web khác bản in. Bản in cho $P=336\\cdot 10^2$ N, $M_u=288\\cdot 10^3$ N·m, $\\delta=10$ mm, thép CT3 $\\sigma_k=160\\ \\mathrm{N/mm^2}$ và yêu cầu xác định $l_d$, $l_n$ (không có đáp số). Web cho sẵn $l_d$, $l_n$ để bài có một đáp số, đổi số liệu tải ($M_u$ của bản in có vẻ in sai đơn vị, quá lớn với tấm dày 10 mm) và lấy $[\\tau_c]=0{,}6\\cdot 160=96\\ \\mathrm{N/mm^2}$.",
         cau: [
-          ["Ứng suất do lực kéo", "N/mm²", 336000 / (7 * 560), 1, "Lực kéo chia cho toàn bộ chiều dài hàn $2l_d+l_n=560$ mm.", "\\tau_P=\\frac{P}{0{,}7\\delta(2l_d+l_n)}=\\frac{336000}{0{,}7\\cdot 10\\cdot 560}\\approx 85{,}71\\ \\mathrm{N/mm^2}", [[336000 / (7 * 380), "Có hai đường dọc: 2·180 + 200 = 560 mm."], [60, "Em quên nhân 0,7: đường hàn góc được tính trên tiết diện dày 0,7δ."]]],
-          ["Ứng suất do mômen uốn", "N/mm²", 2.88e6 / (7 * (36000 + 40000 / 6)), 2, "Đổi $2{,}88$ kN·m $=2{,}88\\cdot 10^6$ N·mm. Hai đường dọc tạo ngẫu lực với cánh tay đòn $l_n$, đường ngang chịu uốn như dầm.", "\\tau_M=\\frac{2880000}{0{,}7\\cdot 10\\left(180\\cdot 200+\\frac{200^2}{6}\\right)}\\approx 9{,}64\\ \\mathrm{N/mm^2}", [[2.88e6 / (7 * 36000), "Em quên phần đường hàn ngang: cộng thêm lₙ²/6."]]],
+          ["Ứng suất do lực kéo", "N/mm²", 336000 / (7 * 560), 1, "Lực kéo chia cho toàn bộ chiều dài hàn $2l_d+l_n=560$ mm.", "\\tau_P=\\frac{P}{0{,}7\\delta(2l_d+l_n)}=\\frac{336\\,000}{0{,}7\\cdot 10\\cdot 560}\\approx 85{,}71\\ \\mathrm{N/mm^2}", [[336000 / (7 * 380), "Có hai đường dọc: 2·180 + 200 = 560 mm."], [60, "Em quên nhân 0,7: đường hàn góc được tính trên tiết diện dày 0,7δ."]]],
+          ["Ứng suất do mômen uốn", "N/mm²", 2.88e6 / (7 * (36000 + 40000 / 6)), 2, "Đổi $2{,}88$ kN·m $=2{,}88\\cdot 10^6$ N·mm. Hai đường dọc tạo ngẫu lực với cánh tay đòn $l_n$, đường ngang chịu uốn như dầm.", "\\tau_M=\\frac{2\\,880\\,000}{0{,}7\\cdot 10\\left(180\\cdot 200+\\frac{200^2}{6}\\right)}\\approx 9{,}64\\ \\mathrm{N/mm^2}", [[2.88e6 / (7 * 36000), "Em quên phần đường hàn ngang: cộng thêm lₙ²/6."]]],
           ["Ứng suất tổng", "N/mm²", 336000 / (7 * 560) + 2.88e6 / (7 * (36000 + 40000 / 6)), 1, "Kéo và uốn xảy ra đồng thời nên cộng lại.", "\\tau_c=\\tau_P+\\tau_M\\approx 85{,}71+9{,}64\\approx 95{,}36\\ \\mathrm{N/mm^2}\\le 96"]
         ], ket: "$\\tau_c\\approx 95{,}4<[\\tau_c]=96\\ \\mathrm{N/mm^2}$: thỏa điều kiện bền; ứng suất đạt khoảng 99% giá trị cho phép." },
       { ten: "Bài tập 5.3", loai: "Kiểm tra mối hàn ngang", hinh: "5.15", de: "Hai tấm thép CT2 tiết diện $b\\times\\delta=200\\times 10$ mm hàn chồng bằng hai đường hàn ngang, hàn tay, que hàn Э42, chỉ chịu lực kéo $P=300$ kN. Thép CT2 có $[\\sigma_k]=140\\ \\mathrm{N/mm^2}$; hàn tay que Э42 lấy $[\\tau_c]=0{,}6[\\sigma_k]$.<br>**Ghi chú của web:** đề trên web khác bản in. Bản in không cho ứng suất cho phép và chỉ yêu cầu kiểm tra an toàn; web thêm $[\\sigma_k]=140\\ \\mathrm{N/mm^2}$ (CT2), quy ước $[\\tau_c]=0{,}6[\\sigma_k]$ và câu 3 (hàn thêm hai đường dọc).",
         cau: [
           ["Ứng suất cắt cho phép $[\\tau_c]$", "N/mm²", 84, 1, "Ứng suất cắt cho phép của mối hàn tay nhỏ hơn ứng suất kéo cho phép của thép tấm, nên nhân hệ số 0,6.", "[\\tau_c]=0{,}6\\cdot 140=84\\ \\mathrm{N/mm^2}"],
-          ["Ứng suất cắt trong mối hàn", "N/mm²", 300000 / 2800, 1, "Hai đường hàn, mỗi đường dài bằng bề rộng tấm: $l_n=b=200$ mm.", "\\tau_c=\\frac{300000}{2\\cdot 0{,}7\\cdot 10\\cdot 200}\\approx 107{,}1\\ \\mathrm{N/mm^2}", [[300000 / 1400, "Hình có hai đường hàn, phải chia cho 2."], [75, "Em quên nhân 0,7 cho bề dày đường hàn."]]],
-          ["Hàn thêm hai đường dọc: chiều dài nhỏ nhất mỗi đường $l_d$", "mm", (300000 / (7 * 84) - 400) / 2, 1, "Cộng khả năng chịu lực của mọi đường hàn như (5.10): tổng chiều dài $2l_n+2l_d$ phải đủ để $\\tau_c\\le[\\tau_c]$.", "2l_n+2l_d\\ge\\frac{P}{0{,}7\\delta[\\tau_c]}=\\frac{300000}{0{,}7\\cdot 10\\cdot 84}\\approx 510{,}2\\;\\Rightarrow\\;l_d\\ge\\frac{510{,}2-400}{2}\\approx 55{,}1\\ \\mathrm{mm}\\;\\Rightarrow\\;l_d=60\\ \\mathrm{mm}", [[300000 / (7 * 84) / 2, "Hai đường ngang dài 2 · 200 = 400 mm đã chịu một phần lực. Trừ 400 trước rồi mới chia 2."], [(300000 / (7 * 84) - 200) / 2, "Có hai đường ngang: 2 · 200 = 400 mm."]], [[60, "Đúng, 60 mm là trị số chọn. Tính ra tối thiểu khoảng 55,1 mm, làm tròn lên."]], .01, { gh: "min" }]
+          ["Ứng suất cắt trong mối hàn", "N/mm²", 300000 / 2800, 1, "Hai đường hàn, mỗi đường dài bằng bề rộng tấm: $l_n=b=200$ mm.", "\\tau_c=\\frac{300\\,000}{2\\cdot 0{,}7\\cdot 10\\cdot 200}\\approx 107{,}1\\ \\mathrm{N/mm^2}", [[300000 / 1400, "Hình có hai đường hàn, phải chia cho 2."], [75, "Em quên nhân 0,7 cho bề dày đường hàn."]]],
+          ["Hàn thêm hai đường dọc: chiều dài nhỏ nhất mỗi đường $l_d$", "mm", (300000 / (7 * 84) - 400) / 2, 1, "Cộng khả năng chịu lực của mọi đường hàn như (5.10): tổng chiều dài $2l_n+2l_d$ phải đủ để $\\tau_c\\le[\\tau_c]$.", "2l_n+2l_d\\ge\\frac{P}{0{,}7\\delta[\\tau_c]}=\\frac{300\\,000}{0{,}7\\cdot 10\\cdot 84}\\approx 510{,}2\\;\\Rightarrow\\;l_d\\ge\\frac{510{,}2-400}{2}\\approx 55{,}1\\ \\mathrm{mm}\\;\\Rightarrow\\;l_d=60\\ \\mathrm{mm}", [[300000 / (7 * 84) / 2, "Hai đường ngang dài 2 · 200 = 400 mm đã chịu một phần lực. Trừ 400 trước rồi mới chia 2."], [(300000 / (7 * 84) - 200) / 2, "Có hai đường ngang: 2 · 200 = 400 mm."]], [[60, "Đúng, 60 mm là trị số chọn. Tính ra tối thiểu khoảng 55,1 mm, làm tròn lên."]], .01, { gh: "min" }]
         ], ket: "$107{,}1>84$: hai đường hàn ngang chưa thỏa điều kiện bền. Hàn thêm hai đường dọc, mỗi đường ít nhất 55,1 mm; chọn $l_d=60$ mm ($\\le 50\\delta=500$ mm)." }
     ],
 
@@ -344,7 +344,7 @@ $$\tau_c=\frac{P}{0{,}7\,\delta(2l_d+l_n)}+\frac{M_u}{0{,}7\,\delta\left(l_d\,l_
 - Không đảm bảo sức bền đều | Ngược lại, hàn đảm bảo sức bền đều.
 - Khó tự động hóa | Ngược lại, hàn dễ tự động hóa.
 + Khó kiểm tra được khuyết tật | Khuyết tật nằm bên trong, cần thiết bị chuyên dùng.
-- Tốn nhiều vật liệu | Ngược lại, hàn tiết kiệm 15–30% so với đinh tán.
+- Tốn nhiều vật liệu | Ngược lại, hàn tiết kiệm 15 ÷ 30% so với đinh tán.
 ? Mối ghép hàn có ưu điểm nào?
 - Phục hồi được các chi tiết bị hỏng (1) | Đúng nhưng chưa đủ.
 - Ít tốn vật liệu (2) | Đúng nhưng chưa đủ.
@@ -366,10 +366,10 @@ $$\tau_c=\frac{P}{0{,}7\,\delta(2l_d+l_n)}+\frac{M_u}{0{,}7\,\delta\left(l_d\,l_
 + Hình a và hình c | Hai tấm vuông góc với nhau: chữ T và chữ L.
 - Hình b và hình d | Hai hình này các tấm song song với nhau.
 ? Mối hàn thường thích hợp cho loại thép nào?
-- Vừa carbon | Đúng nhưng thiếu thép ít carbon.
-+ Ít và vừa carbon | Càng ít carbon càng dễ hàn, ít nứt.
-- Cao carbon | Nhiều carbon thì mối hàn giòn, dễ nứt.
-- Cao và vừa carbon | Thép cao carbon khó hàn.
+- Vừa cacbon | Đúng nhưng thiếu thép ít cacbon.
++ Ít và vừa cacbon | Càng ít cacbon càng dễ hàn, ít nứt.
+- Cao cacbon | Nhiều cacbon thì mối hàn giòn, dễ nứt.
+- Cao và vừa cacbon | Thép cao cacbon khó hàn.
 ? {bon2} Hình nào là mối ghép hàn?
 - Hình a | Mối ghép đinh tán.
 + Hình b | Có đường hàn vảy cá ở mép tấm.
@@ -395,7 +395,7 @@ Nhân 0,7 cho hàn giáp mối | Hàn giáp mối lấp đầy cả bề dày, d
 Quên số đường hàn | Hàn dọc và hàn ngang thường có 2 đường. Nhìn hình rồi đếm.
 Lẫn lộn dọc và ngang | Dọc: đường hàn song song với lực. Ngang: vuông góc với lực.
 Dùng [σ] cho hàn chồng | Hàn chồng tính theo cắt nên so với [τ].
-Mômen chưa đổi đơn vị | 1 kN·m = 1 000 000 N·mm.
+Mômen chưa đổi đơn vị | 1 kN·m = 1 000 000 N·mm.
 Làm tròn chiều dài hàn xuống | Chiều dài tính được là giới hạn dưới: chọn trị số lớn hơn hoặc bằng.`
     }
   });

@@ -32,14 +32,14 @@
     { ten: "Đai truyền chuyển động", keo: ["n1"], bai: `
       <p>Bánh dẫn (bên trái) nối với động cơ. Nó quay, <b>ma sát</b> kéo dây đai chạy theo, rồi dây đai lại nhờ ma sát kéo bánh bị dẫn quay.</p>
       <p>Bánh dẫn quay theo chiều kim đồng hồ, kéo dây về phía mình ở nhánh dưới, nên nhánh dưới là <b>nhánh căng</b>. Nhánh trên được nhả ra, là <b>nhánh chùng</b>.</p>
-      <div class="f" data-x="v_1=\\frac{\\pi\\cdot D_1\\cdot n_1}{60\\cdot 1000}\\;(\\mathrm{m/s})"></div>
-      <p class="small">$D_1$ tính bằng mm, $n_1$ bằng vòng/phút. Số 60 đổi phút ra giây, số 1000 đổi mm ra m.</p>`,
+      <div class="f" data-x="v_1=\\frac{\\pi\\cdot D_1\\cdot n_1}{60\\cdot 1\\,000}\\;(\\mathrm{m/s})"></div>
+      <p class="small">$D_1$ tính bằng mm, $n_1$ bằng vòng/phút. Số 60 đổi phút ra giây, số 1 000 đổi mm ra m.</p>`,
       hoi: ["Muốn đai chạy nhanh gấp đôi mà giữ nguyên bánh đai, em làm gì?", [["Tăng $n_1$ gấp đôi", 1, "Đúng. $v_1$ tỉ lệ thuận với $n_1$."], ["Tăng khoảng cách trục $A$", 0, "$A$ không có trong công thức $v_1$. Trục xa hơn thì dây dài hơn, nhưng vẫn chạy nhanh như cũ."], ["Căng đai hơn", 0, "Căng đai làm tăng ma sát, không đổi tốc độ của bánh dẫn."]]],
-      so: r => [`v_1=\\frac{\\pi\\cdot ${s(v.D1)}\\cdot ${s(v.n1)}}{60\\cdot 1000}${kq(r.v1)}\\ \\mathrm{m/s}`] },
+      so: r => [`v_1=\\frac{\\pi\\cdot ${s(v.D1)}\\cdot ${s(v.n1)}}{60\\cdot 1\\,000}${kq(r.v1)}\\ \\mathrm{m/s}`] },
     { ten: "Tỉ số truyền i", keo: ["D1", "D2", "n1"], bai: `
       <p>Cùng một đoạn dây đi qua hai bánh. Bánh lớn có chu vi dài hơn nên quay được ít vòng hơn: <b>bánh lớn quay chậm</b>.</p>
       <div class="f" data-x="i=\\frac{n_1}{n_2}=\\frac{D_2}{D_1\\,(1-\\xi)}"></div>
-      <p>$\\xi$ là hệ số trượt, thường 0,01–0,02. Khi truyền tải, đai co giãn nên có trượt đàn hồi: bánh bị dẫn quay chậm hơn một chút so với tính theo đường kính. Đề ghi "bỏ qua trượt" thì lấy $\\xi=0$. Mô phỏng này lấy $\\xi=0{,}02$.</p>`,
+      <p>$\\xi$ là hệ số trượt, thường 0,01 ÷ 0,02. Khi truyền tải, đai co giãn nên có trượt đàn hồi: bánh bị dẫn quay chậm hơn một chút so với tính theo đường kính. Đề ghi "bỏ qua trượt" thì lấy $\\xi=0$. Mô phỏng này lấy $\\xi=0{,}02$.</p>`,
       hoi: ["Bánh bị dẫn to gấp 3 bánh dẫn, bỏ qua trượt. Bánh bị dẫn quay thế nào?", [["Nhanh gấp 3 lần", 0, "Ngược lại. Một vòng của bánh lớn cần đoạn dây dài gấp 3, nên bánh lớn quay chậm hơn."], ["Chậm đi 3 lần", 1, "Đúng. $i=D_2/D_1=3$ nên $n_2=n_1/3$."], ["Bằng nhau, vì chung một dây", 0, "Hai bánh có chung tốc độ dây (m/s), không chung số vòng quay (vòng/phút)."]]],
       so: r => [`i=\\frac{${s(v.D2)}}{${s(v.D1)}\\,(1-0{,}02)}${kq(r.i, 3)}`, `n_2=\\frac{n_1\\,D_1\\,(1-\\xi)}{D_2}=\\frac{${s(v.n1)}\\cdot ${s(v.D1)}\\cdot 0{,}98}{${s(v.D2)}}${kq(r.n2, 1)}\\ \\mathrm{vòng/phút}`] },
     { ten: "Góc ôm α₁", keo: ["D1", "D2", "A"], bai: `
@@ -55,13 +55,13 @@
     { ten: "Chiều dài đai L", keo: ["D1", "D2", "A"], bai: `
       <p>Đi một vòng theo dây đai: hai đoạn thẳng, nửa vòng quanh bánh nhỏ, nửa vòng quanh bánh lớn, cộng một ít vì hai đoạn thẳng nằm nghiêng.</p>
       <div class="f" data-x="L\\approx\\underbrace{2A}_{\\text{hai đoạn thẳng}}+\\underbrace{\\frac{\\pi}{2}(D_1+D_2)}_{\\text{2 nửa vòng}}+\\underbrace{\\frac{(D_2-D_1)^2}{4A}}_{\\text{phần nghiêng}}"></div>
-      <p>Đây là công thức gần đúng (8.2) của giáo trình, sai khác rất nhỏ so với chiều dài đo đúng trên hình (dòng "chính xác" bên dưới hình). Đai thang bán theo chiều dài tiêu chuẩn (400, 450, 500, … 2000, 2240, 2500 mm…). Tính ra $L$ rồi chọn trị số tiêu chuẩn gần đó, sau đó <b>tính lại $A$</b> theo $L$ đã chọn.</p>`,
+      <p>Đây là công thức gần đúng (8.2) của giáo trình, sai khác rất nhỏ so với chiều dài đo đúng trên hình (dòng "chính xác" bên dưới hình). Đai thang bán theo chiều dài tiêu chuẩn (400, 450, 500, … 2 000, 2 240, 2 500 mm…). Tính ra $L$ rồi chọn trị số tiêu chuẩn gần đó, sau đó <b>tính lại $A$</b> theo $L$ đã chọn.</p>`,
       hoi: ["Hai bánh bằng nhau ($D_1=D_2$) thì số hạng nào mất đi?", [["$2A$", 0, "Hai đoạn dây thẳng vẫn còn đó."], ["Số hạng có $\\pi$", 0, "Dây vẫn ôm nửa vòng ở mỗi bánh."], ["Số hạng $(D_2-D_1)^2$", 1, "Đúng. Hai đoạn thẳng song song với đường tâm nên không còn phần nghiêng."]]],
       so: r => [`L\\approx 2\\cdot ${s(v.A)}+\\frac{\\pi}{2}(${s(v.D1)}+${s(v.D2)})+\\frac{(${s(v.D2)}-${s(v.D1)})^2}{4\\cdot ${s(v.A)}}`, `\\phantom{L}${kq(r.L, 0)}\\ \\mathrm{mm}\\quad\\text{(8.2)}`,
         `\\text{Chính xác: }L=2A\\cos\\beta+\\frac{\\pi}{2}(D_1+D_2)+\\beta\\,(D_2-D_1)${kq(r.Lx, 0)}\\ \\mathrm{mm}`] },
     { ten: "Lực và sự trượt", keo: ["N", "S0", "D1", "n1"], bai: `
       <p>Lúc máy đứng yên, hai nhánh căng như nhau: $S_0$. Khi truyền lực vòng $P$, một nhánh căng thêm $P/2$, nhánh kia chùng đi $P/2$.</p>
-      <div class="f" data-x="P=\\frac{1000\\,N}{v_1}"></div>
+      <div class="f" data-x="P=\\frac{1\\,000\\,N}{v_1}"></div>
       <div class="f" data-x="S_1=S_0+\\frac{P}{2}\\qquad S_2=S_0-\\frac{P}{2}"></div>
       <p>Đai có trượt trơn hay không thì xem hệ số kéo, so với trị số tới hạn $\\varphi_0$ (0,6 với đai da và đai vải cao su):</p>
       <div class="f" data-x="\\varphi=\\frac{P}{2S_0}\\le\\varphi_0"></div>
@@ -69,7 +69,7 @@
       <p class="note"><b>Lưu ý:</b> dây đai chỉ chịu kéo, không chịu nén. Nếu tính ra $S_2\\le 0$ (tức $P\\ge 2S_0$) thì kết quả đã vượt phạm vi khả thi của mô hình: lực âm đó không có thật. Thực tế đai trượt trơn toàn phần trên bánh, bánh bị dẫn chậm hẳn hoặc dừng. Kéo thử $N=12$ kW, $S_0=100$ N.</p>`,
       hoi: ["Máy đang chạy tốt, sau vài tháng đai bị dãn nên $S_0$ giảm. Chuyện gì dễ xảy ra?", [["Đai trượt trơn", 1, "Đúng. $P$ giữ nguyên mà $S_0$ giảm thì $\\varphi$ tăng, vượt $\\varphi_0$ là đai trượt. Kéo thử $S_0$ xuống."], ["Đai bền hơn vì đỡ căng", 0, "Lực trên trục có giảm, nhưng đai trượt sẽ nóng và mòn rất nhanh."], ["Không đổi gì", 0, "$\\varphi$ có $S_0$ ở mẫu số nên thay đổi ngay."]]],
       so: r => {
-        const P2 = r.P / 2, ct = [`P=\\frac{1000\\cdot ${s(v.N, 1)}}{${s(r.v1)}}${kq(r.P, 0)}\\ \\mathrm{N},\\quad \\frac{P}{2}${kq(P2, 0)}\\ \\mathrm{N}`,
+        const P2 = r.P / 2, ct = [`P=\\frac{1\\,000\\cdot ${s(v.N, 1)}}{${s(r.v1)}}${kq(r.P, 0)}\\ \\mathrm{N},\\quad \\frac{P}{2}${kq(P2, 0)}\\ \\mathrm{N}`,
           `S_1=${s(v.S0)}+${s(P2, 0)}${kq(r.S1, 0)}\\ \\mathrm{N},\\quad S_2=${s(v.S0)}-${s(P2, 0)}${kq(r.S2, 0)}\\ \\mathrm{N}${r.mat ? "\\le 0" : ""}`,
           `\\varphi=\\frac{${s(r.P, 0)}}{2\\cdot ${s(v.S0)}}${kq(r.phi, 3)}\\ ${r.phi <= PHI0 ? "\\le" : ">"}\\ \\varphi_0=0{,}6`];
         return ct;
@@ -77,8 +77,8 @@
     { ten: "Số vòng chạy u", keo: ["n1", "D1", "A"], bai: `
       <p>Mỗi lần dây uốn qua bánh đai là một lần mỏi. Trong một giây dây chạy hết bao nhiêu vòng thì gọi là số vòng chạy $u$. $u$ càng lớn, đai càng mau hỏng.</p>
       <div class="f" data-x="u=\\frac{v_1}{L}\\le [u]"></div>
-      <p>$[u]$ = 3–5 với đai dẹt, $[u]$ = 10 với đai thang.</p>
-      <p class="note"><b>Dễ sai:</b> $v_1$ là m/s nên $L$ phải đổi ra <b>mét</b>. Quên đổi thì $u$ nhỏ đi 1000 lần.</p>`,
+      <p>$[u]$ = 3 ÷ 5 với đai dẹt, $[u]$ = 10 với đai thang.</p>
+      <p class="note"><b>Dễ sai:</b> $v_1$ là m/s nên $L$ phải đổi ra <b>mét</b>. Quên đổi thì $u$ nhỏ đi 1 000 lần.</p>`,
       hoi: ["$u$ vượt quá $[u]$. Cách sửa nào hợp lý?", [["Dùng dây dài hơn", 1, "Đúng. $L$ ở mẫu số: dây dài hơn thì mỗi giây chạy ít vòng hơn. Tăng $A$ để dùng dây dài hơn."], ["Dùng dây ngắn hơn", 0, "Dây ngắn thì mỗi giây chạy nhiều vòng hơn, mau mỏi hơn."], ["Tăng công suất", 0, "Công suất không có trong công thức $u$."]]],
       so: r => [`u=\\frac{v_1}{L}=\\frac{${s(r.v1)}}{${s(r.L / 1000, 3)}}${kq(r.u)}\\ \\text{vòng/giây}`] }
   ];
@@ -183,7 +183,7 @@
       return `<p><b>${chu(`Không khả thi: $S_2\\approx ${s(r.S2, 0)}$ N $\\le 0$, vượt phạm vi của mô hình.`)}</b></p><p>${chu(`Đai không chịu nén nên lực âm này không có thật; (8.4) chỉ dùng khi $P<2S_0$, không lấy $S_2=0$ rồi tính tiếp. Thực tế đai trượt trơn toàn phần trên ${banhTruot} (góc ôm nhỏ hơn), bánh bị dẫn chậm hẳn hoặc dừng (hình minh họa định tính). Cần $S_0\\ge\\frac{P}{2\\varphi_0}\\approx ${s(r.P / (2 * PHI0), 0)}$ N, hoặc giảm $N$, hoặc tăng $v_1$.`)}</p>`;
     }
     const canh = r.mat ? `<p class="small">${chu(`Với $N$ và $S_0$ đang chọn, $S_2\\le 0$: vượt phạm vi khả thi của mô hình. Hình minh họa đai trượt toàn phần. Xem bước 5.`)}</p>` : "";
-    if (b === 5) return `<p><b>${r.u <= 5 ? "Đạt với đai thang; với đai dẹt cần so với [u] = 3–5 của đề." : r.u <= 10 ? "Đạt với đai thang, không đạt với đai dẹt." : "Vượt [u] của cả đai dẹt và đai thang: đai mau hỏng vì mỏi."}</b></p>` + canh;
+    if (b === 5) return `<p><b>${r.u <= 5 ? "Đạt với đai thang; với đai dẹt cần so với [u] = 3 ÷ 5 của đề." : r.u <= 10 ? "Đạt với đai thang, không đạt với đai dẹt." : "Vượt [u] của cả đai dẹt và đai thang: đai mau hỏng vì mỏi."}</b></p>` + canh;
     return canh;
   }
   function xoay() {

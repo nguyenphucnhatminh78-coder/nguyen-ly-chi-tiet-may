@@ -179,7 +179,8 @@
   var UNIT_SRC = UBASE + "(?:[·/]" + UBASE + ")*";
   var T = {
     ws: /[ \u00a0\t]+/y,
-    num: /\d+(?:[.,]\d+)*/y,
+    // Số có nhóm nghìn bằng khoảng trắng hẹp (U+202F, như Web.so): "1 460", "9 550 000"
+    num: /\d{1,3}(?:\u202F\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)*/y,
     sup: /[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/y,
     unit: new RegExp(UNIT_SRC + "(?![\\p{L}\\p{N}])", "yu"),
     punit: new RegExp("\\((" + UNIT_SRC + ")\\)", "yu"),
@@ -219,7 +220,7 @@
     }
     return out;
   }
-  function numTex(s) { return s.replace(/,/g, "{,}"); }
+  function numTex(s) { return s.replace(/,/g, "{,}").replace(/\u202F/g, "\\,"); }
 
   // Đọc nội dung một khối thành chuỗi: chữ giữ nguyên, ký hiệu KaTeX = ATOM, phần tử khác = ngắt
   function isAtomEl(el) {

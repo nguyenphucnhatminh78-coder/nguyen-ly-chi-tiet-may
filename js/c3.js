@@ -6,6 +6,8 @@
      Cần C có màu riêng (hồng đậm) để không lẫn với khâu dẫn. Mũi tên chiều quay dùng màu vận tốc (xanh lục). */
   const X = { d: "#D97706", v: "#6366F1", r: "#2563EB", t: "#6366F1", n: "#6366F1", c: "#BE185D", k: "#334155" };
   const Z = (V, s) => { const [, a, b] = s.match(/^(.)('?)/) && s.match(/^([^']+)('?)$/); return V.sub("Z" + (b ? "′" : ""), a); };
+  // Nền trắng dưới chữ (viền trắng vẽ trước chữ) cho nhãn nằm trên nét vẽ
+  const nen = t => t.replace(/<text /g, '<text paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round" ');
   const chuZ = (V, x, y, s, o = {}) => V.T(x, y, Z(V, s), { i: 1, b: 1, ...o });
 
   /* ---- Bút vẽ lược đồ ---- */
@@ -76,7 +78,7 @@
       return V.L("M" + [B2, Bp, B3, tay].map(V.S).join("L") + "Z", { f: "#e4e9f1", s: "#aab4c3", w: 26 }) + V.L("M" + [B2, Bp, B3, tay].map(V.S).join("L") + "Z", { f: "#e4e9f1", s: "#e4e9f1", w: 23 })
         + br(V, ...I, z, mo, p1, F.d, { v: 0 }) + br(V, ...O, z, mo, qO, F.r, { v: 0 }) + br(V, ...B2, zz, mo, q2, F.v, { v: 0 }) + br(V, ...Bp, zz, mo, qp, F.v, { v: 0 }) + br(V, ...B3, zz, mo, q3, F.v, { v: 0 })
         + qv(V, ...I, 15, -2.6, -.5, m) + (u ? qv(V, ...O, 15, -2.6, -.5, m) : qv(V, ...O, 15, -.5, -2.6, m))
-        + V.T(I[0], I[1] - 36, "1 (trục I)", { b: 1, c: X.d }) + V.T(O[0] + 34, O[1] + 26, "trục II", { b: 1, c: X.r, a: "start" }) + V.T(B2[0] + 24, B2[1] + 5, "2", { b: 1, c: X.v, a: "start" }) + V.T(Bp[0] - 24, Bp[1] - 8, "2′", { b: 1, c: X.v, a: "end" }) + V.T(tay[0] + (u ? -20 : 20), tay[1] + 4, "A", { b: 1, a: u ? "end" : "start" }) + V.T(cx, 292, ten + (u ? " II quay cùng chiều I" : " II quay ngược chiều I"));
+        + V.T(I[0], I[1] - 36, "1 (trục I)", { b: 1, c: X.d }) + V.T(O[0] + 34, O[1] + 26, "trục II", { b: 1, c: X.r, a: "start" }) + V.T(B2[0] + 24, B2[1] + 5, "2", { b: 1, c: X.v, a: "start" }) + V.T(Bp[0] - 24, Bp[1] - 8, "2′", { b: 1, c: X.v, a: "end" }) + V.T(tay[0] + 20, tay[1] + 4, "A", { b: 1, a: "start" }) + V.T(cx, 292, ten + (u ? " II quay cùng chiều I" : " II quay ngược chiều I"));
     }).join(""));
   }
   const h34a = V => V.khung(500, 300, "Hệ bánh răng thường, có cặp bánh côn", m => {
@@ -101,7 +103,7 @@
   const h35 = V => V.khung(390, 290, "Hệ vi sai kín", m => {
     const g = lu(V, m), y = 140, p = y - 58, b = y + 66;
     return g.t(70, 150, y, X.d) + g.o(110, y) + g.g(70, y, 16, X.d) + g.g(150, y, 34, X.d) + g.g(150, p, 24, X.v) + g.t(150, 215, p, X.v) + g.g(215, p, 18, X.v) + g.k(182, p, X.c) + g.N(`M182 ${p + 6}V${y}H350`, X.c) + g.o(318, y) + g.g(215, y, 40, X.r, 6) + g.ong(215, 262, y, X.r) + g.g(262, y, 16, X.r, 6) + g.g(70, b, 50, X.t) + g.g(262, b, 50, X.t) + g.t(70, 262, b, X.t) + g.o(205, b)
-      + g.z(70, y - 24, "1'", { c: X.d }) + g.z(150, y + 52, "1", { c: X.d }) + g.z(150, p - 32, "2", { c: X.v }) + g.z(215, p - 26, "2'", { c: X.v }) + g.z(215, y + 58, "3", { c: X.r }) + g.z(262, y - 24, "3'", { c: X.r }) + g.z(70, b + 66, "4'", { c: X.t }) + g.z(262, b + 66, "4", { c: X.t }) + g.l(172, y - 14, "C", { c: X.c, a: "end" });
+      + g.z(70, y - 24, "1'", { c: X.d }) + g.z(150, y + 52, "1", { c: X.d }) + g.z(150, p - 32, "2", { c: X.v }) + g.z(215, p - 26, "2'", { c: X.v }) + g.z(227, y + 46, "3", { c: X.r, a: "start" }) + g.z(262, y - 24, "3'", { c: X.r }) + g.z(70, b + 66, "4'", { c: X.t }) + g.z(262, b + 66, "4", { c: X.t }) + g.l(172, y - 14, "C", { c: X.c, a: "end" });
   }, { x: 10 });
   const h36 = V => V.khung(510, 290, "Hệ thống bánh răng hỗn hợp", m => {
     const g = lu(V, m), y = 170;
@@ -132,11 +134,11 @@
   });
   const h313 = V => V.khung(470, 330, "Ba bánh răng trên cần C, bánh 1 cố định", m => {
     const mo = 4, O = [[105, 230], [105, 230 - 72], [105, 230 - 132]], z = [24, 12, 18], p1 = 0, p2 = kn(p1, 24, -PI / 2, 12), p3 = kn(p2, 12, -PI / 2, 18);
-    return br(V, ...O[0], 24, mo, p1, F.k, { v: 0 }) + br(V, ...O[1], 12, mo, p2, F.v, { v: 0 }) + br(V, ...O[2], 18, mo, p3, F.r, { v: 0 }) + can(V, O[0], O[2], 8) + V.C(...O[1], 4, { f: "#fff" }) + V.gd(...O[0]) + V.G(105, 284, 0, V.gachgia(46)) + V.T(170, 236, "1", { b: 1, a: "start" }) + V.T(140, 162, "2", { b: 1, c: X.v, a: "start" }) + V.T(152, 100, "3", { b: 1, c: X.r, a: "start" }) + V.T(128, 202, "C", { b: 1, c: X.c, a: "start" })
+    return br(V, ...O[0], 24, mo, p1, F.k, { v: 0 }) + br(V, ...O[1], 12, mo, p2, F.v, { v: 0 }) + br(V, ...O[2], 18, mo, p3, F.r, { v: 0 }) + can(V, O[0], O[2], 8) + V.C(...O[1], 4, { f: "#fff" }) + V.gd(...O[0]) + V.G(105, 284, 0, V.gachgia(46)) + V.T(170, 236, "1", { b: 1, a: "start" }) + V.T(140, 162, "2", { b: 1, c: X.v, a: "start" }) + V.T(152, 100, "3", { b: 1, c: X.r, a: "start" }) + nen(V.T(128, 202, "C", { b: 1, c: X.c, a: "start" }))
       + V.anh(A3 + "babanh.webp", 170, 10, 320, 320) + nhan3(V, [[372, 262, 388, 280, "1 đứng yên", "k"], [366, 146, 388, 140, "2", "v"], [376, 46, 388, 34, "3", "r"], [346, 196, 388, 208, "C", "c"]]);
   });
   const vsoto = (V, m, x, y) => { const g = lu(V, m), Q = x + 0; return g.bx(Q - 40, y, 52, Q, X.r) + g.t(Q - 130, Q - 40, y, X.r) + g.o(Q - 78, y) + V.R(Q - 142, y - 20, 12, 40, { r: 4, f: F.r, s: X.r, w: 2 }) + g.bx(Q + 40, y, 52, Q, X.r) + g.t(Q + 40, Q + 130, y, X.r) + g.o(Q + 100, y) + V.R(Q + 130, y - 20, 12, 40, { r: 4, f: F.r, s: X.r, w: 2 }) + g.by(Q, y - 52, 40, y, X.v, 0) + g.N(`M${Q} ${y - 52}v-10`, X.v) + g.N(`M${Q - 6} ${y - 76}v18M${Q + 6} ${y - 76}v18`, X.c, 2.6) + g.N(`M${Q + 6} ${y - 72}H${Q + 68}`, X.c) + g.bx(Q + 68, y, 92, Q + 34, X.c, 5) + g.by(Q + 34, y + 92, 34, y, X.d) + g.N(`M${Q + 34} ${y + 92}v52`, X.d) + g.od(Q + 34, y + 124, 5, 26); };
-  const h314 = V => V.khung(660, 300, "Bộ vi sai ô tô", m => vsoto(V, m, 150, 122) + V.T(96, 184, "1", { b: 1, c: X.r }) + V.T(190, 184, "3", { b: 1, c: X.r, a: "end" }) + V.T(86, 58, "2", { b: 1, c: X.v }) + V.T(170, 40, "C", { b: 1, c: X.c }) + V.T(234, 60, "4", { b: 1, c: X.c }) + V.T(140, 226, "5", { b: 1, c: X.d }) + V.anh(A3 + "visaioto.webp", 290, 20, 370, 267) + nhan3(V, [[440, 150, 400, 220, "1", "r", "end"], [528, 124, 560, 28, "3", "r"], [480, 122, 420, 86, "2", "v", "end"], [470, 72, 420, 40, "C (cam)", "c", "end"], [590, 100, 620, 70, "4", "k"], [600, 230, 630, 270, "5", "d"]]));
+  const h314 = V => V.khung(660, 300, "Bộ vi sai ô tô", m => vsoto(V, m, 150, 122) + V.T(96, 184, "1", { b: 1, c: X.r }) + V.T(190, 184, "3", { b: 1, c: X.r, a: "end" }) + V.T(86, 58, "2", { b: 1, c: X.v }) + V.T(170, 40, "C", { b: 1, c: X.c }) + V.T(234, 60, "4", { b: 1, c: X.c }) + V.T(140, 226, "5", { b: 1, c: X.d }) + V.anh(A3 + "visaioto.webp", 290, 20, 370, 267) + nhan3(V, [[440, 150, 400, 220, "1", "r", "end"], [528, 124, 560, 28, "3", "r"], [480, 122, 420, 86, "2", "v", "end"], [470, 72, 420, 40, "C", "c", "end"], [590, 100, 620, 70, "4", "k"], [600, 230, 630, 270, "5", "d"]]));
   const h315 = V => V.khung(430, 220, "Hệ bánh răng bài 3.1", m => he(V, m, 60, 26, 400, [{ x: 105, a: 20, b: 38, d: 1, n: ["1", "2"] }, { x: 185, a: 16, b: 54, d: 1, tr: 1, n: ["2'", "3"] }, { x: 300, a: 24, b: 38, d: 1, n: ["3'", "4"] }]));
   const h316 = V => V.khung(430, 250, "Hệ bánh răng bài 3.2", m => { const g = lu(V, m); return he(V, m, 90, 26, 212, [{ x: 105, a: 38, b: 20, d: 1, n: ["1", "2"] }], { cr: [X.d, X.v] }).replace(/$/, "") + `<rect x="180" y="124" width="60" height="50" fill="#fff"/>` + g.t(105, 185, 148, X.v) + g.g(185, 148, 18, X.v) + g.v(185, 211, 104, 62, X.v) + g.t(211, 300, 104, X.v) + g.o(255, 104) + g.g(300, 104, 26, X.v) + g.g(300, 60, 18, X.r) + g.t(300, 390, 60, X.r) + g.o(350, 60) + g.g(300, 16, 26, X.r) + g.t(300, 390, 16, X.r) + g.o(350, 16) + g.z(187, 122, "2'", { c: X.v }) + g.z(173, 48, "3", { c: X.v, a: "end" }) + g.z(300, 148, "3'", { c: X.v }) + g.z(286, 66, "4", { c: X.r, a: "end" }) + g.z(286, 14, "5", { c: X.r, a: "end" }) + g.l(255, 85, "III", { c: X.v }) + g.l(400, 65, "IV", { c: X.r, a: "start" }) + g.l(400, 21, "V", { c: X.r, a: "start" }); }, { y: -20 });
   const h317 = V => V.khung(380, 260, "Hệ bánh răng bài 3.3", m => {
@@ -188,7 +190,7 @@
   const chieu = x => Math.abs(x) < 1e-9 ? "đứng yên" : x > 0 ? "cùng chiều kim đồng hồ" : "ngược chiều kim đồng hồ";
 
   Chuong({
-    so: 3, ten: "Động học hệ bánh răng", hoi: "Động cơ quay 1 000 vòng/phút, bánh xe quay bao nhiêu, và quay chiều nào?",
+    so: 3, ten: "Động học hệ bánh răng", hoi: "Động cơ quay 1 000 vòng/phút, bánh xe quay bao nhiêu, và quay chiều nào?",
     hinh: { "3.1": h31, "3.2": h32, "3.3a": h33a, "3.3b,c": h33b, "3.4a": h34a, "3.4b": h34b, "3.4c": h34c, "3.5": h35, "3.6": h36, "3.7": h37, "3.8": h38, "3.9": h39, "3.10": h310, "3.11": h311, "3.12": h312, "3.13": h313, "3.14": h314, "3.15": h315, "3.16": h316, "3.17": h317, "3.18": h318, "3.19": h319, "3.20": h320, "3.21": h321, "3.22a": h322a, "3.22b": h322b, "3.23": h323, k: [A3 + "k.webp", 440, 440, 240, "Bánh răng ăn khớp với trục có ren"], n: [A3 + "n.webp", 440, 440, 240, "Cặp bánh răng hình elip"] },
     hoc: {
       ten: "Quay thử bánh răng", dong: true,
@@ -470,7 +472,7 @@ Dấu cộng: trục I và III quay cùng chiều.
 ::
 
 ::vd Bài tập 2. Tốc độ hai trục ra
-Cho hệ bánh răng như hình 3.10. Tốc độ quay của trục I là $n_\text{I}=1200$ vòng/phút; $Z_1=Z'_2=Z'_3=20$; $Z_2=Z_5=60$; $Z_3=Z'_4=40$; $Z_4=80$. a) Tính bậc tự do. b) Tính tốc độ quay của các trục IV, V.
+Cho hệ bánh răng như hình 3.10. Tốc độ quay của trục I là $n_\text{I}=1\,200$ vòng/phút; $Z_1=Z'_2=Z'_3=20$; $Z_2=Z_5=60$; $Z_3=Z'_4=40$; $Z_4=80$. a) Tính bậc tự do. b) Tính tốc độ quay của các trục IV, V.
 
 [3.10] Hệ bánh răng bài tập 2
 
@@ -482,7 +484,7 @@ $$W=3\cdot5-(2\cdot5+4)=1$$
 
 $$i_{14}=(-1)^2\,\frac{Z_2}{Z_1}\cdot\frac{Z_3}{Z'_2}\cdot\frac{Z_4}{Z'_3}=\frac{60}{20}\cdot\frac{40}{20}\cdot\frac{80}{20}=24$$
 
-$$n_4=\frac{n_1}{i_{14}}=\frac{1200}{24}=50\;\text{vòng/phút}$$
+$$n_4=\frac{n_1}{i_{14}}=\frac{1\,200}{24}=50\;\text{vòng/phút}$$
 
 Trục IV cùng chiều quay với trục I.
 
@@ -490,7 +492,7 @@ Trục IV cùng chiều quay với trục I.
 
 $$i_{15}=(-1)^3\,\frac{60}{20}\cdot\frac{40}{20}\cdot\frac{80}{20}\cdot\frac{60}{40}=-36$$
 
-$$n_5=\frac{n_1}{i_{15}}=\frac{1200}{-36}\approx-33{,}33\;\text{vòng/phút}$$
+$$n_5=\frac{n_1}{i_{15}}=\frac{1\,200}{-36}\approx-33{,}33\;\text{vòng/phút}$$
 
 Dấu trừ: trục V ngược chiều quay với trục I.
 ::
@@ -546,7 +548,7 @@ $$\frac{0-\omega_C}{\omega_3-\omega_C}=\frac{Z_3}{Z_1}\;\Rightarrow\;\frac{\omeg
 ::vd Bài tập 6. Cơ cấu vi sai trong ô tô
 Cơ cấu vi sai trong ô tô được thể hiện như hình 3.14. Tìm mối quan hệ vận tốc góc giữa các khâu.
 
-[3.14] Bộ vi sai ô tô: lược đồ và mô hình. Cần C gắn liền với bánh 4
+[3.14] Bộ vi sai ô tô: lược đồ và mô hình. Cần C (chi tiết màu cam trong mô hình) gắn liền với bánh 4
 
 Hệ thống bánh răng đã cho bao gồm hệ bánh răng thường 4–5 và hệ bánh răng vi sai 1–2–3–cần C. Tỉ số truyền của hệ bánh răng thường (độ lớn):
 
@@ -575,18 +577,18 @@ $$\frac{\omega_1-\omega_C}{\omega_3-\omega_C}=-1\;\Rightarrow\;\omega_4=\omega_C
         cau: [["Bậc tự do $W$", "", 1, 0, "Có 4 trục quay: $n=4$, mỗi trục một khớp quay $p_5=4$. Ba chỗ ăn khớp: $p_4=3$.", "W=3\\cdot4-(2\\cdot4+3)=1", [[4, "Em đếm cả giá vào số khâu. $n$ chỉ gồm khâu động."]]],
           ["Tỉ số truyền $i_{14}$ (có dấu)", "", 10, 0, "Bánh bị dẫn 2, 3, 4 ở tử; bánh dẫn 1, 2′, 3′ ở mẫu. Cặp 2′–3 ăn khớp trong nên chỉ có $k=2$ cặp ngoài.", "i_{14}=(-1)^2\\cdot\\frac{40}{20}\\cdot\\frac{60}{20}\\cdot\\frac{50}{30}=+10", [[-10, "Cặp 2′–3 ăn khớp trong, không đổi chiều. Chỉ có 2 cặp ngoài."], [.1, "Em lật ngược phân số. Bánh bị dẫn nằm trên tử."]]],
           ["$n_\\text{IV}$ (có dấu)", "vòng/phút", 50, 0, "$i=n_1/n_4$ nên $n_4=n_1/i$.", "n_\\text{IV}=\\frac{500}{10}=50\\;\\text{vòng/phút}", [[5000, "Em nhân thay vì chia. Hệ này giảm tốc."], [-50, "Kiểm tra lại số cặp ăn khớp ngoài."]]]], ket: "Trục IV quay cùng chiều trục I, chậm hơn 10 lần." },
-      { ten: "Bài 3.2", loai: "Hệ thường, hai trục ra", hinh: "3.16", de: String.raw`Cho hệ bánh răng như hình. Trục I quay $n_\text{I}=1000$ vòng/phút. $Z_1=40$; $Z'_2=18$; $Z'_3=30$; $Z_2=Z_4=20$; $Z_3=80$; $Z_5=30$. Tính bậc tự do, tốc độ trục IV và trục V.`,
+      { ten: "Bài 3.2", loai: "Hệ thường, hai trục ra", hinh: "3.16", de: String.raw`Cho hệ bánh răng như hình. Trục I quay $n_\text{I}=1\,000$ vòng/phút. $Z_1=40$; $Z'_2=18$; $Z'_3=30$; $Z_2=Z_4=20$; $Z_3=80$; $Z_5=30$. Tính bậc tự do, tốc độ trục IV và trục V.`,
         cau: [["Bậc tự do $W$", "", 1, 0, "Năm trục quay, bốn chỗ ăn khớp.", "W=3\\cdot5-(2\\cdot5+4)=1", []],
-          ["$n_\\text{IV}$ (có dấu)", "vòng/phút", 675, 0, "Cặp 1–2 và 3′–4 ăn khớp ngoài, 2′–3 ăn khớp trong: $k=2$.", "i_{14}=\\frac{20}{40}\\cdot\\frac{80}{18}\\cdot\\frac{20}{30}=\\frac{40}{27}\\approx1{,}481;\\quad n_\\text{IV}=\\frac{1000}{40/27}=675", [[-675, "Đếm lại cặp ngoài: 1–2 và 3′–4 là hai cặp, dấu cộng."], [450, "Đây là độ lớn tốc độ của trục V. Em đã đi qua cả bánh 5."]]],
-          ["$n_\\text{V}$ (có dấu)", "vòng/phút", -450, 0, "Bánh 4 vừa bị dẫn vừa dẫn bánh 5 nên $Z_4$ triệt tiêu. Thêm một cặp ngoài: $k=3$.", "i_{15}=-\\frac{20}{40}\\cdot\\frac{80}{18}\\cdot\\frac{20}{30}\\cdot\\frac{30}{20}=-\\frac{20}{9}\\approx-2{,}222;\\quad n_\\text{V}=\\frac{1000}{-20/9}=-450", [[450, "Đúng độ lớn. Có ba cặp ăn khớp ngoài nên trục V quay ngược chiều trục I: dấu trừ."], [675, "Đây là tốc độ trục IV."]]]], ket: "Bánh $Z_5$ lớn hơn $Z_4$ nên trục V phải chậm hơn trục IV. Kiểm tra: 675·20/30 = 450." },
+          ["$n_\\text{IV}$ (có dấu)", "vòng/phút", 675, 0, "Cặp 1–2 và 3′–4 ăn khớp ngoài, 2′–3 ăn khớp trong: $k=2$.", "i_{14}=\\frac{20}{40}\\cdot\\frac{80}{18}\\cdot\\frac{20}{30}=\\frac{40}{27}\\approx1{,}481;\\quad n_\\text{IV}=\\frac{1\\,000}{40/27}=675", [[-675, "Đếm lại cặp ngoài: 1–2 và 3′–4 là hai cặp, dấu cộng."], [450, "Đây là độ lớn tốc độ của trục V. Em đã đi qua cả bánh 5."]]],
+          ["$n_\\text{V}$ (có dấu)", "vòng/phút", -450, 0, "Bánh 4 vừa bị dẫn vừa dẫn bánh 5 nên $Z_4$ triệt tiêu. Thêm một cặp ngoài: $k=3$.", "i_{15}=-\\frac{20}{40}\\cdot\\frac{80}{18}\\cdot\\frac{20}{30}\\cdot\\frac{30}{20}=-\\frac{20}{9}\\approx-2{,}222;\\quad n_\\text{V}=\\frac{1\\,000}{-20/9}=-450", [[450, "Đúng độ lớn. Có ba cặp ăn khớp ngoài nên trục V quay ngược chiều trục I: dấu trừ."], [675, "Đây là tốc độ trục IV."]]]], ket: "Bánh $Z_5$ lớn hơn $Z_4$ nên trục V phải chậm hơn trục IV. Kiểm tra: 675·20/30 = 450." },
       { ten: "Bài 3.3", loai: "Hệ hành tinh, bánh 1 cố định", hinh: "3.17", de: String.raw`Cho hệ bánh răng như hình, trục mang bánh 1 gắn chặt vào giá. $Z_1=Z_2=30$; $Z'_2=Z'_3=20$; $Z_3=Z_4=30$. Bánh $Z_4$ quay lồng không trên trục của khối 2–2′. Tính bậc tự do, tỉ số truyền $i_{43}^C$ (nhìn từ cần C) và $i_{3C}=n_3/n_C$.`,
         cau: [["Bậc tự do $W$", "", 1, 0, "Khâu động: khối 2–2′, khối 3–3′, bánh 4, cần C, tức $n=4$, $p_5=4$. Ba chỗ ăn khớp 1–2, 2′–3, 3′–4.", "W=3\\cdot4-(2\\cdot4+3)=1", [[2, "Bánh 1 gắn chặt vào giá, không phải khâu động."]]],
           ["$i_{43}^C$ (có dấu)", "", -2 / 3, 3, "Đứng trên cần C, tâm bánh 3′ và bánh 4 đều đứng yên. Một cặp ngoài, dấu trừ.", "i_{43}^C=\\frac{n_4-n_C}{n_3-n_C}=-\\frac{Z'_3}{Z_4}=-\\frac{20}{30}\\approx-0{,}667", [[2 / 3, "Cặp 3′–4 ăn khớp ngoài: dấu trừ."], [-1.5, "Đó là $i_{34}^C$. Đề hỏi $n_4$ trên tử."]]],
           ["$i_{3C}$ (có dấu)", "", 1 / 3, 3, "Nhìn từ cần C, đi từ 1 sang 3 qua hai cặp ngoài. Thay $n_1=0$ rồi rút $n_3/n_C$.", "\\frac{n_3-n_C}{0-n_C}=\\frac{Z_1}{Z_2}\\cdot\\frac{Z'_2}{Z_3}=\\frac{30}{30}\\cdot\\frac{20}{30}=\\frac23\\;\\Rightarrow\\;\\frac{n_3}{n_C}=1-\\frac23=\\frac13", [[2 / 3, "Đây mới là $i_{31}^C$. Còn phải lấy 1 trừ đi."], [-1 / 3, "Kiểm tra lại dấu khi chia cho $-n_C$."], [3, "Đó là $n_C/n_3$."]]]] },
-      { ten: "Bài 3.4", loai: "Hệ thường có bánh trung gian", hinh: "3.18", de: String.raw`Cho hệ bánh răng như hình. $Z_1=20$; $Z_2=40$; $Z_3=80$; $Z'_3=20$; $Z_4=30$; $Z_5=90$. Bánh 1 quay $n_1=1800$ vòng/phút. Tính bậc tự do và tốc độ quay của tải.`,
+      { ten: "Bài 3.4", loai: "Hệ thường có bánh trung gian", hinh: "3.18", de: String.raw`Cho hệ bánh răng như hình. $Z_1=20$; $Z_2=40$; $Z_3=80$; $Z'_3=20$; $Z_4=30$; $Z_5=90$. Bánh 1 quay $n_1=1\,800$ vòng/phút. Tính bậc tự do và tốc độ quay của tải.<br>**Ghi chú của web:** số răng của đề chỉ dùng để tính tỉ số truyền. Hình vẽ bánh 1 đồng trục với vành 3, bánh 3′ đồng trục với vành 5; muốn đồng trục thật thì cần $Z_3=Z_1+2Z_2=100$ và $Z_5=Z'_3+2Z_4=80$. Web giữ nguyên số răng của đề để không đổi đáp số.`,
         cau: [["Bậc tự do $W$", "", 1, 0, "Năm khâu động: 1, 2, khối 3–3′, 4, 5. Bốn chỗ ăn khớp.", "W=3\\cdot5-(2\\cdot5+4)=1", []],
           ["Tỉ số truyền $i_{15}$ (có dấu)", "", 18, 0, "Bánh 2 và bánh 4 là bánh trung gian, vừa ở tử vừa ở mẫu nên triệt tiêu. Hai cặp ngoài 1–2, 3′–4; hai cặp trong 2–3, 4–5.", "i_{15}=(-1)^2\\cdot\\frac{40}{20}\\cdot\\frac{80}{40}\\cdot\\frac{30}{20}\\cdot\\frac{90}{30}=18", [[-18, "Hai cặp ăn khớp ngoài: $(-1)^2=+1$."]]],
-          ["Tốc độ của tải", "vòng/phút", 100, 0, "Tải gắn với vành răng 5.", "n_\\text{tải}=\\frac{1800}{18}=100\\;\\text{vòng/phút}", [[32400, "Em nhân thay vì chia."]]]], ket: "Bánh trung gian không đổi độ lớn tỉ số truyền, chỉ đổi chiều quay và lấp khoảng cách trục." },
+          ["Tốc độ của tải", "vòng/phút", 100, 0, "Tải gắn với vành răng 5.", "n_\\text{tải}=\\frac{1\\,800}{18}=100\\;\\text{vòng/phút}", [[32400, "Em nhân thay vì chia."]]]], ket: "Bánh trung gian không đổi độ lớn tỉ số truyền, chỉ đổi chiều quay và lấp khoảng cách trục." },
       { ten: "Bài 3.5", loai: "Hệ vi sai nối hệ thường", hinh: "3.19", de: String.raw`Cho hệ bánh răng như hình. $Z_1=20$; $Z_2=40$; $Z'_2=30$; $Z_3=40$; $Z_4=20$; $Z_5=40$. Bánh 3 quay lồng trên trục của cần C, bánh 4 gắn chặt với cần C. Tính bậc tự do. Sau đó, với $n_1=300$ và $n_3=60$ vòng/phút (cùng chiều), tính $n_C$ và $n_5$.`,
         cau: [["Bậc tự do $W$", "", 2, 0, "Khâu động: 1, khối 2–2′, 3, cần C (cùng bánh 4), 5. Ba chỗ ăn khớp.", "W=3\\cdot5-(2\\cdot5+3)=2", [[1, "Đếm lại chỗ ăn khớp: 1–2, 2′–3, 4–5."]]],
           ["$i_{13}^C$ (có dấu)", "", 8 / 3, 3, "Đứng trên cần C, đi từ 1 đến 3 qua hai cặp ngoài.", "\\frac{n_1-n_C}{n_3-n_C}=(-1)^2\\cdot\\frac{Z_2}{Z_1}\\cdot\\frac{Z_3}{Z'_2}=\\frac{40}{20}\\cdot\\frac{40}{30}=\\frac83", [[-8 / 3, "Hai cặp ngoài: dấu cộng."]]],
@@ -611,8 +613,8 @@ $$\frac{\omega_1-\omega_C}{\omega_3-\omega_C}=-1\;\Rightarrow\;\omega_4=\omega_C
       { ten: "Bài 3.9", loai: "Hệ hỗn hợp", hinh: "3.23", de: String.raw`Tính tỉ số truyền $i_{14}$ và tốc độ quay $n_4$ của bánh răng $Z_4$. Bánh 3 gắn chặt vào giá, cần C là bánh răng $Z_C$. Bánh 1 quay $n_1=90$ vòng/phút. $Z_1=Z'_2=25$; $Z_2=Z_3=20$; $Z_C=100$; $Z_4=20$.`,
         cau: [["$i_{1C}$ (có dấu)", "", .36, 2, "Nhìn từ cần C, đi từ 1 đến 3 qua hai cặp ngoài; $n_3=0$.", "i_{13}^C=\\frac{20}{25}\\cdot\\frac{20}{25}=0{,}64\\;\\Rightarrow\\; i_{1C}=1-0{,}64=0{,}36", [[.64, "Đây là $i_{13}^C$. Còn phải lấy 1 trừ đi."]]],
           ["$n_C$ (có dấu)", "vòng/phút", 250, 0, "$i_{1C}=n_1/n_C$.", "n_C=\\frac{90}{0{,}36}=250", [[32.4, "Em nhân thay vì chia."]]],
-          ["$n_4$ (có dấu)", "vòng/phút", -1250, 0, "Cặp $Z_C$–$Z_4$ ăn khớp ngoài, tâm cố định.", "n_4=-n_C\\cdot\\frac{Z_C}{Z_4}=-250\\cdot\\frac{100}{20}=-1250", [[1250, "Ăn khớp ngoài: dấu trừ."]]],
-          ["$i_{14}$ (có dấu)", "", -.072, 3, "Lấy tốc độ vào chia tốc độ ra.", "i_{14}=\\frac{90}{-1250}=-\\frac{9}{125}=-0{,}072", [[.072, "Hai trục quay ngược chiều: dấu trừ."], [-13.889, "Đó là $n_4/n_1$."]]]], ket: "Độ lớn $i$ nhỏ hơn 1: đây là hệ tăng tốc." },
+          ["$n_4$ (có dấu)", "vòng/phút", -1250, 0, "Cặp $Z_C$–$Z_4$ ăn khớp ngoài, tâm cố định.", "n_4=-n_C\\cdot\\frac{Z_C}{Z_4}=-250\\cdot\\frac{100}{20}=-1\\,250", [[1250, "Ăn khớp ngoài: dấu trừ."]]],
+          ["$i_{14}$ (có dấu)", "", -.072, 3, "Lấy tốc độ vào chia tốc độ ra.", "i_{14}=\\frac{90}{-1\\,250}=-\\frac{9}{125}=-0{,}072", [[.072, "Hai trục quay ngược chiều: dấu trừ."], [-13.889, "Đó là $n_4/n_1$."]]]], ket: "Độ lớn $i$ nhỏ hơn 1: đây là hệ tăng tốc." },
     ],
     tn: String.raw`? Theo đặc trưng động học của trục mang bánh răng, cơ cấu bánh răng được chia thành:
 + Truyền động thường và truyền động vi sai | Đúng. Xét xem trục mang bánh răng đứng yên hay di động.
@@ -639,11 +641,11 @@ $$\frac{\omega_1-\omega_C}{\omega_3-\omega_C}=-1\;\Rightarrow\;\omega_4=\omega_C
 - Hệ vi sai | Chỉ một phần.
 - Hệ bánh răng thường | Chỉ một phần.
 + Có thể bao gồm hai hoặc cả ba hệ ở trên | Đúng. Hỗn hợp là ghép nhiều hệ lại.
-? $Z_1=20$, $Z_2=80$, ăn khớp ngoài, $n_1=1000$ vòng/phút. Tốc độ bánh 2 là:
-- 4000 vòng/phút | Em nhân thay vì chia. Bánh to phải quay chậm.
+? $Z_1=20$, $Z_2=80$, ăn khớp ngoài, $n_1=1\,000$ vòng/phút. Tốc độ bánh 2 là:
+- 4 000 vòng/phút | Em nhân thay vì chia. Bánh to phải quay chậm.
 - +250 vòng/phút | Đúng độ lớn nhưng sai chiều: ăn khớp ngoài quay ngược chiều.
-+ −250 vòng/phút | Đúng. $i=-80/20=-4$, $n_2=1000/(-4)=-250$.
-- −4000 vòng/phút | Đúng chiều nhưng em nhân thay vì chia.
++ −250 vòng/phút | Đúng. $i=-80/20=-4$, $n_2=1\,000/(-4)=-250$.
+- −4 000 vòng/phút | Đúng chiều nhưng em nhân thay vì chia.
 ? Hệ thường phẳng có 4 cặp bánh răng, trong đó 1 cặp ăn khớp trong. Trục ra quay:
 - cùng chiều trục vào | Có 3 cặp ngoài, đổi chiều 3 lần.
 + ngược chiều trục vào | Đúng. $k=3$, $(-1)^3=-1$.

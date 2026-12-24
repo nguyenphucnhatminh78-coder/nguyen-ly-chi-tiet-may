@@ -178,7 +178,7 @@ Khi tán đinh có thể tán nóng hoặc tán nguội.
 
 ### 4.2.1 Tán nóng
 
-Dùng khi đinh tán bằng thép có đường kính $d>10$ mm. Đinh được nung nóng cục bộ đến khoảng 1000–1100 °C rồi dùng búa hoặc đột để tán. Khi nguội, đinh co lại theo chiều dọc và chiều ngang:
+Dùng khi đinh tán bằng thép có đường kính $d>10$ mm. Đinh được nung nóng cục bộ đến khoảng $1\,000\div 1\,100\ ^\circ\mathrm{C}$ rồi dùng búa hoặc đột để tán. Khi nguội, đinh co lại theo chiều dọc và chiều ngang:
 
 - **Co dọc** tạo lực xiết lớn, ép chặt các tấm ghép. Nhờ đó giữa hai tấm sinh ra lực ma sát lớn, giữ cho hai tấm không trượt lên nhau khi chịu tải trọng ngang.
 - **Co ngang** tạo khe hở giữa lỗ và thân đinh, làm các tấm có xu hướng trượt lên nhau khi chịu tải trọng ngang.
@@ -194,7 +194,7 @@ Dùng khi đinh tán bằng thép có $d<10$ mm hoặc đinh bằng kim loại m
 
 ## 4.3 Vật liệu chế tạo đinh tán
 
-Vật liệu làm đinh tán phải **dẻo** để dễ tán, và phải **giống hoặc gần giống** vật liệu tấm ghép để tránh ăn mòn điện hóa. Đinh thường làm bằng thép ít hoặc vừa carbon như CT2, CT3, 10, 15. Mối ghép tải nhỏ hoặc tấm ghép bằng kim loại màu thì đinh thường làm bằng nhôm hoặc đồng.
+Vật liệu làm đinh tán phải **dẻo** để dễ tán, và phải **giống hoặc gần giống** vật liệu tấm ghép để tránh ăn mòn điện hóa. Đinh thường làm bằng thép ít hoặc vừa cacbon như CT2, CT3, 10, 15. Mối ghép tải nhỏ hoặc tấm ghép bằng kim loại màu thì đinh thường làm bằng nhôm hoặc đồng.
 
 ## 4.4 Các dạng hỏng và phương pháp tính
 
@@ -304,27 +304,27 @@ Kiểm tra bền mối ghép chịu tải trọng ngang như hình 4.6. Đinh v�
 
 **1. Bền dập của đinh**
 
-$$\sigma_d=\frac{P}{n\,d\,\delta}=\frac{320000}{7\cdot 20\cdot 12}\approx 190{,}5\ \mathrm{N/mm^2}<320$$
+$$\sigma_d=\frac{P}{n\,d\,\delta}=\frac{320\,000}{7\cdot 20\cdot 12}\approx 190{,}5\ \mathrm{N/mm^2}<320$$
 
 Thỏa điều kiện bền dập.
 
 **2. Bền cắt của đinh**
 
-$$\tau_c=\frac{4P}{n\,i\,\pi d^2}=\frac{4\cdot 320000}{7\cdot 1\cdot\pi\cdot 20^2}\approx 145{,}5\ \mathrm{N/mm^2}>140$$
+$$\tau_c=\frac{4P}{n\,i\,\pi d^2}=\frac{4\cdot 320\,000}{7\cdot 1\cdot\pi\cdot 20^2}\approx 145{,}5\ \mathrm{N/mm^2}>140$$
 
 **Không thỏa** điều kiện bền cắt.
 
 **3. Bền kéo của tấm, mặt cắt 1–1** (2 đinh, chưa có đinh nào phía trước)
 
-$$\sigma_k^{1-1}=\frac{320000}{(300-2\cdot 20)\cdot 12}\approx 102{,}6\ \mathrm{N/mm^2}<160$$
+$$\sigma_k^{1-1}=\frac{320\,000}{(300-2\cdot 20)\cdot 12}\approx 102{,}6\ \mathrm{N/mm^2}<160$$
 
 **4. Bền kéo của tấm, mặt cắt 2–2** (3 đinh, 2 đinh phía trước đã nhận bớt 2/7 lực)
 
-$$\sigma_k^{2-2}=\frac{5\cdot 320000}{7\,(300-3\cdot 20)\cdot 12}\approx 79{,}4\ \mathrm{N/mm^2}<160$$
+$$\sigma_k^{2-2}=\frac{5\cdot 320\,000}{7\,(300-3\cdot 20)\cdot 12}\approx 79{,}4\ \mathrm{N/mm^2}<160$$
 
 **Kết luận.** Tấm thỏa điều kiện bền kéo, nhưng ứng suất cắt trong đinh vượt giá trị cho phép, nên mối ghép **không thỏa điều kiện bền cắt**. Điều kiện bền chi phối là cắt đinh: cần tăng số đinh hoặc đường kính đinh rồi kiểm tra lại.
 
-**Ghi chú của web:** bản in cho $[\tau_c]=145\ \mathrm{N/mm^2}$, tính ra $\tau_c=134\ \mathrm{N/mm^2}$ và kết luận mối ghép đủ bền. Web lấy $[\tau_c]=140$ theo bảng 4.1 (CT3, lỗ khoan) và tính lại $\frac{4\cdot 320000}{7\cdot\pi\cdot 20^2}\approx 145{,}5\ \mathrm{N/mm^2}$; kể cả lấy $[\tau_c]=145$ thì đinh vẫn không thỏa điều kiện bền cắt.
+**Ghi chú của web:** bản in cho $[\tau_c]=145\ \mathrm{N/mm^2}$, tính ra $\tau_c=134\ \mathrm{N/mm^2}$ và kết luận mối ghép đủ bền. Web lấy $[\tau_c]=140$ theo bảng 4.1 (CT3, lỗ khoan) và tính lại $\frac{4\cdot 320\,000}{7\cdot\pi\cdot 20^2}\approx 145{,}5\ \mathrm{N/mm^2}$; kể cả lấy $[\tau_c]=145$ thì đinh vẫn không thỏa điều kiện bền cắt.
 ::
 
 ## 4.6 Câu hỏi ôn tập
@@ -347,26 +347,26 @@ $$\sigma_k^{2-2}=\frac{5\cdot 320000}{7\,(300-3\cdot 20)\cdot 12}\approx 79{,}4\
     bai: (() => {
       const d1 = Math.sqrt(4 * 250000 / (5 * 2 * PI * 60)), k = 1000;
       return [
-        { ten: "Bài tập 4.1", loai: "Thiết kế mối ghép giáp mối", hinh: "4.7", de: "Mối ghép có $b=200$ mm, chịu lực kéo $P=250000$ N qua trọng tâm nhóm đinh. Đinh và tấm cùng loại thép: $[\\tau_c]=60$, $[\\sigma_d]=100$, $[\\sigma_k]=70\\ \\mathrm{N/mm^2}$. Mỗi bên có 5 đinh, có hai tấm đệm.",
+        { ten: "Bài tập 4.1", loai: "Thiết kế mối ghép giáp mối", hinh: "4.7", hinhTen: "Mối ghép giáp mối hai tấm đệm, mỗi bên 5 đinh tán", de: "Mối ghép có $b=200$ mm, chịu lực kéo $P=250\\,000$ N qua trọng tâm nhóm đinh. Đinh và tấm cùng loại thép: $[\\tau_c]=60$, $[\\sigma_d]=100$, $[\\sigma_k]=70\\ \\mathrm{N/mm^2}$. Mỗi bên có 5 đinh, có hai tấm đệm.",
           cau: [
-            ["Đường kính đinh nhỏ nhất theo bền cắt", "mm", d1, 2, "Lực truyền qua 5 đinh ở một bên. Hai tấm đệm kẹp hai phía nên mỗi đinh có $i=2$ mặt bị cắt.", "d\\ge\\sqrt{\\frac{4P}{n\\,i\\,\\pi[\\tau_c]}}=\\sqrt{\\frac{4\\cdot 250000}{5\\cdot 2\\cdot\\pi\\cdot 60}}\\approx 23{,}033\\ \\mathrm{mm}\\;\\Rightarrow\\;d=24\\ \\mathrm{mm}", [[d1 * Math.SQRT2, "Có hai tấm đệm nên mỗi đinh bị cắt ở 2 mặt: i = 2."], [d1 / Math.SQRT2, "Chỉ 5 đinh ở một bên truyền lực P, không phải 10."]], [[24, "Đúng, 24 mm là trị số chọn. Tính ra tối thiểu 23,033 mm, làm tròn lên theo dãy đường kính đinh."]], .01, { gh: "min" }],
-            ["Bề dày tấm chính nhỏ nhất theo bền kéo (dùng $d=24$ mm)", "mm", 250000 / (152 * 70), 1, "Xét hai mặt cắt. Mặt 1–1 có 2 lỗ, chịu cả $P$. Mặt 2–2 có 3 lỗ nhưng chỉ còn $\\frac35P$. Mặt 1–1 cần dày hơn nên lấy nó.", "\\delta\\ge\\frac{P}{(b-2d)[\\sigma_k]}=\\frac{250000}{(200-48)\\cdot 70}\\approx 23{,}496\\ \\mathrm{mm}\\;\\Rightarrow\\;\\delta=24\\ \\mathrm{mm}", [[250000 * .6 / (128 * 70), "Đây là mặt cắt 2–2. Mặt 1–1 cần bề dày lớn hơn."], [250000 / (200 * 70), "Em quên trừ các lỗ đinh."]], [[24, "Đúng, 24 mm là trị số chọn. Tính ra tối thiểu 23,496 mm, làm tròn lên."]], .01, { gh: "min" }],
-            ["Ứng suất dập với $d=24$, $\\delta=24$ mm", "N/mm²", 250000 / (5 * 24 * 24), 1, "Tấm giữa dày $\\delta=24$ mm. Hai tấm đệm cộng lại không mỏng hơn tấm giữa (xem câu 4), nên tính dập theo tấm giữa.", "\\sigma_d=\\frac{P}{n\\,d\\,\\delta}=\\frac{250000}{5\\cdot 24\\cdot 24}\\approx 86{,}81\\ \\mathrm{N/mm^2}", [[250000 / (10 * 24 * 24), "Chỉ có 5 đinh ở một bên truyền lực P."]]],
-            ["Bề dày nhỏ nhất của mỗi tấm đệm $\\delta_1$ (dùng $d=24$ mm)", "mm", 250000 / (2 * 128 * 70), 2, "Ở hàng 3 đinh gần mối nối, hai tấm đệm chịu toàn bộ lực $P$ trên bề rộng còn lại $b-3d$ và bề dày $2\\delta_1$.", "\\delta_1\\ge\\frac{P}{2(b-3d)[\\sigma_k]}=\\frac{250000}{2\\cdot(200-72)\\cdot 70}\\approx 13{,}951\\ \\mathrm{mm}\\;\\Rightarrow\\;\\delta_1=14\\ \\mathrm{mm}", [[12, "Lấy δ₁ = δ/2 = 12 mm thì tấm đệm chưa thỏa: $\\sigma_k\\approx 81{,}4$ N/mm² > 70 N/mm². Tính lại theo hàng 3 đinh."], [250000 * .6 / (2 * 128 * 70), "Ở hàng 3 đinh, tấm đệm chịu toàn bộ P, không phải 3/5 P."], [250000 / (128 * 70), "Đây là tổng bề dày hai tấm đệm 2δ₁. Chia đôi cho mỗi tấm."]], [[14, "Đúng, 14 mm là trị số chọn. Tính ra tối thiểu 13,951 mm, làm tròn lên."]], .01, { gh: "min" }]
+            ["Đường kính đinh nhỏ nhất theo bền cắt", "mm", d1, 2, "Lực truyền qua 5 đinh ở một bên. Hai tấm đệm kẹp hai phía nên mỗi đinh có $i=2$ mặt bị cắt.", "d\\ge\\sqrt{\\frac{4P}{n\\,i\\,\\pi[\\tau_c]}}=\\sqrt{\\frac{4\\cdot 250\\,000}{5\\cdot 2\\cdot\\pi\\cdot 60}}\\approx 23{,}033\\ \\mathrm{mm}\\;\\Rightarrow\\;d=24\\ \\mathrm{mm}", [[d1 * Math.SQRT2, "Có hai tấm đệm nên mỗi đinh bị cắt ở 2 mặt: i = 2."], [d1 / Math.SQRT2, "Chỉ 5 đinh ở một bên truyền lực P, không phải 10."]], [[24, "Đúng, 24 mm là trị số chọn. Tính ra tối thiểu 23,033 mm, làm tròn lên theo dãy đường kính đinh."]], .01, { gh: "min" }],
+            ["Bề dày tấm chính nhỏ nhất theo bền kéo (dùng $d=24$ mm)", "mm", 250000 / (152 * 70), 1, "Xét hai mặt cắt. Mặt 1–1 có 2 lỗ, chịu cả $P$. Mặt 2–2 có 3 lỗ nhưng chỉ còn $\\frac35P$. Mặt 1–1 cần dày hơn nên lấy nó.", "\\delta\\ge\\frac{P}{(b-2d)[\\sigma_k]}=\\frac{250\\,000}{(200-48)\\cdot 70}\\approx 23{,}496\\ \\mathrm{mm}\\;\\Rightarrow\\;\\delta=24\\ \\mathrm{mm}", [[250000 * .6 / (128 * 70), "Đây là mặt cắt 2–2. Mặt 1–1 cần bề dày lớn hơn."], [250000 / (200 * 70), "Em quên trừ các lỗ đinh."]], [[24, "Đúng, 24 mm là trị số chọn. Tính ra tối thiểu 23,496 mm, làm tròn lên."]], .01, { gh: "min" }],
+            ["Ứng suất dập với $d=24$, $\\delta=24$ mm", "N/mm²", 250000 / (5 * 24 * 24), 1, "Tấm giữa dày $\\delta=24$ mm. Hai tấm đệm cộng lại không mỏng hơn tấm giữa (xem câu 4), nên tính dập theo tấm giữa.", "\\sigma_d=\\frac{P}{n\\,d\\,\\delta}=\\frac{250\\,000}{5\\cdot 24\\cdot 24}\\approx 86{,}81\\ \\mathrm{N/mm^2}", [[250000 / (10 * 24 * 24), "Chỉ có 5 đinh ở một bên truyền lực P."]]],
+            ["Bề dày nhỏ nhất của mỗi tấm đệm $\\delta_1$ (dùng $d=24$ mm)", "mm", 250000 / (2 * 128 * 70), 2, "Ở hàng 3 đinh gần mối nối, hai tấm đệm chịu toàn bộ lực $P$ trên bề rộng còn lại $b-3d$ và bề dày $2\\delta_1$.", "\\delta_1\\ge\\frac{P}{2(b-3d)[\\sigma_k]}=\\frac{250\\,000}{2\\cdot(200-72)\\cdot 70}\\approx 13{,}951\\ \\mathrm{mm}\\;\\Rightarrow\\;\\delta_1=14\\ \\mathrm{mm}", [[12, "Lấy δ₁ = δ/2 = 12 mm thì tấm đệm chưa thỏa: $\\sigma_k\\approx 81{,}4$ N/mm² > 70 N/mm². Tính lại theo hàng 3 đinh."], [250000 * .6 / (2 * 128 * 70), "Ở hàng 3 đinh, tấm đệm chịu toàn bộ P, không phải 3/5 P."], [250000 / (128 * 70), "Đây là tổng bề dày hai tấm đệm 2δ₁. Chia đôi cho mỗi tấm."]], [[14, "Đúng, 14 mm là trị số chọn. Tính ra tối thiểu 13,951 mm, làm tròn lên."]], .01, { gh: "min" }]
           ], ket: "$\\sigma_d\\approx 86{,}8<[\\sigma_d]=100\\ \\mathrm{N/mm^2}$: thỏa điều kiện bền dập. Tấm đệm không thể lấy $\\delta_1=\\delta/2=12$ mm vì khi đó ở hàng 3 đinh $\\sigma_k\\approx 81{,}4>70\\ \\mathrm{N/mm^2}$; chọn $\\delta_1=14$ mm.<br><b>Ghi chú của web:</b> câu 4 web thêm, bản in chỉ hỏi ba câu đầu. Hình 1.7 của bản in ghi bề dày tấm đệm là $\\delta/2$; với số liệu bài này, $\\delta/2=12$ mm chưa đủ bền kéo ở hàng 3 đinh như tính ở câu 4." },
         { ten: "Bài tập 4.2", loai: "Tính ứng suất", hinh: "4.8", de: "Mối ghép chồng có 10 đinh, $d=15$ mm, $\\delta_1=8$ mm, $\\delta_2=10$ mm, $b=200$ mm, $P=270$ kN.",
           cau: [
-            ["Ứng suất cắt $\\tau_c$ của đinh", "N/mm²", 270000 / (10 * dtC(15)), 1, "Ghép chồng nên mỗi đinh có một mặt bị cắt, $i=1$.", "\\tau_c=\\frac{4\\cdot 270000}{10\\cdot 1\\cdot\\pi\\cdot 15^2}\\approx 152{,}8\\ \\mathrm{N/mm^2}", [[270 / (10 * dtC(15)), "Em quên đổi kN ra N."], [270000 / (20 * dtC(15)), "Ghép chồng chỉ có một mặt cắt: i = 1."]]],
-            ["Ứng suất dập lớn nhất $\\sigma_d$", "N/mm²", 225, 1, "Cùng một lực ép vào hai tấm, tấm mỏng có ứng suất dập lớn hơn nên chi phối. Dùng $\\delta_1=8$ mm.", "\\sigma_d=\\frac{270000}{10\\cdot 15\\cdot 8}=225\\ \\mathrm{N/mm^2}", [[180, "Em dùng tấm dày 10 mm. Tấm mỏng 8 mm mới nguy hiểm."], [100, "Em cộng hai bề dày. Mỗi tấm chịu dập riêng."]]],
-            ["Ứng suất kéo tấm trên ở mặt cắt 1–1", "N/mm²", 270000 / (155 * 8), 1, "Mặt cắt 1–1 có 3 lỗ, tấm trên chịu cả lực $P$.", "\\sigma_k^{1-1}=\\frac{270000}{(200-3\\cdot 15)\\cdot 8}\\approx 217{,}7\\ \\mathrm{N/mm^2}", [[270000 / 1600, "Em quên trừ 3 lỗ đinh."]]],
-            ["Ứng suất kéo tấm trên ở mặt cắt 2–2", "N/mm²", 168.75, 1, "Ba đinh phía trước đã nhận $\\frac{3}{10}P$, còn lại $\\frac{7}{10}P$. Mặt này có 4 lỗ.", "\\sigma_k^{2-2}=\\frac{7}{10}\\cdot\\frac{270000}{(200-4\\cdot 15)\\cdot 8}=168{,}75\\ \\mathrm{N/mm^2}", [[270000 / 1120, "3 đinh phía trước đã nhận bớt lực: chỉ còn 7/10 P."]]]
+            ["Ứng suất cắt $\\tau_c$ của đinh", "N/mm²", 270000 / (10 * dtC(15)), 1, "Ghép chồng nên mỗi đinh có một mặt bị cắt, $i=1$.", "\\tau_c=\\frac{4\\cdot 270\\,000}{10\\cdot 1\\cdot\\pi\\cdot 15^2}\\approx 152{,}8\\ \\mathrm{N/mm^2}", [[270 / (10 * dtC(15)), "Em quên đổi kN ra N."], [270000 / (20 * dtC(15)), "Ghép chồng chỉ có một mặt cắt: i = 1."]]],
+            ["Ứng suất dập lớn nhất $\\sigma_d$", "N/mm²", 225, 1, "Cùng một lực ép vào hai tấm, tấm mỏng có ứng suất dập lớn hơn nên chi phối. Dùng $\\delta_1=8$ mm.", "\\sigma_d=\\frac{270\\,000}{10\\cdot 15\\cdot 8}=225\\ \\mathrm{N/mm^2}", [[180, "Em dùng tấm dày 10 mm. Tấm mỏng 8 mm mới nguy hiểm."], [100, "Em cộng hai bề dày. Mỗi tấm chịu dập riêng."]]],
+            ["Ứng suất kéo tấm trên ở mặt cắt 1–1", "N/mm²", 270000 / (155 * 8), 1, "Mặt cắt 1–1 có 3 lỗ, tấm trên chịu cả lực $P$.", "\\sigma_k^{1-1}=\\frac{270\\,000}{(200-3\\cdot 15)\\cdot 8}\\approx 217{,}7\\ \\mathrm{N/mm^2}", [[270000 / 1600, "Em quên trừ 3 lỗ đinh."]]],
+            ["Ứng suất kéo tấm trên ở mặt cắt 2–2", "N/mm²", 168.75, 1, "Ba đinh phía trước đã nhận $\\frac{3}{10}P$, còn lại $\\frac{7}{10}P$. Mặt này có 4 lỗ.", "\\sigma_k^{2-2}=\\frac{7}{10}\\cdot\\frac{270\\,000}{(200-4\\cdot 15)\\cdot 8}=168{,}75\\ \\mathrm{N/mm^2}", [[270000 / 1120, "3 đinh phía trước đã nhận bớt lực: chỉ còn 7/10 P."]]]
           ], ket: "Mặt cắt 1–1 có ứng suất lớn hơn mặt cắt 2–2 dù ít lỗ hơn, vì nó chịu toàn bộ lực $P$." },
         { ten: "Bài tập 4.3", loai: "Xác định tải trọng cho phép", hinh: "4.9", de: "Mối ghép chồng có 9 đinh, $d=12$ mm, $\\delta=8$ mm, $b=180$ mm. $[\\sigma_d]=100$, $[\\tau_c]=60$, $[\\sigma_k]=70\\ \\mathrm{N/mm^2}$. Tính lực kéo lớn nhất theo từng điều kiện.",
           cau: [
-            ["$P$ theo bền cắt", "kN", 9 * dtC(12) * 60 / k, 2, "Đi ngược công thức (4.1) để tìm $P$.", "P\\le n\\,i\\,\\frac{\\pi d^2}{4}[\\tau_c]=9\\cdot 1\\cdot\\frac{\\pi\\cdot 12^2}{4}\\cdot 60\\approx 61073\\ \\mathrm{N}\\approx 61{,}07\\ \\mathrm{kN}", [[9 * dtC(12) * 60, "Số đúng nhưng đang là N; ô này cần kN."]], [], .01, { gh: "max" }],
-            ["$P$ theo bền dập", "kN", 86.4, 2, "Đi ngược công thức (4.2).", "P\\le n\\,d\\,\\delta[\\sigma_d]=9\\cdot 12\\cdot 8\\cdot 100=86400\\ \\mathrm{N}=86{,}4\\ \\mathrm{kN}", [[86400, "Số đúng nhưng đang là N; ô này cần kN."]], [], .01, { gh: "max" }],
-            ["$P$ theo bền kéo, mặt cắt 1–1", "kN", 87.36, 2, "Mặt 1–1 có 2 lỗ, chịu cả $P$.", "P\\le(b-2d)\\delta[\\sigma_k]=(180-24)\\cdot 8\\cdot 70=87360\\ \\mathrm{N}=87{,}36\\ \\mathrm{kN}", [[87360, "Số đúng nhưng đang là N; ô này cần kN."]], [], .01, { gh: "max" }],
-            ["$P$ theo bền kéo, mặt cắt 2–2", "kN", 86.4, 2, "Mặt 2–2 có 5 lỗ và chịu $\\frac79P$ (2 đinh phía trước đã nhận bớt).", "P\\le\\frac97(180-5\\cdot 12)\\cdot 8\\cdot 70=86400\\ \\mathrm{N}=86{,}4\\ \\mathrm{kN}", [[67.2, "Mặt 2–2 chỉ chịu 7/9 P, nên P cho phép lớn hơn: nhân 9/7."]], [], .01, { gh: "max" }]
+            ["$P$ theo bền cắt", "kN", 9 * dtC(12) * 60 / k, 2, "Đi ngược công thức (4.1) để tìm $P$.", "P\\le n\\,i\\,\\frac{\\pi d^2}{4}[\\tau_c]=9\\cdot 1\\cdot\\frac{\\pi\\cdot 12^2}{4}\\cdot 60\\approx 61\\,073\\ \\mathrm{N}\\approx 61{,}07\\ \\mathrm{kN}", [[9 * dtC(12) * 60, "Số đúng nhưng đang là N; ô này cần kN."]], [], .01, { gh: "max" }],
+            ["$P$ theo bền dập", "kN", 86.4, 2, "Đi ngược công thức (4.2).", "P\\le n\\,d\\,\\delta[\\sigma_d]=9\\cdot 12\\cdot 8\\cdot 100=86\\,400\\ \\mathrm{N}=86{,}4\\ \\mathrm{kN}", [[86400, "Số đúng nhưng đang là N; ô này cần kN."]], [], .01, { gh: "max" }],
+            ["$P$ theo bền kéo, mặt cắt 1–1", "kN", 87.36, 2, "Mặt 1–1 có 2 lỗ, chịu cả $P$.", "P\\le(b-2d)\\delta[\\sigma_k]=(180-24)\\cdot 8\\cdot 70=87\\,360\\ \\mathrm{N}=87{,}36\\ \\mathrm{kN}", [[87360, "Số đúng nhưng đang là N; ô này cần kN."]], [], .01, { gh: "max" }],
+            ["$P$ theo bền kéo, mặt cắt 2–2", "kN", 86.4, 2, "Mặt 2–2 có 5 lỗ và chịu $\\frac79P$ (2 đinh phía trước đã nhận bớt).", "P\\le\\frac97(180-5\\cdot 12)\\cdot 8\\cdot 70=86\\,400\\ \\mathrm{N}=86{,}4\\ \\mathrm{kN}", [[67.2, "Mặt 2–2 chỉ chịu 7/9 P, nên P cho phép lớn hơn: nhân 9/7."]], [], .01, { gh: "max" }]
           ], ket: "Mối ghép thỏa các điều kiện bền đang xét khi $P$ không vượt số nhỏ nhất: $P\\le 61{,}07$ kN. Điều kiện bền chi phối là cắt đinh." }
       ];
     })(),
@@ -432,7 +432,7 @@ Quên số mặt cắt i | Ghép chồng i = 1. Ghép giáp mối hai tấm đ�
 Dùng tấm dày khi tính dập | Hai tấm khác bề dày thì tấm mỏng có ứng suất dập lớn hơn, nên lấy δ nhỏ hơn. Ghép giáp mối hai tấm đệm: so δ của tấm chính với tổng 2δ₁ của hai tấm đệm.
 Quên trừ lỗ khi tính kéo | Bề rộng còn lại là b − n·d, với n là số lỗ trên mặt cắt đang xét.
 Mặt cắt 2–2 vẫn lấy cả P | Các đinh đứng trước đã nhận bớt lực. Chỉ còn P·(1 − m/n).
-Chưa đổi kN ra N | 1 kN = 1000 N. Ra ứng suất cỡ 0,1 là quên đổi.
+Chưa đổi kN ra N | 1 kN = 1 000 N. Ra ứng suất cỡ 0,1 là quên đổi.
 Làm tròn kích thước xuống | Đường kính, bề dày nhỏ nhất tính được là giới hạn dưới: chọn trị số tiêu chuẩn lớn hơn hoặc bằng.
 Quên kiểm tra tấm đệm | Ở hàng đinh gần mối nối, hai tấm đệm chịu toàn bộ P trên bề dày 2δ₁.
 Dùng hai đường kính khác nhau | Giáo trình dùng một ký hiệu d (đường kính đinh tán) cho cả bền cắt, bền dập và phần lỗ bị trừ khi tính kéo tấm.`

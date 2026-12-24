@@ -260,7 +260,7 @@ footer p + p { margin-top: 6px; }
 .toc { position: sticky; top: calc(var(--top-h) + var(--tabs-h) + 16px); max-height: calc(100vh - var(--top-h) - var(--tabs-h) - 32px); overflow-y: auto; display: grid; font-size: .925rem; }
 .toc a { padding: 8px 10px; text-decoration: none; border-radius: var(--rs); line-height: 1.35; }
 .toc a:hover { background: #e9effb; }
-.doc { padding: 24px clamp(16px, 4vw, 44px) 36px; }
+.doc { --dp: clamp(16px, 4vw, 44px); padding: 24px var(--dp) 36px; }   /* --dp: lề trong hai bên (hình rộng .tran lấn vào) */
 .doc > * + * { margin-top: 14px; }
 .doc h2 { margin-top: 44px; scroll-margin-top: calc(var(--top-h) + var(--tabs-h) + 16px); }
 .doc h2:first-child { margin-top: 0; }
@@ -364,3 +364,31 @@ html .sim.dai-qua:not(.to) { position: relative; top: auto; max-height: none; ov
 /* Khung KaTeX của chỉ số dưới cao hơn dòng chữ: không để nó chặn chạm vào phương án ngay trên */
 .fb .katex, .opt .katex { pointer-events: none; }
 .keo-ngang { font-size: .82rem; color: var(--muted); margin: 0 0 4px; }
+
+/* Khối rộng (chung.js, vuaKhoi). Máy tính: hình, bảng, công thức không cuộn ngang trong khung bài */
+.chieu .doc { --dp: 16px; }   /* trình chiếu: .chieu .box có lề 16 px */
+@media (min-width: 861px) {
+  figure svg.rong { min-width: 0 !important; }
+  .two.xep { grid-template-columns: minmax(0, 1fr); }
+  .mcq > .ask.ca-hang { grid-column: 1 / -1; }
+  .doc > .tran { margin-inline: calc(8px - var(--dp)); }
+  .num th { white-space: normal; text-wrap: balance; }
+  table.gon1 th, table.gon1 td { padding-inline: 4px; }
+  table.gon2 th, table.gon2 td { font-size: .85rem; }
+  table.gon3 th, table.gon3 td { font-size: .8rem; padding-inline: 3px; }
+}
+/* Máy tính màn hẹp (1024 px): mục lục hẹp lại để bài rộng thêm */
+@media (min-width: 861px) and (max-width: 1180px) { .book { grid-template-columns: 184px minmax(0, 1fr); gap: 20px; } }
+/* Công thức còn dài hơn khung (điện thoại): dòng chữ nhỏ dưới công thức (đứng yên khi kéo) và bóng mờ ở mép còn khuất */
+.f.keo, .giai .ct.keo {
+  background:
+    linear-gradient(90deg, #f3f6fb 40%, rgba(243, 246, 251, 0)) left center / 28px 100% no-repeat local,
+    linear-gradient(270deg, #f3f6fb 40%, rgba(243, 246, 251, 0)) right center / 28px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(43, 52, 66, .22), rgba(43, 52, 66, 0)) left center / 14px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(43, 52, 66, .22), rgba(43, 52, 66, 0)) right center / 14px 100% no-repeat scroll;
+  background-color: #f3f6fb;
+}
+.f.keo::after, .giai .ct.keo::after { content: "Công thức dài: kéo ngang để xem hết →"; display: block; position: sticky; left: 0; margin-top: 2px; font-size: .75rem; font-weight: 400; color: var(--muted); text-align: left; white-space: nowrap; }
+.f.keo::after { margin-bottom: -4px; }
+/* Công thức tràn: chừa một khoảng sau ký tự cuối để kéo hết cỡ không sát mép khung */
+.f.keo .katex-display > .katex > .katex-html::after { content: ""; display: inline-block; width: 12px; }

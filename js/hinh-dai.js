@@ -12,6 +12,8 @@
   const C = (x, y, r, o = {}) => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${o.f || "none"}" stroke="${o.s || M.ink}" stroke-width="${o.w || 1.5}"${o.d ? ` stroke-dasharray="${o.d}"` : ""}/>`;
   const P = (cx, cy, r, a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
   const S = p => f(p[0]) + " " + f(p[1]);
+  // Nền trắng dưới chữ (viền trắng vẽ trước nét chữ) để chữ không lẫn vào nét vẽ phía sau
+  const nen = s => s.replace("<text ", '<text paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round" ');
 
   // Khung hình: có sẵn đầu mũi tên và nét gạch mặt cắt, mã riêng cho từng hình
   function khung(w, h, ten, ve, ox = 0) {
@@ -44,7 +46,7 @@
     "8.2b": () => khung(440, 290, "Các lớp của đai dẹt: lớp trên, lớp lõi chịu kéo, lớp dưới", () => anh("h2b", 0, 28, 440, 240)
       + nhan(115, 85, 140, 28, "lớp trên (bảo vệ)", "middle") + nhan(262, 128, 300, 62, "lớp lõi chịu kéo", "middle") + nhan(366, 172, 366, 232, "", "middle") + T(432, 250, "lớp dưới, phủ cao su", { a: "end" }) + T(432, 268, "đặc biệt để tăng ma sát", { a: "end" })),
     "8.2c": () => khung(350, 270, "Bánh đai dẹt cắt một phần tư: vành lồi ở giữa, trên có dây đai", () => anh("h2c", 10, 0, 360, 270)
-      + nhan(166, 11, 112, 20, "đai", "end") + nhan(170, 34, 112, 56, "vành", "end") + nhan(212, 17, 292, 26, "chiều cao lồi") + T(297, 46, "0,3–1,2 mm", { a: "start", b: 1 }) + nhan(212, 107, 292, 86, "mayơ") + nhan(262, 134, 300, 150, "trục"), 58),
+      + nhan(166, 11, 112, 20, "đai", "end") + nhan(170, 34, 112, 56, "vành", "end") + nhan(212, 17, 292, 26, "chiều cao lồi") + T(297, 46, "0,3 ÷ 1,2 mm", { a: "start", b: 1 }) + nhan(212, 107, 292, 86, "mayơ") + nhan(262, 134, 300, 150, "trục"), 58),
     "8.3a": () => khung(400, 280, "Cấu tạo đai thang: vỏ bọc, sợi chịu kéo, lõi cao su", () => anh("h3a", 0, 14, 400, 260)
       + nhan(210, 48, 262, 22, "vỏ bọc") + nhan(316, 150, 340, 70, "sợi chịu kéo", "middle") + nhan(236, 218, 318, 250, "lõi cao su")),
     "8.3b": () => khung(400, 318, "Đai thang trong rãnh bánh đai và các lực pháp tuyến ở hai mặt bên", m => anh("h3b", 0, 44, 400, 260)
@@ -95,7 +97,7 @@
         + cung(x2, y, r2 + 16, d.u, d.d, { s: M.gia, w: 2.2, m: m.ink }) + T(x2 + r2 + 34, y - 26, sub("α", "2"), { c: M.gia, b: 1 })
         + L(`M${x1} ${y}L${x2} ${y - (r2 - r1) / Math.cos(d.b)}`, { s: M.phu, w: 1.3, d: "5 4" }) + cung(x1, y, 120, -d.b, 0, { s: M.phu, w: 1.6 }) + T(x1 + 134, y - 10, "β", { c: M.phu, b: 1 })
         + T(d.a1[0] + 14, d.a1[1] - 16, "A") + T(d.a2[0] - 22, d.a2[1] - 6, "B") + T(d.b2[0] - 22, d.b2[1] + 18, "C") + T(d.b1[0] + 14, d.b1[1] + 26, "D")
-        + L(`M${x1} 284H${x2}`, { w: 1.2, m: m.hai }) + T((x1 + x2) / 2, 304, "khoảng cách trục A", { b: 1 }) + T(x1 + 12, y + 27, sub("D", "1"), { a: "start", b: 1 }) + T(x2 + 40, y + 46, sub("D", "2"), { a: "start", b: 1 });
+        + L(`M${x1} 284H${x2}`, { w: 1.2, m: m.hai }) + T((x1 + x2) / 2, 304, "khoảng cách trục A", { b: 1 }) + nen(T(x1 + 9, y + 24, sub("D", "1"), { b: 1 })) + T(x2 + 40, y + 46, sub("D", "2"), { a: "start", b: 1 });
     }),
     "8.15": () => khung(500, 250, "Lực trên hai nhánh đai tại bánh dẫn", m => {
       const x = 160, y = 125, r = 62, d = dai(x, y, r, 560, y, 122), v = (p, k) => { const dx = Math.cos(d.b), dy = Math.sin(d.b) * (p === "a" ? -1 : 1), q = p === "a" ? d.a1 : d.b1; return [q[0] + dx * k, q[1] + dy * k]; };

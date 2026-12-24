@@ -104,8 +104,8 @@ window.Chuong = (() => {
   }
 
   /* ---- Tab Làm bài ---- */
-  // Đọc số em nhập: nhận cả dấu phẩy và dấu chấm; "1.772" có thể là 1772 nên thử cả hai cách hiểu
-  const doSo = t => { t = t.replace(/\s/g, "").replace("−", "-"); const r = []; if (/^-?\d+([.,]\d+)?$/.test(t)) r.push(+t.replace(",", ".")); if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) r.push(+t.replace(/\./g, "").replace(",", ".")); return r; };
+  // Đọc số em nhập (Web.docDapSo): dấu phẩy hay dấu chấm, nhóm nghìn, đơn vị trùng đơn vị của câu ở cuối;
+  // "1.772" có thể là 1772 nên thử cả hai cách hiểu
   const gan = (x, y, e = .01) => Math.abs(x - y) <= Math.abs(y) * e + 1e-9;
   /* Một câu: [nhãn, đơn vị, đáp số, số lẻ, vì sao, công thức, [[giá trị sai, lời nhắc]], [[giá trị vẫn nhận, lời nhắc]], sai số, tùy chọn]
      Tùy chọn { gh: "min" } khi đáp số là kích thước (hoặc số đinh, bề dày…) nhỏ nhất phải đạt: nhận đáp số gần đúng do làm tròn,
@@ -114,8 +114,8 @@ window.Chuong = (() => {
      Kết quả: [1 đúng | 0 sai, lời nhắc, 1 nếu đúng nhưng cần lưu ý] */
   const soLe = (x, d) => so(x, Math.max(d ?? 2, 3));
   function cham(c, t) {
-    const [, dv, dung, d, , , loi = [], nhan = [], ss = .01, o = {}] = c, x = doSo(t);
-    if (!x.length) return [0, "Em nhập một con số, ví dụ 12,5."];
+    const [, dv, dung, d, , , loi = [], nhan = [], ss = .01, o = {}] = c, dd = Web.docDapSo(t, dv), x = dd.so;
+    if (!x) return [0, dd.loi];
     const q = x.find(q => gan(q, dung, ss));
     if (q !== undefined) {
       if (o.gh === "min" && q < dung * (1 - 1e-9)) return [1, `Đúng đáp số tính toán (sai lệch do làm tròn). Nhưng ${t.trim()} nhỏ hơn giá trị tối thiểu ${soLe(dung, d)} ${dv}, nên chưa thỏa điều kiện bền: khi chọn kích thước thiết kế phải lấy tròn lên.`, 1];
@@ -131,7 +131,7 @@ window.Chuong = (() => {
   function lam(c, o) {
     const K = c.ma, Q = docTN(c.tn);
     o.innerHTML = `<div class="wrap stack2"><div><h2>Bài tập</h2><p class="small">Nhập số với dấu phẩy, ví dụ 12,5. Đáp số lệch không quá 1% vẫn tính đúng. Với kích thước nhỏ nhất (hoặc tải lớn nhất), số làm tròn chưa đủ điều kiện bền sẽ được nhắc lại. Bài làm lưu trên máy này.</p></div>
-      ${c.bai.map((b, i) => `<article class="box ex"><div class="exh"><h3>${b.ten}${b.loai ? ". " + b.loai : ""}</h3><span class="small" data-d></span></div>${b.hinh ? hinh(c, `[${b.hinh}]`) : ""}<p class="de">${dong(b.de)}</p>
+      ${c.bai.map((b, i) => `<article class="box ex"><div class="exh"><h3>${b.ten}${b.loai ? ". " + b.loai : ""}</h3><span class="small" data-d></span></div>${b.hinh ? hinh(c, `[${b.hinh}]${b.hinhTen ? " " + b.hinhTen : ""}`) : ""}<p class="de">${dong(b.de)}</p>
       <form>${b.cau.map((q, j) => `<div class="tl"><label for="${K}b${i}-${j}">${chu(q[0])}</label><span class="o"><input id="${K}b${i}-${j}" inputmode="decimal" autocomplete="off"><span>${q[1]}</span></span><div class="r" aria-live="polite"></div></div>`).join("")}
       <div class="exa"><button class="main">Kiểm tra</button><button type="button" data-g aria-expanded="false">Xem lời giải</button><button type="button" data-x>Làm lại</button></div></form><ol class="giai" hidden></ol></article>`).join("")}
       <div class="box"><div class="exh"><h2>Trắc nghiệm</h2><div class="exa" style="margin:0"><span class="small" data-diem></span><button type="button" data-tnlai>Làm lại</button></div></div><div class="mcq">${Q.map((q, i) => `<div class="ask" data-q="${i}"><b>Câu ${i + 1}. ${chu(q.hoi)}</b>${q.h ? hinh(c, `[${q.h}]`).replace(/<figcaption>.*<\/figcaption>/, "").replace(/ alt="[^"]*"/, ' alt="Hình của câu hỏi"') : ""}<div class="opt">${q.pa.map((p, j) => `<button type="button">${"abcdef"[j]}.&nbsp;<span>${chu(p.a)}</span></button>`).join("")}</div><p class="fb" aria-live="polite"></p></div>`).join("")}</div></div></div>`;
