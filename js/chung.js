@@ -28,7 +28,8 @@ window.Web = (() => {
 
   /* ---- Đọc đáp số em nhập vào ô (dùng chung cho js/chuong.js và js/dai-bai-tap.js) ----
      docDapSo(chuỗi, đơn vị của câu) → { so: [các cách hiểu] } hoặc { loi: "lời nhắc" }.
-     - Bỏ khoảng trắng đầu/cuối và dấu "=", "≈" ở đầu; nhận dấu phẩy hoặc dấu chấm thập phân.
+     - Bỏ khoảng trắng đầu/cuối và dấu "=", "≈" ở đầu; nhận dấu phẩy hoặc dấu chấm thập phân, cả ",5" (0,5).
+     - Nhận phân số a/b (2/3, −1/3); mẫu bằng 0 thì nhắc nhập số.
      - Nhóm nghìn: khoảng trắng (cả U+202F, U+00A0) giữa các nhóm ba chữ số ("65 411"), hoặc dấu chấm ("1.772" có thể là
        1,772 hoặc 1772 nên trả cả hai cách hiểu, như trước).
      - Đơn vị ở cuối trùng đơn vị của câu (mm, N·mm, N.mm, Nmm, N/mm², N/mm2, MPa, °, độ, vòng/phút, v/ph…) thì bỏ đi;
@@ -45,7 +46,11 @@ window.Web = (() => {
   const chuanDV = u => { const t = u.normalize("NFC").toLowerCase().replace(/[\s\u00A0\u202F]/g, "").replace(/[·⋅∙*×.]/g, "").replace(/²/g, "2").replace(/³/g, "3").replace(/\^/g, ""); return DV_GOI[t] || t; };
   const KHONG_SO = "Em nhập một con số, ví dụ 12,5.";
   function docDapSo(chuoi, dv = "") {
-    const t = String(chuoi ?? "").trim().replace(/^[=≈~]\s*/, "").replace(/[−–]/g, "-");
+    const t = String(chuoi ?? "").trim().replace(/^[=≈~]\s*/, "").replace(/[−–]/g, "-")
+      .replace(/^([+-]?)\s*([.,])(?=\d)/, "$10$2");   // ",5" hay ".5" hiểu là 0,5
+    // Phân số a/b (đáp số chương 3 như 2/3, −1/3); không nhầm với đơn vị có gạch chéo như N/mm², m/s
+    const ps = t.match(/^([+-]?)\s*(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)$/);
+    if (ps) { const tu = +ps[2].replace(",", "."), mau = +ps[3].replace(",", "."); return mau ? { so: [(ps[1] === "-" ? -1 : 1) * tu / mau] } : { loi: KHONG_SO }; }
     const m = t.match(/^([+-]?)\s*(\d[\d\s\u00A0\u202F.,]*)(.*)$/su);
     if (!m) return { loi: KHONG_SO };
     let so = m[2].replace(/[\s\u00A0\u202F]+$/, ""), u = m[3].trim();

@@ -56,7 +56,7 @@
       + V.luc(...W, PI, k, "luc", m) + V.luc(...W, PI / 2, k * Math.tan(20 * D), "luc", m) + V.luc(...W, PI - 20 * D, k / Math.cos(20 * D), "luc", m, { w: 3.2 }) + V.C(...W, 4, { f: "#fff", w: 2 })
       + V.T(W[0] - k - 8, W[1] + 5, s_(V, "P", 1), { a: "end", b: 1, i: 1, c: V.M.luc }) + V.T(W[0] + 10, W[1] + 38, s_(V, "P", "r1"), { a: "start", b: 1, i: 1, c: V.M.luc }) + V.T(W[0] - k - 20, W[1] + 44, s_(V, "P", "n1"), { b: 1, i: 1, c: V.M.luc })
       + V.quay(...O1, 44, -2.3, -.8, m, { s: V.M.vt, m: m.vt }) + V.T(O1[0] + 52, O1[1] - 12, s_(V, "ω", 1), { a: "start", c: V.M.vt, i: 1, b: 1 }) + V.quay(...O2, 44, -.8, -2.3, m, { s: V.M.vt, m: m.vt }) + V.T(O2[0] + 50, O2[1] - 20, s_(V, "ω", 2), { a: "start", c: V.M.vt, i: 1, b: 1 })
-      + V.nhan(...g.N1, 170, 330, s_(V, "N", 1), "end") + V.nhan(...g.N2, 330, 176, s_(V, "N", 2)) + V.T(410, O2[1] + 5, "bánh bị dẫn", { a: "start" }) + V.T(410, O1[1] + 5, "bánh dẫn", { a: "start" }) + V.T(O2[0] - 10, O2[1] - 6, s_(V, "O", 2), { a: "end" }) + V.T(O1[0] - 10, O1[1] + 14, s_(V, "O", 1), { a: "end" });
+      + V.nhan(...g.N1, 124, 342, s_(V, "N", 1), "end") + V.nhan(...g.N2, 330, 176, s_(V, "N", 2)) + V.T(410, O2[1] + 5, "bánh bị dẫn", { a: "start" }) + V.T(410, O1[1] + 5, "bánh dẫn", { a: "start" }) + V.T(O2[0] - 10, O2[1] - 6, s_(V, "O", 2), { a: "end" }) + V.T(O1[0] - 10, O1[1] + 14, s_(V, "O", 1), { a: "end" });
   });
   const h910 = V => V.khung(480, 340, "Bán kính cong tại điểm ăn khớp", m => {
     const W = [220, 190], g = cap(V, W, 24, 18, 26), cl = "c" + m.id;
@@ -104,7 +104,7 @@
   });
   const h913 = V => V.khung(420, 250, "Phân bố tải trọng riêng trên đường tiếp xúc", m => {
     const A = [120, 210], B = [330, 40], n = 11;
-    return V.L("M60 215L150 40H370L300 215Z", { f: "#e6edf8", w: 2 }) + V.L(`M${A}L${B}`, { s: V.M.gia, w: 2.6 }) + Array.from({ length: n + 1 }, (_, i) => { const t = i / n, x = A[0] + t * (B[0] - A[0]), y = A[1] + t * (B[1] - A[1]), q = 22 + 26 * Math.sin(PI * (.15 + .75 * t)); return V.L(`M${V.f(x - q)} ${V.f(y)}H${V.f(x)}`, { s: V.M.luc, w: 1.6, m: m.luc }); }).join("") + V.T(206, 104, "q", { i: 1, b: 1, c: V.M.luc }) + V.nhan(290, 72, 362, 96, "đường tiếp xúc", "middle") + V.T(180, 240, "mặt răng nghiêng");
+    return V.L("M60 215L150 40H370L300 215Z", { f: "#e6edf8", w: 2 }) + V.L(`M${A}L${B}`, { s: V.M.gia, w: 2.6 }) + Array.from({ length: n + 1 }, (_, i) => { const t = i / n, x = A[0] + t * (B[0] - A[0]), y = A[1] + t * (B[1] - A[1]), q = 22 + 26 * Math.sin(PI * (.15 + .75 * t)); return V.L(`M${V.f(x - q)} ${V.f(y)}H${V.f(x)}`, { s: V.M.luc, w: 1.6, m: m.luc }); }).join("") + V.T(194, 106, "q", { i: 1, b: 1, c: V.M.luc }) + V.nhan(271, 88, 357, 108, "đường") + V.T(362, 129, "tiếp xúc", { a: "start" }) + V.T(180, 240, "mặt răng nghiêng");
   });
 
   /* ---- Bánh răng nón: mặt cắt qua hai trục, tỉ lệ thật ---- */
@@ -122,15 +122,15 @@
     const lech = (p, d) => [p[0] + c.n[0] * d, p[1] - c.n[1] * d];
     const e0 = lech(O, 0), Tn = T;
     return c.s + V.R(O[0] + 90, O[1] - 13, 190, 26, { f: m.thep, w: 1.4 }) + V.R(O[0] - 16, O[1] + 78, 32, 60, { f: m.thepd, w: 1.4 }) + V.L(`M${O[0] - 230} ${O[1]}H${O[0] + 310}M${O[0]} ${O[1] - 120}V${O[1] + 190}`, { w: 1, d: "12 3 2 3" }) + V.L(`M${V.S(O)}L${V.S(E)}M${V.S(O)}L${V.S(T)}M${V.S(O)}L${V.S(L2)}`, { w: 1.2, d: "8 3", s: "#5b6676" }) + V.C(...O, 4, { f: V.M.ink }) + V.T(O[0] - 10, O[1] - 8, "O", { a: "end", b: 1 })
-      + V.cung(...O, 78, 0, -a, { s: V.M.phu, w: 2 }) + V.T(O[0] + 92, O[1] - 16, s_(V, "δ", 1), { b: 1, c: V.M.phu, a: "start" }) + V.cung(...O, 46, PI / 2, PI - a, { s: V.M.phu, w: 2 }) + V.T(O[0] - 42, O[1] + 58, s_(V, "δ", 2), { b: 1, c: V.M.phu })
+      + V.cung(...O, 78, 0, -a, { s: V.M.phu, w: 2 }) + nen(V.T(O[0] + 94, O[1] - 27, s_(V, "δ", 1), { b: 1, c: V.M.phu, a: "start" })) + V.cung(...O, 46, PI / 2, PI - a, { s: V.M.phu, w: 2 }) + V.T(O[0] - 42, O[1] + 58, s_(V, "δ", 2), { b: 1, c: V.M.phu })
       + (() => { const w = -46, p = [O[0] - Math.sin(a) * -w * 1, O[1] + Math.cos(a) * w], q = [T[0] - Math.sin(a) * -w, T[1] + Math.cos(a) * w], r = [p[0] + (q[0] - p[0]) * (Re - 62) / Re, p[1] + (q[1] - p[1]) * (Re - 62) / Re], h = -14, r2 = [r[0] - Math.sin(a) * -h, r[1] + Math.cos(a) * h], q2 = [q[0] - Math.sin(a) * -h, q[1] + Math.cos(a) * h]; return V.L(`M${V.S(O)}L${V.S([p[0] - 6, p[1] - 12])}M${V.S(T)}L${V.S([q[0] - 14, q[1] - 26])}M${V.S(c.pt(Re - 62, 0, -1))}L${V.S([r2[0] - 4, r2[1] - 8])}`, { w: .8 }) + V.do(...p, ...q, s_(V, "R", "e"), m, { dy: -4, dx: -34, b: 1, i: 1 }) + V.do(...r2, ...q2, "b", m, { dy: -8, b: 1, i: 1 }); })()
       + V.L(`M${V.S(T)}H590M${V.S(E)}H590`, { w: .8 }) + V.do(580, T[1], 580, E[1], "", m) + V.T(588, O[1] + 24, s_(V, "d", "e1"), { a: "start", b: 1, i: 1 }) + V.L(`M${V.S(E)}V355M${V.S(L2)}V355`, { w: .8 }) + V.do(L2[0], 345, E[0], 345, s_(V, "d", "e2"), m, { b: 1, i: 1, dx: 60 })
-      + V.nhan(...c.pt(Re, 9, 1), 520, 290, `${s_(V, "h", "ae")}, ${s_(V, "h", "fe")}`) + V.T(560, O[1] + 34 - 60, "bánh 1", { c: LM.d, b: 1 }) + V.T(O[0] - 100, O[1] + 150, "bánh 2", { c: LM.r, b: 1 });
+      + V.nhan(...c.pt(Re, 9, 1), 520, 290, `${s_(V, "h", "ae")}, ${s_(V, "h", "fe")}`) + V.T(536, O[1] + 34 - 60, "bánh 1", { c: LM.d, b: 1 }) + V.T(O[0] - 100, O[1] + 150, "bánh 2", { c: LM.r, b: 1 });
   }, { y: -10 });
   const h915 = V => V.khung(640, 300, "Lực tác dụng lên bánh răng nón răng thẳng", m => {
     const q = he(V), O = [190, 110], c = con(V, m, O, 160, 1, 2, 46, { me: 13, t1: 10, t2: 12 }), M = c.pt(137, 0), x = M[0], y = M[1];
     return V.anh(A3 + "f.webp", 400, 30, 240, 240) + c.s + V.L(`M${O[0] - 160} ${O[1]}H${O[0] + 190}M${O[0]} ${O[1] - 60}V270`, { w: 1, d: "12 3 2 3" }) + V.C(...O, 3.5, { f: V.M.ink }) + V.T(O[0] - 8, O[1] - 8, "O", { a: "end" })
-      + q.f(m, x, y, -PI / 2, 60, "r1", "luc", -8, 4, "end") + q.f(m, x, y, 0, 46, "a1", "luc", 4, 5, "start") + q.f(m, x, y, PI, 46, "r2", "luc", -8, 5, "end") + q.f(m, x, y, PI / 2, 60, "a2", "luc", 8, 4, "start") + V.C(x, y, 4, { f: "#fff", w: 2 })
+      + nen(q.f(m, x, y, -PI / 2, 60, "r1", "luc", -25, -10, "end")) + q.f(m, x, y, 0, 46, "a1", "luc", 4, 5, "start") + q.f(m, x, y, PI, 46, "r2", "luc", -8, 5, "end") + q.f(m, x, y, PI / 2, 60, "a2", "luc", 8, 4, "start") + V.C(x, y, 4, { f: "#fff", w: 2 })
       + q.cham(x + 26, y - 22, 0, V.M.luc) + V.T(x + 38, y - 17, s_(V, "P", 1), { a: "start", b: 1, i: 1, c: V.M.luc }) + q.cham(x - 24, y + 34, 1, V.M.luc) + V.T(x - 36, y + 39, s_(V, "P", 2), { a: "end", b: 1, i: 1, c: V.M.luc }) + V.T(330, 90 + 0, "1", { b: 1, c: LM.d }) + V.T(80, 230, "2", { b: 1, c: LM.r });
   });
   const h916 = V => V.khung(520, 230, "Số lần ăn khớp trong một vòng quay", () => [[90, [[0, 1, 34]], 1], [250, [[-PI / 2, 1, 26], [PI / 2, 1, 34]], 2], [420, [[-PI / 2, 1, 28], [.55, 1, 22], [2.5, 1, 26]], 3]].map(([x, ds, u]) => { const r = 22, y = 104; return (u === 1 ? [[PI / 2, 1, 38]] : ds).map(([a, , R]) => { const p = V.P(x, u === 1 ? 70 : y, r + R, a); return V.C(...p, R, { f: "#eef2f8", w: 1.8 }) + V.C(...p, 2, { f: V.M.ink }); }).join("") + V.C(x, u === 1 ? 70 : y, r, { f: F1, s: V.M.dan, w: 2.2 }) + V.T(x, (u === 1 ? 70 : y) + 6, "1", { b: 1, c: V.M.dan }) + V.T(x, 222, `u = ${u}`, { b: 1 }); }).join(""));
@@ -187,7 +187,7 @@
         return V.khung(360, 270, "Mô phỏng bánh răng", m => {
           if (b === 0) {
             const d = r.m * v.z, k = Math.min(1.35, 218 / (d + 2 * r.m)), O = [180, 126], q = t * .3;
-            return br(V, ...O, v.z, r.m * k, q, F1) + V.C(...O, d * k / 2, { s: M.gia, w: 1.4, d: "12 3 2 3" }) + V.C(...O, 9, { f: "#fff", w: 1.6 }) + V.T(180, 264, `d = ${vs(d)}   đỉnh ${vs(d + 2 * r.m)}   chân ${vs(d - 2.5 * r.m)} mm`, { b: 1 }) + V.L("M10 10h27", { w: 3 }) + T(12, 30, `${vs(27 / k / 1, 0)} mm`, { a: "start" });
+            return br(V, ...O, v.z, r.m * k, q, F1) + V.C(...O, d * k / 2, { s: M.gia, w: 1.4, d: "12 3 2 3" }) + V.C(...O, 9, { f: "#fff", w: 1.6 }) + V.T(180, 264, `d = ${vs(d)}; đỉnh ${vs(d + 2 * r.m)}; chân ${vs(d - 2.5 * r.m)} mm`, { b: 1 }) + V.L("M10 10h27", { w: 3 }) + T(12, 30, `${vs(27 / k / 1, 0)} mm`, { a: "start" });
           }
           if (b === 1) {
             const W = r.m * (v.z + v.z2), k = Math.min(.95, 344 / (W + 2 * r.m), 214 / (r.m * (v.z2 + 2))), mo = r.m * k, x1 = 180 - W * k / 2 + mo * v.z / 2, x2 = 180 + W * k / 2 - mo * v.z2 / 2, y = 118, a = t * .8;
@@ -200,14 +200,14 @@
           }
           if (b === 3) {
             const k = 120 / Math.max(r.P, 1), W = [170, 78], kk = Math.min(1, r.P / 6000 * .7 + .45), L = x => x * k * kk, q = he(V);
-            return q.H(20, 320, 150, "d") + q.gh(170, 150, 110, 72, "d", v.be ? "/" : 0) + q.qh(296, 150, 1) + q.cham(...W, 0, M.luc) + T(184, 60, `P ≈ ${vs(r.P, 0)} N`, { a: "start", b: 1, c: M.luc }) + T(184, 75, "hướng vào trong", { a: "start", c: M.luc }) + V.luc(170, 86, PI / 2, Math.max(16, L(r.Pr)), "luc", m) + T(180, 86 + Math.max(16, L(r.Pr)) - 2, `Pr ≈ ${vs(r.Pr, 0)} N`, { a: "start", b: 1, c: M.luc }) + (v.be ? V.luc(160, 78, PI, Math.max(14, L(r.Pa)), "luc", m) + T(160 - Math.max(14, L(r.Pa)) - 4, 68, `Pa ≈ ${vs(r.Pa, 0)} N`, { a: "middle", b: 1, c: M.luc }) : T(90, 68, "Pa = 0", { b: 1, c: M.luc })) + T(180, 258, "Bánh dẫn: phía trên đang đi ra, lực P đẩy ngược vào", { z: 13 });
+            return q.H(20, 320, 150, "d") + q.gh(170, 150, 110, 72, "d", v.be ? "/" : 0) + q.qh(296, 150, 1) + q.cham(...W, 0, M.luc) + T(184, 60, `P ≈ ${vs(r.P, 0)} N`, { a: "start", b: 1, c: M.luc }) + T(184, 75, "hướng vào trong", { a: "start", c: M.luc }) + V.luc(170, 86, PI / 2, Math.max(16, L(r.Pr)), "luc", m) + T(180, 86 + Math.max(16, L(r.Pr)) - 2, `${s_(V, "P", "r")} ≈ ${vs(r.Pr, 0)} N`, { a: "start", b: 1, c: M.luc }) + (v.be ? V.luc(160, 78, PI, Math.max(14, L(r.Pa)), "luc", m) + T(160 - Math.max(14, L(r.Pa)) - 4, 68, `${s_(V, "P", "a")} ≈ ${vs(r.Pa, 0)} N`, { a: "middle", b: 1, c: M.luc }) : T(90, 68, `${s_(V, "P", "a")} = 0`, { b: 1, c: M.luc })) + T(180, 258, "Bánh dẫn: phía trên đang đi ra, lực P đẩy ngược vào", { z: 13 });
           }
           if (b === 4) {
             const A = r.A, k = Math.min(1.2, 250 / (A * 2 * 1.02)), a1 = A / (r.i + 1), a2 = A - a1, x1 = 180 - (a2 - a1) * k - A * k / 2 + (a2 - a1) * k / 2 + (a2 - a1) * k / 2 - 0, X1 = 180 - A * k / 2 - (a2 - a1) * k / 2, X2 = X1 + A * k, y = 116;
             return V.C(X1, y, a1 * k, { f: F1, s: M.dan, w: 2 }) + V.C(X2, y, a2 * k, { f: F2, s: M.bd, w: 2 }) + V.C(X1, y, 4, { f: M.ink }) + V.C(X2, y, 4, { f: M.ink }) + V.C(X1 + a1 * k, y, 5, { f: M.luc, s: "#fff" }) + V.L(`M${V.f(X1)} ${y}V248M${V.f(X2)} ${y}V248`, { w: .9 }) + V.do(X1, 240, X2, 240, `A ≥ ${vs(Math.ceil(A * 10 - 1e-9) / 10, 1)} mm`, m, { b: 1 }) + T(X1 + a1 * k, y - 12, "tiếp xúc", { c: M.luc, b: 1 }).replace("<text ", '<text paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round" ');
           }
           const xau = r.su > 110, k = 9 + r.m * 7.4, y0 = 212 - k * 2.3, q = 1 + .06 * Math.sin(t * 5) * (xau ? 1 : 0);
-          return V.L("M20 212H340V240H20Z", { f: "#dfe5ee", w: 1.6 }) + rg(V, 180, y0, k, { f: xau ? "#f7d3d0" : "#e2e8f0", s: xau ? M.luc : M.gia }) + V.L(`M${180 - k * 1.02} ${y0 + k * 1.6}H${180 + k * 1.02}`, { s: xau ? M.luc : M.phu, w: 2.4, d: "6 3" }) + V.luc(180 + k * .38 + 60 * q, y0 - 22 * q, PI - .36, 58, "luc", m) + T(180 + k * .38 + 66, y0 - 24, "Pn", { a: "start", b: 1, i: 1, c: M.luc }) + T(180, 262, `σu ≈ ${vs(r.su)} N/mm² ${xau ? ">" : "≤"} [σ]u = 110 N/mm²`, { b: 1, c: xau ? M.luc : M.gia });
+          return V.L("M20 212H340V240H20Z", { f: "#dfe5ee", w: 1.6 }) + rg(V, 180, y0, k, { f: xau ? "#f7d3d0" : "#e2e8f0", s: xau ? M.luc : M.gia }) + V.L(`M${180 - k * 1.02} ${y0 + k * 1.6}H${180 + k * 1.02}`, { s: xau ? M.luc : M.phu, w: 2.4, d: "6 3" }) + V.luc(180 + k * .38 + 60 * q, y0 - 22 * q, PI - .36, 58, "luc", m) + T(180 + k * .38 + 66, y0 - 24, s_(V, "P", "n"), { a: "start", b: 1, i: 1, c: M.luc }) + T(180, 262, `${s_(V, "σ", "u")} ≈ ${vs(r.su)} N/mm² ${xau ? ">" : "≤"} ${s_(V, "[σ]", "u")} = 110 N/mm²`, { b: 1, c: xau ? M.luc : M.gia });
         }, { tuDo: 1 });
       },
       buoc: [
