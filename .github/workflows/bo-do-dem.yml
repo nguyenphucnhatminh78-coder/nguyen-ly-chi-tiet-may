@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       so_tinh: { description: "Số liệu mỗi bước, tầng tính toán", default: "50000" }
-      so_trinh_duyet: { description: "Số liệu mỗi bước, tầng trình duyệt", default: "300" }
+      so_trinh_duyet: { description: "Số liệu mỗi bước, tầng trình duyệt", default: "1000" }
   push:                             # chạy thử khi sửa chính tệp này: ghi [chay-dem] trong lời ghi commit; Issue chỉ in thử, không mở
     branches: [bo-do-ngau-nhien]
 permissions:
@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 env:
   SO_TINH: ${{ inputs.so_tinh || '50000' }}
-  SO_TRINH_DUYET: ${{ inputs.so_trinh_duyet || '300' }}
+  SO_TRINH_DUYET: ${{ inputs.so_trinh_duyet || '1000' }}
 jobs:
   tinh:
     name: Tính toán và ô nhập

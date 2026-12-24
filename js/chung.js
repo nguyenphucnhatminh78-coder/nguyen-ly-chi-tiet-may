@@ -20,8 +20,8 @@ window.Web = (() => {
   const leKhac = (x, moc, k) => { while (k < 8 && moc.some(m => Math.abs(x - m) > 1e-9 && Math.abs(lamTron(x, k) - m) < 1e-12)) k++; return k; };
   const lamTron = (x, k) => Math.round(x * 10 ** k) / 10 ** k;
   function duSo(bang, tinh) {
-    const k = {}, q = {}, ten = Object.keys(bang), THEM = 6, sat = (x, d) => Math.abs(Math.abs(x) * 10 ** d % 1 - .5) < .01;
-    for (const t of ten) { k[t] = bang[t][1] + (tinh.some(d => d[0] === t) && sat(...bang[t]) ? 1 : 0); q[t] = lamTron(bang[t][0], k[t]); }
+    const k = {}, q = {}, ten = Object.keys(bang), kq = new Set(tinh.map(d => d[0])), THEM = 6, sat = (x, d) => Math.abs(Math.abs(x) * 10 ** d % 1 - .5) < .01;
+    for (const t of ten) { k[t] = bang[t][1] + (kq.has(t) && sat(...bang[t]) ? 1 : 0); q[t] = lamTron(bang[t][0], k[t]); }
     const lech = ([kq, f]) => Math.abs(f(q) - q[kq]) > .5 * 10 ** -k[kq] * (1 + 1e-7) + 1e-10 * Math.max(1, Math.abs(q[kq]));
     for (let i = 0; i < 99; i++) {
       const d = tinh.find(lech); if (!d) break;
@@ -29,7 +29,7 @@ window.Web = (() => {
       const y = d[1](q); let chon = "", nhieu = 1e-12 * Math.abs(y);
       for (const t of ten) if (t !== d[0] && k[t] < bang[t][1] + THEM) { const cu = q[t]; q[t] = bang[t][0]; const e = Math.abs(d[1](q) - y); q[t] = cu; if (e > nhieu) { nhieu = e; chon = t; } }
       if (!chon) { tinh = tinh.filter(x => x !== d); continue; }
-      k[chon]++; q[chon] = lamTron(bang[chon][0], k[chon]);
+      k[chon]++; if (kq.has(chon) && sat(bang[chon][0], k[chon])) k[chon]++; q[chon] = lamTron(bang[chon][0], k[chon]);
     }
     return k;
   }
