@@ -40,7 +40,7 @@
     const D1 = 200, D2 = 600, A = 500, n1 = 900, F = 81, S0 = 800, i = D2 / D1 / .98, n2 = n1 / i, L = dai(D1, D2, A), v = vt(D1, n1), P = 3200 / v, a1 = 180 - 400 / 500 * 57, a1x = 180 - 2 * Math.asin(400 / 1000) * DO, S1 = S0 + P / 2, S2 = S0 - P / 2, u = v / (L / 1000);
     return {
       ten: "Bài tập 8.3", loai: "Bài tổng hợp đai thang",
-      de: "Bộ truyền đai thang truyền công suất $N_1=3{,}2$ kW, $n_1=900$ vòng/phút. Đường kính bánh đai $D_1=200$ mm, $D_2=600$ mm, hệ số trượt $\\xi=0{,}02$, khoảng cách trục $A=500$ mm, $S_0=800$ N, tiết diện dây đai $F=81\\ \\mathrm{mm^2}$.",
+      de: "Bộ truyền đai thang truyền công suất $N_1=3{,}2$ kW, $n_1=900$ vòng/phút. Đường kính bánh đai $D_1=200$ mm, $D_2=600$ mm, hệ số trượt $\\xi=0{,}02$, khoảng cách trục $A=500$ mm, $S_0=800$ N, tiết diện dây đai $F=81\\ \\mathrm{mm^2}$.<br><span class=\"small\"><b>Ghi chú của web:</b> với số của đề, $\\sigma_0=S_0/F\\approx 9{,}9\\ \\mathrm{N/mm^2}$, lớn hơn nhiều mức $1{,}2$–$1{,}5\\ \\mathrm{N/mm^2}$ của đai thang ở mục 8.4.1, nên $S_0$ hoặc $F$ cần kiểm lại; web vẫn giải theo số của đề.</span>",
       cau: [
         ["Tỉ số truyền $i$", "", i, 2, ["Đề cho $\\xi$ nên phải kể trượt.", `i=\\frac{D_2}{D_1(1-\\xi)}=\\frac{600}{200\\cdot 0{,}98}${kq(i)}`], [[1 / i, "Em chia ngược. i = n₁/n₂ nên lấy bánh bị dẫn chia bánh dẫn."]], [[3, "Đúng nếu bỏ qua trượt. Đề cho ξ = 0,02 nên kể trượt thì i = 3,06."]], .008],
         ["Số vòng quay bánh bị dẫn $n_2$", "vòng/phút", n2, 0, ["Kể trượt thì bánh bị dẫn quay chậm hơn 2%.", "n_2=\\frac{n_1 D_1(1-\\xi)}{D_2}=\\frac{900\\cdot 200\\cdot 0{,}98}{600}=294\\ \\text{vòng/phút}"], [[900 * i, "Bánh lớn phải quay chậm hơn: chia cho i, không nhân."]], [[300, "Đúng nếu bỏ qua trượt. Kể ξ = 0,02 thì n₂ = 294 vòng/phút."]], .008],
@@ -61,7 +61,7 @@
   const BAI = [B1, B2, B3];
 
   // Đọc số em nhập: nhận cả dấu phẩy và dấu chấm; "1.772" có thể là 1772 nên thử cả hai cách hiểu
-  const doSo = t => { t = t.replace(/\s/g, "").replace("−", "-"); const r = []; if (/^-?\d+([.,]\d+)?$/.test(t)) r.push(+t.replace(",", ".")); if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) r.push(+t.replace(/\./g, "").replace(",", ".")); return r; };
+  const doSo = t => { t = t.replace(/\s/g, "").replace("−", "-").replace(/^\+/, ""); const r = []; if (/^-?\d+([.,]\d+)?$/.test(t)) r.push(+t.replace(",", ".")); if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) r.push(+t.replace(/\./g, "").replace(",", ".")); return r; };
   const gan = (x, y, e = .01) => Math.abs(x - y) <= Math.abs(y) * e + 1e-9;
   /* Cùng cách chấm với js/chuong.js. Mỗi câu: [nhãn, đơn vị, đáp số, số lẻ, [vì sao, công thức], [[giá trị sai, lời nhắc]], [[giá trị vẫn nhận, lời nhắc]], sai số, tùy chọn]
      Tùy chọn { gh: "min" }: đáp số là kích thước nhỏ nhất phải đạt; số em nhập (đã làm tròn) nhỏ hơn giá trị đúng thì cảnh báo.
@@ -71,14 +71,21 @@
   function cham(c, t) {
     const [, dv, dung, d, , loi = [], nhan = [], ss = .01, o = {}] = c, x = doSo(t), tt = t.trim().replace(/[<>&$]/g, "");
     if (!x.length) return [0, "Em nhập một con số, ví dụ 12,5."];
+    // Lời nhắc riêng cho đúng một trị số (ví dụ số làm tròn của giáo trình) xét trước, kẻo bị sai số chung che mất
+    for (const [g, l] of nhan) if (x.some(q => gan(q, g, .0005))) return [1, l];
     const q = x.find(q => gan(q, dung, ss));
     if (q !== undefined) {
+      // Nhập đúng số đã làm tròn như in trong lời giải thì không cảnh báo, chỉ nhắc chiều làm tròn
+      const in1 = +dung.toFixed(Math.max(d ?? 2, 3)), in2 = +dung.toFixed(d ?? 2), daIn = Math.abs(q - in1) < 1e-9 || Math.abs(q - in2) < 1e-9;
+      if (o.gh && daIn) return [1, o.gh === "min" ? "Đúng. Khi chọn kích thước thiết kế thì lấy tròn lên." : "Đúng. Khi chọn trị số sử dụng thì lấy tròn xuống."];
       if (o.gh === "min" && q < dung * (1 - 1e-9)) return [1, `Đúng đáp số tính toán (sai lệch do làm tròn). Nhưng ${tt} nhỏ hơn giá trị tối thiểu ${soLe(dung, d)} ${dv}, nên chưa thỏa điều kiện bền: khi chọn kích thước thiết kế phải lấy tròn lên.`, 1];
       if (o.gh === "max" && q > dung * (1 + 1e-9)) return [1, `Đúng đáp số tính toán (sai lệch do làm tròn). Nhưng ${tt} lớn hơn giới hạn ${soLe(dung, d)} ${dv}, nên chưa thỏa điều kiện bền: khi chọn trị số sử dụng phải lấy tròn xuống.`, 1];
       return [1, "Đúng."];
     }
     for (const [g, l] of nhan) if (x.some(q => gan(q, g, .006))) return [1, l];
     for (const [g, l] of loi) if (x.some(q => gan(q, g))) return [0, l];
+    if (o.gh === "min" && x.some(q => q > dung && q <= dung * 1.1)) return [0, "Lấy tròn lên là đúng hướng khi chọn kích thước, nhưng ô này cần giá trị tính được, trước khi làm tròn."];
+    if (o.gh === "max" && x.some(q => q < dung && q >= dung * .9)) return [0, "Lấy tròn xuống là đúng hướng khi chọn trị số sử dụng, nhưng ô này cần giá trị tính được, trước khi làm tròn."];
     return [0, x.some(q => gan(q, dung, .05)) ? "Gần đúng nhưng lệch quá 1%. Em kiểm tra lại phép tính, chú ý không làm tròn số trung gian quá sớm." : "Chưa đúng. Em xem lại công thức và đơn vị."];
   }
 
@@ -130,6 +137,7 @@
     ["Vật liệu làm đai cần đặc tính nào để lực tác dụng lên ổ nhỏ?", ["Độ dẻo cao", "Hệ số ma sát lớn", "Trọng lượng riêng nhỏ", "Độ cứng cao"], [1], ["Độ dẻo giúp uốn dễ, không làm giảm lực lên ổ.", "Ma sát lớn thì chỉ cần căng đai ít mà vẫn kéo được tải, nên ổ chịu lực nhỏ.", "Trọng lượng riêng nhỏ làm giảm lực ly tâm, không phải lực căng ép lên ổ.", "Đai cứng khó uốn, không giúp giảm lực."]]
   ];
   let tl = doc("dai:tn22", {});
+  for (const i in tl) if (!Q[i]?.[1][tl[i]]) delete tl[i];   // bỏ câu trả lời lưu từ bản cũ không còn hợp lệ
   const diem = () => { const k = Object.keys(tl); $("#tn-diem").textContent = k.length ? `Đúng ${k.filter(i => Q[i][2].includes(tl[i])).length} trên ${k.length} câu đã làm (${Q.length} câu)` : `${Q.length} câu`; };
   $("#tn").innerHTML = Q.map((q, i) => `<div class="ask" id="q${i}"><b>Câu ${i + 1}. ${chu(q[0])}</b><div class="opt">${q[1].map((o, j) => `<button type="button">${"abcd"[j]}.&nbsp;<span>${chu(o)}</span></button>`).join("")}</div><p class="fb" aria-live="polite"></p></div>`).join("");
   const hien = i => {

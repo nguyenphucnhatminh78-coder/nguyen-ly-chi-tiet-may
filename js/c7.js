@@ -316,7 +316,7 @@ Vật liệu chủ yếu là thép carbon và thép hợp kim. Cấp bền của
 Giới hạn bền: 8 · 100 = 800 MPa. Giới hạn chảy: 0,8 · 800 = 640 MPa.
 ::
 
-- **Thép carbon chất lượng thường** như CT3, CT10…: biến dạng tốt, dễ dập nguội và lăn ren, dùng cho mối ghép chịu tải nhỏ, ít va đập.
+- **Thép carbon chất lượng thường** như CT3…: biến dạng tốt, dễ dập nguội và lăn ren, dùng cho mối ghép chịu tải nhỏ, ít va đập.
 - **Thép carbon chất lượng tốt** như C20, C30, C35, C45…: dùng cho mối ghép chịu tải trung bình, yêu cầu lắp ghép chính xác.
 - **Thép hợp kim** như 30CrNi, 35Cr, 40Cr, 40Mn2…: dùng cho mối ghép chịu tải lớn, chi tiết quan trọng có va đập, môi trường có thay đổi nhiệt độ.
 

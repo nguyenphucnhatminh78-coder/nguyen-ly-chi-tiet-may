@@ -133,8 +133,8 @@
             return truc(V, m, 36, y, [[R * .85, 60], [R * 1.25, 10], [R, 110], [R * .85, 56], [R * .72, 58]]) + rt(V, 118, y, 80, Math.max(10, R * .5)) + V.do(172, y - R, 172, y + R, "", m) + T(214, y - R - 10, "B", { b: 1 }) + T(180, 208, `cần tối thiểu ${vs(r.dB, 2)} mm`, {}) + T(180, 232, `rãnh then: thêm 7% thành ${vs(r.dT, 2)} mm`, {}) + T(180, 258, `chọn tiêu chuẩn ${r.dC} mm`, { b: 1, c: M.green });
           }
           // mỏi
-          const x = 78, y = 82, R = Math.min(58, 18 + v.D * .6), a = 1.8 * t, sx = R * Math.cos(a - PI / 2), sy = R * Math.sin(a - PI / 2), am = 40 * Math.min(1, r.sb / 60 + .25), gx = 170, gy = 82;
-          return V.C(x, y, R, { f: m.gach, w: 1.6 }) + (v.ks === 2 ? V.R(x - 8, y - R - 1, 16, 14, { f: "#fff", w: 1.3 }) : "") + V.L(`M${x - R - 14} ${y}h${2 * R + 28}`, { w: 1, d: "8 3 2 3" }) + V.C(x + sx, y + sy, 7, { f: sy > 0 ? M.red : M.blue, w: 1.4 }) + V.L(`M${gx} ${gy}H350M${gx} 30V134`, { w: 1.2 }) + V.L("M" + Array.from({ length: 91 }, (_, i) => V.S([gx + i * 2, gy + am * Math.sin(a - PI / 2 - (90 - i) / 9) * -1])).join("L"), { s: M.blue, w: 2.4 }) + V.C(gx + 180, gy - am * Math.sin(a - PI / 2), 5, { f: sy > 0 ? M.red : M.blue }) + T(gx + 6, 26, "bị kéo", { a: "start", z: 13, c: M.red }) + T(gx + 6, 146, "bị nén", { a: "start", z: 13, c: M.blue }) + T(x, 168, `σ ≈ ±${vs(r.sb, 1)} N/mm²`, { b: 1, z: 14 })
+          const x = 78, y = 82, R = Math.min(58, 18 + v.D * .6), a = 1.8 * t, rd = v.ks === 2 ? R - 13 : R, sx = rd * Math.cos(a - PI / 2), sy = rd * Math.sin(a - PI / 2), am = 40 * Math.min(1, r.sb / 60 + .25), gx = 170, gy = 82;
+          return V.C(x, y, R, { f: m.gach, w: 1.6 }) + (v.ks === 2 ? V.G(x, y, a * 180 / PI, V.R(-8, -R - 1, 16, 14, { f: "#fff", w: 1.3 })) : "") + V.L(`M${x - R - 14} ${y}h${2 * R + 28}`, { w: 1, d: "8 3 2 3" }) + V.C(x + sx, y + sy, 7, { f: sy > 0 ? M.red : M.blue, w: 1.4 }) + V.L(`M${gx} ${gy}H350M${gx} 30V134`, { w: 1.2 }) + V.L("M" + Array.from({ length: 91 }, (_, i) => V.S([gx + i * 2, gy + am * Math.sin(a - PI / 2 - (90 - i) / 9) * -1])).join("L"), { s: M.blue, w: 2.4 }) + V.C(gx + 180, gy - am * Math.sin(a - PI / 2), 5, { f: sy > 0 ? M.red : M.blue }) + T(gx + 6, 26, "bị kéo", { a: "start", z: 13, c: M.red }) + T(gx + 6, 146, "bị nén", { a: "start", z: 13, c: M.blue }) + T(x, 168, `σ ≈ ±${vs(r.sb, 1)} N/mm²`, { b: 1, z: 14 })
             + V.R(30, 192, 300, 22, { f: "#eef2f8", w: 1.2, r: 4 }) + V.R(30, 192, V.f(Math.min(300, r.ns * 30)), 22, { f: r.ns < 1.5 ? "#f0b5b0" : r.ns < 2.5 ? "#f5d79a" : "#a9dcbc", w: 1.2, r: 4 }) + V.L("M75 186v34M105 186v34", { s: M.ink, w: 1.6, d: "4 3" }) + T(75, 234, "1,5", { z: 13 }) + T(107, 234, "2,5", { z: 13 }) + T(180, 260, `hệ số an toàn khi uốn: ${r.ns > 99 ? "rất lớn" : "≈ " + vs(r.ns, 1)}`, { b: 1, c: r.ns < 1.5 ? M.red : M.ink });
         }, { tuDo: 1 });
       },
@@ -261,7 +261,7 @@ Vật liệu chế tạo trục cần đủ độ bền, độ cứng, ít nhạ
 | Vật liệu | Dùng cho | Nhiệt luyện, độ cứng |
 | Thép C45 | các trục quan trọng như trục trong hộp giảm tốc, hộp chạy dao; là vật liệu thường dùng nhất | tôi cải thiện, HB = 180 – 240 |
 | Thép CT5 | trục chịu ứng suất nhỏ | không nhiệt luyện |
-| Thép 40X | trục quan trọng chịu tải trọng lớn, trong các máy quan trọng | tôi bề mặt, HB = 210 – 280 |
+| Thép 40X | trục quan trọng chịu tải trọng lớn, trong các máy quan trọng | tôi cải thiện, HB = 210 – 280; chỗ cần chịu mòn thì tôi bề mặt |
 | Thép 20X | trục tải trọng nhỏ, quay nhanh, thường lắp ổ trượt | hóa nhiệt luyện bề mặt ngõng trục để chịu mòn |
 
 Trong chế tạo trục nên hạn chế dùng thép hợp kim vì giá thành cao và **rất nhạy với tập trung ứng suất**. Tuy vậy dùng thép hợp kim khi yêu cầu kích thước trục nhỏ gọn, giảm trọng lượng và cần chịu tải trọng lớn.
@@ -272,7 +272,7 @@ Phôi chế tạo bằng phương pháp gia công áp lực. Trường hợp kh�
 
 ### 12.3.1. Trục gãy
 
-Trục thường bị gãy do **mỏi** dưới tác dụng của mômen xoắn hoặc tại nơi có bề mặt chuyển tiếp gây **tập trung ứng suất** (hình 12.6). Ứng suất phát sinh trong trục là ứng suất biến đổi tuần hoàn, vì vậy sau một thời gian làm việc xuất hiện vết nứt vì mỏi từ chỗ tập trung ứng suất như rãnh then, lỗ khoan, chỗ lắp ghép có độ dôi, tiết diện chuyển tiếp… Vết nứt này phát triển dần dần, tới một lúc nào đó làm cho trục gãy.
+Trục thường bị gãy do **mỏi** dưới tác dụng của mômen uốn và mômen xoắn, thường bắt đầu tại nơi có bề mặt chuyển tiếp gây **tập trung ứng suất** (hình 12.6). Ứng suất phát sinh trong trục là ứng suất biến đổi tuần hoàn, vì vậy sau một thời gian làm việc xuất hiện vết nứt vì mỏi từ chỗ tập trung ứng suất như rãnh then, lỗ khoan, chỗ lắp ghép có độ dôi, tiết diện chuyển tiếp… Vết nứt này phát triển dần dần, tới một lúc nào đó làm cho trục gãy.
 
 [12.6] Các kiểu trục gãy
 
@@ -317,6 +317,8 @@ $$d\ge C\sqrt[3]{\frac Nn}\tag{12.2}$$
 - $N$: công suất của trục (kW); $n$: tốc độ quay của trục (vòng/phút).
 - $[\tau]$: ứng suất tiếp cho phép (N/mm²).
 - $C$: hệ số tính toán phụ thuộc vào $[\tau]$. Nếu $[\tau]=30\div35$ N/mm², chọn $C=130\div100$. Nếu $[\tau]=10\div20$ N/mm², chọn $C=170\div150$.
+
+**Ghi chú của web:** tính theo (12.1) thì $[\tau]=20\ \mathrm{N/mm^2}$ cho $C\approx134$; lấy 150 là thiên về an toàn.
 
 Sau khi tính $d$ thì chọn theo dãy đường kính tiêu chuẩn ở trên.
 
@@ -401,17 +403,17 @@ $W_x$, $W_0$ là mômen chống uốn và chống xoắn của tiết diện. N�
 | $d$ (mm) | $b\times h$ | $W_x$ | $W_0$ | $d$ (mm) | $b\times h$ | $W_x$ | $W_0$ |
 | 28 | 8 × 7 | 1855 | 4010 | 55 | 18 × 11 | 14150 | 30500 |
 | 30 | 8 × 7 | 2320 | 4970 | 60 | 18 × 11 | 18760 | 40000 |
-| 32 | 10 × 8 | 2730 | 5940 | 65 | 20 × 12 | 24300 | 51200 |
+| 32 | 10 × 8 | 2730 | 5940 | 65 | 18 × 11 | 24300 | 51200 |
 | 35 | 10 × 8 | 3660 | 7870 | 70 | 20 × 12 | 30200 | 63800 |
-| 36 | 12 × 8 | 4010 | 8590 | 75 | 24 × 14 | 37600 | 79000 |
+| 36 | 10 × 8 | 4010 | 8590 | 75 | 20 × 12 | 37600 | 79000 |
 | 38 | 12 × 8 | 4660 | 10040 | 80 | 24 × 14 | 44700 | 95000 |
 | 40 | 12 × 8 | 5510 | 11790 | 85 | 24 × 14 | 54300 | 114600 |
-| 42 | 14 × 9 | 6450 | 13720 | 90 | 28 × 16 | 65100 | 136700 |
+| 42 | 12 × 8 | 6450 | 13720 | 90 | 24 × 14 | 65100 | 136700 |
 | 45 | 14 × 9 | 7800 | 16740 | 95 | 28 × 16 | 75300 | 159400 |
-| 48 | 16 × 10 | 9620 | 20500 | 100 | 28 × 16 | 88700 | 186900 |
+| 48 | 14 × 9 | 9620 | 20500 | 100 | 28 × 16 | 88700 | 186900 |
 | 50 | 16 × 10 | 10650 | 22900 | | | | |
 
-**Ghi chú của web:** một số ô bản in ghi khác: $d=30$: $W_0=4070$; $d=36$: $W_0=5890$; $d=40$: $W_x=5150$; $d=55$: $W_0=30\,800$; $d=85$: $W_0=144\,600$; $b\times h$ tại $d=65$ là "20x22", tại $d=90$ là "28x10". Web sửa thành số trong bảng vì với một rãnh then luôn có $W_0-W_x=\dfrac{\pi d^3}{32}$, và theo kích thước then tiêu chuẩn. Các ô $b\times h$ bản in để trống, web ghi theo hàng trên.
+**Ghi chú của web:** một số ô bản in ghi khác: $d=30$: $W_0=4070$; $d=36$: $W_0=5890$; $d=40$: $W_x=5150$; $d=55$: $W_0=30\,800$; $d=85$: $W_0=144\,600$; $b\times h$ tại $d=65$ là "20x22", tại $d=90$ là "28x10". Web sửa thành số trong bảng vì với một rãnh then luôn có $W_0-W_x=\dfrac{\pi d^3}{32}$, và theo kích thước then tiêu chuẩn. Các ô $b\times h$ bản in để trống, web ghi kích thước then tính ra đúng $W_x$, $W_0$ của hàng đó (với $t=h/2$).
 
 $k_\sigma$, $k_\tau$ là hệ số tập trung ứng suất thực tế khi uốn và xoắn, tùy theo sự thay đổi tiết diện của trục, chọn theo bảng 12.3.
 

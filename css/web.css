@@ -154,6 +154,7 @@ a.card .st { color: var(--blue); font-weight: 600; }
 .f { overflow-x: auto; overflow-y: hidden; padding: 12px; background: #f3f6fb; border-radius: var(--rs); text-align: center; font-size: 1.1rem; }
 .f .katex-display { margin: .2em 0; }
 .lien { white-space: nowrap; }
+@media (max-width: 360px) { .lien { white-space: normal; } }
 .note { background: #fff5ec; border-radius: var(--rs); padding: 12px 14px; }
 .note b { color: var(--warn); }
 .ask { background: #f5f7fb; border-radius: var(--rs); padding: 14px; }
@@ -355,7 +356,7 @@ html .sim.to { position: fixed; inset: 0; z-index: 100; max-height: none; top: 0
 .sym .katex, .math-run .katex { font-size: 1.1em; font-weight: 400; line-height: 1; }
 .math-run .katex .base { margin-right: 0; }
 h1 .sym .katex, h2 .sym .katex, h3 .sym .katex, h4 .sym .katex, .math-run.is-bold .katex { font-weight: 700; }
-b .math-run .katex, strong .math-run .katex, b .sym .katex, strong .sym .katex { font-weight: 700; }
+.machine .q .math-run .katex, b .math-run .katex, strong .math-run .katex, b .sym .katex, strong .sym .katex { font-weight: 700; }
 td .math-run, th .math-run { white-space: nowrap; }
 footer .phien-ban { font-size: .78rem; opacity: .7; margin-top: .4em; }
 /* Khung mô phỏng cao hơn màn hình: nằm trong dòng trang, không có thanh cuộn riêng (chung.js, vua) */

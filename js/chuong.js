@@ -63,7 +63,7 @@ window.Chuong = (() => {
       veHinh(r);
       // Bước có hình tĩnh ở một số thông số (ví dụ sơ đồ tách nhóm ch.1): nút Chạy/Dừng mờ đi cho khớp với hình
       const nut = q("[data-chay]"), tinh = !!(B[b].tinh && B[b].tinh(v));
-      if (nut) { nut.disabled = tinh; nut.title = tinh ? "Sơ đồ tĩnh: kéo thanh về 0 để xem cơ cấu chuyển động" : ""; nut.textContent = tinh ? "Chạy" : chay ? "Dừng" : "Chạy"; }
+      if (nut) { nut.disabled = tinh; nut.title = tinh ? (B[b].goiTinh || "Bước này là hình tĩnh, không có chuyển động") : ""; nut.textContent = tinh ? "Chạy" : chay ? "Dừng" : "Chạy"; }
       q(".live").className = "live" + (ds.xau ? " xau" : "");
       q(".live").innerHTML = (ds.ct || []).map(x => `<div>${tex("\\displaystyle " + x)}</div>`).join("") + (ds.loi ? `<p><b>${chu(ds.loi)}</b></p>` : "");
     };
@@ -73,7 +73,7 @@ window.Chuong = (() => {
       const ks = B[b].keo || [];
       q(".thanh").innerHTML = ks.map(k => `<label class="sl"><span>${chu(H.so[k][0])}</span><output></output><input type="range" data-k="${k}" min="${H.so[k][2]}" max="${H.so[k][3]}" step="${H.so[k][4]}"></label>`).join("");
       const ghi = () => $$("input", q(".thanh")).forEach(e => { const k = e.dataset.k; e.value = v[k]; e.previousElementSibling.textContent = (H.so[k][6] ? H.so[k][6][v[k]] : so(v[k], 2)) + " " + H.so[k][1]; });
-      $$("input", q(".thanh")).forEach(e => { e.oninput = () => { v[e.dataset.k] = +e.value; if (H.chan) H.chan(v, e.dataset.k); ghi(); luu(K + ":so", v); ve(); }; });
+      $$("input", q(".thanh")).forEach(e => { e.oninput = () => { v[e.dataset.k] = +e.value; if (H.chan) H.chan(v, e.dataset.k, b); ghi(); luu(K + ":so", v); ve(); }; });
       ghi();
     }
     function mo(k, cuon) {
@@ -92,6 +92,7 @@ window.Chuong = (() => {
         if (dung) { xong[b] = 1; luu(K + ":buoc", xong); st.children[b].classList.add("done"); st.children[b].title = "Đã trả lời đúng câu Em thử đoán"; }
       }; });
       q("[data-lui]").onclick = () => mo(b - 1, 1); if (b < n - 1) q("[data-toi]").onclick = () => mo(b + 1, 1);
+      if (H.chan) H.chan(v, "", b);   // số đã kéo ở bước khác có thể chưa hợp với bước này
       thanh(); ve();
       // Bấm Trước/Tiếp ở cuối bài: cuộn lên để thanh bước nằm ngay dưới thanh tab (scroll-margin-top trong web.css)
       if (cuon) st.scrollIntoView({ block: "start", behavior: itChuyenDong ? "auto" : "smooth" });
@@ -105,7 +106,7 @@ window.Chuong = (() => {
 
   /* ---- Tab Làm bài ---- */
   // Đọc số em nhập: nhận cả dấu phẩy và dấu chấm; "1.772" có thể là 1772 nên thử cả hai cách hiểu
-  const doSo = t => { t = t.replace(/\s/g, "").replace("−", "-"); const r = []; if (/^-?\d+([.,]\d+)?$/.test(t)) r.push(+t.replace(",", ".")); if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) r.push(+t.replace(/\./g, "").replace(",", ".")); return r; };
+  const doSo = t => { t = t.replace(/\s/g, "").replace("−", "-").replace(/^\+/, ""); const r = []; if (/^-?\d+([.,]\d+)?$/.test(t)) r.push(+t.replace(",", ".")); if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) r.push(+t.replace(/\./g, "").replace(",", ".")); return r; };
   const gan = (x, y, e = .01) => Math.abs(x - y) <= Math.abs(y) * e + 1e-9;
   /* Một câu: [nhãn, đơn vị, đáp số, số lẻ, vì sao, công thức, [[giá trị sai, lời nhắc]], [[giá trị vẫn nhận, lời nhắc]], sai số, tùy chọn]
      Tùy chọn { gh: "min" } khi đáp số là kích thước (hoặc số đinh, bề dày…) nhỏ nhất phải đạt: nhận đáp số gần đúng do làm tròn,
@@ -116,14 +117,21 @@ window.Chuong = (() => {
   function cham(c, t) {
     const [, dv, dung, d, , , loi = [], nhan = [], ss = .01, o = {}] = c, x = doSo(t);
     if (!x.length) return [0, "Em nhập một con số, ví dụ 12,5."];
+    // Lời nhắc riêng cho đúng một trị số (ví dụ số làm tròn của giáo trình) xét trước, kẻo bị sai số chung che mất
+    for (const [g, l] of nhan) if (x.some(q => gan(q, g, .0005))) return [1, l];
     const q = x.find(q => gan(q, dung, ss));
     if (q !== undefined) {
+      // Nhập đúng số đã làm tròn như in trong lời giải thì không cảnh báo, chỉ nhắc chiều làm tròn
+      const in1 = +dung.toFixed(Math.max(d ?? 2, 3)), in2 = +dung.toFixed(d ?? 2), daIn = Math.abs(q - in1) < 1e-9 || Math.abs(q - in2) < 1e-9;
+      if (o.gh && daIn) return [1, o.gh === "min" ? "Đúng. Khi chọn kích thước thiết kế thì lấy tròn lên." : "Đúng. Khi chọn trị số sử dụng thì lấy tròn xuống."];
       if (o.gh === "min" && q < dung * (1 - 1e-9)) return [1, `Đúng đáp số tính toán (sai lệch do làm tròn). Nhưng ${t.trim()} nhỏ hơn giá trị tối thiểu ${soLe(dung, d)} ${dv}, nên chưa thỏa điều kiện bền: khi chọn kích thước thiết kế phải lấy tròn lên.`, 1];
       if (o.gh === "max" && q > dung * (1 + 1e-9)) return [1, `Đúng đáp số tính toán (sai lệch do làm tròn). Nhưng ${t.trim()} lớn hơn giới hạn ${soLe(dung, d)} ${dv}, nên chưa thỏa điều kiện bền: khi chọn trị số sử dụng phải lấy tròn xuống.`, 1];
       return [1, "Đúng."];
     }
     for (const [g, l] of nhan) if (x.some(q => gan(q, g, .006))) return [1, l];
     for (const [g, l] of loi) if (x.some(q => gan(q, g))) return [0, l];
+    if (o.gh === "min" && x.some(q => q > dung && q <= dung * 1.1)) return [0, "Lấy tròn lên là đúng hướng khi chọn kích thước, nhưng ô này cần giá trị tính được, trước khi làm tròn."];
+    if (o.gh === "max" && x.some(q => q < dung && q >= dung * .9)) return [0, "Lấy tròn xuống là đúng hướng khi chọn trị số sử dụng, nhưng ô này cần giá trị tính được, trước khi làm tròn."];
     return [0, x.some(q => gan(q, dung, .05)) ? "Gần đúng nhưng lệch quá 1%. Em kiểm tra lại phép tính, chú ý không làm tròn số trung gian quá sớm." : "Chưa đúng. Em xem lại công thức và đơn vị."];
   }
   // Trắc nghiệm viết thành chữ: "? câu hỏi", "+ đúng | vì sao", "- sai | vì sao"
@@ -148,6 +156,7 @@ window.Chuong = (() => {
       };
     });
     let tl = doc(K + ":tn", {});
+    for (const i in tl) if (!Q[i]?.pa[tl[i]]) delete tl[i];   // bài đã lưu từ bản cũ có thể trỏ tới câu hoặc phương án không còn
     const dung = i => Q[i].pa[tl[i]]?.dung, diem = () => { const k = Object.keys(tl).filter(i => Q[i]); $("[data-diem]", o).textContent = k.length ? `Đúng ${k.filter(dung).length} trên ${k.length} câu đã làm (${Q.length} câu)` : `${Q.length} câu`; };
     const hien = i => {
       const e = $(`[data-q="${i}"]`, o), j = tl[i], q = Q[i], fb = $(".fb", e), ok = j !== undefined && q.pa[j].dung;

@@ -45,7 +45,7 @@
       + V.R(0, 408, 760, 252, { f: "#fff", s: "none" }) + '<g transform="translate(0 20)">' + pl(x0 + p, "#b4c1d4") + pl(x0, "#e3e9f2") + pl(x0 + 2 * p, "#e3e9f2") + [0, 1, 2, 3].map(i => V.C(x0 + i * p, y, 11, { f: m.thep }) + V.L(`M${x0 + i * p - 44} ${y}h88M${x0 + i * p} ${y - 44}v${i === 1 || i === 2 ? 118 : 88}`, { w: .9, d: "8 3 2 3" })).join("") + V.do(x0 + p, y + 66, x0 + 2 * p, y + 66, V.sub("p", "t"), m, { i: 1, b: 1, dy: 22 }) + V.T(x0 + 1.5 * p, 556, "hình chiếu đứng")
       // mặt cắt qua một chốt
       + V.R(X - 20, 420, 40, 150, { f: m.thep, w: 1.6 }) + [[-1, 1], [1, 1]].map(([s]) => V.R(X + (s < 0 ? -30 : 20), 446, 10, 98, { f: m.gacho }) + V.R(X + (s < 0 ? -44 : 30), 462, 14, 66, { f: m.gach })).join("") + [-1, 1].map(s => { const y1 = 495 + s * 41 - 6, y2 = 495 + s * 58 - 6; return V.R(X - 62, y1, 32, 12, { f: m.gachx }) + V.R(X + 30, y1, 32, 12, { f: m.gachx }) + V.R(X - 62, y2, 42, 12, { f: m.gach }) + V.R(X + 20, y2, 42, 12, { f: m.gach }); }).join("") + V.L(`M${X} 408V590M${X - 90} 495H${X + 90}`, { w: .9, d: "8 3 2 3" })
-      + V.nhan(X + 58, 554, X + 112, 590, "1  má ngoài") + V.nhan(X + 58, 537, X + 112, 556, "2  má trong") + V.nhan(X + 8, 428, X + 112, 424, "3  chốt") + V.nhan(X + 25, 470, X + 112, 458, "4  ống lót") + V.nhan(X + 38, 490, X + 112, 492, "5  con lăn") + V.do(X - 78, 460, X - 78, 530, "l", m, { dx: -14, dy: 5, i: 1, b: 1 }) + V.do(X - 20, 604, X + 20, 604, "d", m, { dy: 22, i: 1, b: 1 }) + V.L(`M${X - 20} 572V608M${X + 20} 572V608`, { w: .8 }) + V.T(X - 20, 402, "mặt cắt qua một chốt") + "</g>";
+      + V.nhan(X + 58, 554, X + 112, 590, "1  má ngoài") + V.nhan(X + 58, 537, X + 112, 556, "2  má trong") + V.nhan(X + 8, 428, X + 112, 424, "3  chốt") + V.nhan(X + 25, 470, X + 112, 458, "4  ống lót") + V.nhan(X + 38, 490, X + 112, 492, "5  con lăn") + V.do(X - 96, 446, X - 96, 544, "l", m, { dx: -14, dy: 5, i: 1, b: 1 }) + V.do(X - 72, 460, X - 72, 530, "c", m, { dx: -9, dy: 5, i: 1, b: 1 }) + V.L(`M${X - 102} 446H${X - 30}M${X - 102} 544H${X - 30}`, { w: .8 }) + V.do(X - 20, 604, X + 20, 604, "d", m, { dy: 22, i: 1, b: 1 }) + V.L(`M${X - 20} 572V608M${X + 20} 572V608`, { w: .8 }) + V.T(X - 20, 402, "mặt cắt qua một chốt") + "</g>";
   });
   const h2b = V => V.khung(640, 400, "Thông số hình học bộ truyền xích ống con lăn", m => {
     const g = bo(V, 130, 150, 25, 11, 25, 42, .3), Y = 150, x2 = 130 + g.C;
@@ -59,16 +59,16 @@
       + (() => { const a = V.P(x, y, R, -PI / 2 - 1.05), b = V.P(x, y, ra, -PI / 2 + 1.0); return V.L(`M${x} ${y}L${V.S(a)}`, { s: V.M.phu, w: 1.6, m: m.phu }) + V.T(x - 104, y - 40, "D/2", { b: 1, i: 1, c: V.M.phu }) + V.L(`M${x} ${y}L${V.S(b)}`, { s: V.M.gia, w: 1.6, m: m.gia }) + V.T(x + 108, y - 40, V.sub("D", "a") + "/2", { b: 1, i: 1, c: V.M.gia }); })() + V.T(x, 322, "xích nằm theo cạnh đa giác, không nằm theo vòng tròn");
   });
   const h2c = V => V.khung(560, 400, "Vận tốc xích trên đĩa dẫn", m => {
-    const p = 82, z = 9, x = 250, y = 240, R = Dc(p, z) / 2, q = 2 * PI / z, aA = -PI / 2 + .24, at = i => V.P(x, y, R, aA + i * q), P = [0, -1, -2, -3, -4].map(at), N = [0, 1, 2, 3].map(i => [at(0)[0] + i * p, at(0)[1]]), v = 110, a = aA + PI / 2, Ap = N[0], Bp = P[1], aB = a - q;
+    const p = 82, z = 9, x = 250, y = 240, R = Dc(p, z) / 2, q = 2 * PI / z, aA = -PI / 2 - .24, at = i => V.P(x, y, R, aA + i * q), P = [0, -1, -2, -3, -4].map(at), N = [0, 1, 2, 3].map(i => [at(0)[0] + i * p, at(0)[1]]), v = 110, a = aA - PI / 2, Ap = N[0], Bp = N[1], G = at(1), aB = a + q;   // đĩa quay ngược chiều kim đồng hồ, xích đi từ phải vào đĩa; G: rãnh răng sắp đón bản lề B
     const ch = P.slice().reverse().concat(N.slice(1));
     const vtc = (X0, Y0, a, d, o = {}) => V.L(`M${V.f(X0)} ${V.f(Y0)}L${V.S(V.P(X0, Y0, d, a))}`, { s: V.M.vt, w: o.w || 2.8, d: o.d, m: m.vt });
-    return dia(V, x, y, p, z, aA, { f: F1, s: S1 }) + xich(V, ch, p * .62, 0) + V.C(x, y, R, { s: V.M.phu, w: 1.3, d: "12 3 2 3" }) + V.L(`M${x} ${y}L${V.S(Ap)}M${x} ${y}L${V.S(Bp)}M${x} ${y}V${y - R - 70}`, { w: 1.2, d: "7 4" }) + V.cung(x, y, 66, -PI / 2, aA, { s: V.M.phu, w: 2.2 }) + V.T(x + 32, y - 46, V.sub("θ", 1), { b: 1, i: 1, c: V.M.phu }) + V.cung(x, y, 44, aA - q, aA, { s: V.M.gia, w: 2 }) + V.T(x - 26, y - 50, V.sub("φ", 1), { b: 1, i: 1, c: V.M.gia })
-      + vtc(...Ap, a, v) + vtc(...Ap, 0, v * Math.cos(a), { w: 2, d: "6 3" }) + vtc(...Ap, PI / 2, v * Math.sin(a) + 16, { w: 2, d: "6 3" }) + V.T(Ap[0] + v * Math.cos(a) + 8, Ap[1] - 4, V.sub("V", "x"), { a: "start", b: 1, i: 1, c: V.M.vt }) + V.T(Ap[0] + v * Math.cos(a) + 8, Ap[1] + v * Math.sin(a) + 14, V.sub("V", "A"), { a: "start", b: 1, i: 1, c: V.M.vt }) + V.T(Ap[0] + 10, Ap[1] + v * Math.sin(a) + 20, V.sub("V", "y"), { a: "start", b: 1, i: 1, c: V.M.vt })
-      + vtc(...Bp, aB, 80) + vtc(...Bp, -PI / 2, Math.max(36, -80 * Math.sin(aB)), { w: 2, d: "6 3" }) + V.T(Bp[0] + 40, Bp[1] - 46, V.sub("V", "B"), { b: 1, i: 1, c: V.M.vt }) + V.T(Bp[0] - 10, Bp[1] - 40, "V′" + '<tspan dy="4" font-size="75%">y</tspan>', { a: "end", b: 1, i: 1, c: V.M.vt }) + V.T(Ap[0] + 14, Ap[1] - 32, "A", { b: 1 }) + V.T(Bp[0] - 30, Bp[1] + 4, "B", { b: 1 }) + V.quay(x, y, 24, -.4, 2.2, m, { s: V.M.dan, m: m.dan }) + V.T(x + 36, y + 24, V.sub("ω", 1), { a: "start", i: 1, b: 1, c: V.M.dan });
+    return dia(V, x, y, p, z, aA, { f: F1, s: S1 }) + xich(V, ch, p * .62, 0) + V.C(x, y, R, { s: V.M.phu, w: 1.3, d: "12 3 2 3" }) + V.L(`M${x} ${y}L${V.S(Ap)}M${x} ${y}L${V.S(G)}M${x} ${y}V${y - R - 70}`, { w: 1.2, d: "7 4" }) + V.cung(x, y, 66, -PI / 2, aA, { s: V.M.phu, w: 2.2 }) + V.T(x - 34, y - 46, V.sub("θ", 1), { b: 1, i: 1, c: V.M.phu }) + V.cung(x, y, 44, aA, aA + q, { s: V.M.gia, w: 2 }) + V.T(x + 44, y - 34, V.sub("φ", 1), { b: 1, i: 1, c: V.M.gia })
+      + vtc(...Ap, a, v) + vtc(...Ap, PI, -v * Math.cos(a), { w: 2, d: "6 3" }) + vtc(...Ap, PI / 2, v * Math.sin(a) + 16, { w: 2, d: "6 3" }) + V.T(Ap[0] + v * Math.cos(a) - 8, Ap[1] - 4, V.sub("V", "x"), { a: "end", b: 1, i: 1, c: V.M.vt }) + V.T(Ap[0] + v * Math.cos(a) - 8, Ap[1] + v * Math.sin(a) + 14, V.sub("V", "A"), { a: "end", b: 1, i: 1, c: V.M.vt }) + V.T(Ap[0] - 8, Ap[1] + v * Math.sin(a) + 22, V.sub("V", "y"), { a: "end", b: 1, i: 1, c: V.M.vt })
+      + vtc(...G, aB, 80) + vtc(...G, -PI / 2, Math.max(36, -80 * Math.sin(aB)), { w: 2, d: "6 3" }) + V.T(G[0] - 46, G[1] - 46, V.sub("V", "B"), { b: 1, i: 1, c: V.M.vt }) + V.T(G[0] + 34, G[1] - 38, "V′" + '<tspan dy="4" font-size="75%">y</tspan>', { a: "end", b: 1, i: 1, c: V.M.vt }) + V.T(Ap[0] - 22, Ap[1] - 26, "A", { b: 1 }) + V.T(Bp[0] + 34, Bp[1] + 28, "B", { b: 1 }) + V.quay(x, y, 24, 3.5, .9, m, { s: V.M.dan, m: m.dan }) + V.T(x + 36, y + 24, V.sub("ω", 1), { a: "start", i: 1, b: 1, c: V.M.dan });
   });
   const loai = V => V.khung(720, 190, "Bốn loại xích", () => [["f", "1"], ["g", "2"], ["d", "3"], ["a", "4"]].map(([k, t], i) => V.anh(A + k + ".webp", i * 180 + 4, 0, 172, 140) + V.T(i * 180 + 90, 176, t, { b: 1, z: 17 })).join(""));
   const h3 = V => V.khung(720, 230, "Các cách bôi trơn xích", () => [["dinhky", "a) định kỳ"], ["giot", "b) nhỏ giọt"], ["ngam", "c) liên tục, ngâm dầu"]].map(([k, t], i) => V.anh(A + k + ".webp", i * 240, 0, 240, 196) + V.T(i * 240 + 120, 220, t)).join(""));
-  const BUOC = [[12.7, 21.2, [.2, .7, 1.3, 1.75, 2.15, 2.5, 2.8, 3.3]], [12.7, 39.6, [.35, 1.3, 2.4, 3.3, 4, 4.7, 5.3, 6.2]], [12.7, 50.3, [.45, 1.7, 3, 4.1, 5.1, 6, 6.7, 7.9]], [15.875, 51.3, [.6, 2.1, 3.9, 5.3, 6.5, 7.6, 8.5, 10]], [15.875, 67.5, [.8, 2.8, 5.1, 7, 8.6, 10, 11.2, 13.2]], [19.05, 105.8, [1.45, 5, 8.7, 11.8, 14.1, 16, 17.6, 20.1]], [25.4, 179.7, [3.3, 11.4, 19.8, 26.8, 32, 36.1, 39.9, 45.6]], [31.75, 262.2, [6.1, 20.1, 33.3, 43.7, 51.3, 0, 62.4, 0]], [38.1, 394.3, [11, 36.3, 60.1, 78.8, 92.6, 103.3, 112.7, 0]], [44.45, 473, [15.3, 45.5, 73.6, 92, 105.1, 0, 0, 0]], [50.8, 646, [23.9, 71.1, 114.8, 143.6, 164.1, 0, 0, 0]]];
+  const BUOC = [[12.7, 21.2, [.2, .7, 1.3, 1.75, 2.15, 2.5, 2.8, 3.3]], [12.7, 39.6, [.35, 1.3, 2.4, 3.3, 4, 4.7, 5.3, 6.2]], [12.7, 50.3, [.45, 1.7, 3, 4.1, 5.1, 6, 6.7, 7.9]], [15.875, 51.3, [.6, 2.1, 3.9, 5.3, 6.5, 7.6, 8.5, 10]], [15.875, 67.5, [.8, 2.8, 5.1, 7, 8.6, 10, 11.2, 13.2]], [19.05, 105.8, [1.45, 5, 8.7, 11.8, 14.1, 16, 17.6, 20.1]], [25.4, 179.7, [3.3, 11.4, 19.8, 26.8, 32, 36.1, 39.9, 45.6]], [31.75, 262.2, [6.1, 20.1, 33.3, 43.7, 51.3, 57.2, 62.4, 0]], [38.1, 394.3, [11, 36.3, 60.1, 78.8, 92.6, 103.3, 112.7, 0]], [44.45, 473, [15.3, 45.5, 73.6, 92, 105.1, 0, 0, 0]], [50.8, 646, [23.9, 71.1, 114.8, 143.6, 164.1, 0, 0, 0]]];
   const NC = [50, 200, 400, 600, 800, 1000, 1200, 1600], PT = [12.7, 15.875, 19.05, 25.4, 31.75, 38.1];
 
   Chuong({
@@ -109,8 +109,8 @@
             const gx = 30, gw = 300, gy = 266, gh = 34, cl = "z" + m.id, S = 4 * q, f = u => { const c = ((u % q) + q) % q - q / 2; return (Math.cos(c) - .72) / .28; };
             return `<clipPath id="${cl}"><rect x="0" y="0" width="360" height="206"/></clipPath><g clip-path="url(#${cl})">` + dia(V, x, y, p, z, top, { f: F1, s: S1 }) + xich(V, pts.filter(P => P[0] < 380), Math.min(p, 34) * .8, 0) + "</g>" + V.cung(x, y, 22, -2.4, -.7, { s: S1, w: 2.4, m: m.dan }) + V.L(`M200 ${V.f(y - R)}H350M200 ${V.f(y - R * Math.cos(q / 2))}H350`, { s: M.phu, w: 1.2, d: "5 3" }) + T(340, y - R - 24 < 14 ? 20 : y - R - 24, "nhánh xích nhấp nhô", { a: "end", c: M.phu, z: 14 }) + V.L(`M${gx} ${gy}H${gx + gw}`, { w: 1.2 }) + V.L("M" + Array.from({ length: 121 }, (_, i) => V.S([gx + gw * i / 120, gy - gh * f(t * om - S * (1 - i / 120))])).join("L"), { s: M.vt, w: 2.4 }) + T(gx, 220, `vận tốc xích dao động ${vs(r.dl * 100, 1)}%`, { a: "start", b: 1, c: M.vt, z: 14 });
           }
-          const c = NC[r.j], ds = [[0, "12,7"], [3, "15,875"], [5, "19,05"], [6, "25,4"], [7, "31,75"], [8, "38,1"]].map(([i, s]) => [s, Math.max(...BUOC.filter(b => b[0] === BUOC[i][0]).map(b => b[2][r.j])), BUOC[i][0]]), mx = Math.max(...ds.map(d => d[1]), r.Nt), k = 215 / mx;
-          return T(180, 20, `Công suất cho phép [N] khi quay ${c} vòng/phút`, { b: 1, z: 14 }) + ds.map(([s, N, p], i) => { const y = 34 + i * 32, ok = N >= r.Nt, ch = r.h && r.h[0] === p; return T(66, y + 17, s, { a: "end", b: ch ? 1 : 0, z: 14 }) + V.R(74, y, Math.max(2, N * k), 22, { f: ch ? "#8fd0ab" : ok ? "#dcefe4" : "#f3d9d6", s: ok ? M.green : M.red, w: 1.2, r: 3 }) + T(352, y + 17, N ? vs(N, 1) : "không dùng", { a: "end", z: 13 }); }).join("") + V.L(`M${V.f(74 + r.Nt * k)} 28V228`, { s: M.gia, w: 2.4, d: "7 4" }) + T(Math.min(290, Math.max(80, 74 + r.Nt * k)), 246, `Nt = ${vs(r.Nt, 2)} kW`, { b: 1, c: M.gia }) + T(180, 266, r.h ? `chọn pt = ${goc(r.h[0])} mm` : "phải dùng xích nhiều dãy", { b: 1, c: r.h ? M.green : M.red });
+          const c = NC[r.j], ds = [[0, "12,7"], [3, "15,875"], [5, "19,05"], [6, "25,4"], [7, "31,75"], [8, "38,1"], [9, "44,45"], [10, "50,8"]].map(([i, s]) => [s, Math.max(...BUOC.filter(b => b[0] === BUOC[i][0]).map(b => b[2][r.j])), BUOC[i][0]]), mx = Math.max(...ds.map(d => d[1]), r.Nt), k = 215 / mx;
+          return T(180, 20, `Công suất cho phép [N] khi quay ${c} vòng/phút`, { b: 1, z: 14 }) + ds.map(([s, N, p], i) => { const y = 32 + i * 24.5, ok = N >= r.Nt, ch = r.h && r.h[0] === p; return T(66, y + 14, s, { a: "end", b: ch ? 1 : 0, z: 14 }) + V.R(74, y, Math.max(2, N * k), 18, { f: ch ? "#8fd0ab" : ok ? "#dcefe4" : "#f3d9d6", s: ok ? M.green : M.red, w: 1.2, r: 3 }) + T(352, y + 14, N ? vs(N, 1) : "không dùng", { a: "end", z: 13 }); }).join("") + V.L(`M${V.f(74 + r.Nt * k)} 28V228`, { s: M.gia, w: 2.4, d: "7 4" }) + T(Math.min(290, Math.max(80, 74 + r.Nt * k)), 246, `Nt = ${vs(r.Nt, 2)} kW`, { b: 1, c: M.gia }) + T(180, 266, r.h ? `chọn pt = ${goc(r.h[0])} mm` : "phải dùng xích nhiều dãy", { b: 1, c: r.h ? M.green : M.red });
         }, { tuDo: 1 });
       },
       buoc: [
@@ -287,7 +287,7 @@ Trong đó $P$ là lực vòng (N), $V$ là vận tốc vòng (m/s).
 
 ### 11.2.6. Vận tốc và tỉ số truyền trung bình
 
-Vận tốc của xích càng tăng, xích mòn càng nhanh, tiếng ồn càng tăng, do đó nên hạn chế vận tốc của bộ truyền xích. Thường dùng $V=15$ m/s, nếu điều kiện bôi trơn tốt có thể đạt tới 30 ÷ 35 m/s. Vận tốc trung bình:
+Vận tốc của xích càng tăng, xích mòn càng nhanh, tiếng ồn càng tăng, do đó nên hạn chế vận tốc của bộ truyền xích. Thường dùng $V\le15$ m/s, nếu điều kiện bôi trơn tốt có thể đạt tới 30 ÷ 35 m/s. Vận tốc trung bình:
 
 $$V_\text{tb}=\frac{Z\,n\,p_t}{60\cdot1000}\;\text{(m/s)}\tag{11.9}$$
 
@@ -302,6 +302,8 @@ Thông thường nên chọn $i\le8$ để đảm bảo khuôn khổ kích thư�
 Khảo sát vận tốc tức thời của đĩa xích dẫn 1 (hình 11.2c): bản lề A đang ăn khớp, B sắp vào khớp. Vận tốc tức thời $V_A$ của bản lề được phân thành: $V_x$ hướng **dọc** nhánh xích (vận tốc xích) và $V_y$ hướng **vuông góc** với nhánh xích.
 
 [11.2c] Vận tốc xích trên đĩa dẫn
+
+Trên hình, đĩa quay ngược chiều kim đồng hồ, nhánh xích đi từ phải vào đĩa. $V_B$ là vận tốc của rãnh răng sắp đón bản lề B: rãnh đang đi lên ($V'_y$) trong khi B cùng nhánh xích đi xuống ($V_y$).
 
 $$V_x=0{,}5\,\omega_1D_1\cos\theta_1;\qquad V_y=0{,}5\,\omega_1D_1\sin\theta_1$$
 
@@ -401,17 +403,17 @@ $$N_t\le x\,[N]\tag{11.16}$$
 | $p_t$ (mm) | $F$ (mm²) | $n_{01}=50$ | 200 | 400 | 600 | 800 | 1000 | 1200 | 1600 |
 ${BUOC.map(b => `| ${goc(b[0])} | ${goc(b[1])} | ${b[2].map((n, i) => n ? goc(n) : "–").join(" | ")} |`).join("\n")}
 
-**Ghi chú của web:** ô $p_t=31{,}75$ mm, $n_{01}=1000$ vòng/phút bản in ghi 5,2; số này nằm giữa 51,3 và 62,4 nên chắc chắn in sai. Bản in không cho giá trị đúng nên web để trống (–).
+**Ghi chú của web:** ô $p_t=31{,}75$ mm, $n_{01}=1000$ vòng/phút bản in ghi 5,2; số này nằm giữa 51,3 và 62,4 nên chắc chắn in sai, có thể sót chữ số 7. Web ghi 57,2, tính từ $[p_0]=16{,}5\ \mathrm{N/mm^2}$ ở bảng 11.3 theo (11.14) với $K=1$, $Z=25$.
 
 **Bảng 11.3. Áp suất cho phép $[p_0]$ của bản lề xích (N/mm²)**
 
 | $p_t$ (mm) | $n_1<50$ | 200 | 400 | 600 | 800 | 1000 | 1200 | 1600 |
 | 12 ÷ 15,875 | 35 | 31,5 | 28,5 | 26 | 24 | 22,5 | 21 | 18,5 |
-| 19,05 ÷ 25,4 | 35 | 30 | 26 | 23,5 | 22 | 19 | 17,5 | 15 |
+| 19,05 ÷ 25,4 | 35 | 30 | 26 | 23,5 | 21 | 19 | 17,5 | 15 |
 | 30 ÷ 38,1 | 35 | 29 | 24 | 21 | 18,5 | 16,5 | 15 | – |
 | 40 ÷ 50,8 | 35 | 26 | 21 | 17,5 | 15 | – | – | – |
 
-**Ghi chú của web:** ô hàng 40 ÷ 50,8, cột 800 bản in ghi 5; web ghi 15 vì hàng giảm dần 35, 26, 21, 17,5 nên số 5 có thể in nhầm. Số 15 không có trong bản in, nên kiểm lại khi dùng.
+**Ghi chú của web:** ô hàng 40 ÷ 50,8, cột 800 bản in ghi 5; web ghi 15 vì hàng giảm dần 35, 26, 21, 17,5 nên số 5 có thể in nhầm. Số 15 khớp với bảng 11.2 khi tính ngược theo (11.14). Hàng 19,05 ÷ 25,4, cột 800: web ghi 21, cũng là số khớp với bảng 11.2 (bản trước của web ghi 22).
 
 ### 11.4.2. Kiểm nghiệm số lần va đập trong 1 giây
 
@@ -421,7 +423,7 @@ $$u=\frac{n\,Z}{15X}\le[u]\tag{11.17}$$
 
 **Bảng 11.4. Số lần va đập cho phép $[u]$ trong 1 giây**
 
-| $p_t$ (mm) | 12 hoặc 12,7 | 15 hoặc 15,87 | 19,05 hoặc 20 | 25 hoặc 25,4 | 30 hoặc 31,75 | 35 hoặc 40 | 44,45 hoặc 45 | 50 hoặc 50,8 |
+| $p_t$ (mm) | 12 hoặc 12,7 | 15 hoặc 15,87 | 19,05 hoặc 20 | 25 hoặc 25,4 | 30 hoặc 31,75 | 35 ÷ 40 (gồm 38,1) | 44,45 hoặc 45 | 50 hoặc 50,8 |
 | $[u]$ | 60 | 45 | 35 | 30 | 25 | 20 | 15 | 12 |
 
 ## 11.5. Trình tự thiết kế bộ truyền xích
@@ -496,7 +498,7 @@ Chọn $X=146$.
         cau: [["$Z_2$", "răng", 75, 0, "$Z_2=iZ_1$.", "Z_2=3\\cdot25=75", []], ["$V$", "m/s", 5.08, 2, "Mỗi phút đĩa ăn $Z_1n_1$ mắt.", "V=\\frac{25\\cdot480\\cdot25{,}4}{60\\,000}=5{,}08", [[5080, "Em quên chia 1000 để đổi mm ra m."]]], ["$D_1$", "mm", 202.66, 1, "Dùng sin.", "D_1=\\frac{25{,}4}{\\sin7{,}2^\\circ}\\approx 202{,}7", []], ["$D_2$", "mm", 606.56, 1, "Dùng sin.", "D_2=\\frac{25{,}4}{\\sin2{,}4^\\circ}\\approx 606{,}6", []], ["$L$", "mm", 3556, 0, "Số mắt nhân bước.", "L=140\\cdot25{,}4=3556", []],
           ["$A$", "mm", 1124.8, 0, "Rút $A$ từ (11.6). Nhân hai vế với $A$ được phương trình bậc hai, lấy nghiệm lớn.", "A=\\frac{p_t}{4}\\left[90+\\sqrt{90^2-8\\left(\\frac{50}{2\\pi}\\right)^2}\\right]\\approx 1125", [], [[1143, "Em bỏ qua số hạng cuối, kết quả gần đúng, chấp nhận được. Tính đủ là 1125 mm."]]]], ket: "Đường kính đỉnh với $k=0{,}5$: $D_{a1}=213{,}8$ mm, $D_{a2}=618{,}7$ mm." },
       { ten: "Bài 11.5", loai: "Lực tác dụng lên trục", de: String.raw`Bộ truyền xích ống con lăn truyền 6,3 kW; đĩa dẫn 26 răng quay 480 vòng/phút; tỉ số truyền 3; $p_t=25{,}4$ mm. Hai trục cách nhau 1 m, xích nghiêng 60°. Tính $Z_2$, $n_2$, $V$, các đường kính chia, số mắt, chiều dài xích và lực tác dụng lên trục.`,
-        cau: [["$Z_2$", "răng", 78, 0, "$Z_2=iZ_1$.", "Z_2=3\\cdot26=78", []], ["$n_2$", "vòng/phút", 160, 0, "Chia cho $i$.", "n_2=\\frac{480}{3}=160", [[1440, "Đĩa bị dẫn nhiều răng hơn nên quay chậm hơn."]]], ["$V$", "m/s", 5.28, 2, "Dùng đĩa nào cũng ra một kết quả.", "V=\\frac{26\\cdot480\\cdot25{,}4}{60\\,000}\\approx 5{,}28", []], ["$D_1$", "mm", 210.72, 1, "Dùng sin.", "D_1=\\frac{25{,}4}{\\sin(180^\\circ/26)}\\approx 210{,}7", []], ["$D_2$", "mm", 630.81, 1, "Dùng sin.", "D_2=\\frac{25{,}4}{\\sin(180^\\circ/78)}\\approx 630{,}8", []], ["$X$ (số chẵn)", "mắt", 132, 0, "Đổi 1 m = 1000 mm.", "X\\approx 52+78{,}74+1{,}74\\approx 132{,}5\\;\\Rightarrow\\;\\text{chọn }132", [[132.48, "Số mắt xích phải là số nguyên chẵn: 132,5 làm tròn về số chẵn gần nhất là 132."], [133, "133 là số lẻ."]], [[134, "134 cũng là số chẵn, dư ra thì tăng khoảng cách trục một chút. Gần nhất là 132."]], 1e-4], ["$L$", "mm", 3352.8, 0, "Số mắt nhân bước.", "L=132\\cdot25{,}4=3352{,}8", []], ["$R$", "N", 1252, 0, "Nghiêng 60° lớn hơn 40° nên $K_t=1{,}05$.", "R=\\frac{6\\cdot10^7\\cdot1{,}05\\cdot6{,}3}{26\\cdot25{,}4\\cdot480}\\approx 1252", [[1371.3, "$K_t=1{,}15$ chỉ dùng khi nghiêng dưới 40°."], [1192.5, "Đó là lực vòng $P$, chưa nhân $K_t$."]]]] },
+        cau: [["$Z_2$", "răng", 78, 0, "$Z_2=iZ_1$.", "Z_2=3\\cdot26=78", []], ["$n_2$", "vòng/phút", 160, 0, "Chia cho $i$.", "n_2=\\frac{480}{3}=160", [[1440, "Đĩa bị dẫn nhiều răng hơn nên quay chậm hơn."]]], ["$V$", "m/s", 5.28, 2, "Dùng đĩa nào cũng ra một kết quả.", "V=\\frac{26\\cdot480\\cdot25{,}4}{60\\,000}\\approx 5{,}28", []], ["$D_1$", "mm", 210.72, 1, "Dùng sin.", "D_1=\\frac{25{,}4}{\\sin(180^\\circ/26)}\\approx 210{,}7", []], ["$D_2$", "mm", 630.81, 1, "Dùng sin.", "D_2=\\frac{25{,}4}{\\sin(180^\\circ/78)}\\approx 630{,}8", []], ["$X$ (số chẵn)", "mắt", 132, 0, "Đổi 1 m = 1000 mm.", "X\\approx 52+78{,}74+1{,}74\\approx 132{,}5\\;\\Rightarrow\\;\\text{chọn }132", [[132.48, "Số mắt xích phải là số nguyên chẵn: 132,5 làm tròn về số chẵn gần nhất là 132."], [133, "133 là số lẻ."]], [[134, "134 cũng là số chẵn, dư ra thì tăng khoảng cách trục một chút. Gần nhất là 132."]], 1e-4], ["$L$", "mm", 3352.8, 0, "Số mắt nhân bước.", "L=132\\cdot25{,}4=3352{,}8", [], [[3403.6, "Đúng theo $X=134$. Với $X=132$ thì $L=3352{,}8$ mm."]]], ["$R$", "N", 1252, 0, "Nghiêng 60° lớn hơn 40° nên $K_t=1{,}05$.", "R=\\frac{6\\cdot10^7\\cdot1{,}05\\cdot6{,}3}{26\\cdot25{,}4\\cdot480}\\approx 1252", [[1371.3, "$K_t=1{,}15$ chỉ dùng khi nghiêng dưới 40°."], [1192.5, "Đó là lực vòng $P$, chưa nhân $K_t$."]]]] },
     ],
     tn: String.raw`? Nguyên lý hoạt động của bộ truyền xích là:
 + Ăn khớp gián tiếp | Đúng. Hai đĩa ăn khớp với nhau qua dây xích trung gian.

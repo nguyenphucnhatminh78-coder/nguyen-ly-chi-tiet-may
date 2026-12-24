@@ -69,8 +69,8 @@
   }, { y: 0 });
   const h109 = V => V.khung(520, 330, "Vận tốc trượt", m => {
     const x = 230, y = 92, lam = 22 * D, W = [x, y], v1 = 170, v2 = v1 * Math.tan(lam);
-    return V.R(40, y - 24, 380, 48, { f: m.thep }) + V.R(x - 120, y - 56, 240, 112, { f: "#dbe7fb", w: 1.8 }) + V.L(`M${x - 56 * Math.tan(lam) - 12} ${y - 56}h24l${112 * Math.tan(lam)} 112h-24Z`, { f: F1, w: 1.6 }) + V.L(`M20 ${y}H440`, { w: 1, d: "12 3 2 3" }) + V.L(`M${W}V${y + v1}`, { s: V.M.dan, w: 3, m: m.dan }) + V.L(`M${W}h${v2}`, { s: V.M.bd, w: 3, m: m.bd }) + V.L(`M${W}l${v2} ${v1}`, { s: V.M.vt, w: 3, m: m.vt }) + V.L(`M${x} ${y + v1}h${v2}M${x + v2} ${y}v${v1}`, { w: 1, d: "5 4" })
-      + V.T(x - 10, y + v1 + 4, s_(V, "v", 1), { a: "end", b: 1, i: 1, c: V.M.dan }) + V.T(x + v2 + 8, y + 6, s_(V, "v", 2), { a: "start", b: 1, i: 1, c: V.M.bd }) + V.T(x + v2 + 10, y + v1 + 6, s_(V, "v", "t"), { a: "start", b: 1, i: 1, c: V.M.vt }) + V.cung(x, y, 100, PI / 2, PI / 2 - lam, { s: V.M.phu, w: 1.6 }) + V.T(x + 19, y + 124, "λ", { b: 1, i: 1 }) + V.nhan(x - 14, y - 40, 120, 20, "ren trục vít", "middle") + nua(V, 432, y, 1, m) + V.T(444, y - 12, s_(V, "n", 1), { a: "start", b: 1, i: 1, c: V.M.vt });
+    return V.R(40, y - 24, 380, 48, { f: m.thep }) + V.R(x - 120, y - 56, 240, 112, { f: "#dbe7fb", w: 1.8 }) + V.L(`M${x - 56 * Math.tan(lam) - 12} ${y - 56}h24l${112 * Math.tan(lam)} 112h-24Z`, { f: F1, w: 1.6 }) + V.L(`M20 ${y}H440`, { w: 1, d: "12 3 2 3" }) + V.L(`M${W}V${y + v1}`, { s: V.M.dan, w: 3, m: m.dan }) + V.L(`M${W}h${-v2}`, { s: V.M.bd, w: 3, m: m.bd }) + V.L(`M${W}l${v2} ${v1}`, { s: V.M.vt, w: 3, m: m.vt }) + V.L(`M${x} ${y + v1}h${v2}`, { s: V.M.bd, w: 1.6, d: "5 4" }) + V.T(x + v2 / 2, y + v1 + 22, "−" + s_(V, "v", 2), { b: 1, i: 1, c: V.M.bd })
+      + V.T(x - 10, y + v1 + 4, s_(V, "v", 1), { a: "end", b: 1, i: 1, c: V.M.dan }) + V.T(x - v2 - 2, y - 10, s_(V, "v", 2), { a: "end", b: 1, i: 1, c: V.M.bd }) + V.T(x + v2 + 10, y + v1 + 6, s_(V, "v", "t"), { a: "start", b: 1, i: 1, c: V.M.vt }) + V.cung(x, y, 100, PI / 2, PI / 2 - lam, { s: V.M.phu, w: 1.6 }) + V.T(x + 19, y + 124, "λ", { b: 1, i: 1 }) + V.nhan(x - 14, y - 40, 120, 20, "ren trục vít", "middle") + nua(V, 432, y, 1, m) + V.T(444, y - 12, s_(V, "n", 1), { a: "start", b: 1, i: 1, c: V.M.vt });
   });
   const h1010 = V => V.khung(620, 340, "Phân tích lực tác dụng lên ren của trục vít", m => {
     const lam = 20 * D, x = 200, y = 100, P1 = 62, Pa = P1 / Math.tan(lam);
@@ -111,13 +111,13 @@
             return g.s + V.C(180, g.y2, 7, { f: "#fff" }) + nua(V, 292, 14 + mo + r1, 1, m, "vt", .9) + (b ? T(306, 14 + mo + r1 + 5, vs(v.n, 0), { a: "start", b: 1, c: M.vt, z: 14 }) + V.quay(180, g.y2, 24, -.6, -2.4, m, { s: M.vt, m: m.vt }) + T(180, 276, `trục vít quay ${vs(r.i, 2)} vòng, bánh vít mới quay 1 vòng`, { b: 1, z: 13 }) : V.L(`M150 ${14 + mo + r1}H34M170 ${V.f(g.y2)}H34`, { w: .8, s: M.phu }) + V.do(42, 14 + mo + r1, 42, g.y2, "", m) + T(8, g.y2 / 2 + 24, "A", { a: "start", b: 1 }) + T(180, 276, `d₁ = ${vs(r.d1)}   d₂ = ${vs(r.d)}   A = ${vs(r.A)} mm`, { b: 1, z: 14 }));
           }
           if (b === 2) {
-            const L = 236, x0 = 74, y0 = 214, k = L / (PI * r.d1), H = r.S * k;
+            const L = Math.min(236, 136 * PI * r.d1 / (r.S + (v.z1 - 1) * r.p)), x0 = 74, y0 = 214, k = L / (PI * r.d1), H = r.S * k;   // nhiều đầu ren thì thu nhỏ để đường ren không đè lên chữ
             return V.L(`M${x0} ${y0}h${L}v${V.f(-H)}Z`, { f: "#dbe7fb", s: M.gia, w: 2 }) + Array.from({ length: v.z1 - 1 }, (_, i) => V.L(`M${x0} ${V.f(y0 - (i + 1) * r.p * k)}L${x0 + L} ${V.f(y0 - H - (i + 1) * r.p * k)}`, { s: M.gia, w: 1.4 })).join("") + (() => { const u = (t * .25) % 1; return V.C(x0 + L * u, y0 - H * u, 6, { f: M.dan, s: "#fff" }); })() + V.do(x0, y0 + 20, x0 + L, y0 + 20, `một vòng: π·d₁ ≈ ${vs(PI * r.d1)} mm`, m, { dy: 18, z: 14 }) + V.L(`M${x0 + L + 14} ${y0}V${V.f(y0 - H)}`, { w: 1.2, m: m.hai }) + T(x0 + L + 20, y0 - H / 2 + 5, "S", { a: "start", b: 1 }) + V.cung(x0, y0, 58, 0, -r.lam, { s: M.phu, w: 2 }) + T(x0 - 6, y0 - 12, "λ", { a: "end", b: 1 }) + T(180, 28, `Trải một vòng ren ra mặt phẳng: λ ≈ ${vs(r.lam / D, 2)}°`, { b: 1, z: 14 }) + T(180, 52, `S = ${v.z1}·p ≈ ${vs(r.S)} mm`, { z: 14 });
           }
           if (b === 3) {
             // v1: điểm trên trục vít (khâu dẫn), v2: điểm trên bánh vít (bị dẫn), vt: vận tốc trượt
             const k = 190 / Math.max(r.v1, 1e-6) * Math.min(1, .35 + r.v1 / 14), a = r.v1 * k * .82, h = a * Math.tan(r.lam), x = 96, y = 44;
-            return V.L(`M${x} ${y}v${V.f(a)}`, { s: M.dan, w: 3, m: m.dan }) + V.L(`M${x} ${y}h${V.f(h)}`, { s: M.bd, w: 3, m: m.bd }) + V.L(`M${x} ${y}l${V.f(h)} ${V.f(a)}`, { s: M.vt, w: 3.4, m: m.vt }) + V.L(`M${x} ${V.f(y + a)}h${V.f(h)}v${V.f(-a)}`, { s: M.phu, w: 1, d: "5 4" }) + T(x - 8, y + a / 2, `v₁ ≈ ${vs(r.v1, 2)}`, { a: "end", b: 1, c: M.dan, z: 14 }) + T(x + 4, 32, `v₂ ≈ ${vs(r.v2, 2)}`, { a: "start", b: 1, c: M.bd, z: 14 }) + T(x + h / 2 + 24, y + a / 2, `vt ≈ ${vs(r.vt, 2)} m/s`, { a: "start", b: 1, c: M.vt }) + T(180, 246, r.vt >= 5 ? "Trượt nhanh: vành đồng thanh thiếc" : r.vt >= 2 ? "Trượt vừa: vành đồng thanh nhôm sắt" : "Trượt chậm: có thể dùng gang", { b: 1 });
+            return V.L(`M${x} ${y}v${V.f(a)}`, { s: M.dan, w: 3, m: m.dan }) + V.L(`M${x} ${y}h${V.f(-h)}`, { s: M.bd, w: 3, m: m.bd }) + V.L(`M${x} ${y}l${V.f(h)} ${V.f(a)}`, { s: M.vt, w: 3.4, m: m.vt }) + V.L(`M${x} ${V.f(y + a)}h${V.f(h)}`, { s: M.bd, w: 1.4, d: "5 4" }) + T(x + h / 2, y + a + 18, "−v₂", { b: 1, c: M.bd, z: 14 }) + T(x - 8, y + a / 2, `v₁ ≈ ${vs(r.v1, 2)}`, { a: "end", b: 1, c: M.dan, z: 14 }) + T(x + 4, 30, `v₂ ≈ ${vs(r.v2, 2)}`, { a: "end", b: 1, c: M.bd, z: 14 }) + T(x + h / 2 + 24, y + a / 2, `vt ≈ ${vs(r.vt, 2)} m/s`, { a: "start", b: 1, c: M.vt }) + T(180, 246, r.vt >= 5 ? "Trượt nhanh: vành đồng thanh thiếc" : r.vt >= 2 ? "Trượt vừa: vành đồng thanh nhôm sắt" : "Trượt chậm: có thể dùng gang", { b: 1 });
           }
           if (b === 4) {
             const w = 300 * r.eta, c = r.ham ? M.luc : M.vt;
@@ -354,6 +354,8 @@ Vận tốc $v_1$ của trục vít và $v_2$ của bánh vít có phương vuô
 
 $$v_t=\sqrt{v_1^2+v_2^2}\qquad\text{hoặc}\qquad v_t=\frac{v_1}{\cos\lambda}$$
 
+Vận tốc trượt là vận tốc **tương đối** giữa hai mặt răng: $\vec v_t=\vec v_1-\vec v_2$, nên trên hình phải cộng $\vec v_1$ với $-\vec v_2$.
+
 Trong đó $v_1=\dfrac{n_1\pi d_1}{60\cdot1000}$ và $\cos\lambda=\dfrac{1}{\sqrt{\operatorname{tg}^2\lambda+1}}=\dfrac{q}{\sqrt{Z_1^2+q^2}}$. Thay vào công thức trên:
 
 $$v_t=\frac{n_1\,\pi\,d_1\sqrt{Z_1^2+q^2}}{60\cdot1000\cdot q}=\frac{n_1\,\pi\,m\sqrt{Z_1^2+q^2}}{60\cdot1000}$$
@@ -382,7 +384,9 @@ Lực dọc trục: $P_{a1}=P_2$ và $P_{a2}=P_1$.
 
 Lực hướng tâm: $P_{r1}=P_{r2}=P_2\operatorname{tg}\alpha$.
 
-Trong đó $K$ là hệ số tải trọng, $\alpha$ là góc ăn khớp.
+Trong đó $K$ là hệ số tải trọng; $M_{Z1}$, $M_{Z2}$ là mômen xoắn trên trục vít và bánh vít; $\alpha$ là góc ăn khớp.
+
+**Ghi chú của web:** khi dùng dạng có $K$ (tính sức bền) thì $M_{Z1}$, $M_{Z2}$ đã nhân $K$; tính lực danh nghĩa thì lấy $K=1$. Công thức $P_r$ đúng khi $\alpha=20^\circ$ là góc trong mặt cắt dọc trục vít; nếu dùng góc $\alpha$ của mặt cắt n – n (hình 10.10) thì đó là công thức gần đúng.
 
 ::vd Ví dụ. Tính lực trên bộ truyền
 **Ghi chú của web:** ví dụ này web thêm, không có trong bản in; số liệu lấy từ trắc nghiệm 13–16 của bản in, thêm $N_1$ và $\eta$.
@@ -462,9 +466,9 @@ Trường hợp bánh vít làm bằng vật liệu tương đối **mềm**, c�
 
 Cột không có dấu *: mặt ren trục vít có độ rắn HRC < 45. Cột có dấu *: HRC ≥ 45.
 
-**Ghi chú của web:** ô $[\sigma]_\text{tx}=100$ của БрОФ10–1 đúc khuôn kim loại (HRC < 45) chép đúng bản in nhưng có thể in nhầm: đúc khuôn kim loại có cơ tính cao hơn khuôn cát ($\sigma_\text{bk}$ 260 so với 180) mà trị số lại thấp hơn 130 của khuôn cát; theo tỉ lệ cột HRC ≥ 45 (225/160) trị số hợp lý vào khoảng 180. Nên kiểm lại trước khi dùng.
+**Ghi chú của web:** ô $[\sigma]_\text{tx}=100$ của БрОФ10–1 đúc khuôn kim loại (HRC < 45) chép đúng bản in nhưng có thể in nhầm: đúc khuôn kim loại có cơ tính cao hơn khuôn cát ($\sigma_\text{bk}$ 260 so với 180) mà trị số lại thấp hơn 130 của khuôn cát; theo tỉ lệ cột HRC ≥ 45 (225/160) trị số hợp lý vào khoảng 180. Nên kiểm lại trước khi dùng. Hàng БрАЖ9–4 cũng lệch quy luật $[\sigma]_{-1u}=0{,}16\,\sigma_\text{bk}$ của mục 10.7.4: khuôn cát HRC ≥ 45 tính ra 80 (bảng ghi 85), khuôn kim loại HRC < 45 tính ra 88 (bảng ghi 70).
 
-Gọi $N$ là số chu kỳ làm việc thực tế của bộ truyền: $N=60nT$.
+Gọi $N$ là số chu kỳ làm việc thực tế của bộ truyền: $N=60n_2T$, với $n_2$ là số vòng quay của bánh vít (vòng/phút), $T$ là tổng số giờ làm việc.
 
 - Nếu $N<N_0=10^7$: $[\sigma]_\text{tx}=(0{,}75\div0{,}9)\,\sigma_\text{bk}$.
 - Nếu $10^7<N<25\cdot10^7$: tính theo công thức trên rồi nhân với hệ số $K_N=\sqrt[8]{\dfrac{10^7}{N}}$.
@@ -493,8 +497,10 @@ Số chu kỳ cơ sở $N_0=10^6$. Trường hợp $N<N_0$:
 
 Nếu bánh vít làm việc với trục vít tôi có độ cứng HRC ≥ 45 và được mài thì ứng suất uốn cho phép được lấy tăng thêm khoảng 25%.
 
-- Nếu $10^6<N<25\cdot10^7$: nhân với hệ số $K'_N=\sqrt[8]{\dfrac{10^6}{N}}$.
+- Nếu $10^6<N<25\cdot10^7$: nhân với hệ số $K'_N=\sqrt[9]{\dfrac{10^6}{N}}$.
 - Nếu $N>25\cdot10^7$: lấy $N=25\cdot10^7$ và tính tương tự.
+
+**Ghi chú của web:** theo cách tính phổ biến, hệ số tuổi thọ khi tính uốn lấy căn bậc 9, khi tính tiếp xúc lấy căn bậc 8.
 
 ## 10.8. Hiệu suất và bôi trơn
 
@@ -522,7 +528,7 @@ Công thức trên dùng khi **trục vít dẫn**. Nếu bánh vít là khâu d
 | 2 | 0,035 – 0,045 | 2°00′ – 2°35′ |
 | 2,5 | 0,03 – 0,04 | 1°43′ – 2°17′ |
 | 3 | 0,028 – 0,035 | 1°36′ – 2°00′ |
-| 4 | 0,023 – 0,03 | 1°26′ – 1°43′ |
+| 4 | 0,023 – 0,03 | 1°19′ – 1°43′ |
 | 7 | 0,018 – 0,026 | 1°02′ – 1°29′ |
 | 10 | 0,016 – 0,024 | 0°55′ – 1°22′ |
 | 15 | 0,014 – 0,020 | 0°48′ – 1°09′ |
@@ -621,6 +627,8 @@ $$\sigma_u=1{,}5\,\frac{P_2\cos^2\lambda}{m\,(1{,}3d_1)(1{,}4y)}=1{,}5\,\frac{2\
 $\lambda=5^\circ\div25^\circ$ nên $\cos\lambda=0{,}996\div0{,}906$, giả sử chọn $\cos\lambda=0{,}95$. Rút gọn ta được:
 
 $$\sigma_u=\frac{15\cdot10^6\,KN_2}{m^3\,q\,y\,Z_2\,n_2}\le[\sigma]_u\tag{10.12}$$
+
+Trong đó $y$ là hệ số dạng răng của bánh răng nghiêng, tra bảng 9.8 theo số răng tương đương $Z_\text{tđ}=Z_2/\cos^3\lambda$; hệ số 1,4 đã tính sẵn trong $15\cdot10^6$.
 
 **Ghi chú của web:** thay số,
 

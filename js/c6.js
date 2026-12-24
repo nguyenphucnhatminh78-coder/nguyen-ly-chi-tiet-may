@@ -6,8 +6,8 @@
   const bs = (x, d = 2) => (Math.abs(Math.round(x * 10 ** d) / 10 ** d - x) < 1e-9 * Math.max(1, Math.abs(x)) ? "=" : "\\approx ") + s(x, d);
   const hai = m => ` marker-start="url(#${m.id}phu)" marker-end="url(#${m.id}phu)"`, KT = { w: 1, s: "#64748B" }, dp = (V, d) => V.L(d, KT);
   // Bảng 6.1: trục đến d ≤ …: b, h, t1, t2
-  const THEN = [[8, 2, 2, 1.2, 1], [10, 3, 3, 1.8, 1.4], [12, 4, 4, 2.5, 1.8], [17, 5, 5, 3, 2.3], [22, 6, 6, 3.5, 2.8], [30, 8, 7, 4, 3], [38, 10, 8, 5, 3.3], [44, 12, 8, 5, 3.3], [50, 14, 9, 5.5, 3.8], [58, 16, 10, 6, 4.3], [65, 18, 11, 7, 4.4], [75, 20, 12, 7.5, 4.9], [85, 22, 14, 9, 5.4], [95, 25, 14, 9, 5.4], [110, 28, 16, 10, 6.4]];
-  const DAI = [6, 8, 10, 12, 14, 18, 20, 22, 25, 28, 32, 36, 40, 45, 50, 56, 63, 70, 80, 90, 100, 110, 125, 140, 160, 180, 200];
+  const THEN = [[8, 2, 2, 1.2, 1], [10, 3, 3, 1.8, 1.4], [12, 4, 4, 2.5, 1.8], [17, 5, 5, 3, 2.3], [22, 6, 6, 3.5, 2.8], [30, 8, 7, 4, 3.3], [38, 10, 8, 5, 3.3], [44, 12, 8, 5, 3.3], [50, 14, 9, 5.5, 3.8], [58, 16, 10, 6, 4.3], [65, 18, 11, 7, 4.4], [75, 20, 12, 7.5, 4.9], [85, 22, 14, 9, 5.4], [95, 25, 14, 9, 5.4], [110, 28, 16, 10, 6.4]];
+  const DAI = [6, 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40, 45, 50, 56, 63, 70, 80, 90, 100, 110, 125, 140, 160, 180, 200];
   const an3 = (f, x) => ["hinh/c6/" + f + ".webp", 640, 460, 340, x];
   // Mặt cắt ngang trục, then, mayơ. o: {R, xoay (độ), mayo, mau, kieu}
   const cat = (V, m, cx, cy, R, o = {}) => {
@@ -18,7 +18,7 @@
   const bang2 = V => THEN.map((q, i) => `| ${i ? "trên " + THEN[i - 1][0] + " đến " : "6 đến "}${q[0]} | ${q.slice(1).map(x => String(x).replace(".", ",")).join(" | ")} |`).join("\n");
   const k_ = (V, m) => V.khung(420, 380, "Mặt cắt mối ghép then bằng và các kích thước", m => {
     const { L, T, R, M, truc, dan } = V;
-    return cat(V, m, 190, 220, 90, { b: 44, h: 48, t1: 28, Ro: 140 }) + truc("M190 66V374M36 220H344") + dp(V, "M168 172V52M212 172V52") + L("M168 60H212", { ...KT, m: hai(m) }) + T(190, 50, "b", { i: 1, b: 1 }) + dp(V, "M214 110H398M214 158H398") + L("M390 110V158", { ...KT, m: hai(m) }) + T(400, 139, "h", { i: 1, b: 1, a: "start" }) + dp(V, "M192 130H330") + L("M322 130V158", { ...KT, m: hai(m) }) + T(330, 149, "t₁", { a: "start", i: 1 }) + L("M296 110V130", { ...KT, m: hai(m) }) + T(304, 125, "t₂", { a: "start", i: 1 }) + L("M126 284L254 156", { ...KT, m: hai(m) }) + T(236, 192, "d", { i: 1, b: 1 }) + T(190, 262, "trục") + T(86, 320, "mayơ");
+    return cat(V, m, 190, 220, 90, { b: 44, h: 48, t1: 28, Ro: 140, them: R(-22, -117, 44, 7, { f: "#fff", w: 1.4 }) }) + truc("M190 66V374M36 220H344") + dp(V, "M168 172V52M212 172V52") + L("M168 60H212", { ...KT, m: hai(m) }) + T(190, 50, "b", { i: 1, b: 1 }) + dp(V, "M214 110H398M214 158H398") + L("M390 110V158", { ...KT, m: hai(m) }) + T(400, 139, "h", { i: 1, b: 1, a: "start" }) + dp(V, "M192 130H330") + L("M322 130V158", { ...KT, m: hai(m) }) + T(330, 149, "t₁", { a: "start", i: 1 }) + dp(V, "M214 103H306") + L("M296 103V130", { ...KT, m: hai(m) }) + T(304, 122, "t₂", { a: "start", i: 1 }) + L("M126 284L254 156", { ...KT, m: hai(m) }) + T(236, 192, "d", { i: 1, b: 1 }) + T(190, 262, "trục") + T(86, 320, "mayơ");
   });
 
   Chuong({
@@ -50,7 +50,7 @@
 
     hoc: {
       ten: "Mối ghép then bằng", dong: true,
-      so: { N: ["$N$, công suất", "kW", 1, 40, .5, 8], n: ["$n$, tốc độ trục", "vòng/phút", 60, 1500, 10, 300], d: ["$d$, đường kính trục", "mm", 20, 100, 1, 45], l: ["$l$, chiều dài then (đầu vuông)", "mm", 0, DAI.length - 1, 1, 14, DAI], Z: ["$Z$, số răng trục then", "răng", 4, 10, 2, 8] },
+      so: { N: ["$N$, công suất", "kW", 1, 40, .5, 8], n: ["$n$, tốc độ trục", "vòng/phút", 60, 1500, 10, 300], d: ["$d$, đường kính trục", "mm", 20, 100, 1, 45], l: ["$l$, chiều dài then (đầu vuông)", "mm", 0, DAI.length - 1, 1, 15, DAI], Z: ["$Z$, số răng trục then", "răng", 4, 10, 2, 8] },
       tinh: v => { const t = THEN.find(q => v.d <= q[0]), M = 9550000 * v.N / v.n, l = DAI[v.l], [, b, h, t1, t2] = t, P = 2 * M / v.d; return { b, h, t1, t2, M, l, P, tc: P / (b * l), sd: 2 * P / (h * l), lc: 2 * M / (b * v.d * 80), ld: 4 * M / (h * v.d * 100), D: 1.16 * v.d }; },
       ve(v, r, b, t, V) {
         const { L, C, T, M, G, R } = V, cx = 130, cy = 130, R0 = 62, k = R0 / (v.d / 2), a = t * 40 * Math.min(2, Math.max(.4, v.n / 400)) % 360;
@@ -159,7 +159,7 @@ Giáo trình vẽ cả then đầu vuông và then đầu tròn. Hình 6.10 và 
 
 Chiều dài $l$ chọn theo dãy tiêu chuẩn: 6, 8, 10, 12, 14, 18, 20, 22, 25, 28, 32, 36, 40, 45, 50, 56, 63, 70, 80, 90, 100, 110, 125, 140, 160, 180, 200, 220, 250, 320, 360, 400, 450, 500 mm.
 
-**Ghi chú của web:** dãy trên giữ đúng bản in. Dãy chiều dài then bằng tiêu chuẩn thường có cả 16 mm và 280 mm; có thể bản in bỏ sót, nên kiểm lại với tiêu chuẩn đang dùng.
+**Ghi chú của web:** dãy trên giữ đúng bản in. Dãy chiều dài then bằng tiêu chuẩn thường có cả 16 mm và 280 mm (mô phỏng ở tab Học có dùng 16 mm); có thể bản in bỏ sót, nên kiểm lại với tiêu chuẩn đang dùng.
 
 Then bằng ký hiệu $b\times h\times l$. Ví dụ trục $d=40$ mm dùng then 12×8×50 nghĩa là $b=12$ mm, $h=8$ mm, $l=50$ mm.
 
@@ -179,7 +179,7 @@ ${bang2()}
 | trên 380 đến 440 | 90 | 45 | 28 | 17,4 |
 | trên 440 đến 500 | 100 | 50 | 31 | 19,5 |
 
-**Ghi chú của web:** dòng $b=22$, $h=14$ bản in ghi đường kính trục ">57 ÷ 85"; web sửa thành "trên 75 đến 85" cho liền với dòng trước (trên 65 đến 75).
+**Ghi chú của web:** dòng $b=22$, $h=14$ bản in ghi đường kính trục ">57 ÷ 85"; web sửa thành "trên 75 đến 85" cho liền với dòng trước (trên 65 đến 75). Dòng $b=8$, $h=7$: web ghi $t_2=3{,}3$ mm theo tiêu chuẩn DIN 6885; nếu lấy 3 mm thì $t_1+t_2=h$, không còn khe hở hướng kính.
 
 Bán kính góc lượn $r$ hoặc vát mép S×45° của rãnh (nhỏ nhất đến lớn nhất): 0,08–0,16 khi $d\le 12$; 0,16–0,25 khi $d\le 30$; 0,25–0,4 khi $d\le 65$; 0,4–0,6 khi $d\le 130$; 0,7–1 khi $d\le 230$; 1,2–1,6 khi $d\le 330$; 2–2,5 khi $d\le 500$ mm.
 
@@ -210,6 +210,8 @@ Kích thước hình học: bề rộng then $b$, đường kính then $d_1$, ch
 | >25–28 | >36–40 | 6 | 10 | 25 | 24,5 | 7,5 | 2,8 |
 | >28–32 | >40 | 8 | 11 | 28 | 27,3 | 8 | 3,3 |
 | >32–38 | >40 | 10 | 13 | 32 | 31,4 | 10 | 3,3 |
+
+**Ghi chú của web:** bảng có vài chỗ không khớp nhau, nên đối chiếu tiêu chuẩn trước khi dùng. Hàng >20–22: cùng then 6×9×22 nhưng $t_1$, $t_2$ khác hàng dưới; $t_2=2{,}3$ thường đi với $b=5$. Cột "cố định chi tiết" bỏ trống trục trên 5 đến 6 mm.
 
 Bán kính góc lượn rãnh then: 0,1–0,16 khi $d\le 10$; 0,16–0,25 khi $d\le 28$; 0,25–0,4 khi $d\le 38$ mm.
 
@@ -283,6 +285,8 @@ Trong đó $f$ là hệ số ma sát giữa then và các chi tiết trong mối
 
 ::vd Ví dụ 6.1. Kiểm tra bền
 Then bằng $b=10$, $h=8$, $l=40$ mm truyền công suất 3 kW từ trục đến bánh răng. Trục quay 200 vòng/phút, đường kính tại chỗ lắp then 40 mm. $[\sigma_d]=10\ \mathrm{kN/cm^2}$, $[\tau_c]=8\ \mathrm{kN/cm^2}$. Kiểm tra bền.
+
+**Ghi chú của web:** kích thước then cho theo đề, không tra bảng 6.1 (bảng 6.1 cho trục 40 mm là then 12×8).
 
 **Đổi đơn vị.** $1\ \mathrm{kN/cm^2}=10\ \mathrm{N/mm^2}$, nên $[\sigma_d]=100$, $[\tau_c]=80\ \mathrm{N/mm^2}$.
 
@@ -394,6 +398,8 @@ $$F_d=0{,}8\,m\,l=0{,}8\cdot 4\cdot 50=160\ \mathrm{mm^2}$$
 $$\sigma_d=\frac{2\cdot 150000}{28\cdot 0{,}75\cdot 6\cdot 160}\approx 14{,}9\ \mathrm{N/mm^2}<150$$
 
 **Kết luận.** Trục then thỏa điều kiện bền dập.
+
+**Ghi chú của web:** số liệu của đề không khớp nhau: chiều cao chịu dập $0{,}8m=3{,}2$ mm lớn hơn $\dfrac{D-d}{2}=2$ mm. Nếu lấy nhiều nhất là 2 mm thì $\sigma_d\approx 23{,}8\ \mathrm{N/mm^2}$, vẫn thỏa.
 ::
 
 ## 6.4 Câu hỏi ôn tập

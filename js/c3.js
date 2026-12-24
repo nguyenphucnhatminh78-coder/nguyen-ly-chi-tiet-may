@@ -93,7 +93,7 @@
   }
   const benvisai = (V, m, x, y, r1, r2) => { const g = lu(V, m), A = r1 + r2; return g.t(x, x + 62, y, X.d) + g.o(x + 36, y) + g.g(x, y, r1, X.d) + g.g(x, y - A, r2, X.v) + g.t(x - 26, x, y - A, X.v) + g.k(x - 20, y - A, X.c, 6, 16) + g.N(`M${x - 20} ${y - A + 6}V${y}H${x - 78}`, X.c) + g.o(x - 52, y); };
   const h34b = V => V.khung(430, 270, "Hệ bánh răng vi sai phẳng", m => chinhvisai(V, m, [100, 180], 5, 24, 15) + V.T(165, 40, "ω₂", { c: V.M.vt, b: 1, i: 1 }) + V.T(12, 190, "ω₁", { c: V.M.vt, b: 1, i: 1 }) + V.T(176, 158, "ω<tspan dy='4' font-size='75%'>C</tspan>", { c: V.M.vt, b: 1, i: 1 }) + benvisai(V, m, 330, 180, 60, 37) + chuZ(V, 330, 260, "1", { c: X.d }) + chuZ(V, 330, 36, "2", { c: X.v }) + V.T(296, 130, "C", { c: X.c, b: 1, a: "end" }), { x: -8 });
-  const h34c = V => V.khung(330, 230, "Hệ bánh răng vi sai không gian", m => {
+  const h34c = V => V.khung(330, 238, "Hệ bánh răng vi sai không gian", m => {
     const g = lu(V, m), y = 150;
     return g.t(30, 98, y, X.d) + g.o(62, y) + g.bx(98, y, 78, 150, X.d) + g.by(150, y - 78, 52, y, X.v, 6) + g.by(150, y - 30, 30, y, X.v, 6) + g.N(`M144 ${y - 78}V${y - 30}M156 ${y - 78}V${y - 30}`, X.v, 2.6) + g.N(`M150 ${y - 96}V${y}H300`, X.c) + g.bx(180, y, 30, 150, X.r, 6) + g.ong(180, 225, y, X.r) + g.o(212, y, 7) + g.o(276, y)
       + g.z(84, 226, "1", { c: X.d }) + g.z(150, 46, "2", { c: X.v }) + g.z(112, 124, "2'", { c: X.v }) + g.z(196, 194, "3", { c: X.r }) + g.l(240, 140, "C", { c: X.c });
@@ -128,7 +128,7 @@
     const g = lu(V, m), y = 190, p = y - 86;
     return g.t(20, 100, y, X.d) + g.o(56, y) + g.g(100, y, 52, X.d) + g.g(100, p, 34, X.v) + g.t(100, 190, p, X.v) + g.g(190, p, 45, X.v) + g.k(140, p, X.c) + g.N(`M140 ${p + 6}V${y}H290`, X.c) + g.g(190, y, 41, X.r, 6) + g.ong(190, 240, y, X.r) + g.o(222, y, 7) + g.o(272, y)
       + g.z(100, 260, "1", { c: X.d }) + g.z(100, 60, "2", { c: X.v }) + g.z(190, 50, "2'", { c: X.v }) + g.z(190, 250, "3", { c: X.r }) + g.l(130, 160, "C", { c: X.c, a: "end" }) + g.l(20, 180, "I", { c: X.d }) + g.l(300, 195, "III", { c: X.k }) + g.l(146, p - 14, "II", { c: X.v })
-      + V.anh(A3 + "visai.webp", 300, 26, 320, 261) + nhan3(V, [[440, 230, 390, 276, "Z1", "d", "end"], [440, 74, 392, 46, "Z2", "v", "end"], [540, 90, 590, 60, "Z2'", "v"], [546, 210, 596, 240, "Z3", "r"], [484, 130, 484, 16, "C", "c", "middle"]]);
+      + V.anh(A3 + "visai.webp", 300, 26, 320, 261) + nhan3(V, [[440, 230, 390, 276, "Z1", "d", "end"], [440, 74, 392, 46, "Z2", "v", "end"], [540, 90, 590, 60, "Z2'", "v"], [546, 210, 596, 240, "Z3", "r"], [484, 130, 484, 24, "C", "c", "middle"]]);
   });
   const h313 = V => V.khung(470, 330, "Ba bánh răng trên cần C, bánh 1 cố định", m => {
     const mo = 4, O = [[105, 230], [105, 230 - 72], [105, 230 - 132]], z = [24, 12, 18], p1 = 0, p2 = kn(p1, 24, -PI / 2, 12), p3 = kn(p2, 12, -PI / 2, 18);
@@ -196,7 +196,8 @@
       tinh: v => ({ i: v.z2 / v.z1 * (v.k ? 1 : -1), i3: v.z2 * v.z3 / (v.z1 * v.zp), nv: v.c - (v.n - v.c) * v.z1 / v.z2 }),
       /* Ăn khớp trong, bánh răng tiêu chuẩn alpha = 20°, h_a = m: vành phải nhiều hơn bánh nhỏ ít nhất 9 răng và đỉnh răng vành không lấn vào
          chân răng bánh nhỏ (giao thoa thân khai): sin²α·Z1(2Z2 − Z1)/4 ≥ Z2 − 1. Thanh trượt tự chọn cặp số răng hợp lệ gần nhất, giữ số em vừa kéo. */
-      chan(v, k) {
+      chan(v, k, b) {
+        if (b !== 1) return;   // chỉ bước "ngoài hay trong" vẽ vành răng trong
         const s2 = Math.sin(20 * D) ** 2, ok = (a, b) => b - a >= 9 && s2 * a * (2 * b - a) / 4 >= b - 1;
         if (!v.k || ok(v.z1, v.z2)) return;
         let tot = null, gia = 1e9;
@@ -242,7 +243,7 @@ Nhìn vạch trắng trên hai bánh để đếm số vòng.`, hoi: ["$Z_1=20$,
 - **Ăn khớp ngoài** (răng cả hai bánh ở ngoài): hai bánh quay **ngược** chiều, lấy dấu **trừ**.
 - **Ăn khớp trong** (một bánh nằm trong vành): hai bánh quay **cùng** chiều, lấy dấu **cộng**.
 
-Ăn khớp trong chỉ chạy êm khi vành nhiều răng hơn bánh nhỏ đủ nhiều, nếu không đỉnh răng vành sẽ cạ vào chân răng bánh nhỏ. Vì vậy khi chọn "trong", thanh trượt tự chỉnh số răng về cặp lắp được.
+Với răng tiêu chuẩn (góc áp lực 20°, không dịch chỉnh), vành phải nhiều hơn bánh nhỏ ít nhất khoảng 9 răng, **và** bánh nhỏ không được quá ít răng, nếu không đỉnh răng vành sẽ cạ vào chân răng bánh nhỏ. Vì vậy khi chọn "trong", thanh trượt tự chỉnh số răng về cặp chạy được. Bánh răng dịch chỉnh có thể dùng ít răng hơn.
 
 $$i_{12}=\frac{n_1}{n_2}=\pm\frac{Z_2}{Z_1}$$
 
@@ -583,7 +584,7 @@ $$\frac{\omega_1-\omega_C}{\omega_3-\omega_C}=-1\;\Rightarrow\;\omega_4=\omega_C
         cau: [["Bậc tự do $W$", "", 1, 0, "Khâu động: khối 2–2′, khối 3–3′, bánh 4, cần C, tức $n=4$, $p_5=4$. Ba chỗ ăn khớp 1–2, 2′–3, 3′–4.", "W=3\\cdot4-(2\\cdot4+3)=1", [[2, "Bánh 1 gắn chặt vào giá, không phải khâu động."]]],
           ["$i_{43}^C$ (có dấu)", "", -2 / 3, 3, "Đứng trên cần C, tâm bánh 3′ và bánh 4 đều đứng yên. Một cặp ngoài, dấu trừ.", "i_{43}^C=\\frac{n_4-n_C}{n_3-n_C}=-\\frac{Z'_3}{Z_4}=-\\frac{20}{30}\\approx-0{,}667", [[2 / 3, "Cặp 3′–4 ăn khớp ngoài: dấu trừ."], [-1.5, "Đó là $i_{34}^C$. Đề hỏi $n_4$ trên tử."]]],
           ["$i_{3C}$ (có dấu)", "", 1 / 3, 3, "Nhìn từ cần C, đi từ 1 sang 3 qua hai cặp ngoài. Thay $n_1=0$ rồi rút $n_3/n_C$.", "\\frac{n_3-n_C}{0-n_C}=\\frac{Z_1}{Z_2}\\cdot\\frac{Z'_2}{Z_3}=\\frac{30}{30}\\cdot\\frac{20}{30}=\\frac23\\;\\Rightarrow\\;\\frac{n_3}{n_C}=1-\\frac23=\\frac13", [[2 / 3, "Đây mới là $i_{31}^C$. Còn phải lấy 1 trừ đi."], [-1 / 3, "Kiểm tra lại dấu khi chia cho $-n_C$."], [3, "Đó là $n_C/n_3$."]]]] },
-      { ten: "Bài 3.4", loai: "Hệ thường có bánh trung gian", hinh: "3.18", de: String.raw`Cho hệ bánh răng như hình. $Z_1=20$; $Z_2=40$; $Z_3=80$; $Z'_3=20$; $Z_4=30$; $Z_5=90$. Bánh 1 quay $n_1=1800$ vòng/phút. Tính bậc tự do và tốc độ quay của tải.`,
+      { ten: "Bài 3.4", loai: "Hệ thường có bánh trung gian", hinh: "3.18", de: String.raw`Cho hệ bánh răng như hình. $Z_1=20$; $Z_2=40$; $Z_3=80$; $Z'_3=20$; $Z_4=30$; $Z_5=90$. Bánh 1 quay $n_1=1800$ vòng/phút. Tính bậc tự do và tốc độ quay của tải.<br>**Ghi chú của web:** với hình vẽ đồng trục, bánh răng tiêu chuẩn cùng môđun phải có $Z_3=Z_1+2Z_2$ và $Z_5=Z'_3+2Z_4$; số răng của đề không thỏa nên chỉ dùng để luyện tính tỉ số truyền.`,
         cau: [["Bậc tự do $W$", "", 1, 0, "Năm khâu động: 1, 2, khối 3–3′, 4, 5. Bốn chỗ ăn khớp.", "W=3\\cdot5-(2\\cdot5+4)=1", []],
           ["Tỉ số truyền $i_{15}$ (có dấu)", "", 18, 0, "Bánh 2 và bánh 4 là bánh trung gian, vừa ở tử vừa ở mẫu nên triệt tiêu. Hai cặp ngoài 1–2, 3′–4; hai cặp trong 2–3, 4–5.", "i_{15}=(-1)^2\\cdot\\frac{40}{20}\\cdot\\frac{80}{40}\\cdot\\frac{30}{20}\\cdot\\frac{90}{30}=18", [[-18, "Hai cặp ăn khớp ngoài: $(-1)^2=+1$."]]],
           ["Tốc độ của tải", "vòng/phút", 100, 0, "Tải gắn với vành răng 5.", "n_\\text{tải}=\\frac{1800}{18}=100\\;\\text{vòng/phút}", [[32400, "Em nhân thay vì chia."]]]], ket: "Bánh trung gian không đổi độ lớn tỉ số truyền, chỉ đổi chiều quay và lấp khoảng cách trục." },

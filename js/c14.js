@@ -67,7 +67,7 @@
             const e = v.e / 10, y = 112, g = v.w === 0 ? `translate(${V.f(e * 24)} 0)` : v.w === 1 ? `translate(0 ${V.f(-e * 24)})` : `rotate(${V.f(-e * 13)} 180 ${y})`, x = r.xau, C = x ? "#f3b7b0" : v.l === 0 ? "#bcd3f5" : v.l === 1 ? "#f0d79c" : "#cde8d6";
             const p1 = soc(20, 180, y, 12, 1) + dia(v.l ? 172 : 180, y, -1, C, 50), p2 = `<g transform="${g}">` + soc(180, 330, y, 12, 1) + dia(v.l ? 188 : 180, y, 1, C, 50) + V.L(`M190 ${y}H334`, { s: M.bd, w: 1.2, d: "10 4 2 4" }) + "</g>";
             const gi = v.l === 1 ? V.R(156, y - 62, 48 + (v.w ? 0 : e * 24), 124, { f: "rgba(201,138,27,.25)", s: "#c98a1b", w: 2, r: 6 }) : v.l === 2 ? [-1, 1].map(s => { const q = v.w === 1 ? -e * 24 : v.w === 2 ? s * 0 - e * 2 : 0, dx = v.w === 0 ? e * 24 : v.w === 2 ? s * e * 9 : 0; return V.L(`M168 ${y + s * 36}L${V.f(192 + dx)} ${V.f(y + s * 36 + q)}`, { s: "#20242c", w: 14, o: .88 }); }).join("") : "";
-            return p1 + p2 + gi + V.L(`M8 ${y}H176`, { s: M.dan, w: 1.2, d: "10 4 2 4" }) + T(180, 206, x ? (v.l === 0 ? "Nối chặt: trục bị uốn thêm, ổ dễ mau hỏng" : "Lệch lớn: cao su bị ép quá mức, mau hỏng") : !v.e ? "Hai trục thẳng hàng" : v.l === 1 ? "Nối trục bù: răng xê dịch theo độ lệch" : "Cao su biến dạng theo độ lệch", { b: 1, c: x ? M.red : M.green, z: 15 }) + T(180, 236, "cam: tâm trục dẫn, xanh: tâm trục bị dẫn", { z: 14 }) + (v.l === 2 && v.e > 5 ? T(180, 260, "chỉ hợp khi độ lệch nhỏ", { z: 14, c: M.org }) : "");
+            return p1 + p2 + gi + V.L(`M8 ${y}H176`, { s: M.dan, w: 1.2, d: "10 4 2 4" }) + T(180, 206, x ? (v.l === 0 ? (v.w === 0 ? "Nối chặt: siết ép thì ổ chịu lực dọc trục" : "Nối chặt: trục bị uốn thêm, ổ dễ mau hỏng") : "Lệch lớn: cao su bị ép quá mức, mau hỏng") : !v.e ? "Hai trục thẳng hàng" : v.l === 1 ? "Nối trục bù: răng xê dịch theo độ lệch" : "Cao su biến dạng theo độ lệch", { b: 1, c: x ? M.red : M.green, z: 15 }) + T(180, 236, "cam: tâm trục dẫn, xanh: tâm trục bị dẫn", { z: 14 }) + (v.l === 2 && v.e > 5 ? T(180, 260, "chỉ hợp khi độ lệch nhỏ", { z: 14, c: M.org }) : "");
           }
           if (b === 3) {
             const g = v.l === 2 ? .15 : .97, wv = (y, k, c) => V.L("M" + Array.from({ length: 81 }, (_, i) => { const u = i / 80 * 12 - t * 6; return V.S([20 + i * 4, y - k * v.c * (3 * Math.sin(u) + 1.2 * Math.sin(3.1 * u + 1))]); }).join("L"), { s: c, w: 2.6 });
@@ -93,11 +93,11 @@ $$M_t=K\,M_z$$
 $N$ tính bằng kW, $n$ bằng vòng/phút thì $M_t$ ra **N·mm**.`, hoi: ["Máy búa và quạt gió, máy nào có $K$ lớn hơn?", ["Máy búa", 1, "Đúng. Va đập mạnh nên $K=2\\div3$."], ["Quạt gió", 0, "Quạt chạy êm, $K$ chỉ 1,2 ÷ 1,5."]], so: (v, r) => [`M_z=\\frac{9\\,550\\,000\\cdot ${tx(v.N)}}{${v.n}}${eq(r.Mz)}${kk(r.Mz)}\\;\\text{N·mm}`, `M_t=K\\,M_z=${tx(v.K / 10)}\\cdot ${kk(r.Mz)}${eq(r.Mz) === "=" ? eq(r.Mt) : "\\approx"}${kk(r.Mt)}\\;\\text{N·mm}`] },
         { ten: "Khi hai trục lệch", keo: ["w", "e", "l"], bai: String.raw`Lắp máy khó mà thẳng hàng tuyệt đối. Trục có thể lệch **dọc trục** (xê dịch theo đường tâm), lệch **hướng tâm** (hai đường tâm song song nhưng không trùng) hoặc lệch **góc** (hai đường tâm cắt nhau một góc nhỏ). Thường gặp lệch tổng hợp.
 
-- **Nối trục chặt** (ống, đĩa) gần như không bù được: hai trục phải thẳng hàng; nếu lệch, trục bị uốn thêm, ổ lăn mau hỏng.
+- **Nối trục chặt** (ống, đĩa) gần như không bù được: hai trục phải thẳng hàng; nếu lệch hướng tâm hoặc lệch góc, trục bị uốn thêm, ổ lăn mau hỏng; nếu lệch dọc trục mà cố siết, ổ chịu thêm lực dọc trục.
 - **Nối trục bù** cho hai trục xê dịch: nối trục răng nhờ khe hở và răng ăn khớp, nối trục xích nhờ xích nghiêng được trên răng đĩa, nối trục chữ thập nhờ đĩa giữa trượt trong rãnh (chủ yếu bù lệch hướng tâm).
 - **Nối trục đàn hồi** bù được độ lệch **nhỏ** nhờ khâu cao su hoặc lò xo biến dạng.
 
-Độ lệch cho phép của từng cỡ khớp nối tra trong bảng của nhà sản xuất. Kéo độ lệch rồi đổi loại nối trục để so sánh.`, hoi: ["Nối trục ống dùng được khi nào?", ["Hai trục thẳng hàng", 1, "Đúng. Đó là nối trục chặt."], ["Hai trục lệch góc", 0, "Ống cứng sẽ bẻ cong trục."]], so: (v, r) => ({ ct: [r.xau ? (v.l === 0 ? "\\text{nối chặt và lệch}\\Rightarrow\\text{trục bị uốn thêm}" : "\\text{đàn hồi chỉ bù độ lệch nhỏ: phải căn chỉnh lại}") : !v.e ? "\\text{hai trục thẳng hàng: làm việc được}" : "\\text{bù được nếu độ lệch không vượt trị số cho phép của khớp}"], xau: r.xau }) },
+Độ lệch cho phép của từng cỡ khớp nối tra trong bảng của nhà sản xuất. Kéo độ lệch rồi đổi loại nối trục để so sánh.`, hoi: ["Nối trục ống dùng được khi nào?", ["Hai trục thẳng hàng", 1, "Đúng. Đó là nối trục chặt."], ["Hai trục lệch góc", 0, "Ống cứng sẽ bẻ cong trục."]], so: (v, r) => ({ ct: [r.xau ? (v.l === 0 ? (v.w === 0 ? "\\text{nối chặt, lệch dọc trục}\\Rightarrow\\text{ổ chịu thêm lực dọc trục}" : "\\text{nối chặt và lệch}\\Rightarrow\\text{trục bị uốn thêm}") : "\\text{đàn hồi chỉ bù độ lệch nhỏ: phải căn chỉnh lại}") : !v.e ? "\\text{hai trục thẳng hàng: làm việc được}" : "\\text{bù được nếu độ lệch không vượt trị số cho phép của khớp}"], xau: r.xau }) },
         { ten: "Giảm rung", keo: ["c", "l"], bai: String.raw`Động cơ rung thì rung đó truyền sang máy.
 
 **Nối trục đàn hồi** có cao su hoặc lò xo ở giữa. Bộ phận này biến dạng, hút bớt rung và va đập.
@@ -374,7 +374,7 @@ $M_t=K\,M_z\le[M]$ của khớp; đường kính lỗ phù hợp $d$ trục; $n\
 
 ## Kiểm tra bền một số khâu (tham khảo, ngoài giáo trình)
 
-Theo lý thuyết chuẩn; ứng suất cho phép tra theo tài liệu thiết kế. $Z$: số chốt hoặc bu lông, $D_0$: đường kính vòng tâm chốt, bu lông.
+Theo lý thuyết chuẩn; ứng suất cho phép tra theo tài liệu thiết kế. $Z$: số chốt hoặc bu lông, $D_0$: đường kính vòng tâm chốt, bu lông; $d_c$: đường kính chốt; $l_v$: chiều dài vòng cao su trên một chốt; $l_0$: chiều dài tính toán của chốt, tra trong bảng của khớp nối; $d_b$: đường kính thân bu lông; $f$: hệ số ma sát giữa hai đĩa; $V$: lực siết một bu lông.
 
 | Khâu | Điều kiện |
 | Vòng cao su (nối trục vòng đệm đàn hồi), dập | $\sigma_d=\dfrac{2M_t}{Z\,D_0\,d_c\,l_v}\le[\sigma_d]$ |

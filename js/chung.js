@@ -5,7 +5,7 @@ window.Web = (() => {
   const $$ = (s, g = document) => [...g.querySelectorAll(s)];
 
   // Số kiểu Việt Nam: dấu phẩy thập phân, bỏ số 0 thừa ở cuối
-  const so = (x, d = 2) => (Math.round(x * 10 ** d) / 10 ** d).toFixed(d).replace(/\.?0+$/, m => m[0] === "." ? "" : m).replace("-", "−").replace(".", ",");
+  const so = (x, d = 2) => (Math.round(x * 10 ** d) / 10 ** d).toFixed(d).replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, "").replace("-", "−").replace(".", ",");
   const soTex = (x, d) => so(x, d).replace("−", "-").replace(",", "{,}");
   // KaTeX tách chữ có dấu (ố = o + ˆ + ´, ắ, ề, ẫ…) thành chữ gốc + dấu toán học, dấu đặt lệch và chồng sai.
   // Đổi mỗi chữ Latin có dấu thành {\char"XXXX} để KaTeX giữ nguyên chữ dựng sẵn, phông Be Vietnam Pro hiện đúng dấu.
@@ -181,7 +181,7 @@ window.Web = (() => {
         const c = sim.querySelector("[data-chay], #mp-chay");
         if (!c) return;
         e.preventDefault(); if (t !== document.body && t.blur) t.blur(); c.click();
-      } else if ((e.key === "f" || e.key === "F") && !t.closest("button, a")) {
+      } else if (e.key === "f" || e.key === "F") {
         e.preventDefault(); phongTo(sim, !sim.classList.contains("to"));
       }
     });
