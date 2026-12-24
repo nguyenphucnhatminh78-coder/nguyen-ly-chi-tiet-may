@@ -99,12 +99,13 @@ export function tongLoai(ds) { const M = {}; for (const b of ds) for (const k in
 
 async function chinh() {
   const a = process.argv.slice(2), o = { so: 200, seedDau: 0, luong: Math.max(1, os.availableParallelism?.() ?? os.cpus().length), dong: 10, tang: "tinh,nhap" };
-  const TEN_O = { "--goc": "goc", "--so": "so", "--chuong": "chuong", "--buoc": "buoc", "--seed": "seed", "--seed-dau": "seedDau", "--luong": "luong", "--dong": "dong", "--tang": "tang", "--ra": "ra", "--co": "co", "--anh": "anh", "--phan": "phan" };
+  const TEN_O = { "--goc": "goc", "--so": "so", "--chuong": "chuong", "--buoc": "buoc", "--seed": "seed", "--seed-dau": "seedDau", "--luong": "luong", "--dong": "dong", "--tang": "tang", "--ra": "ra", "--co": "co", "--phan": "phan", "--phien": "phienKeo", "--so-trinh-duyet": "soTrinhDuyet" };
   for (let i = 0; i < a.length; i++) { if (a[i] === "--het") o.het = 1; else if (a[i] === "--ngay") o.seedDau = +new Date().toISOString().slice(0, 10).replace(/-/g, "") * 1000; else if (TEN_O[a[i]]) { const v = a[++i]; o[TEN_O[a[i - 1]]] = /^-?\d+$/.test(v) ? +v : v; } else { console.error("Không hiểu tham số " + a[i]); process.exit(2); } }
   const goc = path.resolve(o.goc || GOC), ra = path.resolve(o.ra || path.join(DAY, "ket-qua"));
   if (o.seed !== undefined) return motCa(goc, o);
   fs.mkdirSync(ra, { recursive: true });
   const t0 = performance.now(), TH = { luc: new Date().toISOString(), phienBan: phienBan(goc), thamSo: { so: o.so, het: !!o.het, seedDau: o.seedDau }, tang: {} }, ghi = []; let hong = 0;
+  const duoi = o.phan ? "-" + String(o.phan).replace("/", "-") : "";
   const tang = o.tang === "tat-ca" ? ["tinh", "nhap", "trinh-duyet"] : o.tang.split(",");
 
   if (tang.includes("tinh")) {
@@ -138,18 +139,19 @@ async function chinh() {
     const { tangTrinhDuyet } = await import("./trinh-duyet.mjs"), r = await tangTrinhDuyet(goc, { ...o, ra });
     if (!r) { console.log("\nTẦNG TRÌNH DUYỆT: KHÔNG CHẠY (chưa có Playwright hoặc trình duyệt). Không có kết quả để kết luận."); TH.tang["trinh-duyet"] = { khongChay: true }; if (o.tang !== "tat-ca") hong = 2; }
     else {
-      ghi.push(...r.loi.map(l => ({ tang: "trinh-duyet", ...l }))); TH.tang["trinh-duyet"] = { ca: r.ca, giay: r.giay, co: r.co, loai: r.loai, ngoaiLe: r.ngoaiLe, dem: r.dem };
-      console.log(`\nTẦNG TRÌNH DUYỆT: ${soVN(r.ca)} số liệu, ${r.co.join(", ")}, ${r.giay} giây`); inLoai(r.loai); if (Object.keys(r.loai).length) hong = 1;
+      ghi.push(...r.loi.map(l => ({ tang: "trinh-duyet", ...l }))); TH.tang["trinh-duyet"] = { ca: r.ca, giay: r.giay, co: r.co, loai: r.loai, ngoaiLe: r.ngoaiLe, dem: r.dem, nhoNhat: r.nhoNhat };
+      console.log(`\nTẦNG TRÌNH DUYỆT: ${soVN(r.ca)} số liệu, ${r.co.join(", ")}, ${r.giay} giây; ${soVN(r.dem.nhan)} nhãn, ${soVN(r.dem.hoatHinh)} thời điểm hoạt hình, ${r.dem.phien} phiên kéo thả, ${r.dem.tab} tab đọc, ${soVN(r.dem.go)} lần gõ chèn mã`);
+      for (const k in r.loai) { r.loai[k].muc = NHOM[k] || "?"; r.loai[k].ten = TEN[k] || k; } inLoai(r.loai); for (const n of r.ngoaiLe) console.log(`  Ngoại lệ có lý do ×${n.so}: ${n.loai} ${n.mau}: ${n.vi}`); if (Object.keys(r.loai).length) hong = 1;
     }
   }
-  fs.writeFileSync(path.join(ra, `loi${o.phan ? "-" + o.phan : ""}.jsonl`), ghi.map(x => JSON.stringify(x)).join("\n") + (ghi.length ? "\n" : ""));
-  TH.giay = +((performance.now() - t0) / 1000).toFixed(1); fs.writeFileSync(path.join(ra, `tong-hop${o.phan ? "-" + o.phan : ""}.json`), JSON.stringify(TH, null, 1));
+  fs.writeFileSync(path.join(ra, `loi${duoi}.jsonl`), ghi.map(x => JSON.stringify(x)).join("\n") + (ghi.length ? "\n" : ""));
+  TH.giay = +((performance.now() - t0) / 1000).toFixed(1); fs.writeFileSync(path.join(ra, `tong-hop${duoi}.json`), JSON.stringify(TH, null, 1));
   console.log(`\n${hong ? "ĐỎ" : "XANH"} · phiên bản ${TH.phienBan} · ${TH.giay} giây · chi tiết ở ${path.relative(process.cwd(), ra) || "."}`);
   process.exitCode = hong;
 }
 function inLoai(M) {
   const k = Object.keys(M).sort((a, b) => (M[a].muc || "").localeCompare(M[b].muc || "") || M[b].ca - M[a].ca); if (!k.length) return console.log("  0 lỗi");
-  for (const x of k) { const l = M[x].dau; console.log(`  ĐỎ ${M[x].muc} ${x} (${M[x].ten}): ${soVN(M[x].ca)} ca ở ${Object.keys(M[x].o).length} bước: ${Object.entries(M[x].o).map(([a, b]) => `${a} ×${soVN(b)}`).join(", ")}`); if (l) console.log(`     ví dụ [${l.chuong}.${l.buoc} seed ${l.seed}${l.coManHinh ? " " + l.coManHinh : ""}] ${l.chiTiet}${l.tex ? "  " + l.tex.slice(0, 170) : ""}`); }
+  for (const x of k) { const l = M[x].dau; console.log(`  ĐỎ ${M[x].muc} ${x} (${M[x].ten}): ${soVN(M[x].ca)} ca ở ${Object.keys(M[x].o).length} bước: ${Object.entries(M[x].o).map(([a, b]) => `${a} ×${soVN(b)}`).join(", ")}`); if (l) console.log(`     ví dụ [${l.chuong}.${l.buoc ?? l.tab} seed ${l.seed}${l.coManHinh ? " " + l.coManHinh : ""}] ${l.chiTiet}${l.tex ? "  " + l.tex.slice(0, 170) : ""}`); }
 }
 export const phienBan = goc => (fs.readFileSync(path.join(goc, "index.html"), "utf8").match(/20\d\d\.\d\d\.\d\d-d\d+/) || ["?"])[0];
 

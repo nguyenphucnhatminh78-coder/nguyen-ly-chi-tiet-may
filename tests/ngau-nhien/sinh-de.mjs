@@ -71,3 +71,17 @@ export function lamTheo(mp, tt, v = macDinh(mp), b = 0) {
 export const soSeed = (mp, b, so) => { const N = soToHop(mp, b); return N < NGUONG_CHAY_HET ? Math.max(N, so) : so; };
 /* Thanh nào có trị số ngoài khoảng hoặc không nằm trên nấc (sinh viên không kéo tới được)? "" nghĩa là hợp lệ */
 export const loiLuoi = (mp, v) => Object.entries(mp.so).filter(([k, [a, z, s]]) => !(v[k] >= a - 1e-9 && v[k] <= z + 1e-9 && Math.abs((v[k] - a) / s - Math.round((v[k] - a) / s)) < 1e-6)).map(([k]) => `${k} = ${v[k]}`).join(", ");
+
+/* Phiên kéo thả: n thao tác liên tiếp trên trang (mục 2.1). Trả về các thao tác và trạng thái phải có ở cuối.
+   {b} mở bước, {k, x} kéo thanh k, {goc} bấm "Số ban đầu", {tai} tải lại trang */
+export function phienKeo(mp, chuong, seed, n = 20) {
+  const g = boSinh("phien", chuong, seed), v = macDinh(mp), tt = []; let b = 0; mp.chan(v, "", 0);
+  for (let i = 0; i < n; i++) {
+    const r = g.r(), keo = mp.buoc[b].keo;
+    if (r < .25 || !keo.length) { b = g.r() < .5 && b ? b - 1 : g.n(mp.buoc.length); tt.push({ b }); mp.chan(v, "", b); }
+    else if (r < .33) { Object.assign(v, macDinh(mp)); tt.push({ goc: 1 }); }
+    else if (r < .43) { tt.push({ tai: 1 }); mp.chan(v, "", b); }
+    else { const k = g.chon(keo), x = nac(mp.so[k], g.n(soNac(mp.so[k]))); v[k] = x; mp.chan(v, k, b); tt.push({ k, x }); }
+  }
+  return { thaoTac: tt, v, b };
+}
