@@ -34,9 +34,9 @@
     const h = huong(tay, xuong, tren), k = tren ? 1 : -1, r = 13, y2 = y + k * (r + R), yc = y + k * r, M = V.M, C1 = M.luc, C2 = M.phan;
     let s = V.C(x, y2, R, { f: "#fff7e6", s: "#a8780a", w: 2 }) + V.L(`M${x - R - 8} ${y2}h${2 * R + 16}M${x} ${y2 - R - 8}v${2 * R + 16}`, { w: .9, d: "10 3 2 3" }) + V.R(x - 98, y - 7, 196, 14, { f: "#d5dce7" }) + V.R(x - 46, y - r, 92, 2 * r, { f: "#dbe7fb", w: 1.8, s: M.gia }) + [-7, 0, 7].map(d => V.L(`M${x + d - tay * 9} ${y - r}L${x + d + tay * 9} ${y + r}`, { w: 1.8, s: M.gia })).join("") + nua(V, x + 97, y, xuong, m) + V.T(x + 106, y + (xuong ? -12 : 20), s_(V, "n", 1), { i: 1, b: 1, c: M.vt, a: "start" });
     if (luc) s += V.quay(x, y2, R * .52, ...(tren ? (h.thuan ? [.7, 2.4] : [2.4, .7]) : (h.thuan ? [-2.4, -.7] : [-.7, -2.4])), m, { s: M.vt, m: m.vt }) + V.T(x - R * .62, y2 + (tren ? -8 : 20), s_(V, "n", 2), { i: 1, b: 1, c: M.vt })
-      + V.luc(x + h.pa1 * 6, y + k * 3, h.pa1 > 0 ? 0 : PI, 62, "luc", m) + V.T(x + h.pa1 * 74, y + (tren ? -16 : 28), s_(V, "P", "a1"), { i: 1, b: 1, c: C1 }) + V.luc(x - h.pa1 * 6, y2 - k * (R - 5), h.pa1 > 0 ? PI : 0, 62, "phan", m) + V.T(x - h.pa1 * 80, y2 - k * (R - 5) + 5 + k * 12, s_(V, "P", 2), { i: 1, b: 1, c: C2 })
-      + V.luc(x, yc, k > 0 ? PI / 2 : -PI / 2, 34, "phan", m) + V.T(x - 9, yc + k * 32 + 4, s_(V, "P", "r2"), { a: "end", i: 1, b: 1, c: C2 }) + V.luc(x, yc, k > 0 ? -PI / 2 : PI / 2, 38, "luc", m) + V.T(x - 8, yc - k * 42 + 4, s_(V, "P", "r1"), { a: "end", i: 1, b: 1, c: C1 })
-      + cham(V, x + 20, y - k * 1, h.p1ra, C1) + V.T(x + 32, y - k * 24 + 5, s_(V, "P", 1), { i: 1, b: 1, c: C1, a: "start" }) + cham(V, x + 20, yc + k * 18, !h.p1ra, C2) + V.T(x + 33, yc + k * 18 + 6, s_(V, "P", "a2"), { i: 1, b: 1, c: C2, a: "start" });
+      + V.luc(x + h.pa1 * 6, y + k * 3, h.pa1 > 0 ? 0 : PI, 62, "luc", m) + V.T(x + h.pa1 * 74, y + (tren ? -16 : 28), s_(V, "P", "a1"), { i: 1, b: 1, nen: 1, c: C1 }) + V.luc(x - h.pa1 * 6, y2 - k * (R - 5), h.pa1 > 0 ? PI : 0, 62, "phan", m) + V.T(x - h.pa1 * 80, y2 - k * (R - 5) + 5 + k * 12, s_(V, "P", 2), { i: 1, b: 1, nen: 1, c: C2 })
+      + V.luc(x, yc, k > 0 ? PI / 2 : -PI / 2, 34, "phan", m) + V.T(x - 9, yc + k * 32 + 4, s_(V, "P", "r2"), { a: "end", i: 1, b: 1, nen: 1, c: C2 }) + V.luc(x, yc, k > 0 ? -PI / 2 : PI / 2, 38, "luc", m) + V.T(x - 8, yc - k * 42 + 4, s_(V, "P", "r1"), { a: "end", i: 1, b: 1, nen: 1, c: C1 })
+      + cham(V, x + 20, y - k * 1, h.p1ra, C1) + V.T(x + 32, y - k * 24 + 5, s_(V, "P", 1), { i: 1, b: 1, nen: 1, c: C1, a: "start" }) + cham(V, x + 20, yc + k * 18, !h.p1ra, C2) + V.T(x + 33, yc + k * 18 + 6, s_(V, "P", "a2"), { i: 1, b: 1, nen: 1, c: C2, a: "start" });
     return s;
   }
   const h104 = V => V.khung(720, 330, "Kết cấu bánh vít", m => {
@@ -78,14 +78,14 @@
     const lam = 20 * D, x = 200, y = 100, P1 = 62, Pa = P1 / Math.tan(lam);
     const X = 470, Y = 235, a = 20 * D, pp = 120;
     return V.R(30, y - 22, 350, 44, { f: m.thep }) + V.R(x - 110, y - 56, 220, 112, { f: "#dbe7fb", w: 1.8 }) + V.L(`M${x - 56 * Math.tan(lam) - 11} ${y - 56}h22l${112 * Math.tan(lam)} 112h-22Z`, { f: F1, w: 1.6 }) + V.L(`M14 ${y}H396`, { w: 1, d: "12 3 2 3" }) + V.L(`M${x - 120} ${y + 120 * Math.tan(lam)}L${x + 196} ${y - 196 * Math.tan(lam)}`, { w: 1.2, d: "9 4" }) + V.T(x + 204, y - 70, "n", { b: 1, i: 1 }) + V.T(x - 128, y + 52, "n", { b: 1, i: 1 })
-      + V.L(`M${x} ${y}h${Pa}`, { s: V.M.luc, w: 3, m: m.luc }) + V.L(`M${x} ${y}v${-P1}`, { s: V.M.luc, w: 3, m: m.luc }) + V.L(`M${x} ${y}l${Pa} ${-P1}`, { s: V.M.gia, w: 3, m: m.gia }) + V.L(`M${x} ${y - P1}h${Pa}v${P1}`, { s: V.M.phu, w: 1, d: "5 4" }) + V.T(x + Pa + 6, y + 20, s_(V, "P", "a1"), { a: "start", b: 1, i: 1, c: V.M.luc }) + V.T(x - 10, y - P1 + 2, s_(V, "P", 1), { a: "end", b: 1, i: 1, c: V.M.luc }) + V.T(x + Pa - 14, y - P1 - 8, "P′", { b: 1, i: 1, c: V.M.gia }) + V.cung(x, y, 78, -lam, 0, { s: V.M.phu, w: 1.4 }) + V.T(...V.P(x, y, 92, -lam / 2 - .02), "λ", { b: 1, i: 1, c: V.M.phu }) + V.T(x + 4, y + 88, "λ: góc vít của ren", { c: V.M.phu })
+      + V.L(`M${x} ${y}h${Pa}`, { s: V.M.luc, w: 3, m: m.luc }) + V.L(`M${x} ${y}v${-P1}`, { s: V.M.luc, w: 3, m: m.luc }) + V.L(`M${x} ${y}l${Pa} ${-P1}`, { s: V.M.gia, w: 3, m: m.gia }) + V.L(`M${x} ${y - P1}h${Pa}v${P1}`, { s: V.M.phu, w: 1, d: "5 4" }) + V.T(x + Pa - 6, y + 42, s_(V, "P", "a1"), { a: "start", b: 1, i: 1, c: V.M.luc }) + V.T(x - 14, y - P1 - 4, s_(V, "P", 1), { a: "end", nen: 1, b: 1, i: 1, c: V.M.luc }) + V.T(x + Pa - 14, y - P1 - 8, "P′", { b: 1, i: 1, c: V.M.gia }) + V.cung(x, y, 78, -lam, 0, { s: V.M.phu, w: 1.4 }) + V.T(...V.P(x, y, 92, -lam / 2 - .02), "λ", { b: 1, i: 1, c: V.M.phu }) + V.T(x + 4, y + 88, "λ: góc vít của ren", { c: V.M.phu })
       + V.T(X - 40, 184, "mặt cắt n – n", { b: 1 }) + V.L(`M${X - 130} ${Y + 84}H${X - 62}L${X - 38} ${Y - 26}H${X + 12}L${X + 36} ${Y + 84}H${X + 110}`, { f: "none", w: 2 }) + V.L(`M${X - 130} ${Y + 84}H${X - 62}L${X - 38} ${Y - 26}H${X + 12}L${X + 36} ${Y + 84}H${X + 110}V${Y + 100}H${X - 130}Z`, { f: m.gach, s: "none" })
       + V.L(`M${X + 23} ${Y + 22}h${-pp}`, { s: V.M.gia, w: 3, m: m.gia }) + V.L(`M${X + 23} ${Y + 22}v${pp * Math.tan(a)}`, { s: V.M.luc, w: 3, m: m.luc }) + V.L(`M${X + 23} ${Y + 22}l${-pp} ${pp * Math.tan(a)}`, { s: V.M.gia, w: 3, m: m.gia }) + V.T(X - pp + 14, Y + 14, "P′", { b: 1, i: 1, c: V.M.gia, a: "end" }) + V.T(X + 34, Y + 70, s_(V, "P", "r1"), { b: 1, i: 1, c: V.M.luc, a: "start" }) + V.T(X - pp + 10, Y + 78, s_(V, "P", "n"), { b: 1, i: 1, c: V.M.gia, a: "end" }) + V.T(X - 76, Y + 44, "α", { b: 1, i: 1 });
   });
-  const h1011 = V => V.khung(420, 330, "Lực tác dụng lên bộ truyền", m => V.G(0, 0, 0) + sodo(V, m, 200, 250, 84, 1, 1, 0, 1) + "</g>" + V.T(200, 318, "ren phải, mặt trước trục vít đi xuống") + chugiai(V, 262, 60));
+  const h1011 = V => V.khung(420, 330, "Lực tác dụng lên bộ truyền", m => V.G(0, 0, 0) + sodo(V, m, 200, 250, 84, 1, 1, 0, 1) + "</g>" + V.T(200, 318, "ren phải, mặt trước trục vít đi xuống") + chugiai(V, 312, 22));
   const chugiai = (V, x, y) => cham(V, x, y, 1, V.M.ink) + V.T(x + 14, y + 5, "ra phía em", { a: "start" }) + cham(V, x, y + 26, 0, V.M.ink) + V.T(x + 14, y + 31, "vào trong", { a: "start" });
   const SAU = [[1, 1, 1], [1, 1, 0], [-1, 1, 0], [-1, 0, 1], [1, 0, 0], [-1, 0, 0]];
-  const h12 = luc => V => V.khung(780, 500, "Sáu trường hợp phân tích lực", m => SAU.map(([t, x, tr], i) => { const X = 118 + (i % 3) * 262, Y = i < 3 ? 0 : 250; return sodo(V, m, X, Y + (tr ? 44 : 194), 62, t, x, tr, luc) + V.T(X - 106, Y + (tr ? 90 : 20), String(i + 1), { b: 1, z: 17 }); }).join(""));
+  const h12 = luc => V => V.khung(780, 500, "Sáu trường hợp phân tích lực", m => SAU.map(([t, x, tr], i) => { const X = 118 + (i % 3) * 262, Y = i < 3 ? 0 : 250; return sodo(V, m, X, Y + (tr ? 44 : 194), 62, t, x, tr, luc) + V.T(X - 106, Y + 124, String(i + 1), { b: 1, z: 17 }); }).join(""));
   const h13 = V => V.khung(300, 260, "Bộ truyền trục vít bánh vít, ren trái", m => sodo(V, m, 140, 205, 72, -1, 1, 0, 0));
   const hso = V => V.khung(640, 170, "Bốn bộ truyền cơ khí", () => [10, 11, 8, 9].map((c, i) => V.anh(`hinh/chuong/c${c}.webp`, i * 160 + 4, 0, 152, 114 * 1.2) + V.T(i * 160 + 80, 160, String(i + 1), { b: 1 })).join(""));
 
@@ -110,7 +110,7 @@
           if (b < 2) {
             const z2 = v.z2, mo = Math.min(5.4, 236 / (r.q + z2 + 4)), full = -t * 9 * v.z1 / 2, r1 = mo * r.q / 2;
             const D0 = b ? full : full * .6, g = cap(V, m, 180, 14 + mo + r1, mo, r.q, v.z1, z2, 1, D0 % (PI * mo * z2), 1, 126, { dai: 40 });
-            return g.s + V.C(180, g.y2, 7, { f: "#fff" }) + nua(V, 292, 14 + mo + r1, 1, m, "vt", .9) + (b ? T(306, 14 + mo + r1 + 5, vs(v.n, 0), { a: "start", b: 1, c: M.vt, z: 14 }) + V.quay(180, g.y2, 24, -.6, -2.4, m, { s: M.vt, m: m.vt }) + T(180, 276, `trục vít quay ${vs(r.i, 2)} vòng, bánh vít mới quay 1 vòng`, { b: 1, z: 13 }) : V.L(`M150 ${14 + mo + r1}H34M170 ${V.f(g.y2)}H34`, { w: .8, s: M.phu }) + V.do(42, 14 + mo + r1, 42, g.y2, "", m) + T(8, g.y2 / 2 + 24, "A", { a: "start", b: 1 }) + T(180, 276, `d₁ = ${vs(r.d1)}   d₂ = ${vs(r.d)}   A = ${vs(r.A)} mm`, { b: 1, z: 14 }));
+            return g.s + V.C(180, g.y2, 7, { f: "#fff" }) + nua(V, 292, 14 + mo + r1, 1, m, "vt", .9) + (b ? T(306, 14 + mo + r1 + 5, vs(v.n, 0), { a: "start", b: 1, c: M.vt, z: 14 }) + V.quay(180, g.y2, 24, -.6, -2.4, m, { s: M.vt, m: m.vt }) + T(180, 276, `trục vít quay ${vs(r.i, 2)} vòng, bánh vít mới quay 1 vòng`, { b: 1, z: 13 }) : V.L(`M150 ${14 + mo + r1}H34M170 ${V.f(g.y2)}H34`, { w: .8, s: M.phu }) + V.do(42, 14 + mo + r1, 42, g.y2, "", m) + T(8, g.y2 / 2 + 24, "A", { a: "start", b: 1 }) + T(180, 276, `d₁ = ${vs(r.d1)};  d₂ = ${vs(r.d)};  A = ${vs(r.A)} mm`, { b: 1, z: 14 }));
           }
           if (b === 2) {
             const L = Math.min(236, 136 * PI * r.d1 / (r.S + (v.z1 - 1) * r.p)), x0 = 74, y0 = 214, k = L / (PI * r.d1), H = r.S * k;   // nhiều đầu ren thì thu nhỏ để đường ren không đè lên chữ
@@ -386,7 +386,9 @@ Lực dọc trục: $P_{a1}=P_2$ và $P_{a2}=P_1$.
 
 Lực hướng tâm: $P_{r1}=P_{r2}=P_2\operatorname{tg}\alpha$.
 
-Trong đó $K$ là hệ số tải trọng, $\alpha$ là góc ăn khớp.
+Trong đó $K$ là hệ số tải trọng; $M_{Z1}$, $M_{Z2}$ là mômen xoắn trên trục vít và bánh vít; $\alpha$ là góc ăn khớp.
+
+**Ghi chú của web:** khi dùng dạng có $K$ (tính sức bền) thì $M_{Z1}$, $M_{Z2}$ đã nhân $K$; tính lực danh nghĩa thì lấy $K=1$. Công thức $P_r$ đúng khi $\alpha=20^\circ$ là góc trong mặt cắt dọc trục vít; nếu dùng góc $\alpha$ của mặt cắt n – n (hình 10.10) thì đó là công thức gần đúng.
 
 ::vd Ví dụ. Tính lực trên bộ truyền
 **Ghi chú của web:** ví dụ này web thêm, không có trong bản in; số liệu lấy từ trắc nghiệm 13–16 của bản in, thêm $N_1$ và $\eta$.
@@ -466,9 +468,9 @@ Trường hợp bánh vít làm bằng vật liệu tương đối **mềm**, c�
 
 Cột không có dấu *: mặt ren trục vít có độ rắn HRC < 45. Cột có dấu *: HRC ≥ 45.
 
-**Ghi chú của web:** ô $[\sigma]_\text{tx}=100$ của БрОФ10–1 đúc khuôn kim loại (HRC < 45) chép đúng bản in nhưng có thể in nhầm: đúc khuôn kim loại có cơ tính cao hơn khuôn cát ($\sigma_\text{bk}$ 260 so với 180) mà trị số lại thấp hơn 130 của khuôn cát; theo tỉ lệ cột HRC ≥ 45 (225/160) trị số hợp lý vào khoảng 180. Nên kiểm lại trước khi dùng.
+**Ghi chú của web:** ô $[\sigma]_\text{tx}=100$ của БрОФ10–1 đúc khuôn kim loại (HRC < 45) chép đúng bản in nhưng có thể in nhầm: đúc khuôn kim loại có cơ tính cao hơn khuôn cát ($\sigma_\text{bk}$ 260 so với 180) mà trị số lại thấp hơn 130 của khuôn cát; theo tỉ lệ cột HRC ≥ 45 (225/160) trị số hợp lý vào khoảng 180. Nên kiểm lại trước khi dùng. Hàng БрАЖ9–4 cũng lệch quy luật $[\sigma]_{-1u}=0{,}16\,\sigma_\text{bk}$ của mục 10.7.4: khuôn cát HRC ≥ 45 tính ra 80 (bảng ghi 85), khuôn kim loại HRC < 45 tính ra 88 (bảng ghi 70).
 
-Gọi $N$ là số chu kỳ làm việc thực tế của bộ truyền: $N=60nT$.
+Gọi $N$ là số chu kỳ làm việc thực tế của bộ truyền: $N=60n_2T$, với $n_2$ là số vòng quay của bánh vít (vòng/phút), $T$ là tổng số giờ làm việc.
 
 - Nếu $N<N_0=10^7$: $[\sigma]_\text{tx}=(0{,}75\div0{,}9)\,\sigma_\text{bk}$.
 - Nếu $10^7<N<25\cdot10^7$: tính theo công thức trên rồi nhân với hệ số $K_N=\sqrt[8]{\dfrac{10^7}{N}}$.
@@ -627,6 +629,8 @@ $$\sigma_u=1{,}5\,\frac{P_2\cos^2\lambda}{m\,(1{,}3d_1)(1{,}4y)}=1{,}5\,\frac{2\
 $\lambda=5^\circ\div25^\circ$ nên $\cos\lambda=0{,}996\div0{,}906$, giả sử chọn $\cos\lambda=0{,}95$. Rút gọn ta được:
 
 $$\sigma_u=\frac{15\cdot10^6\,KN_2}{m^3\,q\,y\,Z_2\,n_2}\le[\sigma]_u\tag{10.12}$$
+
+Trong đó $y$ là hệ số dạng răng của bánh răng nghiêng, tra bảng 9.8 theo số răng tương đương $Z_\text{tđ}=Z_2/\cos^3\lambda$; hệ số 1,4 đã tính sẵn trong $15\cdot10^6$.
 
 **Ghi chú của web:** thay số,
 

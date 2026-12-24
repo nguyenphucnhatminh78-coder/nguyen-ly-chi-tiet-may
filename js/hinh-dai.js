@@ -50,9 +50,9 @@
     "8.3a": () => khung(400, 280, "Cấu tạo đai thang: vỏ bọc, sợi chịu kéo, lõi cao su", () => anh("h3a", 0, 14, 400, 260)
       + nhan(210, 48, 262, 22, "vỏ bọc") + nhan(316, 150, 340, 70, "sợi chịu kéo", "middle") + nhan(236, 218, 318, 250, "lõi cao su")),
     "8.3b": () => khung(400, 318, "Đai thang trong rãnh bánh đai và các lực pháp tuyến ở hai mặt bên", m => anh("h3b", 0, 44, 400, 260)
-      + L("M200 8V50", { s: M.luc, w: 3, m: m.luc }) + T(212, 24, sub("F", "b"), { a: "start", c: M.luc, b: 1 }) + L("M76 136 143 112", { s: M.phan, w: 3, m: m.phan }) + L("M324 136 257 112", { s: M.phan, w: 3, m: m.phan }) + T(68, 144, sub("F", "n"), { a: "end", c: M.phan, b: 1 }) + T(332, 144, sub("F", "n"), { a: "start", c: M.phan, b: 1 })
+      + L("M200 8V50", { s: M.luc, w: 3, m: m.luc }) + T(212, 24, sub("F", "b"), { a: "start", c: M.luc, b: 1 }) + L("M76 136 143 112", { s: M.phan, w: 3, m: m.phan }) + L("M324 136 257 112", { s: M.phan, w: 3, m: m.phan }) + nen(T(68, 144, sub("F", "n"), { a: "end", c: M.phan, b: 1 })) + nen(T(332, 144, sub("F", "n"), { a: "start", c: M.phan, b: 1 }))
       + L("M165.400 167.500 200 262.500 234.600 167.500", { s: "#7fe0a8", w: 1.6, d: "4 3" }) + cung(200, 262.5, 66, -Math.PI / 2 - .349, -Math.PI / 2 + .349, { s: "#7fe0a8", w: 2.2 }) + T(200, 190, "α", { c: "#fff", b: 1 })
-      + T(200, 290, "Đai chỉ tì vào hai mặt bên, không chạm đáy")),
+      + nen(T(200, 290, "Đai chỉ tì vào hai mặt bên, không chạm đáy"))),
     "8.3c": () => khung(400, 250, "Các lớp vật liệu trong đai thang", m => {
       const w = y => 90 - (y - 50) * .364;   // góc đỉnh 40°
       const lop = (a, b, mau) => L(`M${200 - w(a)} ${a}H${200 + w(a)}L${200 + w(b)} ${b}H${200 - w(b)}Z`, { f: mau, w: 1 });
@@ -128,8 +128,8 @@
       for (let k = 0; k <= 50; k++) { const p = .08 + .72 * k / 50; eta.push([X(p), Y(p <= p0 ? 98 - 44 * ((p0 - p) / (p0 - .08)) ** 2 : 98 - 620 * (p - p0) ** 2.05)]); }
       const v = xi.filter(p => p[1] > 40);
       return R(X(0), 30, X(p0) - X(0), 270, { f: "#eaf6ef", s: "none" }) + R(X(p0), 30, X(pm) - X(p0), 270, { f: "#fff3e6", s: "none" }) + R(X(pm), 30, 76, 270, { f: "#fdeeee", s: "none" })
-        + L("M60 300H540", { m: m.ink }) + L("M60 300V14", { m: m.ink }) + T(534, 322, "φ", { b: 1 }) + T(48, 22, "ξ, η", { a: "end", b: 1 }) + [20, 40, 60, 80, 100].map(k => L(`M56 ${Y(k)}H64`, { w: 1 }) + T(50, Y(k) + 5, k, { a: "end" })).join("")
-        + L(`M${X(p0)} 300V30M${X(pm)} 300V30`, { w: 1.2, d: "5 4" }) + T(X(p0), 320, sub("φ", "0"), { b: 1 }) + T(X(pm), 320, sub("φ", "max"), { b: 1 }) + L("M" + v.map(S).join("L"), { s: M.red, w: 3 }) + L("M" + eta.map(S).join("L"), { s: M.blue, w: 3 }) + T(X(.17), Y(90), "hiệu suất η", { c: M.blue, b: 1 }) + T(X(.3), Y(22), "hệ số trượt ξ", { c: M.red, b: 1 })
+        + L("M60 300H540", { m: m.ink }) + L("M60 300V14", { m: m.ink }) + T(534, 322, "φ", { b: 1 }) + T(70, 22, "η (%), ξ", { a: "start", b: 1 }) + [20, 40, 60, 80, 100].map(k => L(`M56 ${Y(k)}H64`, { w: 1 }) + T(50, Y(k) + 5, k, { a: "end" })).join("")
+        + L(`M${X(p0)} 300V30M${X(pm)} 300V30`, { w: 1.2, d: "5 4" }) + T(X(p0), 320, sub("φ", "0"), { b: 1 }) + T(X(pm), 320, sub("φ", "max"), { b: 1 }) + L("M" + v.map(S).join("L"), { s: M.red, w: 3 }) + L("M" + eta.map(S).join("L"), { s: M.blue, w: 3 }) + T(X(.17), Y(90), "hiệu suất η (%)", { c: M.blue, b: 1 }) + T(X(.03), Y(34), "hệ số trượt ξ (vẽ phóng to)", { a: "start", c: M.red, b: 1 })
         + T(X(.3), 346, "trượt đàn hồi", { c: M.green }) + T(X(.725), 346, "trượt từng phần", { c: "#b84f00" }) + T(X(pm) + 38, 180, "trượt", { c: M.red }) + T(X(pm) + 38, 196, "toàn phần", { c: M.red });
     }),
     "8.19": () => khung(835, 262, "Kết cấu bánh đai: dạng đĩa, nan hoa thẳng, nan hoa cong; tên các bộ phận", () => anh("h19a", 0, 20, 180, 180) + anh("h19b", 188, 20, 180, 180) + anh("h19c", 376, 20, 180, 180) + anh("h19d", 562, 14, 224, 192)

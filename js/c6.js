@@ -52,7 +52,7 @@
 
     hoc: {
       ten: "Mối ghép then bằng", dong: true,
-      so: { N: ["$N$, công suất", "kW", 1, 40, .5, 8], n: ["$n$, tốc độ trục", "vòng/phút", 60, 1500, 10, 300], d: ["$d$, đường kính trục", "mm", 20, 100, 1, 45], l: ["$l$, chiều dài then (đầu vuông)", "mm", 0, DAI.length - 1, 1, 14, DAI], Z: ["$Z$, số răng trục then", "răng", 4, 10, 2, 8] },
+      so: { N: ["$N$, công suất", "kW", 1, 40, .5, 8], n: ["$n$, tốc độ trục", "vòng/phút", 60, 1500, 10, 300], d: ["$d$, đường kính trục", "mm", 20, 100, 1, 45], l: ["$l$, chiều dài then (đầu vuông)", "mm", 0, DAI.length - 1, 1, 15, DAI], Z: ["$Z$, số răng trục then", "răng", 4, 10, 2, 8] },
       tinh: v => { const t = THEN.find(q => v.d <= q[0]), M = 9550000 * v.N / v.n, l = DAI[v.l], [, b, h, t1, t2] = t, P = 2 * M / v.d; return { b, h, t1, t2, M, l, P, tc: P / (b * l), sd: 2 * P / (h * l), lc: 2 * M / (b * v.d * 80), ld: 4 * M / (h * v.d * 100), D: 1.16 * v.d }; },
       ve(v, r, b, t, V) {
         const { L, C, T, M, G, R } = V, cx = 130, cy = 130, R0 = 62, k = R0 / (v.d / 2), a = t * 40 * Math.min(2, Math.max(.4, v.n / 400)) % 360;
@@ -161,7 +161,7 @@ Giáo trình vẽ cả then đầu vuông và then đầu tròn. Hình 6.10 và 
 
 Chiều dài $l$ chọn theo dãy tiêu chuẩn: 6, 8, 10, 12, 14, 18, 20, 22, 25, 28, 32, 36, 40, 45, 50, 56, 63, 70, 80, 90, 100, 110, 125, 140, 160, 180, 200, 220, 250, 320, 360, 400, 450, 500 mm.
 
-**Ghi chú của web:** dãy trên giữ đúng bản in. Dãy chiều dài then bằng tiêu chuẩn thường có cả 16 mm và 280 mm; có thể bản in bỏ sót, nên kiểm lại với tiêu chuẩn đang dùng.
+**Ghi chú của web:** dãy trên giữ đúng bản in. Dãy chiều dài then bằng tiêu chuẩn thường có cả 16 mm và 280 mm (mô phỏng ở tab Học có dùng 16 mm); có thể bản in bỏ sót, nên kiểm lại với tiêu chuẩn đang dùng.
 
 Then bằng ký hiệu $b\times h\times l$. Ví dụ trục $d=40$ mm dùng then 12×8×50 nghĩa là $b=12$ mm, $h=8$ mm, $l=50$ mm.
 
@@ -181,7 +181,7 @@ ${bang2()}
 | trên 380 đến 440 | 90 | 45 | 28 | 17,4 |
 | trên 440 đến 500 | 100 | 50 | 31 | 19,5 |
 
-**Ghi chú của web:** dòng $b=22$, $h=14$ bản in ghi đường kính trục ">57 ÷ 85"; web sửa thành "trên 75 đến 85" cho liền với dòng trước (trên 65 đến 75).
+**Ghi chú của web:** dòng $b=22$, $h=14$ bản in ghi đường kính trục ">57 ÷ 85"; web sửa thành "trên 75 đến 85" cho liền với dòng trước (trên 65 đến 75). Dòng $b=8$, $h=7$: web ghi $t_2=3{,}3$ mm theo tiêu chuẩn DIN 6885; nếu lấy 3 mm thì $t_1+t_2=h$, không còn khe hở hướng kính.
 
 Bán kính góc lượn $r$ hoặc vát mép S×45° của rãnh (nhỏ nhất đến lớn nhất): 0,08 ÷ 0,16 khi $d\le 12$; 0,16 ÷ 0,25 khi $d\le 30$; 0,25 ÷ 0,4 khi $d\le 65$; 0,4 ÷ 0,6 khi $d\le 130$; 0,7 ÷ 1 khi $d\le 230$; 1,2 ÷ 1,6 khi $d\le 330$; 2 ÷ 2,5 khi $d\le 500$ mm.
 
@@ -400,6 +400,8 @@ $$F_d=0{,}8\,m\,l=0{,}8\cdot 4\cdot 50=160\ \mathrm{mm^2}$$
 $$\sigma_d=\frac{2\cdot 150\,000}{28\cdot 0{,}75\cdot 6\cdot 160}\approx 14{,}9\ \mathrm{N/mm^2}<150$$
 
 **Kết luận.** Trục then thỏa điều kiện bền dập.
+
+**Ghi chú của web:** số liệu của đề không khớp nhau: chiều cao chịu dập $0{,}8m=3{,}2$ mm lớn hơn $\dfrac{D-d}{2}=2$ mm. Nếu lấy nhiều nhất là 2 mm thì $\sigma_d\approx 23{,}8\ \mathrm{N/mm^2}$, vẫn thỏa.
 ::
 
 ## 6.4 Câu hỏi ôn tập

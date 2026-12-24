@@ -9,7 +9,9 @@ window.Ve = (() => {
   const MAU = ["ink", "blue", "red", "green", "org", "gia", "dan", "bd", "tg", "luc", "phan", "vt", "gtoc", "phu"];
   let dem = 0;
   const f = x => (+x).toFixed(1).replace(/\.0$/, "");
-  const T = (x, y, s, o = {}) => `<text x="${f(x)}" y="${f(y)}" text-anchor="${o.a || "middle"}" fill="${o.c || M.ink}"${o.i ? ' font-style="italic"' : ""}${o.b ? ' font-weight="700"' : ""}${o.z ? ` style="font-size:${o.z}px"` : ""}${o.r ? ` transform="rotate(${o.r} ${f(x)} ${f(y)})"` : ""}>${s}</text>`;
+  // Chỉ số dưới viết liền trong chữ của hình ("Pn", "σu", "Mz"…) được hạ xuống cho giống công thức
+  const ha = s => typeof s !== "string" || s.includes("<") ? s : s.replace(/(^|[\s(=·≤>[])(P[nra]|M[zt]|Lh|Nt|pt|vt|nC|σ[uc])(?=$|[\s\/)\]=·≈])( ?)/g, (_, d, k, c) => d + sub(k[0], k[1]) + (c && "\u00a0")).replace(/\]u(?=$|\s)( ?)/g, (_, c) => sub("]", "u") + (c && "\u00a0"));
+  const T = (x, y, s, o = {}) => `<text x="${f(x)}" y="${f(y)}" text-anchor="${o.a || "middle"}" fill="${o.c || M.ink}"${o.i ? ' font-style="italic"' : ""}${o.b ? ' font-weight="700"' : ""}${o.z ? ` style="font-size:${o.z}px"` : ""}${o.r ? ` transform="rotate(${o.r} ${f(x)} ${f(y)})"` : ""}${o.nen ? ' paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round"' : ""}>${ha(s)}</text>`;
   const sub = (a, b) => `${a}<tspan dy="4" font-size="75%">${b}</tspan><tspan dy="-4" font-size="1"> </tspan>`;
   const L = (d, o = {}) => `<path d="${d}" fill="${o.f || "none"}" stroke="${o.s || M.ink}" stroke-width="${o.w || 1.5}"${o.d ? ` stroke-dasharray="${o.d}"` : ""}${o.o ? ` opacity="${o.o}"` : ""}${o.m || ""} stroke-linejoin="round" stroke-linecap="${o.d ? "butt" : "round"}"/>`;
   const R = (x, y, w, h, o = {}) => `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${o.r || 0}" fill="${o.f || "none"}" stroke="${o.s || M.ink}" stroke-width="${o.w ?? 1.5}"${o.d ? ` stroke-dasharray="${o.d}"` : ""}/>`;

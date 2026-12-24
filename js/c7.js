@@ -36,7 +36,7 @@
     let d = "", n = Math.round(w / p);
     for (let i = 0; i < n; i++) d += pro.map(([u, v]) => `L${V.f(x + (i + u) * p)} ${V.f(y - v * h)}`).join("");
     d = d.slice(1) + `L${x + w} ${V.f(y - pro[0][1] * h)}`;
-    return V.L(`M${x} ${y - h - 38}H${x + w}V${y - pro[0][1] * h}L${d.split("L").reverse().join("L")}L${x} ${y - h - 38}Z`, { f: m.gach }) + V.L(`M${d}V${y + 34}H${x}Z`, { f: m.gachx }) + V.L("M" + d, { w: 2.4 }) + V.T(x + w - 26, y - h - 20, "đai ốc") + V.T(x + w - 26, y + 24, "bu lông") + V.L(`M${x + p * (o.d ?? .5)} ${y - h - 10}h${p}`, { ...KT, m: hai(m) }) + dp(V, `M${x + p * (o.d ?? .5)} ${y - h - 4}v-12m${p} 0v12`) + V.T(x + p * ((o.d ?? .5) + .5), y - h - 16, "p", { i: 1 }) + (o.goc ? V.cung(x + p * (o.g ?? 1), y - .02 * h, 26, -PI / 2 - o.goc / 2, -PI / 2 + o.goc / 2, { s: V.M.phu, w: 2 }) + V.T(x + p * (o.g ?? 1), y - 32, o.gt, { c: V.M.phu, b: 1 }) : "");
+    return V.L(`M${x} ${y - h - 38}H${x + w}V${y - pro[0][1] * h}L${d.split("L").reverse().join("L")}L${x} ${y - h - 38}Z`, { f: m.gach }) + V.L(`M${d}V${y + 34}H${x}Z`, { f: m.gachx }) + V.L("M" + d, { w: 2.4 }) + V.T(x + w - 38, y - h - 20, "đai ốc") + V.T(x + w - 38, y + 24, "bu lông") + V.L(`M${x + p * (o.d ?? .5)} ${y - h - 10}h${p}`, { ...KT, m: hai(m) }) + dp(V, `M${x + p * (o.d ?? .5)} ${y - h - 4}v-12m${p} 0v12`) + V.T(x + p * ((o.d ?? .5) + .5), y - h - 16, "p", { i: 1 }) + (o.goc ? V.cung(x + p * (o.g ?? 1), y - .02 * h, 26, -PI / 2 - o.goc / 2, -PI / 2 + o.goc / 2, { s: V.M.phu, w: 2 }) + V.T(x + p * (o.g ?? 1), y - 32, o.gt, { c: V.M.phu, b: 1 }) : "");
   };
   const tamgiac = [[0, .06], [.06, .06], [.46, .97], [.54, .97], [.94, .06]];
   const nap = V => V.khung(430, 330, "Nắp bình kín ghép bằng 12 bu lông, áp lực đẩy nắp lên", m => {

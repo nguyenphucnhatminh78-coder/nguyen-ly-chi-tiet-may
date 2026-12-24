@@ -166,7 +166,7 @@
       ${b === 3 ? `<path d="${tren}${duoi}" fill="none" stroke="${MK.tg}" stroke-width="${tw + 1}"/><path d="${cung1}${cung2}" fill="none" stroke="${MK.dan}" stroke-width="${tw + 1}"/>` : ""}
       <path id="s3" d="${vong}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="8 14"/>
       <path d="M${x1.toFixed(1)} ${Ht - 26}V${Ht - 14}M${x2.toFixed(1)} ${Ht - 26}V${Ht - 14}M${x1.toFixed(1)} ${Ht - 20}H${x2.toFixed(1)}" stroke="${MK.phu}"/>${them}${bang1}
-      ${b === 3 && !mat ? `${mau(MK.tg, "— đoạn thẳng", W * .27, 20)}${mau(MK.dan, "— cung ôm trên bánh", W * .7, 20)}` : ""}
+      ${b === 3 && !mat ? `${mau(MK.tg, "— đoạn thẳng", W * .24, 20, "", W * .44)}${mau(MK.dan, "— cung ôm trên bánh", W * .72, 20, "", W * .5)}` : ""}
       <text class="n" x="${((x1 + x2) / 2).toFixed(1)}" y="${Ht - 4}" text-anchor="middle">A = ${so(v.A)} mm</text></svg>`;
     hinh._ = { r1, r2 };
     xoay();

@@ -288,10 +288,10 @@ const B9 = `| 36100* | 10 | 26 | 8 | 0,5 | 0,3 | 4,76 | 9 | 4 170 | 2 500 | 
   const h4 = V => V.khung(680, 330, "Ma sát trong ổ trượt", m => { const g = (y0, s, A0, n, ph) => "M" + Array.from({ length: 61 }, (_, i) => V.S([330 + i * 5.4, y0 + s * A0 * (.5 + .5 * Math.sin(i * n + ph) * Math.cos(i * .37 + ph))])).join("L");
     return dau(V, m, 145, 150, 96, .75, .7) + V.T(145, 312, "dầu bị cuốn vào khe hẹp dần") + V.R(330, 112, 324, 92, { f: "#f9d98f", s: "none" }) + V.L(g(120, 1, 22, 1.7, 0) + "V50H330Z", { f: m.thep, w: 1.5 }) + V.L(g(196, -1, 22, 2.1, 1) + "V266H330Z", { f: m.gacho, w: 1.5 }) + V.L("M330 120H654M330 196H654", { w: 1, d: "5 4" }) + V.do(500, 120, 500, 196, "h", m, { b: 1, i: 1, dx: 14, dy: 5 }) + V.T(492, 84, "ngõng trục", { b: 1 }) + V.T(492, 246, "lót ổ", { b: 1 }) + V.do(318, 120, 318, 142, "", m) + V.T(310, 136, V.sub("R", "z1"), { b: 1, i: 1, a: "end" }) + V.do(318, 174, 318, 196, "", m) + V.T(310, 190, V.sub("R", "z2"), { b: 1, i: 1, a: "end" }) + V.T(492, 312, "phóng to: dầu tách rời hai mặt nhấp nhô"); });
   const h5 = V => V.khung(800, 560, "Cấu tạo ổ lăn", () => V.anh(A + "thao.webp", 0, 40, 800, 460) + V.nhan(284, 88, 250, 26, "vòng ngoài", "middle", { z: 19 }) + V.nhan(526, 150, 560, 26, "con lăn (bi)", "middle", { z: 19 }) + V.nhan(546, 290, 610, 470, "vòng cách", "middle", { z: 19 }) + V.nhan(655, 80, 720, 34, "vòng trong", "middle", { z: 19 }));
-  const h6 = V => V.khung(900, 330, "Hình dáng con lăn", () => V.anh(A + "conlan.webp", 0, 0, 900, 300) + [[58, "bi"], [217, "đũa trụ ngắn"], [335, "đũa trụ dài"], [462, "đũa côn"], [607, "đũa tang trống"], [748, "đũa kim"], [862, "trụ xoắn"]].map(([x, t], i) => V.T(x, i % 2 ? 322 : 296, t, { z: 18 })).join(""));
+  const h6 = V => V.khung(916, 330, "Hình dáng con lăn", () => V.anh(A + "conlan.webp", 0, 0, 900, 300) + [[58, "bi"], [217, "đũa trụ ngắn"], [335, "đũa trụ dài"], [462, "đũa côn"], [607, "đũa tang trống"], [748, "đũa kim"], [862, "trụ xoắn"]].map(([x, t], i) => V.T(x, i % 2 ? 322 : 296, t, { z: 18 })).join(""));
   const h7 = V => V.khung(720, 300, "Các loại ổ lăn theo khả năng chịu tải", m => { const y = 200, L = [["bi", 60, 46], ["tru", 150, 46], ["chan", 260, 46], ["con", 350, 46]]; return L.map(([k, x, b]) => mc(V, m, x, y, 34, 116, b, k, -1) + V.L(`M${x - b / 2} ${y - 34}V${y}M${x + b / 2} ${y - 34}V${y}`, { w: 1 }) + tam(V, x - 38, x + 38, y)).join("") + mcc(V, m, 560, 84, 40, 116, 76, "bi") + [[60, 1, 0], [150, 1, 0], [260, 1, 1], [350, 1, 1]].map(([x, r, a]) => V.luc(x, 26, PI / 2, 50, "luc", m) + V.T(x + 9, 46, "R", { a: "start", b: 1, i: 1, c: V.M.luc }) + (a ? V.luc(x + 64, y - 75, PI, 34, "bd", m) + V.T(x + 47, y - 84, V.sub("P", "a"), { b: 1, i: 1, c: V.M.bd }) : "")).join("") + V.luc(560, 20, PI / 2, 52, "bd", m) + V.T(569, 46, V.sub("P", "a"), { a: "start", b: 1, i: 1, c: V.M.bd }) + V.T(105, 236, "ổ đỡ", { b: 1 }) + V.T(305, 236, "ổ đỡ chặn", { b: 1 }) + V.T(560, 236, "ổ chặn", { b: 1 }) + V.T(105, 262, "chỉ lực hướng tâm") + V.T(305, 262, "cả hai lực") + V.T(560, 262, "chỉ lực dọc trục") + V.T(360, 292, `<tspan fill="${V.M.luc}" font-weight="700" font-style="italic">R</tspan>: lực hướng tâm; <tspan fill="${V.M.bd}" font-weight="700" font-style="italic">P<tspan dy="4" font-size="75%">a</tspan></tspan><tspan dy="-4">: lực dọc trục</tspan>`); });
   const h8 = V => V.khung(560, 240, "Số dãy con lăn", m => [["bi", 90, 50, "một dãy"], ["bi2", 280, 96, "hai dãy"], ["longcau", 470, 86, "hai dãy, tự lựa"]].map(([k, x, b, t]) => mc(V, m, x, 190, 40, 130, b, k, -1) + V.L(`M${x - b / 2} 150V190M${x + b / 2} 150V190`, { w: 1 }) + tam(V, x - b / 2 - 14, x + b / 2 + 14, 190) + V.T(x, 226, t)).join(""));
-  const h9 = V => V.khung(720, 340, "Các cỡ ổ lăn cùng đường kính trong", m => { const y = 170, r = 30, L = [[34, 28, "a"], [44, 34, "b"], [44, 50, "c"], [60, 42, "d"], [60, 62, "e"], [82, 54, "f"]]; let x = 90; return V.R(50, y - r, 640, 2 * r, { f: m.thep, w: 1.5 }) + tam(V, 36, 704, y) + L.map(([t, b, s]) => { const X = x; x += b + 46; return [-1, 1].map(q => { const Y = q < 0 ? y - r - t : y + r; return V.R(X, Y, b, t, { f: "#eef3fb", w: 1.5 }) + V.L(`M${X} ${Y}l${b} ${t}M${X + b} ${Y}l${-b} ${t}`, { w: 1 }); }).join("") + V.T(X + b / 2, 306, s, { b: 1 }); }).join("") + V.do(90, 92, 118, 92, "B", m, { i: 1, b: 1, dy: -7 }) + V.L("M90 86v18M118 86v18", { w: .8 }) + V.do(66, y - r, 66, y + r, "d", m, { i: 1, b: 1, dx: -12, dy: 5 }) + V.do(28, y - r - 34, 28, y + r + 34, "D", m, { i: 1, b: 1, dx: -12, dy: -14 }) + V.L(`M20 ${y - 64}H90M20 ${y + 64}H90`, { w: .8 }) + V.T(370, 334, "a đặc biệt nhẹ, b nhẹ, c nhẹ rộng, d trung, e trung rộng, f nặng"); });
+  const h9 = V => V.khung(720, 340, "Các cỡ ổ lăn cùng đường kính trong", m => { const y = 170, r = 30, L = [[34, 28, "a"], [44, 34, "b"], [44, 50, "c"], [60, 42, "d"], [60, 62, "e"], [82, 54, "f"]]; let x = 90; return V.R(50, y - r, 640, 2 * r, { f: m.thep, w: 1.5 }) + tam(V, 36, 704, y) + L.map(([t, b, s]) => { const X = x; x += b + 46; return [-1, 1].map(q => { const Y = q < 0 ? y - r - t : y + r; return V.R(X, Y, b, t, { f: "#eef3fb", w: 1.5 }) + V.L(`M${X} ${Y}l${b} ${t}M${X + b} ${Y}l${-b} ${t}`, { w: 1 }); }).join("") + V.T(X + b / 2, 306, s, { b: 1 }); }).join("") + V.do(90, 92, 118, 92, "B", m, { i: 1, b: 1, dy: -7 }) + V.L("M90 86v18M118 86v18", { w: .8 }) + V.do(62, y - r, 62, y + r, "d", m, { i: 1, b: 1, dx: 13, dy: -6 }) + V.do(28, y - r - 34, 28, y + r + 34, "D", m, { i: 1, b: 1, dx: -12, dy: -14 }) + V.L(`M20 ${y - 64}H90M20 ${y + 64}H90`, { w: .8 }) + V.T(370, 334, "a đặc biệt nhẹ, b nhẹ, c nhẹ rộng, d trung, e trung rộng, f nặng"); });
   const ma = (V, x, y, s, C, z = 54) => s.split("").map((c, i) => V.T(x + i * z * .72, y, c, { z, b: 1, c: C[i] })).join("");
   const h18 = V => V.khung(640, 250, "Đọc ký hiệu ổ lăn 7516", m => { const C = [V.M.red, V.M.green, V.M.blue, V.M.blue], X = 210, w = 54 * 1.3 * .72; return ma(V, X, 90, "7516", C, 70) + [[X, 200, 90, V.M.red, "loại ổ: 7", "đũa côn đỡ chặn"], [X + 50, 200, 330, V.M.green, "cỡ ổ: 5", "nhẹ rộng"], [X + 126, 200, 550, V.M.blue, "đường kính trong: 16", "d = 16 × 5 = 80 mm"]].map(([x, y, tx, c, t, u]) => V.L(`M${x} 104V130H${tx}V166`, { s: c, w: 2 }) + V.T(tx, 190, t, { b: 1, c }) + V.T(tx, 216, u)).join("") + V.T(70, 90, "TCVN", { b: 1 }); });
   const h19 = V => V.khung(680, 330, "Loạt chiều rộng và loạt đường kính", m => { const y = 230; let s = V.R(40, y, 610, 40, { f: m.thep, w: 1.5 }) + tam(V, 26, 664, y + 20), x = 70; [["0", [.8, 1, 1.25]], ["1", [.8, 1, 1.25]], ["2", [.8, 1, 1.25]], ["3", [.8, 1, 1.25]]].forEach(([w, H], i) => { const b = 34 + i * 16; H.slice().reverse().forEach((h, j) => { s += V.R(x, y - h * 100 + 24, b * (1.15 - j * .12), h * 100 - 24, { f: ["#dbe8fb", "#bcd4f6", "#9dc0f0"][j], w: 1.4, r: 3 }) + V.T(x + b * (1.15 - j * .12) - 11, y - h * 100 + 42, String(3 - j), { z: 14, b: 1 }); }); s += V.T(x + b / 2, 60, w, { b: 1 }); x += b + 88; }); return s + V.T(340, 28, "loạt chiều rộng tăng dần", { b: 1 }) + V.L("M470 23H640", { w: 1.6, m: m.ink }) + V.T(340, 304, "số trong ô: loạt đường kính ngoài (cỡ ổ), số lớn là vòng ngoài lớn"); });
@@ -445,7 +445,7 @@ Lót ổ thường được làm bằng kim loại màu như: đồng thanh, đ�
 
 #### c. Vật liệu
 
-**Gốm kim loại**: được chế tạo bằng cách ép và nung bột kim loại ở nhiệt độ 850 đến 1 100 °C và áp suất khoảng 700 N/mm². Lót ổ sau khi chế tạo xong được ngâm trong dầu ở nhiệt độ khoảng 110 ÷ 120 °C, trong khoảng 2 ÷ 3 giờ, để cho dầu ngấm vào các khe hở của lót ổ, khi làm việc dầu tự ứa ra để bôi trơn. Tuy nhiên để tăng thêm tuổi thọ, khi làm việc lót ổ vẫn phải được bôi trơn dầu. Vật liệu thường dùng là đồng thanh – grafit, sắt – grafit, chất dẻo, cao su, gỗ grafit…
+**Gốm kim loại**: được chế tạo bằng cách ép và nung bột kim loại ở nhiệt độ 850 đến 1 100 °C và áp suất khoảng 700 N/mm². Lót ổ sau khi chế tạo xong được ngâm trong dầu ở nhiệt độ khoảng 110 ÷ 120 °C, trong khoảng 2 ÷ 3 giờ, để cho dầu ngấm vào các khe hở của lót ổ, khi làm việc dầu tự ứa ra để bôi trơn. Tuy nhiên để tăng thêm tuổi thọ, khi làm việc lót ổ vẫn phải được bôi trơn dầu. Vật liệu thường dùng là đồng thanh – grafit, sắt – grafit.
 
 Khi lót ổ mòn khoảng 0,3 mm thì không dùng được nữa, cho nên chiều dày lớp kim loại giảm ma sát không cần lấy lớn lắm. Nhưng nếu chế tạo cả lót ổ với chiều dày như thế thì rất khó và không đảm bảo độ cứng vững, nên lót ổ thường làm bằng **2 loại vật liệu**: nền bằng thép hoặc đồng thanh, trên đó có tráng 1 lớp mỏng kim loại giảm ma sát.
 
@@ -732,6 +732,8 @@ Chọn độ nhớt: ổ làm việc với tải trọng lớn, sinh nhiệt nhi
 
 [13.20] Vòng phớt và vòng bít che kín ổ lăn
 
+**Ghi chú của web:** phớt môi ở hình b lắp với phía lò xo quay ra ngoài, chủ yếu để ngăn bụi. Muốn giữ dầu thì quay phía lò xo vào trong hộp.
+
 ### 13.3.5. Các dạng hỏng và tính toán ổ lăn
 
 #### a. Các dạng hỏng
@@ -800,7 +802,7 @@ Vì $P_{a2}$ và $P_{a1}$ không bằng nhau, cần thêm một điều kiện. 
 | $S_1<S_2$ và $P_a>S_2-S_1$ | $P_{a1}=S_1$; $P_{a2}=S_1+P_a$ |
 | $S_1\le S_2$ và $P_a\le S_2-S_1$ | $P_{a1}=S_2-P_a$; $P_{a2}=S_2$ |
 
-Ngoài ra trong hai ổ phải có giá trị $P_{ai}=S_i$. Sau khi sử dụng phương pháp thử ta xác định các giá trị $P_{a2}$ và $P_{a1}$ theo bảng 13.5 theo sơ đồ hình 13.25.
+Ngoài ra trong hai ổ phải có **ít nhất một ổ** có $P_{ai}=S_i$. Sau khi sử dụng phương pháp thử ta xác định các giá trị $P_{a2}$ và $P_{a1}$ theo bảng 13.5 theo sơ đồ hình 13.25.
 
 **Ghi chú của web:** bảng 13.5 lập cho trường hợp $P_a$ hướng về ổ 2 như hình 13.25.
 
@@ -867,7 +869,7 @@ Khi $\dfrac{P_a}{VR}\le e$: với mọi ổ đỡ và đỡ chặn, $X=1$; $Y=0$
 | | 60° | – | 0,92 | 1 | 2,17 |
 | | 75° | – | 1,66 | 1 | 4,67 |
 | Ổ đũa chặn đỡ | – | – | $\operatorname{tg}\alpha$ | 1 | $1{,}5\operatorname{tg}\alpha$ |
-| Ổ bi lồng cầu, ổ đũa lồng cầu | – | – | 0,40 | $0{,}60/e$ | – |
+| Ổ bi lòng cầu, ổ đũa lòng cầu | – | – | 0,40 | $0{,}60/e$ | – |
 
 (*) Chọn theo 0,014 nếu $P_a/C_0<0{,}014$. Khi $P_a/(VR)<e$ thì tải trọng dọc trục $P_a$ không ảnh hưởng đến khả năng tải của ổ.
 
@@ -978,7 +980,7 @@ ${B10}
 | Ký hiệu | $d$ (mm) | $D$ (mm) | $B$ (mm) | $r$ (mm) | $C$ (kN) | $C_0$ (kN) |
 ${B11}
 
-**Ghi chú của web:** web chép đúng bản in, nhưng một số ô có thể in nhầm, nên kiểm lại: ổ 119 ghi $d=100$ mm (theo quy tắc ký hiệu phải là $d=95$ mm) và $C=C_0=42{,}3$ kN; $C_0$ của 316 (71,7) nhỏ hơn của 315 (72,8); 409 và 410 cùng $C_0=53$ kN; 1000901 → 1000902 có $C$ giảm (2,66 → 2,53 kN) dù ổ lớn hơn (bản in trang 202).
+**Ghi chú của web:** web chép đúng bản in, nhưng một số ô có thể in nhầm, nên kiểm lại: ổ 119 ghi $d=100$ mm (theo quy tắc ký hiệu phải là $d=95$ mm) và $C=C_0=42{,}3$ kN; $C_0$ của 316 (71,7) nhỏ hơn của 315 (72,8); 409 và 410 cùng $C_0=53$ kN; 1000901 → 1000902 có $C$ giảm (2,66 → 2,53 kN) dù ổ lớn hơn; ổ 1000915 ghi $D=100$ mm, trong khi ổ cỡ này có kích thước tiêu chuẩn 75 × 105 × 16 mm, tức $D=105$ mm (bản in trang 202).
 
 ## 13.4. Câu hỏi ôn tập
 
@@ -988,7 +990,7 @@ ${B11}
 4. Trình bày phương pháp tính ổ lăn theo hệ số khả năng làm việc $C$. Nếu $C_\text{tt}>[C]$ thì giải quyết như thế nào?
 
 ::note Ghi chú của web: chỗ web sửa so với bản in
-- Mục 13.2.1c, gốm kim loại: bản in "đồng thanh – grafit, sắt, grafit chất dẻo" → "đồng thanh – grafit, sắt – grafit, chất dẻo".
+- Mục 13.2.1c, gốm kim loại: bản in "đồng thanh – grafit, sắt, grafit chất dẻo, cao su, gỗ grafit…" → "đồng thanh – grafit, sắt – grafit". Chất dẻo, cao su, gỗ, grafit là vật liệu không kim loại, đã có ở mục ngay sau.
 - Hình 13.3: bản in xếp các hình con thành hai hàng a, b, e / c, d, f → web xếp a, b, c / d, e, f; chữ cái và nội dung từng hình con không đổi.
 - Mục 13.2.3a: bản in "nếu dùng ổ lăn có nhiều ưu điểm hơn ổ lăn" → "dùng ổ trượt có nhiều ưu điểm hơn ổ lăn".
 - Mục 13.3.1a, mác thép: bản in "ШJ15, ШJ15Cr" (vòng ổ) và "ШJX6, ШJX9, ШJX10" (con lăn) → ШХ15 và ШХ6, ШХ9, ШХ10; web bỏ mác thứ hai của vòng ổ vì không đọc được chắc chắn.

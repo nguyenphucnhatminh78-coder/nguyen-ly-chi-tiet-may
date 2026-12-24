@@ -134,7 +134,7 @@
   });
   const h313 = V => V.khung(470, 330, "Ba bánh răng trên cần C, bánh 1 cố định", m => {
     const mo = 4, O = [[105, 230], [105, 230 - 72], [105, 230 - 132]], z = [24, 12, 18], p1 = 0, p2 = kn(p1, 24, -PI / 2, 12), p3 = kn(p2, 12, -PI / 2, 18);
-    return br(V, ...O[0], 24, mo, p1, F.k, { v: 0 }) + br(V, ...O[1], 12, mo, p2, F.v, { v: 0 }) + br(V, ...O[2], 18, mo, p3, F.r, { v: 0 }) + can(V, O[0], O[2], 8) + V.C(...O[1], 4, { f: "#fff" }) + V.gd(...O[0]) + V.G(105, 284, 0, V.gachgia(46)) + V.T(170, 236, "1", { b: 1, a: "start" }) + V.T(140, 162, "2", { b: 1, c: X.v, a: "start" }) + V.T(152, 100, "3", { b: 1, c: X.r, a: "start" }) + nen(V.T(128, 202, "C", { b: 1, c: X.c, a: "start" }))
+    return br(V, ...O[0], 24, mo, p1, F.k, { v: 0 }) + br(V, ...O[1], 12, mo, p2, F.v, { v: 0 }) + br(V, ...O[2], 18, mo, p3, F.r, { v: 0 }) + can(V, O[0], O[2], 8) + V.C(...O[1], 4, { f: "#fff" }) + V.gd(...O[0]) + V.G(105, 284, 0, V.gachgia(46)) + V.T(170, 236, "1", { b: 1, a: "start" }) + V.T(140, 162, "2", { b: 1, c: X.v, a: "start" }) + V.T(152, 100, "3", { b: 1, c: X.r, a: "start" }) + V.L("M101 180L78 168", { w: 1.2 }) + V.T(74, 170, "C", { b: 1, c: X.c, a: "end" })
       + V.anh(A3 + "babanh.webp", 170, 10, 320, 320) + nhan3(V, [[372, 262, 388, 280, "1 đứng yên", "k"], [366, 146, 388, 140, "2", "v"], [376, 46, 388, 34, "3", "r"], [346, 196, 388, 208, "C", "c"]]);
   });
   const vsoto = (V, m, x, y) => { const g = lu(V, m), Q = x + 0; return g.bx(Q - 40, y, 52, Q, X.r) + g.t(Q - 130, Q - 40, y, X.r) + g.o(Q - 78, y) + V.R(Q - 142, y - 20, 12, 40, { r: 4, f: F.r, s: X.r, w: 2 }) + g.bx(Q + 40, y, 52, Q, X.r) + g.t(Q + 40, Q + 130, y, X.r) + g.o(Q + 100, y) + V.R(Q + 130, y - 20, 12, 40, { r: 4, f: F.r, s: X.r, w: 2 }) + g.by(Q, y - 52, 40, y, X.v, 0) + g.N(`M${Q} ${y - 52}v-10`, X.v) + g.N(`M${Q - 6} ${y - 76}v18M${Q + 6} ${y - 76}v18`, X.c, 2.6) + g.N(`M${Q + 6} ${y - 72}H${Q + 68}`, X.c) + g.bx(Q + 68, y, 92, Q + 34, X.c, 5) + g.by(Q + 34, y + 92, 34, y, X.d) + g.N(`M${Q + 34} ${y + 92}v52`, X.d) + g.od(Q + 34, y + 124, 5, 26); };
@@ -166,7 +166,7 @@
     return g.t(80, 212, y, X.c) + g.g(80, y, 44, X.c) + g.g(80, y + 56, 12, X.d) + g.t(30, 80, y + 56, X.d) + g.o(52, y + 56) + g.N(`M212 ${y}V${p + 6}`, X.c) + g.k(212, p, X.c) + g.t(176, 248, p, X.t) + g.g(176, p, 17.6, X.t) + g.g(248, p, 15.4, X.t) + g.v(176, 148, y, 79.6, X.k, 7) + V.R(110, y - 26, 36, 18, { f: m.gach, w: 1.2 }) + V.R(110, y + 8, 36, 18, { f: m.gach, w: 1.2 }) + g.v(248, 276, y, 77.4, X.r) + g.t(276, 360, y, X.r) + g.o(322, y)
       + g.z(80, y - 52, "2", { c: X.c }) + g.z(94, y + 66, "1", { c: X.d, a: "start" }) + g.z(190, y + 86, "3", { c: X.k, a: "start" }) + g.z(168, p + 36, "4", { c: X.t }) + g.z(243, p + 24, "4'", { c: X.t, a: "end" }) + g.z(236, y + 84, "5", { c: X.r, a: "end" }) + g.l(206, y - 8, "C", { c: X.c, a: "end" });
   });
-  const h322a = V => V.khung(300, 230, "Hệ vi sai bánh côn, hai cặp ở cùng phía", m => {
+  const h322a = V => V.khung(300, 238, "Hệ vi sai bánh côn, hai cặp ở cùng phía", m => {
     const g = lu(V, m), y = 145;
     return g.t(24, 98, y, X.d) + g.o(58, y) + g.bx(98, y, 78, 150, X.d) + g.by(150, y - 78, 52, y, X.v, 6) + g.by(150, y - 30, 30, y, X.v, 6) + g.N(`M144 ${y - 78}V${y - 30}M156 ${y - 78}V${y - 30}`, X.v, 2.6) + g.N(`M150 ${y - 92}V${y}H280`, X.c) + g.bx(180, y, 30, 150, X.k, 7) + V.R(182, y - 21, 44, 14, { f: m.gach, w: 1.2 }) + V.R(182, y + 7, 44, 14, { f: m.gach, w: 1.2 })
       + g.z(84, 214, "1", { c: X.d }) + g.z(214, 62, "2", { c: X.v }) + g.z(112, 120, "2'", { c: X.v }) + g.z(200, 190, "3", { c: X.k }) + g.l(140, 140, "C", { c: X.c, a: "end" }) + V.T(150, 228, "a)");
@@ -245,7 +245,7 @@ Nhìn vạch trắng trên hai bánh để đếm số vòng.`, hoi: ["$Z_1=20$,
 - **Ăn khớp ngoài** (răng cả hai bánh ở ngoài): hai bánh quay **ngược** chiều, lấy dấu **trừ**.
 - **Ăn khớp trong** (một bánh nằm trong vành): hai bánh quay **cùng** chiều, lấy dấu **cộng**.
 
-Ăn khớp trong chỉ chạy êm khi vành nhiều răng hơn bánh nhỏ đủ nhiều, nếu không đỉnh răng vành sẽ cạ vào chân răng bánh nhỏ. Vì vậy khi chọn "trong", thanh trượt tự chỉnh số răng về cặp lắp được.
+Với răng tiêu chuẩn (góc áp lực 20°, không dịch chỉnh), vành phải nhiều hơn bánh nhỏ ít nhất khoảng 9 răng, **và** bánh nhỏ không được quá ít răng, nếu không đỉnh răng vành sẽ cạ vào chân răng bánh nhỏ. Vì vậy khi chọn "trong", thanh trượt tự chỉnh số răng về cặp chạy được. Bánh răng dịch chỉnh có thể dùng ít răng hơn.
 
 $$i_{12}=\frac{n_1}{n_2}=\pm\frac{Z_2}{Z_1}$$
 

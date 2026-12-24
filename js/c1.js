@@ -90,7 +90,7 @@
   const ngang = (V, m, x = 0, o = {}) => {
     const p = (a, b) => [x + a, b], A = p(56, 178), B = p(150, 128), F = p(224, 38), Dd = p(182, 226), g = V.goc(F, Dd), Cc = [F[0] + 108 * Math.cos(g), F[1] + 108 * Math.sin(g)], E = p(232, 238), O = [A[0] + 40 * Math.cos(V.goc(A, B)), A[1] + 40 * Math.sin(V.goc(A, B))], dt = o.thay ? { d: "5 4", w: 1.2, s: "#7a869a" } : { f: "#eef3fb", w: 2 };
     let r = V.C(...A, 40, dt) + V.C(...B, Math.hypot(B[0] - A[0], B[1] - A[1]) - 40, dt);
-    const P = p(92, 198), Q = p(116, 66), n = o.thay ? [1, 2, 3, 4, 5, 6, 7] : [1, "", 2, 3, 4, 5, 6];
+    const P = p(93, 173), Q = p(88, 137), n = o.thay ? [1, 2, 3, 4, 5, 6, 7] : [1, "", 2, 3, 4, 5, 6];
     if (o.thay) r += V.th([A, P, Q]) + V.th([Q, B, Cc], { kin: 1, f: m.gachx });
     r += V.th([F, Dd, E]) + V.ct(...Cc, g / D, { w: 32, h: 18, k: 1 }) + V.ct(...F, 0, { g: 2, k: 1, d: 100 }) + V.gd(...A) + V.gd(...B) + V.gd(...E) + kh(V, Dd) + (o.thay ? kh(V, P, Q) : V.T(O[0] - 4, O[1] + 20, "O", { i: 1 }) + V.C(...O, 3.5, { f: V.M.luc, s: V.M.luc })) + quay(V, ...A, 22, -2.9, -.6, m);
     return r + ten(V, [x + 38, 196, "A"], o.thay ? [x + 132, 128, "B"] : [x + 150, 116, "B"], [Cc[0] + 24, Cc[1] + 6, "C"], [x + 166, 234, "D"], [x + 250, 242, "E"], [x + 240, 72, "F"]) + so(V, x + 28, 228, n[0]) + (o.thay ? so(V, x + 92, 128, 2) : "") + so(V, x + (o.thay ? 172 : 126), o.thay ? 92 : 86, n[2]) + so(V, Cc[0] - 24, Cc[1] + (o.thay ? 20 : 14), n[3]) + so(V, x + 226, 98, n[4]) + so(V, x + 206, 222, n[5]) + so(V, x + 196, 26, n[6]);
@@ -114,7 +114,7 @@
       "1.4": V => V.khung(430, 250, "Cơ cấu tay quay con trượt", m => { const { R, L, C, T, M } = V, O = [350, 170], B = [312, 78], A = [130, 170]; return L("M30 104H196V120H46V220H196V236H30Z", { f: m.gach }) + R(108, 122, 74, 96, { f: m.vang, r: 3 }) + R(108, 128, 74, 6, { f: "#8a5a12", w: .5 }) + V.truc("M20 170H420") + V.L("M" + [A, B].map(V.S).join("L"), { s: "#fff", w: 0.1 }) + L(`M${V.S(A)}L${V.S(B)}`, { s: M.ink, w: 19 }) + L(`M${V.S(A)}L${V.S(B)}`, { s: "#e9b193", w: 15 }) + L(`M${V.S(O)}L${V.S(B)}`, { s: M.ink, w: 23 }) + L(`M${V.S(O)}L${V.S(B)}`, { s: "#d98a66", w: 19 }) + V.gd(...O, 0, 7) + V.kq(...A, 7) + V.kq(...B, 7) + quay(V, ...O, 46, -.9, .5, m) + T(404, 154, "ω", { c: M.vt, b: 1 }) + ten(V, [130, 152, "A"], [312, 58, "B"], [322, 160, "O"]) + L("M186 196h40", { s: M.vt, w: 2.8, m: m.vt }) + T(212, 216, V.sub("v", "A"), { c: M.bd, b: 1 }); }),
       "1.5": V => V.khung(440, 420, "Cơ cấu cam và cần đẩy có con lăn", m => V.anh("hinh/c1/cam.webp", 20, 0, 420, 420) + V.nhan(186, 354, 96, 372, "cam", "end") + V.nhan(209, 230, 96, 232, "con lăn", "end") + V.nhan(231, 251, 96, 300, "khớp cao", "end", { c: V.M.luc, b: 1 }) + V.nhan(224, 166, 96, 156, "cần đẩy", "end")),
       "1.6": V => V.khung(620, 330, "Khớp quay và lược đồ động", m => V.anh("hinh/c1/quay.webp", 0, 0, 370, 317) + V.nhan(240, 60, 300, 40, "khâu động") + V.nhan(214, 224, 300, 190, "khớp quay") + V.nhan(284, 250, 330, 280, "khâu cố định") + V.th([[500, 190], [535, 80]]) + V.gd(500, 190) + quay(V, 500, 190, 46, -1.7, -.6, m) + V.T(190, 324, "a)") + V.T(500, 250, "b) lược đồ")),
-      "1.7": V => V.khung(620, 330, "Khớp tịnh tiến và lược đồ động", m => V.anh("hinh/c1/truot.webp", 0, 20, 370, 290) + V.nhan(190, 100, 300, 30, "khâu động") + V.nhan(318, 176, 380, 226, "khâu cố định") + V.th([[430, 140], [590, 140]], { w: 2.4 }) + V.ct(510, 140, 0, { w: 48, h: 26 }) + V.G(444, 141, 0, V.gachgia(28)) + V.G(576, 141, 0, V.gachgia(28)) + V.L("M490 112H530", { s: V.M.vt, w: 2.4, m: m.vt }) + V.L("M530 112H490", { s: V.M.vt, w: 2.4, m: m.vt }) + V.T(170, 324, "a)") + V.T(510, 250, "b) lược đồ")),
+      "1.7": V => V.khung(620, 330, "Khớp tịnh tiến và lược đồ động", m => V.anh("hinh/c1/truot.webp", 0, 20, 370, 290) + V.nhan(190, 100, 300, 30, "khâu động") + V.nhan(318, 176, 380, 226, "khâu cố định") + V.th([[430, 140], [590, 140]], { w: 2.4 }) + V.ct(510, 140, 0, { w: 48, h: 26 }) + V.G(444, 141, 0, V.gachgia(28)) + V.G(576, 141, 0, V.gachgia(28)) + V.L("M490 112H530", { s: V.M.vt, w: 2.4, m: m.vt }) + V.L("M530 112H490", { s: V.M.vt, w: 2.4, m: m.vt }) + V.T(170, 324, "a)") + V.T(510, 324, "b) lược đồ")),
       "1.8": V => V.khung(620, 330, "Trục khuỷu, thanh truyền, pittông và lược đồ động", m => { const A = [430, 176], B = [456, 124], Cc = [588, 124]; const a = [430, 190], b = [452, 132], c = [570, 190]; return V.anh("hinh/chuong/c2.webp", 0, 10, 390, 292) + V.th([a, b, c]) + V.ct(...c, 0, { g: 1, k: 1, w: 34, d: 70 }) + V.gd(...a) + V.kq(...b) + ten(V, [412, 188, "A"], [450, 118, "B"], [572, 164, "C"]) + V.nhan(106, 158, 60, 40, "trục khuỷu") + V.nhan(230, 126, 206, 60, "thanh truyền", "middle") + V.nhan(326, 96, 330, 46, "pittông", "middle") + V.T(190, 322, "a)") + V.T(500, 270, "b) lược đồ"); }),
       "1.9": V => V.khung(640, 260, "Các loại chuỗi động: phẳng kín, phẳng hở, không gian hở", m => { const a = [[30, 90], [90, 30], [170, 62], [146, 132]], z = [[300, 36], [300, 92], [346, 128], [306, 176], [306, 226]]; return V.th(a, { kin: 1 }) + kh(V, ...a) + V.T(96, 200, "a) phẳng, kín") + V.th(z) + V.gd(...z[0], 180) + kh(V, z[1], z[2], z[3]) + so(V, 286, 70, 1) + so(V, 334, 104, 2) + so(V, 340, 162, 3) + so(V, 320, 214, 4) + V.T(306, 252, "b) phẳng, hở") + `<ellipse cx="500" cy="132" rx="82" ry="22" fill="${m.thep}" stroke="#2b3442" stroke-width="1.6"/>` + V.L("M500 132V206", { w: 5 }) + V.L("M492 166V196M508 166V196", { w: 1.6 }) + V.G(486, 181, 90, V.gachgia(28)) + V.G(514, 181, -90, V.gachgia(28)) + `<ellipse cx="560" cy="94" rx="11" ry="38" fill="${m.xanh}" stroke="#2b3442" stroke-width="1.6"/>` + V.L("M560 94H628", { w: 5 }) + V.G(604, 86, 180, V.gachgia(28)) + V.G(604, 102, 0, V.gachgia(28)) + V.L("M440 118A66 16 0 0 0 440 148", { s: V.M.vt, w: 2.4, m: m.vt }) + V.T(536, 252, "c) không gian, hở"); }),
       "1.10a": V => V.khung(280, 180, "Cơ cấu bốn khâu bản lề", m => bonkhau(V, m, 10)), "1.10b": V => V.khung(290, 180, "Cơ cấu tay quay con trượt", m => conTruot(V, m)),
@@ -209,7 +209,7 @@
           const E = [262, 180], B = [A[0] + 46 * Math.cos(q), A[1] + 46 * Math.sin(q)], Cc = V.giao(B, 170, E, 104, -1), mm = b === 0;
           net([A, B]); net([B, Cc]); net([Cc, E]); net([[82, 180], [250, 180]], .7); tron(A, B, Cc, E); gia(A); gia(E); ne.r.push([[166, 185], 18, 5, 0]);
           return q1(...A, 60, -1.4, -2.4) + V.L("M82 180H250", { w: 1.4 }) + V.G(166, 181, 0, V.gachgia(34)) + V.gd(...A) + V.gd(...E) + V.th([A, B], { s: M.dan }) + V.th([B, Cc], { s: M.tg }) + V.th([Cc, E], { s: M.bd }) + the(giua(A, B), 1, M.dan) + the(giua(B, Cc), 2, M.tg) + the(giua(Cc, E), 3, M.bd) + V.kq(...A) + V.kq(...E) + kh(V, B, Cc)
-            + nh([52, 180], "A", { dung: 1 }) + nh([282, 180], "D", { dung: 1 }) + nh([166, 164], mm ? "4 (giá)" : 4, { c: M.gia }) + pg(B, A, Cc, 21, "B") + pg(Cc, B, E, 21, "C");
+            + nh([52, 180], "A") + nh([282, 180], "D", { dung: 1 }) + nh([166, 164], mm ? "4 (giá)" : 4, { c: M.gia }) + pg(B, A, Cc, 16, "B") + pg(Cc, B, E, 21, "C");
             + nh([(Cc[0] + E[0]) / 2 + 14, (Cc[1] + E[1]) / 2], 3, { c: M.bd }) + nh([(B[0] + Cc[0]) / 2 - 10 * (Cc[1] - B[1]) / 170, (B[1] + Cc[1]) / 2 + 10 * (Cc[0] - B[0]) / 170 - 4], 2, { c: M.tg }) + nh([(A[0] + B[0]) / 2 - 11 * (B[1] - A[1]) / 46, (A[1] + B[1]) / 2 + 11 * (B[0] - A[0]) / 46], 1, { c: M.dan });
         }, { tuDo: 1 });
       },
@@ -222,7 +222,7 @@
 Khâu đứng yên gọi là **giá**. Khâu nhận chuyển động từ bên ngoài (từ động cơ) gọi là **khâu dẫn**, thường đánh số 1.
 
 Hình bên có khâu dẫn **1**, thanh **2**, thanh **3** và giá **4**.`, hoi: ["Thanh truyền có thân, nắp, bu lông, đai ốc, bạc lót. Nó là mấy khâu?", ["5 khâu", 0, "Đó là 5 loại chi tiết. Chúng bắt chặt vào nhau nên không cử động tương đối."], ["1 khâu", 1, "Đúng. Cả cụm chuyển động như một khối cứng."]], so: () => ["\\text{3 khâu động}+\\text{1 giá}"] },
-        { ten: "Khớp khóa chuyển động", keo: ["k"], bai: String.raw`Một vật thả tự do trong không gian có **6** cách chuyển động: trượt theo 3 trục và quay quanh 3 trục. Mỗi cách là một **bậc tự do**.
+        { ten: "Khớp khóa chuyển động", tinh: () => true, keo: ["k"], bai: String.raw`Một vật thả tự do trong không gian có **6** cách chuyển động: trượt theo 3 trục và quay quanh 3 trục. Mỗi cách là một **bậc tự do**.
 
 Khớp nối khóa bớt một số cách. Khóa bao nhiêu thì gọi là **khớp loại** bấy nhiêu:
 
@@ -237,7 +237,7 @@ $$W=3n-(2p_5+p_4)$$
 - $p_5$, $p_4$: số khớp loại 5, loại 4.
 
 $W=1$: cần **một** khâu dẫn thì cơ cấu chuyển động xác định. $W=0$: nếu không có ràng buộc thừa (xem bước 5) thì hệ không chuyển động được, đó là giàn.`, hoi: ["Quên trừ giá, đếm $n=4$ cho cơ cấu bốn khâu thì ra bao nhiêu?", ["$W=1$", 0, "Đó là kết quả đúng, với $n=3$."], ["$W=4$", 1, "Đúng, 3·4 − 2·4 = 4 và đáp số này sai. Giá đứng yên nên không đếm."]], so: (v, r) => ({ ct: [`W=3\\cdot ${r.n}-(2\\cdot ${r.p5}+0)=${r.W}`], xau: r.W < 1, loi: r.W < 1 ? "W = 0: hệ này không có ràng buộc thừa nên không chuyển động được, đó là giàn chứ không phải cơ cấu." : r.W === 1 ? "Cho một khâu dẫn chuyển động là vị trí mọi khâu khác được xác định." : "Cần hai khâu dẫn thì chuyển động mới xác định." }) },
-        { ten: "Cần mấy khâu dẫn?", keo: ["a", "b"], bai: String.raw`Cơ cấu **năm khâu** có $n=4$, $p_5=5$:
+        { ten: "Cần mấy khâu dẫn?", tinh: () => true, keo: ["a", "b"], bai: String.raw`Cơ cấu **năm khâu** có $n=4$, $p_5=5$:
 
 $$W=3\cdot4-2\cdot5=2$$
 
@@ -387,6 +387,8 @@ Nối các khớp quay và con trượt bằng các khâu thẳng thay cho các 
 - **Chuỗi động hở** (hình 1.9b, c): các khâu không tạo thành chu vi khép kín, có những khâu chỉ tham gia 1 khớp động.
 
 [1.9] Các loại chuỗi động
+
+**Ghi chú của web:** nếu kể cả giá là một khâu thì hai đĩa ở hình 1.9c cùng giá tạo thành một chu vi khép kín, tức là chuỗi kín; hình chỉ hở khi không tính giá.
 
 #### b) Cấu tạo cơ cấu
 
@@ -681,8 +683,8 @@ Cơ cấu được tách thành 2 nhóm Atxua loại 2: nhóm (2, 3) và nhóm (
 
 ::vd Bài 3. Xếp loại cơ cấu máy nén cho hai trường hợp
 
-[1.30a] a) Con trượt C là khâu dẫn
-[1.30b] b) Tay quay OA là khâu dẫn
+[1.30a] Con trượt C là khâu dẫn
+[1.30b] Tay quay OA là khâu dẫn
 
 **a) Con trượt C là khâu dẫn (khâu 1).** Tách nhóm (4, 5) với khớp B, D quay, D tịnh tiến; rồi nhóm (2, 3) với khớp C, A, O. Hai nhóm loại 2: **cơ cấu loại 2**.
 
@@ -736,8 +738,8 @@ Cơ cấu có 2 bậc tự do, nghĩa là có 2 khâu dẫn. Chọn khâu 1 và 
       return [
         { ten: "Bài 1.1. Cơ cấu lật thùng", loai: "Đếm khâu, khớp", hinh: "lat", de: "Tính bậc tự do và xếp loại cơ cấu nâng hạ thùng. Xilanh 1 đẩy cần pittông 2; thùng 5 treo trên hai thanh 3 và 4.",
           cau: [N(5, "Xilanh 1, cần pittông 2, thanh 3, thanh 4, thùng 5."), P5(7, "6 khớp quay O₁, B, O₂, C, D, O₃ và 1 khớp tịnh tiến A (pittông trong xilanh).", 6, "Em quên khớp tịnh tiến giữa pittông và xilanh."), W(5, 7), Lo(2, "Khâu dẫn 1. Tách nhóm (4, 5) với khớp O₃, D, C rồi nhóm (2, 3) với khớp A, B, O₂. Cả hai có 2 khâu 3 khớp.")], ket: "Xilanh đẩy một hướng, thùng lật theo một đường xác định: W = 1." },
-        { ten: "Bài 1.2a. Kìm bấm", loai: "Tự vẽ lược đồ", hinh: "kem", de: "Coi tay trên là khâu cố định. Vẽ lược đồ ra giấy, tính bậc tự do và xếp loại cơ cấu.",
-          cau: [N(3, "Tay dưới, thanh chống, má dưới. Tay trên đứng yên nên là giá."), P5(4, "4 khớp quay, một ở mỗi chốt."), W(3, 4), Lo(2, "Bỏ khâu dẫn (tay dưới), còn 2 khâu 3 khớp.")], ket: "Kìm bấm thật ra là cơ cấu bốn khâu bản lề." },
+        { ten: "Bài 1.2a. Kìm bấm", loai: "Tự vẽ lược đồ", hinh: "kem", de: "Coi tay trên là khâu cố định; má dưới quay quanh chốt trên tay trên. Vẽ lược đồ ra giấy, tính bậc tự do và xếp loại cơ cấu.",
+          cau: [N(3, "Tay dưới, thanh chống, má dưới. Tay trên đứng yên nên là giá."), P5(4, "4 khớp quay, một ở mỗi chốt."), W(3, 4), Lo(2, "Chọn thanh chống (nối với giá) làm khâu dẫn. Còn lại tay dưới và má dưới: 2 khâu 3 khớp. Tay dưới không nối với giá nên không phải khâu dẫn, dù là chỗ tay bóp.")], ket: "Kìm bấm thật ra là cơ cấu bốn khâu bản lề." },
         { ten: "Bài 1.2b. Máy ép tay", loai: "Tự vẽ lược đồ", hinh: "eptay", de: "Kéo tay đòn quanh gối B, thanh AC đẩy khuỷu C, đầu ép E trượt xuống. Tính bậc tự do và xếp loại.",
           cau: [N(5, "Tay đòn, thanh AC, thanh CD, thanh CE, đầu ép E."), P5(7, "6 khớp quay: B, A, D, E và 2 khớp tại C; 1 khớp tịnh tiến của đầu ép.", 6, "Tại C có 3 khâu gặp nhau nên phải đếm 2 khớp, không phải 1."), W(5, 7), Lo(2, "Tách nhóm (thanh CE, đầu ép) rồi nhóm (AC, CD). Hai nhóm loại 2.")], ket: "Giống hệt lược đồ hình 1.16. Lúc C gần thẳng hàng D và E, lực ép rất lớn." },
         { ten: "Bài 1.3a. Máy bào ngang", loai: "Có khớp loại 4", hinh: "baocan", de: "Thanh lắc DCE có rãnh. Con trượt C gắn trên bánh răng B, con trượt D quay quanh gối cố định. Đầu E nối với đầu bào. Tính bậc tự do và xếp loại.",

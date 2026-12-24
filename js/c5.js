@@ -73,7 +73,7 @@
         { ten: "Hàn là gì?", keo: [], bai: `**Hàn** là làm nóng chỗ nối cho kim loại chảy hoặc dẻo ra rồi dính liền thành một khối. Muốn tháo phải cắt, nên đây là mối ghép **không tháo được**.
 
 - **Hàn nóng chảy:** kim loại chảy ra và tự hòa vào nhau, không cần ép. Ví dụ hàn hồ quang, hàn khí, TIG, MIG.
-- **Hàn nóng dẻo:** nung cho dẻo rồi **ép** lại. Ví dụ hàn điểm, hàn ma sát.`,
+- **Hàn nóng dẻo:** nung cho dẻo rồi **ép** lại. Ví dụ hàn điểm (lõi có nóng chảy nhưng vẫn phải ép), hàn ma sát.`,
           hoi: ["Vỏ xe ô tô được ghép bằng máy kẹp hai tấm tôn, cho dòng điện chạy qua rồi ép. Đó là loại hàn nào?", ["Hàn nóng chảy", 0, "Giáo trình xếp các cách hàn có lực ép, như hàn điểm, vào nhóm nóng dẻo."], ["Hàn nóng dẻo (hàn điểm)", 1, "Đúng. Giáo trình xếp hàn điểm vào nhóm hàn nóng dẻo vì phải có lực ép để hai tấm dính lại."]], so: () => ["\\text{Không cần đinh, không cần khoan lỗ.}"] },
         { ten: "Hàn giáp mối", keo: ["P", "de", "b"], bai: `Hai tấm đặt đối đầu nhau, đường hàn lấp kín khe giữa. Lực kéo đi thẳng qua đường hàn nên mối hàn chịu **kéo** như chính tấm thép.
 
@@ -81,7 +81,7 @@ Tiết diện tính toán là $b\\cdot\\delta$ (dùng nguyên bề dày, không 
 
 $$\\sigma_k=\\frac{P}{b\\,\\delta}\\le[\\sigma_k]$$
 
-Ở đây lấy $[\\sigma_k]=160\\ \\mathrm{N/mm^2}$ (thép CT3).`,
+Ở đây lấy $[\\sigma_k]=160\\ \\mathrm{N/mm^2}$ (thép CT3), là trị số của thép tấm, ứng với hàn tự động hoặc que hàn tốt. Hàn tay que thường lấy thấp hơn.`,
           hoi: ["Cùng lực kéo, tấm dày gấp đôi thì ứng suất kéo thế nào?", ["Giảm một nửa", 1, "Đúng. $\\delta$ ở mẫu số, bậc một."], ["Giảm 4 lần", 0, "Chỉ khi uốn thì $\\delta$ mới có bình phương."], ["Không đổi", 0, "Tiết diện lớn hơn thì ứng suất nhỏ đi."]],
           so: (v, r) => ({ ct: [`\\sigma_k=\\frac{${v.P * 1000}}{${v.b}\\cdot ${v.de}}${bs(r.sk, 1)}\\ \\mathrm{N/mm^2}`], xau: r.sk > 160, loi: r.sk > 160 ? "$\\sigma_k>[\\sigma_k]=160\\ \\mathrm{N/mm^2}$: không thỏa điều kiện bền kéo." : "$\\sigma_k\\le[\\sigma_k]=160\\ \\mathrm{N/mm^2}$: thỏa điều kiện bền kéo." }) },
         { ten: "Tiết diện tính toán 0,7δ", keo: ["de"], bai: `Khi hàn chồng, đường hàn góc có mặt cắt gần đúng là **tam giác vuông cân**, cạnh lấy bằng bề dày tấm $\\delta$. Tiết diện tính toán n–n là chỗ hẹp nhất, nằm trên đường phân giác kẻ từ góc vuông:
@@ -94,7 +94,7 @@ Trên tiết diện n–n ta coi mối hàn chịu **cắt**. Vì vậy các cô
 
 $$\\tau_c=\\frac{P}{2\\cdot 0{,}7\\,\\delta\\,l_d}\\le[\\tau_c]$$
 
-Ở đây lấy $[\\tau_c]=96\\ \\mathrm{N/mm^2}$. Ứng suất phân bố không đều theo chiều dài, nên giáo trình hạn chế $l_d\\le 50\\delta$.`,
+Ở đây lấy $[\\tau_c]=0{,}6\\cdot160=96\\ \\mathrm{N/mm^2}$ (hàn tay). Ứng suất phân bố không đều theo chiều dài, nên giáo trình hạn chế $l_d\\le 50\\delta$.`,
           hoi: ["Mối hàn dọc không thỏa điều kiện bền cắt. Cách sửa dễ nhất?", ["Hàn dài hơn", 1, "Đúng. Tăng $l_d$ thì $\\tau_c$ giảm theo, miễn là không quá $50\\delta$."], ["Mài mỏng đường hàn", 0, "Đường hàn mỏng hơn thì tiết diện tính toán nhỏ đi, ứng suất tăng."]],
           so: (v, r) => { const dai = v.ld > 50 * v.de; return { ct: [`\\tau_c=\\frac{${v.P * 1000}}{2\\cdot 0{,}7\\cdot ${v.de}\\cdot ${v.ld}}${bs(r.td, 1)}\\ \\mathrm{N/mm^2}`], xau: r.td > TC || dai, loi: (r.td > TC ? "$\\tau_c>[\\tau_c]=96\\ \\mathrm{N/mm^2}$: không thỏa điều kiện bền cắt." : "$\\tau_c\\le[\\tau_c]=96\\ \\mathrm{N/mm^2}$: thỏa điều kiện bền cắt.") + (dai ? ` Nhưng $l_d=${v.ld}>50\\delta=${50 * v.de}$ mm: vượt giới hạn của giáo trình, ứng suất phân bố rất không đều nên công thức không còn tin cậy.` : "") }; } },
         { ten: "Hàn ngang", keo: ["P", "b", "de"], bai: `**Hàn ngang** (hàn đầu): đường hàn **vuông góc** với lực. Cũng có 2 đường, ở hai đầu chỗ chồng:
@@ -131,7 +131,7 @@ Hàn là quá trình ghép hai hoặc nhiều tấm (thường là kim loại ho
 - **Hàn ở trạng thái nóng chảy:** nung kim loại đến trạng thái nóng chảy để chúng tự liên kết với nhau, không cần lực ép. Ví dụ: hàn hồ quang điện, hàn khí (O₂–C₂H₂), MIG, TIG.
 
 [5.1] Hàn hồ quang
-[5.2] Hàn khí O₂–C₂H₂
+[5.2] Hàn khí oxy – axetilen
 
 [5.3] Hàn TIG (điện cực không nóng chảy + khí argon/heli)
 [5.4] Hàn MIG/MAG (điện cực nóng chảy + khí argon, heli hoặc CO₂)
@@ -311,7 +311,7 @@ $$\tau_c=\frac{P}{0{,}7\,\delta(2l_d+l_n)}+\frac{M_u}{0{,}7\,\delta\left(l_d\,l_
 - Hàn giáp mối, hàn chồng và hàn góc | Đây là phân loại theo hình dáng mối ghép.
 - Hàn khô và hàn ướt | Giáo trình không phân loại theo cách này.
 ? Theo hình thức công nghệ (trạng thái kim loại khi hàn), có các phương pháp hàn nào sau đây?
-+ Hàn ở trạng thái nóng chảy và hàn ở trạng thái nóng dẻo | Kim loại chảy ra thì không cần ép, chỉ dẻo thì phải ép.
++ Hàn ở trạng thái nóng chảy và hàn ở trạng thái nóng dẻo | Nhóm nóng chảy không cần lực ép; nhóm nóng dẻo phải có lực ép. Riêng hàn điểm, lõi mối hàn có nóng chảy; giáo trình xếp vào nhóm này vì dùng lực ép.
 - Hàn chắc và hàn kín | Đây là phân loại theo công dụng.
 - Hàn giáp mối, hàn chồng và hàn góc | Đây là phân loại theo hình dáng mối ghép.
 - Hàn khô và hàn ướt | Giáo trình không phân loại theo cách này.

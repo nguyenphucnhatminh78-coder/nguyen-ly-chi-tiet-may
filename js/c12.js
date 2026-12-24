@@ -261,7 +261,7 @@ Vật liệu chế tạo trục cần đủ độ bền, độ cứng, ít nhạ
 | Vật liệu | Dùng cho | Nhiệt luyện, độ cứng |
 | Thép C45 | các trục quan trọng như trục trong hộp giảm tốc, hộp chạy dao; là vật liệu thường dùng nhất | tôi cải thiện, HB = 180 ÷ 240 |
 | Thép CT5 | trục chịu ứng suất nhỏ | không nhiệt luyện |
-| Thép 40X | trục quan trọng chịu tải trọng lớn, trong các máy quan trọng | tôi bề mặt, HB = 210 ÷ 280 |
+| Thép 40X | trục quan trọng chịu tải trọng lớn, trong các máy quan trọng | tôi cải thiện, HB = 210 ÷ 280; chỗ cần chịu mòn thì tôi bề mặt |
 | Thép 20X | trục tải trọng nhỏ, quay nhanh, thường lắp ổ trượt | hóa nhiệt luyện bề mặt ngõng trục để chịu mòn |
 
 Trong chế tạo trục nên hạn chế dùng thép hợp kim vì giá thành cao và **rất nhạy với tập trung ứng suất**. Tuy vậy dùng thép hợp kim khi yêu cầu kích thước trục nhỏ gọn, giảm trọng lượng và cần chịu tải trọng lớn.
@@ -272,7 +272,7 @@ Phôi chế tạo bằng phương pháp gia công áp lực. Trường hợp kh�
 
 ### 12.3.1. Trục gãy
 
-Trục thường bị gãy do **mỏi** dưới tác dụng của mômen xoắn hoặc tại nơi có bề mặt chuyển tiếp gây **tập trung ứng suất** (hình 12.6). Ứng suất phát sinh trong trục là ứng suất biến đổi tuần hoàn, vì vậy sau một thời gian làm việc xuất hiện vết nứt vì mỏi từ chỗ tập trung ứng suất như rãnh then, lỗ khoan, chỗ lắp ghép có độ dôi, tiết diện chuyển tiếp… Vết nứt này phát triển dần dần, tới một lúc nào đó làm cho trục gãy.
+Trục thường bị gãy do **mỏi** dưới tác dụng của mômen uốn và mômen xoắn, thường bắt đầu tại nơi có bề mặt chuyển tiếp gây **tập trung ứng suất** (hình 12.6). Ứng suất phát sinh trong trục là ứng suất biến đổi tuần hoàn, vì vậy sau một thời gian làm việc xuất hiện vết nứt vì mỏi từ chỗ tập trung ứng suất như rãnh then, lỗ khoan, chỗ lắp ghép có độ dôi, tiết diện chuyển tiếp… Vết nứt này phát triển dần dần, tới một lúc nào đó làm cho trục gãy.
 
 [12.6] Các kiểu trục gãy
 
@@ -403,17 +403,17 @@ $W_x$, $W_0$ là mômen chống uốn và chống xoắn của tiết diện. N�
 | $d$ (mm) | $b\times h$ | $W_x$ | $W_0$ | $d$ (mm) | $b\times h$ | $W_x$ | $W_0$ |
 | 28 | 8 × 7 | 1 855 | 4 010 | 55 | 18 × 11 | 14 150 | 30 500 |
 | 30 | 8 × 7 | 2 320 | 4 970 | 60 | 18 × 11 | 18 760 | 40 000 |
-| 32 | 10 × 8 | 2 730 | 5 940 | 65 | 20 × 12 | 24 300 | 51 200 |
+| 32 | 10 × 8 | 2 730 | 5 940 | 65 | 18 × 11 | 24 300 | 51 200 |
 | 35 | 10 × 8 | 3 660 | 7 870 | 70 | 20 × 12 | 30 200 | 63 800 |
-| 36 | 12 × 8 | 4 010 | 8 590 | 75 | 24 × 14 | 37 600 | 79 000 |
+| 36 | 10 × 8 | 4 010 | 8 590 | 75 | 20 × 12 | 37 600 | 79 000 |
 | 38 | 12 × 8 | 4 660 | 10 040 | 80 | 24 × 14 | 44 700 | 95 000 |
 | 40 | 12 × 8 | 5 510 | 11 790 | 85 | 24 × 14 | 54 300 | 114 600 |
-| 42 | 14 × 9 | 6 450 | 13 720 | 90 | 28 × 16 | 65 100 | 136 700 |
+| 42 | 12 × 8 | 6 450 | 13 720 | 90 | 24 × 14 | 65 100 | 136 700 |
 | 45 | 14 × 9 | 7 800 | 16 740 | 95 | 28 × 16 | 75 300 | 159 400 |
-| 48 | 16 × 10 | 9 620 | 20 500 | 100 | 28 × 16 | 88 700 | 186 900 |
+| 48 | 14 × 9 | 9 620 | 20 500 | 100 | 28 × 16 | 88 700 | 186 900 |
 | 50 | 16 × 10 | 10 650 | 22 900 | | | | |
 
-**Ghi chú của web:** một số ô bản in ghi khác: $d=30$: $W_0=4\,070$; $d=36$: $W_0=5\,890$; $d=40$: $W_x=5\,150$; $d=55$: $W_0=30\,800$; $d=85$: $W_0=144\,600$; $b\times h$ tại $d=65$ là "20x22", tại $d=90$ là "28x10". Web sửa thành số trong bảng vì với một rãnh then luôn có $W_0-W_x=\dfrac{\pi d^3}{32}$, và theo kích thước then tiêu chuẩn. Các ô $b\times h$ bản in để trống, web ghi theo hàng trên.
+**Ghi chú của web:** một số ô bản in ghi khác: $d=30$: $W_0=4\,070$; $d=36$: $W_0=5\,890$; $d=40$: $W_x=5\,150$; $d=55$: $W_0=30\,800$; $d=85$: $W_0=144\,600$; $b\times h$ tại $d=65$ là "20x22", tại $d=90$ là "28x10". Web sửa thành số trong bảng vì với một rãnh then luôn có $W_0-W_x=\dfrac{\pi d^3}{32}$, và theo kích thước then. Các ô $b\times h$ bản in để trống hoặc in hỏng, web ghi cỡ then tính ra đúng $W_x$, $W_0$ của hàng đó (với $t=h/2$); các hàng $d=36$, 42, 48, 65, 75 mm cũng khớp bảng 6.1.
 
 $k_\sigma$, $k_\tau$ là hệ số tập trung ứng suất thực tế khi uốn và xoắn, tùy theo sự thay đổi tiết diện của trục, chọn theo bảng 12.3.
 
@@ -520,7 +520,7 @@ Vậy trục đảm bảo an toàn.
 6. Trình bày các phương pháp tính toán thiết kế trục, tại sao cần kiểm nghiệm theo hệ số an toàn? Kiểm nghiệm theo hệ số an toàn áp dụng cho các trường hợp nào?
 
 ::note Ghi chú của web: chỗ web sửa so với bản in
-- Mục 12.2, thép C45: bản in "tôi cải tiến" → "tôi cải thiện".
+- Mục 12.2, thép C45: bản in "tôi cải tiến" → "tôi cải thiện". Thép 40X: bản in "tôi bề mặt, HB = 210 ÷ 280" → "tôi cải thiện, HB = 210 ÷ 280", vì tôi bề mặt thì độ cứng phải cao hơn nhiều (khoảng HRC 45 ÷ 55).
 - Công thức (12.8): bản in viết $\dfrac{k_\tau}{\varepsilon_\tau}\tau$ (thiếu chỉ số) → $\dfrac{k_\tau}{\varepsilon_\tau}\tau_\text{bđ}$.
 - Mục 12.4.3, ứng suất trung bình và biên độ: bản in trỏ "hình 9.5" → hình 12.8.
 - Hình 12.10a: bản in ghi bánh răng là C và ổ phải là B, khác lời giải và hình 12.10b → web ghi bánh răng tại B, hai ổ tại A và C.

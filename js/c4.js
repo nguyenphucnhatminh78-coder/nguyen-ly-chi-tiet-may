@@ -418,7 +418,7 @@ Bền kéo tấm, mặt cắt j–j | \sigma_k^{j-j}=\frac{P\left(1-\frac{m}{n}\
 Cắt mép tấm | \tau_c^t=\frac{P}{n(2e-d)\delta}\le[\tau_c^t] | P: N; e, d, δ: mm → N/mm²
 Đường kính đinh nhỏ nhất | d\ge\sqrt{\frac{4P}{n\,i\,\pi[\tau_c]}} | mm, làm tròn lên
 Bề dày tấm nhỏ nhất | \delta\ge\frac{P_k^{j-j}}{(b-n^{j-j}d)[\sigma_k]} | mm, làm tròn lên
-Tải trọng cho phép | P\le\min\left(P_{\text{cắt}},P_{\text{dập}},P_{\text{kéo}}\right) | lấy số nhỏ nhất`,
+Tải trọng cho phép | P\le\min\left(P_{\text{cắt}},P_{\text{dập}},P_{\text{kéo}},P_{\text{cắt mép}}\right) | lấy số nhỏ nhất; bỏ cắt mép nếu $e$ đã lấy đủ lớn theo cấu tạo`,
       them: `### Ứng suất cho phép (N/mm²)
 
 | Ứng suất | CT0, CT2 | CT3 | Ghi chú |
