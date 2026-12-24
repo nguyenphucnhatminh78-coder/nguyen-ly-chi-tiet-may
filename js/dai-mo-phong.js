@@ -157,8 +157,11 @@
       const t1 = `${so(v.n1, 0)} vòng/phút`, t2 = `${so(r.n2, 0)} vòng/phút`, quanh = (x, q) => [[x, y - q - 16], [x, y + q + 28], [x, y - q - 34], [x, y + q + 46]];
       const p1 = datNhan(t1, 14, quanh(x1, r1), vc, W, Ht), p2 = datNhan(t2, 14, quanh(x2, r2), vc, W, Ht);
       if (p1 && p2) them += mau(MK.dan, t1, p1[0], p1[1]) + mau(MK.bd, t2, p2[0], p2[1]);
-      else bang1 = `<text x="${(W / 2).toFixed(1)}" y="20" text-anchor="middle"${vua(`n₁ = ${t1} · n₂ ≈ ${t2}`)}><tspan style="fill:${MK.dan}">n₁ = ${t1}</tspan><tspan style="fill:${MK.phu}"> · </tspan><tspan style="fill:${MK.bd}">n₂ ≈ ${t2}</tspan></text>`;   // hết chỗ cạnh bánh thì ghi ở dải trên
+      else if (`n₁ = ${t1} · n₂ ≈ ${t2}`.length * 14 * .6 <= W - 12) bang1 = `<text x="${(W / 2).toFixed(1)}" y="20" text-anchor="middle"><tspan style="fill:${MK.dan}">n₁ = ${t1}</tspan><tspan style="fill:${MK.phu}"> · </tspan><tspan style="fill:${MK.bd}">n₂ ≈ ${t2}</tspan></text>`;   // hết chỗ cạnh bánh thì ghi ở dải trên
+      else bang1 = mau(MK.dan, `n₁ = ${t1}`, W / 2, 16) + mau(MK.bd, `n₂ ≈ ${t2}`, W / 2, 34);   // khung hẹp: hai dòng, không co chữ
     }
+    // Chú giải bước 4: đủ chỗ thì hai mục cùng một dòng, cách nhau rõ; khung hẹp (điện thoại) thì xuống hai dòng để không đè nhau
+    const chuGiai = W => { const g1 = "— đoạn thẳng", g2 = "— cung ôm trên bánh"; return (g1.length + g2.length + 4) * 14 * .6 <= W - 12 ? `<text x="${(W / 2).toFixed(1)}" y="20" text-anchor="middle"><tspan style="fill:${MK.tg}">${g1}</tspan><tspan style="fill:${MK.dan}" dx="22">${g2}</tspan></text>` : mau(MK.tg, g1, W / 2, 16) + mau(MK.dan, g2, W / 2, 34); };
     hinh.innerHTML = `<svg width="${W}" height="${Ht}" viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Bộ truyền đai vẽ theo tỉ lệ: bánh dẫn ${so(v.D1)} mm, bánh bị dẫn ${so(v.D2)} mm, khoảng cách trục ${so(v.A)} mm${mat ? "; nhánh chùng mất căng" : ""}">
       ${banh("s1", x1, r1 - tw / 2, 3, MK.dan, "#fbe7cc")}${banh("s2", x2, r2 - tw / 2, 5, MK.bd, "#dfe8fb")}
       <path d="${vong}" fill="none" stroke="#2b3442" stroke-width="${tw + 2}"/>
@@ -166,7 +169,7 @@
       ${b === 3 ? `<path d="${tren}${duoi}" fill="none" stroke="${MK.tg}" stroke-width="${tw + 1}"/><path d="${cung1}${cung2}" fill="none" stroke="${MK.dan}" stroke-width="${tw + 1}"/>` : ""}
       <path id="s3" d="${vong}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="8 14"/>
       <path d="M${x1.toFixed(1)} ${Ht - 26}V${Ht - 14}M${x2.toFixed(1)} ${Ht - 26}V${Ht - 14}M${x1.toFixed(1)} ${Ht - 20}H${x2.toFixed(1)}" stroke="${MK.phu}"/>${them}${bang1}
-      ${b === 3 && !mat ? `${mau(MK.tg, "— đoạn thẳng", W * .24, 20, "", W * .44)}${mau(MK.dan, "— cung ôm trên bánh", W * .72, 20, "", W * .5)}` : ""}
+      ${b === 3 && !mat ? chuGiai(W) : ""}
       <text class="n" x="${((x1 + x2) / 2).toFixed(1)}" y="${Ht - 4}" text-anchor="middle">A = ${so(v.A)} mm</text></svg>`;
     hinh._ = { r1, r2 };
     xoay();

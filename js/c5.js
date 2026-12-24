@@ -36,7 +36,7 @@
     hinh: {
       "5.1": A("ho-quang", "Thợ hàn hồ quang bằng que hàn"), "5.2": A("khi", "Hàn ống đồng bằng ngọn lửa khí"), "5.3": A("tig", "Hàn TIG"), "5.4": A("mig", "Hàn MIG/MAG"),
       "5.5": ["hinh/c5/diem.webp", 592, 395, 330, "Máy hàn điểm ép hai tấm thép"], "5.6": A("ma-sat", "Hai chi tiết quay ép vào nhau, chỗ tiếp xúc nóng đỏ"), "5.7": A("chac", "Mối hàn chắc ở chân cột thép"), "5.8": A("kin", "Hàn kín đường ống"),
-      "5.9": B("chong", "Hàn chồng, dựng 3D"), "5.10": B("giap", "Hàn giáp mí, dựng 3D"), "5.11": B("chuT", "Hàn góc chữ T, dựng 3D"), "5.12": B("chuL", "Hàn góc chữ L, dựng 3D"),
+      "5.9": B("chong", "Hàn chồng, dựng 3D"), "5.10": B("giap", "Hàn giáp mối, dựng 3D"), "5.11": B("chuT", "Hàn góc chữ T, dựng 3D"), "5.12": B("chuL", "Hàn góc chữ L, dựng 3D"),
       "5.13": giap, "5.14": V => hop(V, 0), "5.15": ngang, "5.16": V => hop(V, 1),
       "5.17": V => V.khung(430, 230, "Mặt cắt mối hàn góc: tiết diện nguy hiểm n–n là đường phân giác", m => {
         const { R, L, T } = V;
@@ -128,13 +128,13 @@ Hàn là quá trình ghép hai hoặc nhiều tấm (thường là kim loại ho
 
 **Theo hình thức công nghệ** chia làm 2 nhóm chính:
 
-- **Hàn ở trạng thái nóng chảy:** nung kim loại đến trạng thái nóng chảy để chúng tự liên kết với nhau, không cần lực ép. Ví dụ: hàn hồ quang điện, hàn khí (O₂–C₂H₂), MIG, TIG.
+- **Hàn ở trạng thái nóng chảy:** nung kim loại đến trạng thái nóng chảy để chúng tự liên kết với nhau, không cần lực ép. Ví dụ: hàn hồ quang điện, hàn khí (<span class="no-tex">O₂–C₂H₂</span>), MIG, TIG.
 
 [5.1] Hàn hồ quang
-[5.2] Hàn khí oxy – axetilen
+[5.2] Hàn khí <span class="no-tex">O₂–C₂H₂</span>
 
 [5.3] Hàn TIG (điện cực không nóng chảy + khí argon/heli)
-[5.4] Hàn MIG/MAG (điện cực nóng chảy + khí argon, heli hoặc CO₂)
+[5.4] Hàn MIG/MAG (điện cực nóng chảy + khí argon, heli hoặc <span class="no-tex">CO₂</span>)
 
 - **Hàn ở trạng thái nóng dẻo:** nung kim loại đến trạng thái nóng dẻo, sau đó dùng lực ép cho chúng liên kết với nhau. Ví dụ: hàn điểm, hàn ma sát.
 
@@ -146,10 +146,10 @@ Hàn là quá trình ghép hai hoặc nhiều tấm (thường là kim loại ho
 [5.7] Hàn chắc
 [5.8] Hàn kín
 
-**Theo hình dáng mối ghép** chia làm 3 trường hợp: hàn chồng, hàn giáp mí và hàn góc.
+**Theo hình dáng mối ghép** chia làm 3 trường hợp: hàn chồng, hàn giáp mối (giáp mí) và hàn góc.
 
 [5.9] Hàn chồng
-[5.10] Hàn giáp mí
+[5.10] Hàn giáp mối
 
 [5.11] Hàn góc T
 [5.12] Hàn góc L
@@ -277,6 +277,7 @@ $$\tau_c=\frac{P}{0{,}7\,\delta(2l_d+l_n)}+\frac{M_u}{0{,}7\,\delta\left(l_d\,l_
 4. Vật liệu thường dùng trong mối ghép hàn.
 
 ::note Ghi chú của web: chỗ web sửa so với bản in
+- Mục 5.1.1 b, hình 5.10: bản in ghi "giáp mí" → web thống nhất "giáp mối" như mục 5.3.1 (lần đầu ghi "giáp mối (giáp mí)").
 - Mục 5.1.2 b: bản in ghi "với máy hàn tự động, thì các khuyết điểm kể trên có thể được khắc phục" → web ghi "có thể khắc phục phần nào", vì máy hàn tự động không làm mất khó khăn kiểm tra khuyết tật bên trong.
 - Công thức (5.2): bản in ghi $b.d^2$ → web ghi $b\,\delta^2$ (bề dày tấm là $\delta$, như (5.3)).
 - Công thức (5.7): bản in ghi $2.0{,}7.d.l_n$ → web ghi $2\cdot 0{,}7\,\delta\,l_n$.
@@ -327,7 +328,7 @@ $$\tau_c=\frac{P}{0{,}7\,\delta(2l_d+l_n)}+\frac{M_u}{0{,}7\,\delta\left(l_d\,l_
 - Hàn MIG/MAG | MIG/MAG dùng súng đẩy dây hàn liên tục.
 ? {5.2} Phương pháp hàn trên hình có tên gọi là gì?
 - Hàn hồ quang | Không có hồ quang điện, chỉ có ngọn lửa.
-+ Hàn gió đá | Mỏ hàn phun ngọn lửa O₂–C₂H₂.
++ Hàn gió đá | Mỏ hàn phun ngọn lửa <span class="no-tex">O₂–C₂H₂</span>.
 - Hàn TIG | TIG dùng hồ quang và khí bảo vệ, không có ngọn lửa.
 - Hàn MIG/MAG | MIG/MAG dùng súng đẩy dây hàn.
 ? {5.3} Phương pháp hàn trên hình có tên gọi là gì?
