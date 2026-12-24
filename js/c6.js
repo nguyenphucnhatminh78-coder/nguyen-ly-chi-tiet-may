@@ -6,8 +6,10 @@
   const bs = (x, d = 2) => (Math.abs(Math.round(x * 10 ** d) / 10 ** d - x) < 1e-9 * Math.max(1, Math.abs(x)) ? "=" : "\\approx ") + s(x, d);
   const hai = m => ` marker-start="url(#${m.id}phu)" marker-end="url(#${m.id}phu)"`, KT = { w: 1, s: "#64748B" }, dp = (V, d) => V.L(d, KT);
   // Bảng 6.1: trục đến d ≤ …: b, h, t1, t2
-  const THEN = [[8, 2, 2, 1.2, 1], [10, 3, 3, 1.8, 1.4], [12, 4, 4, 2.5, 1.8], [17, 5, 5, 3, 2.3], [22, 6, 6, 3.5, 2.8], [30, 8, 7, 4, 3], [38, 10, 8, 5, 3.3], [44, 12, 8, 5, 3.3], [50, 14, 9, 5.5, 3.8], [58, 16, 10, 6, 4.3], [65, 18, 11, 7, 4.4], [75, 20, 12, 7.5, 4.9], [85, 22, 14, 9, 5.4], [95, 25, 14, 9, 5.4], [110, 28, 16, 10, 6.4]];
+  const THEN = [[8, 2, 2, 1.2, 1], [10, 3, 3, 1.8, 1.4], [12, 4, 4, 2.5, 1.8], [17, 5, 5, 3, 2.3], [22, 6, 6, 3.5, 2.8], [30, 8, 7, 4, 3.3], [38, 10, 8, 5, 3.3], [44, 12, 8, 5, 3.3], [50, 14, 9, 5.5, 3.8], [58, 16, 10, 6, 4.3], [65, 18, 11, 7, 4.4], [75, 20, 12, 7.5, 4.9], [85, 22, 14, 9, 5.4], [95, 25, 14, 9, 5.4], [110, 28, 16, 10, 6.4]];
   const DAI = [6, 8, 10, 12, 14, 18, 20, 22, 25, 28, 32, 36, 40, 45, 50, 56, 63, 70, 80, 90, 100, 110, 125, 140, 160, 180, 200];
+  // Nền trắng dưới chữ (viền trắng vẽ trước chữ) cho nhãn nằm trên mặt gạch
+  const nen = t => t.replace(/<text /g, '<text paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round" ');
   const an3 = (f, x) => ["hinh/c6/" + f + ".webp", 640, 460, 340, x];
   // Mặt cắt ngang trục, then, mayơ. o: {R, xoay (độ), mayo, mau, kieu}
   const cat = (V, m, cx, cy, R, o = {}) => {
@@ -18,7 +20,7 @@
   const bang2 = V => THEN.map((q, i) => `| ${i ? "trên " + THEN[i - 1][0] + " đến " : "6 đến "}${q[0]} | ${q.slice(1).map(x => String(x).replace(".", ",")).join(" | ")} |`).join("\n");
   const k_ = (V, m) => V.khung(420, 380, "Mặt cắt mối ghép then bằng và các kích thước", m => {
     const { L, T, R, M, truc, dan } = V;
-    return cat(V, m, 190, 220, 90, { b: 44, h: 48, t1: 28, Ro: 140 }) + truc("M190 66V374M36 220H344") + dp(V, "M168 172V52M212 172V52") + L("M168 60H212", { ...KT, m: hai(m) }) + T(190, 50, "b", { i: 1, b: 1 }) + dp(V, "M214 110H398M214 158H398") + L("M390 110V158", { ...KT, m: hai(m) }) + T(400, 139, "h", { i: 1, b: 1, a: "start" }) + dp(V, "M192 130H330") + L("M322 130V158", { ...KT, m: hai(m) }) + T(330, 149, "t₁", { a: "start", i: 1 }) + L("M296 110V130", { ...KT, m: hai(m) }) + T(304, 125, "t₂", { a: "start", i: 1 }) + L("M126 284L254 156", { ...KT, m: hai(m) }) + T(236, 192, "d", { i: 1, b: 1 }) + T(190, 262, "trục") + T(86, 320, "mayơ");
+    return cat(V, m, 190, 220, 90, { b: 44, h: 48, t1: 28, Ro: 140 }) + truc("M190 66V374M36 220H344") + dp(V, "M168 172V52M212 172V52") + L("M168 60H212", { ...KT, m: hai(m) }) + T(190, 50, "b", { i: 1, b: 1 }) + dp(V, "M214 110H398M214 158H398") + L("M390 110V158", { ...KT, m: hai(m) }) + T(400, 139, "h", { i: 1, b: 1, a: "start" }) + dp(V, "M192 130H330") + L("M322 130V158", { ...KT, m: hai(m) }) + T(330, 149, "t₁", { a: "start", i: 1 }) + L("M296 110V130", { ...KT, m: hai(m) }) + T(304, 125, "t₂", { a: "start", i: 1 }) + L("M126 284L254 156", { ...KT, m: hai(m) }) + T(236, 192, "d", { i: 1, b: 1 }) + nen(T(215, 282, "trục")) + nen(T(109, 301, "mayơ"));
   });
 
   Chuong({
@@ -85,7 +87,7 @@ Lực vòng $P$ coi như đặt ở mặt trục, cách tâm $\\frac{d}{2}$, nê
 $$P=\\frac{2M_z}{d}$$
 
 Chú ý đơn vị: $M_z$ tính bằng N·mm, $d$ bằng mm thì $P$ ra N.`,
-          hoi: ["Cùng công suất, trục quay chậm đi một nửa thì lực lên then thế nào?", ["Gấp đôi", 1, "Đúng. $n$ giảm một nửa thì $M_z$ gấp đôi, $P$ cũng gấp đôi."], ["Giảm một nửa", 0, "$n$ nằm ở mẫu số: quay chậm thì mômen lớn."], ["Không đổi", 0, "Mômen phụ thuộc cả công suất và tốc độ."]], so: (v, r) => [`M_z=\\frac{9550000\\cdot ${s(v.N, 1)}}{${v.n}}${bs(r.M, 0)}\\ \\mathrm{N\\cdot mm}`, `P=\\frac{2M_z}{d}=\\frac{2\\cdot ${s(r.M, 0)}}{${v.d}}${bs(r.P, 0)}\\ \\mathrm{N}`] },
+          hoi: ["Cùng công suất, trục quay chậm đi một nửa thì lực lên then thế nào?", ["Gấp đôi", 1, "Đúng. $n$ giảm một nửa thì $M_z$ gấp đôi, $P$ cũng gấp đôi."], ["Giảm một nửa", 0, "$n$ nằm ở mẫu số: quay chậm thì mômen lớn."], ["Không đổi", 0, "Mômen phụ thuộc cả công suất và tốc độ."]], so: (v, r) => [`M_z=\\frac{9\\,550\\,000\\cdot ${s(v.N, 1)}}{${v.n}}${bs(r.M, 0)}\\ \\mathrm{N\\cdot mm}`, `P=\\frac{2M_z}{d}=\\frac{2\\cdot ${s(r.M, 0)}}{${v.d}}${bs(r.P, 0)}\\ \\mathrm{N}`] },
         { ten: "Then bị cắt", keo: ["N", "d", "l"], bai: `Trục đẩy nửa dưới then sang một bên, mayơ bánh răng giữ nửa trên. Then chịu **cắt** ở mặt phân cách giữa trục và mayơ, diện tích $b\\cdot l$:
 
 $$\\tau_c=\\frac{P}{b\\,l}=\\frac{2M_z}{b\\,l\\,d}\\le[\\tau_c]$$
@@ -181,7 +183,7 @@ ${bang2()}
 
 **Ghi chú của web:** dòng $b=22$, $h=14$ bản in ghi đường kính trục ">57 ÷ 85"; web sửa thành "trên 75 đến 85" cho liền với dòng trước (trên 65 đến 75).
 
-Bán kính góc lượn $r$ hoặc vát mép S×45° của rãnh (nhỏ nhất đến lớn nhất): 0,08–0,16 khi $d\le 12$; 0,16–0,25 khi $d\le 30$; 0,25–0,4 khi $d\le 65$; 0,4–0,6 khi $d\le 130$; 0,7–1 khi $d\le 230$; 1,2–1,6 khi $d\le 330$; 2–2,5 khi $d\le 500$ mm.
+Bán kính góc lượn $r$ hoặc vát mép S×45° của rãnh (nhỏ nhất đến lớn nhất): 0,08 ÷ 0,16 khi $d\le 12$; 0,16 ÷ 0,25 khi $d\le 30$; 0,25 ÷ 0,4 khi $d\le 65$; 0,4 ÷ 0,6 khi $d\le 130$; 0,7 ÷ 1 khi $d\le 230$; 1,2 ÷ 1,6 khi $d\le 330$; 2 ÷ 2,5 khi $d\le 500$ mm.
 
 **Then bán nguyệt**
 
@@ -194,24 +196,26 @@ Kích thước hình học: bề rộng then $b$, đường kính then $d_1$, ch
 **Bảng 6.2.** Kích thước mối ghép then bán nguyệt (mm)
 
 | $d$, then truyền mômen | $d$, then cố định chi tiết | $b$ | $h$ | $d_1$ | $l$ | $t_1$ | $t_2$ |
-| 3–4 | 3–4 | 1 | 1,4 | 4 | 3,8 | 1 | 0,6 |
-| >4–5 | >4–5 | 1,5 | 2,6 | 7 | 6,8 | 2 | 0,8 |
-| >5–6 | >6–8 | 2 | 2,6 | 7 | 6,8 | 2 | 1 |
-| >6–7 | >8–10 | 2 | 3,7 | 10 | 9,7 | 2,9 | 1 |
-| >7–8 | >10–12 | 2,5 | 3,7 | 10 | 9,7 | 2,9 | 1 |
-| >8–10 | >12–15 | 3 | 5 | 13 | 12,6 | 3,8 | 1,4 |
-| >10–12 | >15–18 | 3 | 6,5 | 16 | 15,7 | 5,3 | 1,4 |
-| >12–14 | >18–20 | 4 | 6,5 | 16 | 15,7 | 5 | 1,8 |
-| >14–16 | >20–22 | 4 | 7,5 | 19 | 18,6 | 6 | 1,8 |
-| >16–18 | >22–25 | 5 | 6,5 | 16 | 15,7 | 4,5 | 2,3 |
-| >18–20 | >25–28 | 5 | 7,5 | 19 | 18,6 | 5,5 | 2,3 |
-| >20–22 | >28–32 | 6 | 9 | 22 | 21,6 | 7 | 2,3 |
-| >22–25 | >32–36 | 6 | 9 | 22 | 21,6 | 6,5 | 2,8 |
-| >25–28 | >36–40 | 6 | 10 | 25 | 24,5 | 7,5 | 2,8 |
-| >28–32 | >40 | 8 | 11 | 28 | 27,3 | 8 | 3,3 |
-| >32–38 | >40 | 10 | 13 | 32 | 31,4 | 10 | 3,3 |
+| 3 ÷ 4 | 3 ÷ 4 | 1 | 1,4 | 4 | 3,8 | 1 | 0,6 |
+| >4 ÷ 5 | >4 ÷ 5 | 1,5 | 2,6 | 7 | 6,8 | 2 | 0,8 |
+| >5 ÷ 6 | >6 ÷ 8 | 2 | 2,6 | 7 | 6,8 | 2 | 1 |
+| >6 ÷ 7 | >8 ÷ 10 | 2 | 3,7 | 10 | 9,7 | 2,9 | 1 |
+| >7 ÷ 8 | >10 ÷ 12 | 2,5 | 3,7 | 10 | 9,7 | 2,9 | 1 |
+| >8 ÷ 10 | >12 ÷ 15 | 3 | 5 | 13 | 12,6 | 3,8 | 1,4 |
+| >10 ÷ 12 | >15 ÷ 18 | 3 | 6,5 | 16 | 15,7 | 5,3 | 1,4 |
+| >12 ÷ 14 | >18 ÷ 20 | 4 | 6,5 | 16 | 15,7 | 5 | 1,8 |
+| >14 ÷ 16 | >20 ÷ 22 | 4 | 7,5 | 19 | 18,6 | 6 | 1,8 |
+| >16 ÷ 18 | >22 ÷ 25 | 5 | 6,5 | 16 | 15,7 | 4,5 | 2,3 |
+| >18 ÷ 20 | >25 ÷ 28 | 5 | 7,5 | 19 | 18,6 | 5,5 | 2,3 |
+| >20 ÷ 22 | >28 ÷ 32 | 6 | 9 | 22 | 21,6 | 7 | 2,3 |
+| >22 ÷ 25 | >32 ÷ 36 | 6 | 9 | 22 | 21,6 | 6,5 | 2,8 |
+| >25 ÷ 28 | >36 ÷ 40 | 6 | 10 | 25 | 24,5 | 7,5 | 2,8 |
+| >28 ÷ 32 | >40 | 8 | 11 | 28 | 27,3 | 8 | 3,3 |
+| >32 ÷ 38 | >40 | 10 | 13 | 32 | 31,4 | 10 | 3,3 |
 
-Bán kính góc lượn rãnh then: 0,1–0,16 khi $d\le 10$; 0,16–0,25 khi $d\le 28$; 0,25–0,4 khi $d\le 38$ mm.
+**Ghi chú của web:** dòng $b=1{,}5$ giữ đúng bản in (tr. 29): cả hai cột đường kính đều ghi ">4 ÷ 5", trong khi dòng sau của cột "then cố định chi tiết" bắt đầu từ ">6", nên khoảng 5 ÷ 6 mm bị bỏ trống. Một số tài liệu khác ghi cột này là ">4 ÷ 6"; nên kiểm lại theo sổ tay trước khi dùng.
+
+Bán kính góc lượn rãnh then: 0,1 ÷ 0,16 khi $d\le 10$; 0,16 ÷ 0,25 khi $d\le 28$; 0,25 ÷ 0,4 khi $d\le 38$ mm.
 
 #### b) Then ghép chặt
 
@@ -288,31 +292,33 @@ Then bằng $b=10$, $h=8$, $l=40$ mm truyền công suất 3 kW từ trục đ�
 
 **Mômen xoắn trên trục**
 
-$$M_z=\frac{9550000\cdot 3}{200}=143250\ \mathrm{N\cdot mm}$$
+$$M_z=\frac{9\,550\,000\cdot 3}{200}=143\,250\ \mathrm{N\cdot mm}$$
 
 **Cắt**
 
-$$\tau_c=\frac{2\cdot 143250}{10\cdot 40\cdot 40}\approx 17{,}9\ \mathrm{N/mm^2}<80$$
+$$\tau_c=\frac{2\cdot 143\,250}{10\cdot 40\cdot 40}\approx 17{,}9\ \mathrm{N/mm^2}<80$$
 
 **Dập**
 
-$$\sigma_d=\frac{4\cdot 143250}{8\cdot 40\cdot 40}\approx 44{,}8\ \mathrm{N/mm^2}<100$$
+$$\sigma_d=\frac{4\cdot 143\,250}{8\cdot 40\cdot 40}\approx 44{,}8\ \mathrm{N/mm^2}<100$$
 
 **Kết luận.** Then thỏa cả hai điều kiện bền.
+
+**Ghi chú của web:** ví dụ giữ đúng số liệu bản in (tr. 33): then $10\times 8$ cho sẵn trong đề để luyện công thức. Nếu tra Bảng 6.1 thì trục $d=40$ mm (trên 38 đến 44) ứng với then $12\times 8$; khi thiết kế thật cần tra bảng theo đường kính trục, nên kiểm lại theo sổ tay trước khi dùng.
 ::
 
 ::vd Ví dụ 6.2. Tìm chiều dài then
 Trục truyền mômen $M_z=512$ N·m đến bánh đai qua then bằng $b=14$, $h=9$ mm. $d=50$ mm, $[\sigma_d]=100$, $[\tau_c]=80\ \mathrm{N/mm^2}$. Xác định chiều dài then.
 
-**Đổi đơn vị.** $M_z=512$ N·m $=512000$ N·mm.
+**Đổi đơn vị.** $M_z=512$ N·m $=512\,000$ N·mm.
 
 **Theo bền cắt**
 
-$$l\ge\frac{2M_z}{b\,d\,[\tau_c]}=\frac{2\cdot 512000}{14\cdot 50\cdot 80}\approx 18{,}29\ \mathrm{mm}$$
+$$l\ge\frac{2M_z}{b\,d\,[\tau_c]}=\frac{2\cdot 512\,000}{14\cdot 50\cdot 80}\approx 18{,}29\ \mathrm{mm}$$
 
 **Theo bền dập**
 
-$$l\ge\frac{4M_z}{h\,d\,[\sigma_d]}=\frac{4\cdot 512000}{9\cdot 50\cdot 100}\approx 45{,}51\ \mathrm{mm}$$
+$$l\ge\frac{4M_z}{h\,d\,[\sigma_d]}=\frac{4\cdot 512\,000}{9\cdot 50\cdot 100}\approx 45{,}51\ \mathrm{mm}$$
 
 **Kết luận.** Cả hai số là chiều dài nhỏ nhất. Lấy số lớn hơn ($l\ge 45{,}51$ mm) và làm tròn lên theo dãy tiêu chuẩn: $l=50$ mm.
 ::
@@ -391,7 +397,7 @@ $$F_d=0{,}8\,m\,l=0{,}8\cdot 4\cdot 50=160\ \mathrm{mm^2}$$
 
 **Ứng suất dập**
 
-$$\sigma_d=\frac{2\cdot 150000}{28\cdot 0{,}75\cdot 6\cdot 160}\approx 14{,}9\ \mathrm{N/mm^2}<150$$
+$$\sigma_d=\frac{2\cdot 150\,000}{28\cdot 0{,}75\cdot 6\cdot 160}\approx 14{,}9\ \mathrm{N/mm^2}<150$$
 
 **Kết luận.** Trục then thỏa điều kiện bền dập.
 ::
@@ -405,26 +411,27 @@ $$\sigma_d=\frac{2\cdot 150000}{28\cdot 0{,}75\cdot 6\cdot 160}\approx 14{,}9\ \
 5. Công thức tính mối ghép trục then.
 
 ::note Ghi chú của web: chỗ web sửa so với bản in
+- Bảng 6.1, dòng trục trên 22 đến 30 mm (then 8 × 7): bản in ghi $t_2=3$ → web ghi $t_2=3{,}3$ mm, theo DIN 6885-1 (then 8 × 7: $t_1=4$, $t_2=3{,}3$); với 3 thì $t_1+t_2=7=h$, không còn khe hở hướng kính như các dòng khác ($t_1+t_2-h=0{,}2\div 0{,}4$ mm).
 - Mục 6.2.2 b: bản in trỏ "kiểu có đầu để ép (hình 3.6)" và "then ma sát … (hình 3.8)" → web trỏ hình 6.8 và hình 6.9 (hình 3.6 của bản in là then bán nguyệt, hình 3.8 là then vát).
 - Công thức (6.1): bản in ghi $M_z=9{,}55\cdot 10^6\cdot\frac{N}{n}\le[\tau]_c$ → web bỏ "$\le[\tau]_c$" vì đây là công thức tính mômen, không phải điều kiện bền.
-- Ví dụ 6.1: bản in ghi $\sigma_d=44{,}7\ \mathrm{N/mm^2}$ → web ghi $\approx 44{,}8$ ($573000/12800=44{,}77$).
+- Ví dụ 6.1: bản in ghi $\sigma_d=44{,}7\ \mathrm{N/mm^2}$ → web ghi $\approx 44{,}8$ ($573\,000/12\,800=44{,}77$).
 - Mục 6.3.3, răng tam giác: bản in ghi $F_d=\frac{D_b-d_a}{2}\,l$ ($D_b$, $d_a$ chưa định nghĩa) → web ghi $\frac{D-d}{2}\,l$, thống nhất với $d_{tb}=\frac{D+d}{2}$.
-- Câu trắc nghiệm về ứng suất dập then 14×12×50: phương án nhiễu bản in ghi 5,55 → web ghi 5,56 N/mm² ($2\cdot 100000/36000=5{,}56$).
+- Câu trắc nghiệm về ứng suất dập then 14×12×50: phương án nhiễu bản in ghi 5,55 → web ghi 5,56 N/mm² ($2\cdot 100\,000/36\,000=5{,}56$).
 ::
 `,
 
     bai: [
       { ten: "Bài tập 6.1", loai: "Kiểm tra bền then bằng", hinh: "6.10", de: "Then bằng lắp bánh răng lên trục thép $d=50$ mm, truyền $M_z=135$ N·m. Then cho sẵn trong đề (không tra bảng): $l=50$, $b=16$, $h=10$ mm. $[\\sigma_d]=100$, $[\\tau_c]=87\\ \\mathrm{N/mm^2}$.",
         cau: [
-          ["Ứng suất cắt $\\tau_c$", "N/mm²", 6.75, 2, "Đổi $135$ N·m $=135000$ N·mm. Mặt bị cắt là $b\\cdot l$.", "\\tau_c=\\frac{2M_z}{b\\,l\\,d}=\\frac{2\\cdot 135000}{16\\cdot 50\\cdot 50}=6{,}75\\ \\mathrm{N/mm^2}", [[13.5, "Cắt dùng số 2, dập mới dùng số 4."], [.00675, "Em quên đổi N·m ra N·mm: nhân 1000."], [10.8, "Cắt dùng bề rộng b, không dùng h."]]],
-          ["Ứng suất dập $\\sigma_d$", "N/mm²", 21.6, 1, "Chỉ nửa chiều cao then chịu ép, nên có số 4.", "\\sigma_d=\\frac{4M_z}{h\\,l\\,d}=\\frac{4\\cdot 135000}{10\\cdot 50\\cdot 50}=21{,}6\\ \\mathrm{N/mm^2}", [[10.8, "Chỉ h/2 chịu dập nên phải là 4M."], [13.5, "Dập dùng chiều cao h, không dùng b."]]]
+          ["Ứng suất cắt $\\tau_c$", "N/mm²", 6.75, 2, "Đổi $135$ N·m $=135\\,000$ N·mm. Mặt bị cắt là $b\\cdot l$.", "\\tau_c=\\frac{2M_z}{b\\,l\\,d}=\\frac{2\\cdot 135\\,000}{16\\cdot 50\\cdot 50}=6{,}75\\ \\mathrm{N/mm^2}", [[13.5, "Cắt dùng số 2, dập mới dùng số 4."], [.00675, "Em quên đổi N·m ra N·mm: nhân 1 000."], [10.8, "Cắt dùng bề rộng b, không dùng h."]]],
+          ["Ứng suất dập $\\sigma_d$", "N/mm²", 21.6, 1, "Chỉ nửa chiều cao then chịu ép, nên có số 4.", "\\sigma_d=\\frac{4M_z}{h\\,l\\,d}=\\frac{4\\cdot 135\\,000}{10\\cdot 50\\cdot 50}=21{,}6\\ \\mathrm{N/mm^2}", [[10.8, "Chỉ h/2 chịu dập nên phải là 4M."], [13.5, "Dập dùng chiều cao h, không dùng b."]]]
         ], ket: "$6{,}75<87$ và $21{,}6<100$: then thỏa cả điều kiện bền cắt và bền dập." },
       { ten: "Bài tập 6.2", loai: "Chọn then, rồi thay bằng trục then", de: "Trục $d=50$ mm, $N=8$ kW, $n=500$ vòng/phút. $[\\sigma_d]=105$, $[\\tau_c]=90\\ \\mathrm{N/mm^2}$. Câu a: chọn then bằng. Câu b: thay bằng trục then 8×52×58 răng chữ nhật, vát cạnh 1,5×45° (bỏ qua góc lượn $r$).",
         cau: [
-          ["Mômen xoắn $M_z$", "N·mm", 152800, 0, "Có công suất và tốc độ nên tính mômen trước.", "M_z=\\frac{9550000\\cdot 8}{500}=152800\\ \\mathrm{N\\cdot mm}", [[152.8, "Đó là N·m. Ô này cần N·mm."]]],
+          ["Mômen xoắn $M_z$", "N·mm", 152800, 0, "Có công suất và tốc độ nên tính mômen trước.", "M_z=\\frac{9\\,550\\,000\\cdot 8}{500}=152\\,800\\ \\mathrm{N\\cdot mm}", [[152.8, "Đó là N·m. Ô này cần N·mm."]]],
           ["Bề rộng then $b$ (tra bảng 6.1)", "mm", 14, 0, "Trục 50 mm thuộc hàng trên 44 đến 50 mm: then 14 × 9.", "d=50\\;\\Rightarrow\\;b\\times h=14\\times 9\\ \\mathrm{mm}", [[16, "Trục 50 mm vẫn thuộc hàng trên 44 đến 50."]]],
-          ["Chiều dài nhỏ nhất của then", "mm", 4 * 152800 / (9 * 50 * 105), 1, "Tính cả cắt và dập. Cắt cần khoảng 4,85 mm, dập cần nhiều hơn nên lấy theo dập.", "l\\ge\\frac{4M_z}{h\\,d\\,[\\sigma_d]}=\\frac{4\\cdot 152800}{9\\cdot 50\\cdot 105}\\approx 12{,}94\\ \\mathrm{mm}\\;\\Rightarrow\\;l=14\\ \\mathrm{mm}", [[2 * 152800 / (14 * 50 * 90), "Đó là chiều dài theo cắt. Dập cần dài hơn."]], [[14, "Đúng, 14 mm là chiều dài tiêu chuẩn. Tính ra tối thiểu khoảng 12,94 mm, làm tròn lên."]], .01, { gh: "min" }],
-          ["Chiều dài nhỏ nhất của trục then", "mm", 2 * 152800 / (55 * .75 * 8 * 1.5 * 105), 2, "Răng chữ nhật cao $\\frac{58-52}{2}=3$ mm, trừ vát 1,5 mm còn 1,5 mm. $d_{tb}=55$ mm.", "l\\ge\\frac{2M_z}{d_{tb}\\,\\psi\\,Z\\cdot 1{,}5\\cdot[\\sigma_d]}=\\frac{2\\cdot 152800}{55\\cdot 0{,}75\\cdot 8\\cdot 1{,}5\\cdot 105}\\approx 5{,}880\\ \\mathrm{mm}", [[2 * 152800 / (55 * .75 * 8 * 3 * 105), "Em quên trừ phần vát 1,5 mm."], [2 * 152800 / (55 * 8 * 1.5 * 105), "Em quên hệ số ψ = 0,75."]], [], .01, { gh: "min" }]
+          ["Chiều dài nhỏ nhất của then", "mm", 4 * 152800 / (9 * 50 * 105), 1, "Tính cả cắt và dập. Cắt cần khoảng 4,85 mm, dập cần nhiều hơn nên lấy theo dập.", "l\\ge\\frac{4M_z}{h\\,d\\,[\\sigma_d]}=\\frac{4\\cdot 152\\,800}{9\\cdot 50\\cdot 105}\\approx 12{,}94\\ \\mathrm{mm}\\;\\Rightarrow\\;l=14\\ \\mathrm{mm}", [[2 * 152800 / (14 * 50 * 90), "Đó là chiều dài theo cắt. Dập cần dài hơn."]], [[14, "Đúng, 14 mm là chiều dài tiêu chuẩn. Tính ra tối thiểu khoảng 12,94 mm, làm tròn lên."]], .01, { gh: "min" }],
+          ["Chiều dài nhỏ nhất của trục then", "mm", 2 * 152800 / (55 * .75 * 8 * 1.5 * 105), 2, "Răng chữ nhật cao $\\frac{58-52}{2}=3$ mm, trừ vát 1,5 mm còn 1,5 mm. $d_{tb}=55$ mm.", "l\\ge\\frac{2M_z}{d_{tb}\\,\\psi\\,Z\\cdot 1{,}5\\cdot[\\sigma_d]}=\\frac{2\\cdot 152\\,800}{55\\cdot 0{,}75\\cdot 8\\cdot 1{,}5\\cdot 105}\\approx 5{,}880\\ \\mathrm{mm}", [[2 * 152800 / (55 * .75 * 8 * 3 * 105), "Em quên trừ phần vát 1,5 mm."], [2 * 152800 / (55 * 8 * 1.5 * 105), "Em quên hệ số ψ = 0,75."]], [], .01, { gh: "min" }]
         ], ket: "Theo điều kiện bền, chiều dài cần thiết rất ngắn. Khi thiết kế, chiều dài then (và trục then) thường lấy theo chiều dài mayơ, nhưng không được nhỏ hơn các giá trị tối thiểu vừa tính." }
     ],
 
@@ -545,14 +552,14 @@ $$\sigma_d=\frac{2\cdot 150000}{28\cdot 0{,}75\cdot 6\cdot 160}\approx 14{,}9\ \
 + 50 mm | Số cuối là chiều dài l.
 - 52 mm | Không có số 52 trong ký hiệu.
 ? Cũng then 14×12×50 mm đó, $M_z=100$ N·m, trục 60 mm. Ứng suất cắt là bao nhiêu?
-+ 4,76 N/mm² | $\\frac{2\\cdot 100000}{14\\cdot 50\\cdot 60}=4{,}76$.
++ 4,76 N/mm² | $\\frac{2\\cdot 100\\,000}{14\\cdot 50\\cdot 60}=4{,}76$.
 - 2,38 N/mm² | Thiếu số 2 trong công thức.
 - 9,5 N/mm² | Dùng nhầm số 4 của công thức dập.
 - 7,14 N/mm² | Thay số sai.
 ? Cũng then 14×12×50 mm đó, $M_z=100$ N·m, trục 60 mm. Ứng suất dập là bao nhiêu?
 - 5,56 N/mm² | Dùng nhầm số 2 của công thức cắt.
 - 2,27 N/mm² | Thay số sai.
-+ 11,1 N/mm² | $\\frac{4\\cdot 100000}{12\\cdot 50\\cdot 60}=11{,}1$.
++ 11,1 N/mm² | $\\frac{4\\cdot 100\\,000}{12\\cdot 50\\cdot 60}=11{,}1$.
 - 22,2 N/mm² | Gấp đôi kết quả đúng.
 ? Trục then 8×50×58 mm, dài 70 mm. Số răng của trục then là bao nhiêu?
 - 4 | Số răng là số đầu tiên trong ký hiệu.
@@ -583,7 +590,7 @@ $$\sigma_d=\frac{2\cdot 150000}{28\cdot 0{,}75\cdot 6\cdot 160}\approx 14{,}9\ \
 
     tra: {
       ct: String.raw`
-Mômen xoắn | M_z=\frac{9550000\cdot N}{n} | N: kW, n: vòng/phút → N·mm
+Mômen xoắn | M_z=\frac{9\,550\,000\cdot N}{n} | N: kW, n: vòng/phút → N·mm
 Lực vòng lên then | P=\frac{2M_z}{d} | Mz: N·mm, d: mm → N
 Chiều dài then nhỏ nhất | l\ge\max\left(\frac{2M_z}{b\,d\,[\tau_c]},\frac{4M_z}{h\,d\,[\sigma_d]}\right) | mm, làm tròn lên
 Then bằng, cắt | \tau_c=\frac{2M_z}{b\,l\,d}\le[\tau_c] | cắt hai bê
@@ -602,7 +609,7 @@ ${bang2()}
 Chiều dài tiêu chuẩn: 6, 8, 10, 12, 14, 18, 20, 22, 25, 28, 32, 36, 40, 45, 50, 56, 63, 70, 80, 90, 100, 110, 125, 140, 160, 180, 200…`,
       loi: `
 Lẫn số 2 và số 4 | Cắt hai bê: 2M/(b·l·d). Dập bốn hát: 4M/(h·l·d).
-Quên đổi N·m ra N·mm | 1 N·m = 1000 N·mm.
+Quên đổi N·m ra N·mm | 1 N·m = 1 000 N·mm.
 Làm tròn chiều dài xuống | Chiều dài tính được là giới hạn dưới: chọn chiều dài tiêu chuẩn lớn hơn hoặc bằng.
 Chỉ tính cắt | Với then bằng, điều kiện dập thường chi phối. Phải tính cả hai rồi lấy l lớn hơn.
 Đọc sai ký hiệu trục then | Z × d × D: số răng, đường kính trong, đường kính ngoài.

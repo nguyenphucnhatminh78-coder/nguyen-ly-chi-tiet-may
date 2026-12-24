@@ -62,9 +62,9 @@
     const x = 110, k = 2.1, a = x, b = x + 210, c = x + 315, d = x + 399; const nen = (y, t) => V.L(`M${a} ${y}H${d}`, { w: 2.2 }) + ["A", "B", "C", "D"].map((s, i) => V.T([a, b, c, d][i] + 9, y + 20, s, { a: "start", b: 1, z: 14 })).join("") + V.T(a - 24, y - 66, t, { a: "start", b: 1, c: V.M.ink });
     const mu = (X, y, dai, xuong, t, c1) => V.luc(X, xuong ? y - dai : y - 0 - dai * 0 + 0, xuong ? PI / 2 : -PI / 2, dai, c1, m) + V.T(X + 8, y - dai + 12, t, { a: "start", b: 1, i: 1, c: V.M[c1] });
     return sdo(V, m, x, 120, k)
-      + nen(300, "Uốn trong mặt phẳng đứng") + mu(a, 300, 40, 0, V.sub("Y", "A") + " = 180 N", "phan") + mu(b, 300, 58, 1, V.sub("P", "r") + " = 540 N", "luc") + mu(c, 300, 48, 0, V.sub("Y", "C") + " = 360 N", "phan") + bd(V, x, 400, [[0, 0], [210, 18000], [315, 0]], 46 / 18000, V.M.bd, { f: "rgba(37,99,235,.10)", keo: 96 }) + V.T(b, 346, "18 000", { b: 1, c: V.M.bd }) + V.T(a - 18, 396, V.sub("M", "x"), { a: "end", b: 1, i: 1 }) + V.T(b, 386, "+", { b: 1, z: 20, h: 1 })
-      + nen(500, "Uốn trong mặt phẳng ngang") + mu(a, 500, 40, 1, V.sub("X", "A") + " = 500 N", "phan") + mu(b, 500, 58, 0, "P = 1500 N", "luc") + mu(c, 500, 48, 1, V.sub("X", "C") + " = 1000 N", "phan") + bd(V, x, 550, [[0, 0], [210, -50000], [315, 0]], 62 / 50000, V.M.tg, { f: "rgba(99,102,241,.10)", keo: 96 }) + V.T(b, 632, "50 000", { b: 1, c: V.M.tg }) + V.T(a - 18, 556, V.sub("M", "y"), { a: "end", b: 1, i: 1 }) + V.T(b, 584, "−", { b: 1, z: 20, h: 1 })
-      + nen(726, "Xoắn") + [b, d].map((X, i) => V.L(`M${X} ${726 - 26}V${726 + 26}`, { w: 2.2, s: V.M.org }) + V.L(i ? `M${X - 6} ${752}h30` : `M${X + 6} ${752}h-30`, { s: V.M.org, w: 2.2, m: m.org }) + V.L(i ? `M${X + 6} ${700}h-30` : `M${X - 6} ${700}h30`, { s: V.M.org, w: 2.2, m: m.org }) + V.T(X + (i ? 10 : 34), 704, V.sub("M", "z"), { a: "start", b: 1, i: 1, c: "#b85f0c" })).join("") + bd(V, x, 790, [[210, 0], [210, -3e5], [399, -3e5], [399, 0]], 40 / 3e5, V.M.org, { f: "rgba(230,130,30,.12)", keo: 12 }) + V.L(`M${a - 12} 790H${b}`, { w: 1.6 }) + V.T((b + d) / 2, 850, "300 000", { b: 1, c: "#b85f0c" }) + V.T(a - 18, 796, V.sub("M", "z"), { a: "end", b: 1, i: 1 }) + V.T(a - 50, 856, "đơn vị: N·mm", { a: "start" });
+      + nen(300, "Uốn trong mặt phẳng đứng") + mu(a, 300, 40, 0, V.sub("Y", "A") + " = 180 N", "phan") + mu(b, 300, 58, 1, V.sub("P", "r") + " = 540 N", "luc") + mu(c, 300, 48, 0, V.sub("Y", "C") + " = 360 N", "phan") + bd(V, x, 400, [[0, 0], [210, 18000], [315, 0]], 46 / 18000, V.M.bd, { f: "rgba(37,99,235,.10)", keo: 96 }) + V.T(b, 346, "18 000", { b: 1, c: V.M.bd }) + V.T(a - 18, 396, V.sub("M", "x"), { a: "end", b: 1, i: 1 }) + V.T(b, 386, "+", { b: 1, z: 20, h: 1 })
+      + nen(500, "Uốn trong mặt phẳng ngang") + mu(a, 500, 40, 1, V.sub("X", "A") + " = 500 N", "phan") + mu(b, 500, 58, 0, "P = 1 500 N", "luc") + mu(c, 500, 48, 1, V.sub("X", "C") + " = 1 000 N", "phan") + bd(V, x, 550, [[0, 0], [210, -50000], [315, 0]], 62 / 50000, V.M.tg, { f: "rgba(99,102,241,.10)", keo: 96 }) + V.T(b, 632, "50 000", { b: 1, c: V.M.tg }) + V.T(a - 18, 556, V.sub("M", "y"), { a: "end", b: 1, i: 1 }) + V.T(b, 584, "−", { b: 1, z: 20, h: 1 })
+      + nen(726, "Xoắn") + [b, d].map((X, i) => V.L(`M${X} ${726 - 26}V${726 + 26}`, { w: 2.2, s: V.M.org }) + V.L(i ? `M${X - 6} ${752}h30` : `M${X + 6} ${752}h-30`, { s: V.M.org, w: 2.2, m: m.org }) + V.L(i ? `M${X + 6} ${700}h-30` : `M${X - 6} ${700}h30`, { s: V.M.org, w: 2.2, m: m.org }) + V.T(X + (i ? 10 : 34), 704, V.sub("M", "z"), { a: "start", b: 1, i: 1, c: "#b85f0c" })).join("") + bd(V, x, 790, [[210, 0], [210, -3e5], [399, -3e5], [399, 0]], 40 / 3e5, V.M.org, { f: "rgba(230,130,30,.12)", keo: 12 }) + V.L(`M${a - 12} 790H${b}`, { w: 1.6 }) + V.T((b + d) / 2, 850, "300 000", { b: 1, c: "#b85f0c" }) + V.T(a - 18, 796, V.sub("M", "z"), { a: "end", b: 1, i: 1 }) + V.T(a - 50, 856, "đơn vị: N·mm", { a: "start" });
   });
   const h11 = V => V.khung(680, 250, "Kết cấu trục", m => { const y = 120, x = 50, S = [[45, 100], [68, 24], [55, 170], [45, 140], [36, 130]]; let X = x; const D = [["A", 0], ["B", 2], ["C", 3], ["D", 4]].map(([t, i]) => { const c = x + S.slice(0, i).reduce((a, b) => a + b[1], 0) + S[i][1] * (i === 2 ? .85 : i === 4 ? .9 : .5), r = S[i][0]; return V.do(c, y - r, c, y + r, V.sub("d", t), m, { dx: -16, dy: 22, b: 1, i: 1 }); }).join(""); return truc(V, m, x, y, S) + rt(V, x + 142, y, 104, 30) + rt(V, x + 452, y, 112, 22, 1) + D + V.T(x + 50, 220, "ổ lăn") + V.T(x + 210, 220, "bánh răng") + V.T(x + 364, 220, "ổ lăn") + V.T(x + 500, 220, "đầu ra"); });
   const h12 = V => V.khung(640, 440, "Hệ thống truyền động ba trục", m => {
@@ -149,7 +149,7 @@ Kéo thanh để xem từng loại.`, hoi: ["Trục trong hộp số ô tô là 
 
 $$d\ge C\,\sqrt[3]{\frac Nn}$$
 
-$C=100\div130$ với thép tốt ($[\tau]=30\div35$), $C=150\div170$ khi lấy ứng suất thấp cho an toàn.
+$C=100\div130$ với thép tốt ($[\tau]=30\div35$), $C=150\div170$ khi lấy ứng suất thấp cho an toàn. Tính đúng theo $C=\sqrt[3]{9{,}55\cdot10^6/(0{,}2[\tau])}$ thì được $C\approx111\div117$ và $C\approx134\div168$; các khoảng trên là số làm tròn của giáo trình.
 
 Trục quay càng **chậm** càng phải **to**, vì cùng công suất thì mômen lớn hơn.`, hoi: ["Trong hộp giảm tốc, trục nào to nhất?", ["Trục vào, quay nhanh", 0, "Quay nhanh thì mômen nhỏ."], ["Trục ra, quay chậm", 1, "Đúng. $M_z=9\\,550\\,000\\,N/n$, $n$ nhỏ thì $M_z$ lớn."]], so: (v, r) => [`M_z=\\frac{9\\,550\\,000\\cdot ${d2(v.N, 1)}}{${v.n}}${eq(r.M)}${kk(r.M)}\\;\\text{N·mm}`, `d\\ge ${v.C}\\sqrt[3]{\\frac{${d2(v.N, 1)}}{${v.n}}}\\approx${d2(r.so, 2)}\\;\\text{mm}\\;\\Rightarrow\\;\\text{chọn}\\;${chon(r.so)}\\;\\text{mm}`] },
         { ten: "Phản lực", keo: ["a", "b", "d"], bai: String.raw`Bánh răng trụ răng thẳng đường kính $d$ nhận mômen $M_z$, sinh ra hai lực vuông góc nhau:
@@ -191,7 +191,7 @@ Mẹo nhớ hệ số: **uốn 0,1, xoắn 0,2**.`, hoi: ["Tính ra $d\\ge36{,}4
 
 $$n_\sigma=\frac{\sigma_{-1}}{\dfrac{k_\sigma}{\varepsilon_\sigma}\,\sigma_\text{bđ}}\qquad\sigma_\text{bđ}=\frac{M_u}{W_x}$$
 
-$W_x$ là mômen chống uốn của mặt cắt: mặt cắt tròn đặc lấy $W_x\approx0{,}1d^3$; mặt cắt **có rãnh then** tra $W_x$ ở **bảng 12.2** (ví dụ 12.1: $d=40$ mm, $W_x=5510$ mm³).
+$W_x$ là mômen chống uốn của mặt cắt: mặt cắt tròn đặc lấy $W_x\approx0{,}1d^3$; mặt cắt **có rãnh then** tra $W_x$ ở **bảng 12.2** (ví dụ 12.1: $d=40$ mm, $W_x=5\,510$ mm³).
 
 Ở đây lấy thép C45: $\sigma_{-1}=240$ N/mm²; $\varepsilon_\sigma$ theo bảng 12.4; $k_\sigma$ theo bảng 12.3 (cột 500 N/mm² như ví dụ 12.1; hai mức góc lượn cùng $D/d=2{,}5$). $n_\sigma$ nhỏ hơn $[n]=1{,}5\div2{,}5$ là **không thỏa** điều kiện bền mỏi.
 
@@ -259,9 +259,9 @@ Tại các tiết diện lắp bánh răng, bánh vít, bánh đai, đĩa xích 
 Vật liệu chế tạo trục cần đủ độ bền, độ cứng, ít nhạy với ứng suất tập trung, dễ gia công nhiệt luyện, chịu được mài mòn. Vì vậy vật liệu làm trục phải là thép cacbon, thép hợp kim, trong một số trường hợp còn dùng gang chất lượng tốt.
 
 | Vật liệu | Dùng cho | Nhiệt luyện, độ cứng |
-| Thép C45 | các trục quan trọng như trục trong hộp giảm tốc, hộp chạy dao; là vật liệu thường dùng nhất | tôi cải thiện, HB = 180 – 240 |
+| Thép C45 | các trục quan trọng như trục trong hộp giảm tốc, hộp chạy dao; là vật liệu thường dùng nhất | tôi cải thiện, HB = 180 ÷ 240 |
 | Thép CT5 | trục chịu ứng suất nhỏ | không nhiệt luyện |
-| Thép 40X | trục quan trọng chịu tải trọng lớn, trong các máy quan trọng | tôi bề mặt, HB = 210 – 280 |
+| Thép 40X | trục quan trọng chịu tải trọng lớn, trong các máy quan trọng | tôi bề mặt, HB = 210 ÷ 280 |
 | Thép 20X | trục tải trọng nhỏ, quay nhanh, thường lắp ổ trượt | hóa nhiệt luyện bề mặt ngõng trục để chịu mòn |
 
 Trong chế tạo trục nên hạn chế dùng thép hợp kim vì giá thành cao và **rất nhạy với tập trung ứng suất**. Tuy vậy dùng thép hợp kim khi yêu cầu kích thước trục nhỏ gọn, giảm trọng lượng và cần chịu tải trọng lớn.
@@ -289,7 +289,7 @@ Khi tính toán thiết kế đường kính trục, ngoài việc đảm bảo 
 - **Giảm ứng suất tập trung** ở vị trí có mặt cắt thay đổi đột ngột, vị trí lắp ghép có độ dôi: tăng góc lượn, dùng dao phay đĩa làm giảm chiều sâu đoạn cuối của rãnh then (hình 12.7a, b).
 - **Bề mặt gia công nhẵn**, vì thực tế chứng tỏ rằng vết nứt vì mỏi phát triển ở bề mặt trục ít nhẵn nhất. Cần lắp ghép chính xác, tránh xuất hiện các vết nứt trên bề mặt.
 - **Tăng độ cứng vững** cho trục.
-- **Chọn vật liệu và chế độ nhiệt luyện** thích hợp, ví dụ để trục chịu mài mòn tốt khi lắp trên ổ trượt thì sau khi tôi phải ram, độ rắn bề mặt của thép cacbon đạt HRC 40 – 50.
+- **Chọn vật liệu và chế độ nhiệt luyện** thích hợp, ví dụ để trục chịu mài mòn tốt khi lắp trên ổ trượt thì sau khi tôi phải ram, độ rắn bề mặt của thép cacbon đạt HRC 40 ÷ 50.
 
 [12.7] Các biện pháp làm giảm ứng suất tập trung
 
@@ -317,6 +317,8 @@ $$d\ge C\sqrt[3]{\frac Nn}\tag{12.2}$$
 - $N$: công suất của trục (kW); $n$: tốc độ quay của trục (vòng/phút).
 - $[\tau]$: ứng suất tiếp cho phép (N/mm²).
 - $C$: hệ số tính toán phụ thuộc vào $[\tau]$. Nếu $[\tau]=30\div35$ N/mm², chọn $C=130\div100$. Nếu $[\tau]=10\div20$ N/mm², chọn $C=170\div150$.
+
+**Ghi chú của web:** tính theo (12.1) và $M_z=9{,}55\cdot10^6N/n$ thì $C=\sqrt[3]{9{,}55\cdot10^6/(0{,}2[\tau])}$: $[\tau]=30\div35$ cho $C\approx117\div111$; $[\tau]=10\div20$ cho $C\approx168\div134$. Các khoảng 130 ÷ 100 và 170 ÷ 150 là số làm tròn của giáo trình.
 
 Sau khi tính $d$ thì chọn theo dãy đường kính tiêu chuẩn ở trên.
 
@@ -350,7 +352,7 @@ $[\sigma]_u$ là ứng suất uốn cho phép của vật liệu làm trục, ch
 | | 600 | 200 | 96 | 55 |
 | | 700 | 230 | 110 | 65 |
 | Thép hợp kim | 800 | 270 | 130 | 75 |
-| | 1000 | 330 | 150 | 90 |
+| | 1 000 | 330 | 150 | 90 |
 | Thép đúc | 400 | 100 | 50 | 30 |
 | | 500 | 120 | 70 | 40 |
 | Gang xám | 400 | 65 | 35 | 25 |
@@ -399,19 +401,19 @@ $W_x$, $W_0$ là mômen chống uốn và chống xoắn của tiết diện. N�
 **Bảng 12.2. Trị số $W_x$ và $W_0$ của mặt cắt có một rãnh then (mm³)**
 
 | $d$ (mm) | $b\times h$ | $W_x$ | $W_0$ | $d$ (mm) | $b\times h$ | $W_x$ | $W_0$ |
-| 28 | 8 × 7 | 1855 | 4010 | 55 | 18 × 11 | 14150 | 30500 |
-| 30 | 8 × 7 | 2320 | 4970 | 60 | 18 × 11 | 18760 | 40000 |
-| 32 | 10 × 8 | 2730 | 5940 | 65 | 20 × 12 | 24300 | 51200 |
-| 35 | 10 × 8 | 3660 | 7870 | 70 | 20 × 12 | 30200 | 63800 |
-| 36 | 12 × 8 | 4010 | 8590 | 75 | 24 × 14 | 37600 | 79000 |
-| 38 | 12 × 8 | 4660 | 10040 | 80 | 24 × 14 | 44700 | 95000 |
-| 40 | 12 × 8 | 5510 | 11790 | 85 | 24 × 14 | 54300 | 114600 |
-| 42 | 14 × 9 | 6450 | 13720 | 90 | 28 × 16 | 65100 | 136700 |
-| 45 | 14 × 9 | 7800 | 16740 | 95 | 28 × 16 | 75300 | 159400 |
-| 48 | 16 × 10 | 9620 | 20500 | 100 | 28 × 16 | 88700 | 186900 |
-| 50 | 16 × 10 | 10650 | 22900 | | | | |
+| 28 | 8 × 7 | 1 855 | 4 010 | 55 | 18 × 11 | 14 150 | 30 500 |
+| 30 | 8 × 7 | 2 320 | 4 970 | 60 | 18 × 11 | 18 760 | 40 000 |
+| 32 | 10 × 8 | 2 730 | 5 940 | 65 | 20 × 12 | 24 300 | 51 200 |
+| 35 | 10 × 8 | 3 660 | 7 870 | 70 | 20 × 12 | 30 200 | 63 800 |
+| 36 | 12 × 8 | 4 010 | 8 590 | 75 | 24 × 14 | 37 600 | 79 000 |
+| 38 | 12 × 8 | 4 660 | 10 040 | 80 | 24 × 14 | 44 700 | 95 000 |
+| 40 | 12 × 8 | 5 510 | 11 790 | 85 | 24 × 14 | 54 300 | 114 600 |
+| 42 | 14 × 9 | 6 450 | 13 720 | 90 | 28 × 16 | 65 100 | 136 700 |
+| 45 | 14 × 9 | 7 800 | 16 740 | 95 | 28 × 16 | 75 300 | 159 400 |
+| 48 | 16 × 10 | 9 620 | 20 500 | 100 | 28 × 16 | 88 700 | 186 900 |
+| 50 | 16 × 10 | 10 650 | 22 900 | | | | |
 
-**Ghi chú của web:** một số ô bản in ghi khác: $d=30$: $W_0=4070$; $d=36$: $W_0=5890$; $d=40$: $W_x=5150$; $d=55$: $W_0=30\,800$; $d=85$: $W_0=144\,600$; $b\times h$ tại $d=65$ là "20x22", tại $d=90$ là "28x10". Web sửa thành số trong bảng vì với một rãnh then luôn có $W_0-W_x=\dfrac{\pi d^3}{32}$, và theo kích thước then tiêu chuẩn. Các ô $b\times h$ bản in để trống, web ghi theo hàng trên.
+**Ghi chú của web:** một số ô bản in ghi khác: $d=30$: $W_0=4\,070$; $d=36$: $W_0=5\,890$; $d=40$: $W_x=5\,150$; $d=55$: $W_0=30\,800$; $d=85$: $W_0=144\,600$; $b\times h$ tại $d=65$ là "20x22", tại $d=90$ là "28x10". Web sửa thành số trong bảng vì với một rãnh then luôn có $W_0-W_x=\dfrac{\pi d^3}{32}$, và theo kích thước then tiêu chuẩn. Các ô $b\times h$ bản in để trống, web ghi theo hàng trên.
 
 $k_\sigma$, $k_\tau$ là hệ số tập trung ứng suất thực tế khi uốn và xoắn, tùy theo sự thay đổi tiết diện của trục, chọn theo bảng 12.3.
 
@@ -419,7 +421,7 @@ $k_\sigma$, $k_\tau$ là hệ số tập trung ứng suất thực tế khi uố
 
 **Bảng 12.3. Trị số hệ số $k_\sigma$, $k_\tau$ theo giới hạn bền của trục (N/mm²)**
 
-| Chỗ tập trung | $r/D$ | $k_\sigma$: 500 | 800 | 1000 | $k_\tau$: 500 | 800 | 1000 |
+| Chỗ tập trung | $r/D$ | $k_\sigma$: 500 | 800 | 1 000 | $k_\tau$: 500 | 800 | 1 000 |
 | Góc lượn, $D/d=1{,}2$ | 0,02 | 2,00 | 2,24 | 2,47 | 1,40 | 1,52 | 1,62 |
 | | 0,05 | 1,64 | 1,70 | 1,75 | 1,25 | 1,28 | 1,30 |
 | | 0,10 | 1,37 | 1,42 | 1,45 | 1,12 | 1,16 | 1,18 |
@@ -431,7 +433,7 @@ $k_\sigma$, $k_\tau$ là hệ số tập trung ứng suất thực tế khi uố
 | | 0,10 | 1,58 | 1,61 | 1,57 | 1,24 | 1,32 | 1,38 |
 | Rãnh then | | 1,50 | 1,80 | 2,00 | 1,40 | 1,70 | 1,90 |
 
-**Ghi chú của web:** hàng $D/d=2{,}5$, $r/D=0{,}10$ ghi $k_\sigma$ = 1,58; 1,61; 1,57, tức giảm khi $\sigma_b$ tăng từ 800 lên 1000, ngược với mọi hàng khác. Số 1,57 có thể in nhầm, nên kiểm lại khi dùng.
+**Ghi chú của web:** hàng $D/d=2{,}5$, $r/D=0{,}10$ ghi $k_\sigma$ = 1,58; 1,61; 1,57, tức giảm khi $\sigma_b$ tăng từ 800 lên 1 000, ngược với mọi hàng khác. Số 1,57 có thể in nhầm, nên kiểm lại khi dùng.
 
 $\varepsilon_\sigma$, $\varepsilon_\tau$ là hệ số kích thước tuyệt đối ảnh hưởng đến giới hạn bền mỏi, bảng 12.4.
 
@@ -451,7 +453,7 @@ $[n]$ là hệ số an toàn cho phép, thường chọn $[n]=1{,}5\div2{,}5$, �
 ### 12.4.4. Ví dụ tính trục
 
 ::vd Ví dụ 12.1. Tính trục mang bánh răng
-Xác định kích thước của trục theo sơ đồ hình 12.10a. Trục chịu mômen xoắn $M_z=300\,000$ N·mm, lực tác dụng lên cặp bánh răng trụ răng thẳng là lực vòng $P=1500$ N, lực hướng tâm $P_r=540$ N. Vật liệu trục là thép C45 có $[\sigma]_u=55$ N/mm². Khi làm việc trục quay một chiều.
+Xác định kích thước của trục theo sơ đồ hình 12.10a. Trục chịu mômen xoắn $M_z=300\,000$ N·mm, lực tác dụng lên cặp bánh răng trụ răng thẳng là lực vòng $P=1\,500$ N, lực hướng tâm $P_r=540$ N. Vật liệu trục là thép C45 có $[\sigma]_u=55$ N/mm². Khi làm việc trục quay một chiều.
 
 [12.10a] Sơ đồ trục và lực (kích thước mm)
 
@@ -463,7 +465,7 @@ $$Y_A=\frac{540\cdot50}{150}=180\;\text{N};\qquad Y_C=540-180=360\;\text{N}$$
 
 Mặt phẳng ngang:
 
-$$X_A=\frac{1500\cdot50}{150}=500\;\text{N};\qquad X_C=1500-500=1000\;\text{N}$$
+$$X_A=\frac{1\,500\cdot50}{150}=500\;\text{N};\qquad X_C=1\,500-500=1\,000\;\text{N}$$
 
 **Bước 2. Biểu đồ nội lực** (hình 12.10b).
 
@@ -489,11 +491,11 @@ $$M_\text{tđ}=\sqrt{0{,}75}\cdot300\,000\approx259\,808\;\text{N·mm};\qquad d\
 
 [12.11] Kết cấu trục
 
-**Bước 5. Kiểm tra an toàn tại B.** Ta kiểm tra với đường kính tối thiểu 40 mm. Nếu 40 mm đã an toàn thì trục thật 50 mm càng an toàn. Tra bảng 12.2: $W_x=5510$ mm³, $W_0=11\,790$ mm³.
+**Bước 5. Kiểm tra an toàn tại B.** Ta kiểm tra với đường kính tối thiểu 40 mm. Nếu 40 mm đã an toàn thì trục thật 50 mm càng an toàn. Tra bảng 12.2: $W_x=5\,510$ mm³, $W_0=11\,790$ mm³.
 
 Trục quay nên ứng suất uốn thay đổi đối xứng; trục quay một chiều nên ứng suất xoắn thay đổi mạch động:
 
-$$\sigma_\text{bđ}=\frac{\sqrt{18\,000^2+50\,000^2}}{5510}\approx9{,}6\;\text{N/mm}^2;\qquad\sigma_\text{tb}=0$$
+$$\sigma_\text{bđ}=\frac{\sqrt{18\,000^2+50\,000^2}}{5\,510}\approx9{,}6\;\text{N/mm}^2;\qquad\sigma_\text{tb}=0$$
 
 $$\tau_\text{bđ}=\tau_\text{tb}=\frac{300\,000}{2\cdot11\,790}\approx12{,}7\;\text{N/mm}^2$$
 
@@ -505,7 +507,7 @@ $$n=\frac{14{,}3\cdot5{,}8}{\sqrt{14{,}3^2+5{,}8^2}}\approx5{,}4>[n]=1{,}5\div2{
 
 Vậy trục đảm bảo an toàn.
 
-**Ghi chú của web:** bản in dùng $W_x=5150$ mm³ (số in sai ở bảng 12.2) và ghi $\sigma_\text{bđ}=10$; $\tau_\text{bđ}=12{,}5$; $n_\sigma=13$; $n_\tau=7$; $n=6{,}2$. Web tính lại với $W_x=5510$ mm³: $300\,000/23\,580\approx12{,}7$ và $n_\tau\approx5{,}8$; kết luận an toàn không đổi. Bản in còn có câu "thép cacbon có $\sigma_b=300\div700$ N/mm² thì $\psi_\tau=1$", trái với mục trên ($\psi_\tau=0{,}1$) và chính lời giải dùng 0,1, nên web bỏ câu này.
+**Ghi chú của web:** bản in dùng $W_x=5\,150$ mm³ (số in sai ở bảng 12.2) và ghi $\sigma_\text{bđ}=10$; $\tau_\text{bđ}=12{,}5$; $n_\sigma=13$; $n_\tau=7$; $n=6{,}2$. Web tính lại với $W_x=5\,510$ mm³: $300\,000/23\,580\approx12{,}7$ và $n_\tau\approx5{,}8$; kết luận an toàn không đổi. Bản in còn có câu "thép cacbon có $\sigma_b=300\div700$ N/mm² thì $\psi_\tau=1$", trái với mục trên ($\psi_\tau=0{,}1$) và chính lời giải dùng 0,1, nên web bỏ câu này.
 ::
 
 ## 12.5. Câu hỏi ôn tập
@@ -524,14 +526,14 @@ Vậy trục đảm bảo an toàn.
 - Hình 12.10a: bản in ghi bánh răng là C và ổ phải là B, khác lời giải và hình 12.10b → web ghi bánh răng tại B, hai ổ tại A và C.
 ::`,
     bai: [
-      { ten: "Ví dụ 12.1", loai: "Tính trục mang bánh răng", hinh: "12.10a", de: String.raw`Trục chịu $M_z=300\,000$ N·mm từ bánh răng B đến đầu ra D; $P=1500$ N; $P_r=540$ N; $AB=100$ mm; $BC=50$ mm; $[\sigma]_u=55$ N/mm². Tính phản lực, mômen và đường kính tại B. (Tự làm lại ví dụ trong giáo trình.)`,
-        cau: [["$Y_A$", "N", 180, 0, "Lấy mômen quanh C trong mặt phẳng đứng.", "Y_A=\\frac{540\\cdot50}{150}=180", [[360, "Đó là $Y_C$. Gối A ở xa bánh răng hơn nên chịu ít hơn."]]], ["$X_A$", "N", 500, 0, "Lấy mômen quanh C trong mặt phẳng ngang.", "X_A=\\frac{1500\\cdot50}{150}=500", [[1000, "Đó là $X_C$."]]], ["$M_x$ tại B", "N·mm", 18000, 0, "Phản lực nhân cánh tay đòn.", "M_x=180\\cdot100=18\\,000", []], ["$M_y$ tại B", "N·mm", 50000, 0, "Phản lực nhân cánh tay đòn.", "M_y=500\\cdot100=50\\,000", []], ["$M_\\text{tđ}$ tại B", "N·mm", Math.sqrt(18000 ** 2 + 50000 ** 2 + .75 * 300000 ** 2), 0, "Thuyết bền 4, có hệ số 0,75.", "\\sqrt{18\\,000^2+50\\,000^2+0{,}75\\cdot300\\,000^2}\\approx265\\,187", [[304671, "Em dùng thuyết bền 3 (không có 0,75). Kết quả vẫn an toàn hơn, nhưng ví dụ dùng thuyết bền 4."], [368000, "Phải bình phương, cộng, rồi khai căn."]]], ["$d_B$ nhỏ nhất (chưa tăng 7%)", "mm", Math.cbrt(Math.sqrt(18000 ** 2 + 50000 ** 2 + .75 * 300000 ** 2) / 5.5), 2, "Hệ số uốn là 0,1. Đây là đường kính nhỏ nhất phải có.", "d_B\\ge\\sqrt[3]{\\frac{265\\,187}{0{,}1\\cdot55}}\\approx36{,}397\\;\\text{mm}", [[Math.cbrt(Math.sqrt(18000 ** 2 + 50000 ** 2 + .75 * 300000 ** 2) / 11), "Em dùng 0,2. Số 0,2 là của xoắn, uốn dùng 0,1."], [Math.sqrt(Math.sqrt(18000 ** 2 + 50000 ** 2 + .75 * 300000 ** 2) / 5.5), "Em khai căn bậc hai. Phải khai căn bậc ba."]], [], .01, { gh: "min" }]], ket: "Tăng 7% vì có rãnh then: $36{,}397\\cdot1{,}07\\approx38{,}945$ mm, chọn theo tiêu chuẩn $d_B=40$ mm (không nhỏ hơn số tính được)." },
-      { ten: "Bài 12.1", loai: "Lực trên hệ ba trục", hinh: "12.12", de: String.raw`Cặp bánh răng trụ răng thẳng $Z_1=18$, $Z_2=72$, $m=3$ mm. Cặp bánh răng trụ răng nghiêng $Z_3=20$, $Z_4=100$, $m_n=3$ mm, $\beta=9^\circ26'$. Trục I truyền $N_I=4{,}8$ kW, $n_I=1460$ vòng/phút. Bỏ qua mất mát, góc ăn khớp 20°. Xác định tốc độ các trục và lực tác dụng lên các bánh răng.<br>**Ghi chú của web:** trong bản in, lời đề nói cặp 1 răng thẳng, cặp 2 răng nghiêng nhưng hình 9.12 vẽ ngược lại; web theo lời đề.`,
-        cau: [["$n_\\text{II}$", "vòng/phút", 365, 0, "Chia cho tỉ số răng.", "n_\\text{II}=\\frac{1460\\cdot18}{72}=365", []], ["$n_\\text{III}$", "vòng/phút", 73, 0, "Chia tiếp cho $Z_4/Z_3=5$.", "n_\\text{III}=\\frac{365\\cdot20}{100}=73", []], ["$M_\\text{I}$", "N·mm", 31397, 0, "$M=9\\,550\\,000N/n$.", "M_\\text{I}=\\frac{9\\,550\\,000\\cdot4{,}8}{1460}\\approx31\\,397", []], ["$P_1$ (lực vòng cặp thẳng)", "N", 1162.9, 0, "$d_1=mZ_1=54$ mm.", "P_1=\\frac{2\\cdot31\\,397}{54}\\approx1163", [[581.4, "Quên nhân 2."]]], ["$P_{r1}$", "N", 423.2, 0, "Răng thẳng: $P_r=P\\,\\operatorname{tg}20^\\circ$.", "P_{r1}=1163\\cdot\\operatorname{tg}20^\\circ\\approx423", []], ["$M_\\text{II}$", "N·mm", 125589, 0, "Trục II quay chậm hơn 4 lần nên mômen lớn hơn 4 lần.", "M_\\text{II}=\\frac{9\\,550\\,000\\cdot4{,}8}{365}\\approx125\\,589", []], ["$P_3$ (lực vòng cặp nghiêng)", "N", 4129.7, 0, "$d_3=\\dfrac{m_nZ_3}{\\cos\\beta}=60{,}8$ mm.", "P_3=\\frac{2\\cdot125\\,589}{60{,}82}\\approx4130", [[4186.3, "Đường kính răng nghiêng phải chia cho $\\cos\\beta$."]]], ["$P_{r3}$", "N", 1523.7, 0, "Răng nghiêng: chia thêm $\\cos\\beta$.", "P_{r3}=\\frac{4130\\cdot\\operatorname{tg}20^\\circ}{\\cos9^\\circ26'}\\approx1524", []], ["$P_{a3}$", "N", 686.1, 0, "Lực dọc trục.", "P_{a3}=4130\\cdot\\operatorname{tg}9^\\circ26'\\approx686", []]], ket: "<b>Ghi chú của web:</b> đáp số bản in ghi \"$n_I=365$ v/ph\", có thể in nhầm; 365 vòng/phút là tốc độ trục II ($n_I=1460$ vòng/phút là dữ kiện)." },
-      { ten: "Bài 12.2", loai: "Kiểm tra an toàn", hinh: "12.13", de: String.raw`Trục thép C45 ($\sigma_{-1}=240$, $\tau_{-1}=150$ N/mm²) mang bánh răng trụ răng nghiêng $Z=27$, $m_n=4$ mm, $\beta=12^\circ10'$, truyền 10 kW, quay **hai chiều** với $n=1460$ vòng/phút. Kiểm tra an toàn tại mặt cắt 1–1 (⌀50, lắp bánh răng) và 2–2 (⌀40, đầu trục). Lấy $k_\sigma=1{,}5$; $k_\tau=1{,}4$; $W_x$, $W_0$, $\varepsilon$ tra bảng.<br>**Ghi chú của web:** đề trên web khác bản in: hình 9.13 bản in ghi các mặt cắt A-A, B-B, C-C, không cho đường kính đầu trục; web đặt mặt cắt 1–1 tại chỗ lắp bánh răng ⌀50, mặt cắt 2–2 tại đầu trục ⌀40 và cho thêm $k_\sigma$, $k_\tau$ để có đáp số.`,
-        cau: [["$M_z$", "N·mm", 65411, 0, "$M=9\\,550\\,000N/n$.", "M_z=\\frac{9\\,550\\,000\\cdot10}{1460}\\approx65\\,411", []], ["$P$", "N", 1184.1, 0, "$d=\\dfrac{4\\cdot27}{\\cos12^\\circ10'}=110{,}5$ mm.", "P=\\frac{2\\cdot65\\,411}{110{,}5}\\approx1184", []], ["$P_r$", "N", 440.9, 0, "Răng nghiêng chia $\\cos\\beta$.", "P_r=\\frac{1184\\,\\operatorname{tg}20^\\circ}{\\cos12^\\circ10'}\\approx441", []], ["$P_a$", "N", 255.3, 0, "Lực dọc trục.", "P_a=1184\\,\\operatorname{tg}12^\\circ10'\\approx255", []], ["$M_u$ tại 1–1", "N·mm", 39034, 0, "Ngang: $592{,}05\\cdot57\\approx33\\,747$. Đứng: $220{,}44\\cdot57\\approx12\\,565$, cộng phần do lực dọc trục $\\dfrac{255{,}29\\cdot110{,}48}{4}\\approx7051$, được $\\approx19\\,616$.", "M_u=\\sqrt{33\\,747^2+19\\,616^2}\\approx39\\,034", [[36010, "Em quên mômen do lực dọc trục $P_a$ gây ra."]]], ["$n$ tại 1–1", "", 21.1, 1, "Quay hai chiều: $\\tau_\\text{bđ}=M_z/W_0$, $\\tau_\\text{tb}=0$.", "n_\\sigma=\\frac{240}{\\frac{1{,}5}{0{,}81}\\cdot3{,}67}\\approx35{,}4;\\;n_\\tau=\\frac{150}{\\frac{1{,}4}{0{,}7}\\cdot2{,}86}\\approx26{,}3;\\;n\\approx21{,}1", [], [], .02], ["$n$ tại 2–2", "", 14.1, 1, "Ở đầu trục chỉ có xoắn nên $n=n_\\tau$.", "\\tau_\\text{bđ}=\\frac{65\\,411}{11\\,790}\\approx5{,}55;\\;n=\\frac{150}{\\frac{1{,}4}{0{,}73}\\cdot5{,}55}\\approx14{,}1", [[28.2, "Quay hai chiều thì không chia đôi ứng suất xoắn."], [26.8, "Quay hai chiều thì không chia đôi ứng suất xoắn."]], [], .02]], ket: "Cả hai mặt cắt có $n$ lớn hơn $[n]=1{,}5\\div2{,}5$ nhiều: thỏa điều kiện hệ số an toàn." },
-      { ten: "Bài 12.3", loai: "Trục bánh răng nón", hinh: "12.14", de: String.raw`Trục vào của hộp giảm tốc bánh răng nón răng thẳng truyền $N=9$ kW, $n=960$ vòng/phút. Đường kính trung bình bánh nón $d_\text{tb}=91$ mm; $P=2000$ N; $P_r=690$ N; $P_a=280$ N. Vật liệu C45, $[\sigma]_u=55$ N/mm². Tính gần đúng đường kính trục tại ổ B và tại bánh răng (thuyết bền 4).`,
-        cau: [["$M_z$", "N·mm", 89531, 0, "$M=9\\,550\\,000N/n$.", "M_z=\\frac{9\\,550\\,000\\cdot9}{960}\\approx89\\,531", []], ["$M_y$ tại B (do $P$)", "N·mm", 120000, 0, "Bánh răng nằm ngoài ổ, cánh tay đòn 60 mm.", "M_y=2000\\cdot60=120\\,000", [[180000, "Cánh tay đòn tính từ B là 60 mm, không phải 90."]]], ["$M_x$ tại B (do $P_r$, $P_a$)", "N·mm", 28660, 0, "$P_a$ đặt cách tâm $d_\\text{tb}/2$ nên gây mômen ngược chiều với $P_r$.", "M_x=690\\cdot60-280\\cdot\\frac{91}{2}=28\\,660", [[41400, "Em quên mômen của $P_a$."], [54140, "$P_a$ gây mômen ngược chiều $P_r$, phải trừ."]]], ["$M_\\text{tđ}$ tại B", "N·mm", 145716, 0, "Thuyết bền 4.", "\\sqrt{28\\,660^2+120\\,000^2+0{,}75\\cdot89\\,531^2}\\approx145\\,716", []], ["$d_B$ nhỏ nhất", "mm", Math.cbrt(Math.sqrt(28660 ** 2 + 120000 ** 2 + .75 * (9550000 * 9 / 960) ** 2) / 5.5), 2, "Hệ số uốn 0,1, khai căn bậc ba. Đây là đường kính nhỏ nhất.", "d_B\\ge\\sqrt[3]{\\frac{145\\,716}{0{,}1\\cdot55}}\\approx29{,}811", [[Math.cbrt(Math.sqrt(28660 ** 2 + 120000 ** 2 + .75 * (9550000 * 9 / 960) ** 2) / 11), "Uốn dùng 0,1, không phải 0,2."]], [], .01, { gh: "min" }], ["$d$ nhỏ nhất tại bánh răng", "mm", Math.cbrt(Math.sqrt(12740 ** 2 + .75 * (9550000 * 9 / 960) ** 2) / 5.5), 2, "Tại đây chỉ còn mômen uốn do $P_a$: $M_x=280\\cdot45{,}5=12\\,740$ N·mm, và $M_z$.", "M_\\text{tđ}=\\sqrt{12\\,740^2+0{,}75\\cdot89\\,531^2}\\approx78\\,576;\\;d\\ge\\sqrt[3]{\\frac{78\\,576}{0{,}1\\cdot55}}\\approx24{,}265", [], [], .01, { gh: "min" }]], ket: "Ổ A và B chọn cùng 30 mm (đường kính trong ổ lăn tiêu chuẩn, không nhỏ hơn 29,811 mm). Chỗ lắp bánh răng có rãnh then: $24{,}265\\cdot1{,}07\\approx25{,}96$ mm, chọn 26 mm." },
+      { ten: "Ví dụ 12.1", loai: "Tính trục mang bánh răng", hinh: "12.10a", de: String.raw`Trục chịu $M_z=300\,000$ N·mm từ bánh răng B đến đầu ra D; $P=1\,500$ N; $P_r=540$ N; $AB=100$ mm; $BC=50$ mm; $[\sigma]_u=55$ N/mm². Tính phản lực, mômen và đường kính tại B. (Tự làm lại ví dụ trong giáo trình.)`,
+        cau: [["$Y_A$", "N", 180, 0, "Lấy mômen quanh C trong mặt phẳng đứng.", "Y_A=\\frac{540\\cdot50}{150}=180", [[360, "Đó là $Y_C$. Gối A ở xa bánh răng hơn nên chịu ít hơn."]]], ["$X_A$", "N", 500, 0, "Lấy mômen quanh C trong mặt phẳng ngang.", "X_A=\\frac{1\\,500\\cdot50}{150}=500", [[1000, "Đó là $X_C$."]]], ["$M_x$ tại B", "N·mm", 18000, 0, "Phản lực nhân cánh tay đòn.", "M_x=180\\cdot100=18\\,000", []], ["$M_y$ tại B", "N·mm", 50000, 0, "Phản lực nhân cánh tay đòn.", "M_y=500\\cdot100=50\\,000", []], ["$M_\\text{tđ}$ tại B", "N·mm", Math.sqrt(18000 ** 2 + 50000 ** 2 + .75 * 300000 ** 2), 0, "Thuyết bền 4, có hệ số 0,75.", "\\sqrt{18\\,000^2+50\\,000^2+0{,}75\\cdot300\\,000^2}\\approx265\\,187", [[304671, "Em dùng thuyết bền 3 (không có 0,75). Kết quả vẫn an toàn hơn, nhưng ví dụ dùng thuyết bền 4."], [368000, "Phải bình phương, cộng, rồi khai căn."]]], ["$d_B$ nhỏ nhất (chưa tăng 7%)", "mm", Math.cbrt(Math.sqrt(18000 ** 2 + 50000 ** 2 + .75 * 300000 ** 2) / 5.5), 2, "Hệ số uốn là 0,1. Đây là đường kính nhỏ nhất phải có.", "d_B\\ge\\sqrt[3]{\\frac{265\\,187}{0{,}1\\cdot55}}\\approx36{,}397\\;\\text{mm}", [[Math.cbrt(Math.sqrt(18000 ** 2 + 50000 ** 2 + .75 * 300000 ** 2) / 11), "Em dùng 0,2. Số 0,2 là của xoắn, uốn dùng 0,1."], [Math.sqrt(Math.sqrt(18000 ** 2 + 50000 ** 2 + .75 * 300000 ** 2) / 5.5), "Em khai căn bậc hai. Phải khai căn bậc ba."]], [], .01, { gh: "min" }]], ket: "Tăng 7% vì có rãnh then: $36{,}397\\cdot1{,}07\\approx38{,}945$ mm, chọn theo tiêu chuẩn $d_B=40$ mm (không nhỏ hơn số tính được)." },
+      { ten: "Bài 12.1", loai: "Lực trên hệ ba trục", hinh: "12.12", de: String.raw`Cặp bánh răng trụ răng thẳng $Z_1=18$, $Z_2=72$, $m=3$ mm. Cặp bánh răng trụ răng nghiêng $Z_3=20$, $Z_4=100$, $m_n=3$ mm, $\beta=9^\circ26'$. Trục I truyền $N_I=4{,}8$ kW, $n_I=1\,460$ vòng/phút. Bỏ qua mất mát, góc ăn khớp 20°. Xác định tốc độ các trục và lực tác dụng lên các bánh răng.<br>**Ghi chú của web:** trong bản in, lời đề nói cặp 1 răng thẳng, cặp 2 răng nghiêng nhưng hình 9.12 vẽ ngược lại; web theo lời đề.`,
+        cau: [["$n_\\text{II}$", "vòng/phút", 365, 0, "Chia cho tỉ số răng.", "n_\\text{II}=\\frac{1\\,460\\cdot18}{72}=365", []], ["$n_\\text{III}$", "vòng/phút", 73, 0, "Chia tiếp cho $Z_4/Z_3=5$.", "n_\\text{III}=\\frac{365\\cdot20}{100}=73", []], ["$M_\\text{I}$", "N·mm", 31397, 0, "$M=9\\,550\\,000N/n$.", "M_\\text{I}=\\frac{9\\,550\\,000\\cdot4{,}8}{1\\,460}\\approx31\\,397", []], ["$P_1$ (lực vòng cặp thẳng)", "N", 1162.9, 0, "$d_1=mZ_1=54$ mm.", "P_1=\\frac{2\\cdot31\\,397}{54}\\approx1\\,163", [[581.4, "Quên nhân 2."]]], ["$P_{r1}$", "N", 423.2, 0, "Răng thẳng: $P_r=P\\,\\operatorname{tg}20^\\circ$.", "P_{r1}=1\\,163\\cdot\\operatorname{tg}20^\\circ\\approx423", []], ["$M_\\text{II}$", "N·mm", 125589, 0, "Trục II quay chậm hơn 4 lần nên mômen lớn hơn 4 lần.", "M_\\text{II}=\\frac{9\\,550\\,000\\cdot4{,}8}{365}\\approx125\\,589", []], ["$P_3$ (lực vòng cặp nghiêng)", "N", 4129.7, 0, "$d_3=\\dfrac{m_nZ_3}{\\cos\\beta}=60{,}8$ mm.", "P_3=\\frac{2\\cdot125\\,589}{60{,}82}\\approx4\\,130", [[4186.3, "Đường kính răng nghiêng phải chia cho $\\cos\\beta$."]]], ["$P_{r3}$", "N", 1523.7, 0, "Răng nghiêng: chia thêm $\\cos\\beta$.", "P_{r3}=\\frac{4\\,130\\cdot\\operatorname{tg}20^\\circ}{\\cos9^\\circ26'}\\approx1\\,524", []], ["$P_{a3}$", "N", 686.1, 0, "Lực dọc trục.", "P_{a3}=4\\,130\\cdot\\operatorname{tg}9^\\circ26'\\approx686", []]], ket: "<b>Ghi chú của web:</b> đáp số bản in ghi \"$n_I=365$ v/ph\", có thể in nhầm; 365 vòng/phút là tốc độ trục II ($n_I=1\\,460$ vòng/phút là dữ kiện)." },
+      { ten: "Bài 12.2", loai: "Kiểm tra an toàn", hinh: "12.13", de: String.raw`Trục thép C45 ($\sigma_{-1}=240$, $\tau_{-1}=150$ N/mm²) mang bánh răng trụ răng nghiêng $Z=27$, $m_n=4$ mm, $\beta=12^\circ10'$, truyền 10 kW, quay **hai chiều** với $n=1\,460$ vòng/phút. Kiểm tra an toàn tại mặt cắt 1–1 (⌀50, lắp bánh răng) và 2–2 (⌀40, đầu trục). Lấy $k_\sigma=1{,}5$; $k_\tau=1{,}4$; $W_x$, $W_0$, $\varepsilon$ tra bảng.<br>**Ghi chú của web:** đề trên web khác bản in: hình 9.13 bản in ghi các mặt cắt A-A, B-B, C-C, không cho đường kính đầu trục; web đặt mặt cắt 1–1 tại chỗ lắp bánh răng ⌀50, mặt cắt 2–2 tại đầu trục ⌀40 và cho thêm $k_\sigma$, $k_\tau$ để có đáp số.`,
+        cau: [["$M_z$", "N·mm", 65411, 0, "$M=9\\,550\\,000N/n$.", "M_z=\\frac{9\\,550\\,000\\cdot10}{1\\,460}\\approx65\\,411", []], ["$P$", "N", 1184.1, 0, "$d=\\dfrac{4\\cdot27}{\\cos12^\\circ10'}=110{,}5$ mm.", "P=\\frac{2\\cdot65\\,411}{110{,}5}\\approx1\\,184", []], ["$P_r$", "N", 440.9, 0, "Răng nghiêng chia $\\cos\\beta$.", "P_r=\\frac{1\\,184\\,\\operatorname{tg}20^\\circ}{\\cos12^\\circ10'}\\approx441", []], ["$P_a$", "N", 255.3, 0, "Lực dọc trục.", "P_a=1\\,184\\,\\operatorname{tg}12^\\circ10'\\approx255", []], ["$M_u$ tại 1–1", "N·mm", 39034, 0, "Ngang: $592{,}05\\cdot57\\approx33\\,747$. Đứng: $220{,}44\\cdot57\\approx12\\,565$, cộng phần do lực dọc trục $\\dfrac{255{,}29\\cdot110{,}48}{4}\\approx7\\,051$, được $\\approx19\\,616$.", "M_u=\\sqrt{33\\,747^2+19\\,616^2}\\approx39\\,034", [[36010, "Em quên mômen do lực dọc trục $P_a$ gây ra."]]], ["$n$ tại 1–1", "", 21.1, 1, "Quay hai chiều: $\\tau_\\text{bđ}=M_z/W_0$, $\\tau_\\text{tb}=0$.", "n_\\sigma=\\frac{240}{\\frac{1{,}5}{0{,}81}\\cdot3{,}67}\\approx35{,}4;\\;n_\\tau=\\frac{150}{\\frac{1{,}4}{0{,}7}\\cdot2{,}86}\\approx26{,}3;\\;n\\approx21{,}1", [], [], .02], ["$n$ tại 2–2", "", 14.1, 1, "Ở đầu trục chỉ có xoắn nên $n=n_\\tau$.", "\\tau_\\text{bđ}=\\frac{65\\,411}{11\\,790}\\approx5{,}55;\\;n=\\frac{150}{\\frac{1{,}4}{0{,}73}\\cdot5{,}55}\\approx14{,}1", [[28.2, "Quay hai chiều thì không chia đôi ứng suất xoắn."], [26.8, "Quay hai chiều thì không chia đôi ứng suất xoắn."]], [], .02]], ket: "Cả hai mặt cắt có $n$ lớn hơn $[n]=1{,}5\\div2{,}5$ nhiều: thỏa điều kiện hệ số an toàn." },
+      { ten: "Bài 12.3", loai: "Trục bánh răng nón", hinh: "12.14", de: String.raw`Trục vào của hộp giảm tốc bánh răng nón răng thẳng truyền $N=9$ kW, $n=960$ vòng/phút. Đường kính trung bình bánh nón $d_\text{tb}=91$ mm; $P=2\,000$ N; $P_r=690$ N; $P_a=280$ N. Vật liệu C45, $[\sigma]_u=55$ N/mm². Tính gần đúng đường kính trục tại ổ B và tại bánh răng (thuyết bền 4).`,
+        cau: [["$M_z$", "N·mm", 89531, 0, "$M=9\\,550\\,000N/n$.", "M_z=\\frac{9\\,550\\,000\\cdot9}{960}\\approx89\\,531", []], ["$M_y$ tại B (do $P$)", "N·mm", 120000, 0, "Bánh răng nằm ngoài ổ, cánh tay đòn 60 mm.", "M_y=2\\,000\\cdot60=120\\,000", [[180000, "Cánh tay đòn tính từ B là 60 mm, không phải 90."]]], ["$M_x$ tại B (do $P_r$, $P_a$)", "N·mm", 28660, 0, "$P_a$ đặt cách tâm $d_\\text{tb}/2$ nên gây mômen ngược chiều với $P_r$.", "M_x=690\\cdot60-280\\cdot\\frac{91}{2}=28\\,660", [[41400, "Em quên mômen của $P_a$."], [54140, "$P_a$ gây mômen ngược chiều $P_r$, phải trừ."]]], ["$M_\\text{tđ}$ tại B", "N·mm", 145716, 0, "Thuyết bền 4.", "\\sqrt{28\\,660^2+120\\,000^2+0{,}75\\cdot89\\,531^2}\\approx145\\,716", []], ["$d_B$ nhỏ nhất", "mm", Math.cbrt(Math.sqrt(28660 ** 2 + 120000 ** 2 + .75 * (9550000 * 9 / 960) ** 2) / 5.5), 2, "Hệ số uốn 0,1, khai căn bậc ba. Đây là đường kính nhỏ nhất.", "d_B\\ge\\sqrt[3]{\\frac{145\\,716}{0{,}1\\cdot55}}\\approx29{,}811", [[Math.cbrt(Math.sqrt(28660 ** 2 + 120000 ** 2 + .75 * (9550000 * 9 / 960) ** 2) / 11), "Uốn dùng 0,1, không phải 0,2."]], [], .01, { gh: "min" }], ["$d$ nhỏ nhất tại bánh răng", "mm", Math.cbrt(Math.sqrt(12740 ** 2 + .75 * (9550000 * 9 / 960) ** 2) / 5.5), 2, "Tại đây chỉ còn mômen uốn do $P_a$: $M_x=280\\cdot45{,}5=12\\,740$ N·mm, và $M_z$.", "M_\\text{tđ}=\\sqrt{12\\,740^2+0{,}75\\cdot89\\,531^2}\\approx78\\,576;\\;d\\ge\\sqrt[3]{\\frac{78\\,576}{0{,}1\\cdot55}}\\approx24{,}265", [], [], .01, { gh: "min" }]], ket: "Ổ A và B chọn cùng 30 mm (đường kính trong ổ lăn tiêu chuẩn, không nhỏ hơn 29,811 mm). Chỗ lắp bánh răng có rãnh then: $24{,}265\\cdot1{,}07\\approx25{,}96$ mm, chọn 26 mm." },
     ],
     tn: String.raw`? Theo dạng đường tâm trục thì trục được chia thành:
 + Trục thẳng và trục khuỷu | Đúng. Trục khuỷu có đường tâm gấp khúc.
@@ -600,7 +602,7 @@ Vậy trục đảm bảo an toàn.
 - Bất kỳ | Có quy luật rõ ràng.`,
     tra: {
       ct: String.raw`Mômen xoắn | M_z=\frac{9\,550\,000\,N}{n} | N·mm; $N$: kW; $n$: vòng/phút
-Đường kính sơ bộ | d\ge C\sqrt[3]{\frac Nn} | mm, $C=100\div130$ hoặc $150\div170$
+Đường kính sơ bộ | d\ge C\sqrt[3]{\frac Nn} | mm, $C=100\div130$ hoặc $150\div170$ (số làm tròn của giáo trình; tính đúng $\approx111\div117$ hoặc $134\div168$)
 Đường kính theo xoắn | d\ge\sqrt[3]{\frac{M_z}{0{,}2[\tau]}} | mm
 Mômen tương đương (thuyết bền 4) | M_\text{tđ}=\sqrt{M_x^2+M_y^2+0{,}75M_z^2} | N·mm
 Mômen tương đương (thuyết bền 3) | M_\text{tđ}=\sqrt{M_x^2+M_y^2+M_z^2} | N·mm
@@ -614,7 +616,7 @@ Hệ số an toàn khi xoắn | n_\tau=\frac{\tau_{-1}}{\frac{k_\tau}{\varepsilo
 
 ## $[\sigma]_u$ khi trục quay (N/mm²)
 
-| $\sigma_b$ | 400 | 500 | 600 | 700 | 800 | 1000 |
+| $\sigma_b$ | 400 | 500 | 600 | 700 | 800 | 1 000 |
 | $[\sigma]_u$ | 40 | 45 | 55 | 65 | 75 | 90 |
 
 ## Ứng suất khi kiểm tra mỏi

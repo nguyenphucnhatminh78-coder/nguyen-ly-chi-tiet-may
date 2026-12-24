@@ -143,7 +143,7 @@
     kiemTra: { tqct, bon, culit, v21, v23, v24, v25, b1, b2, b3, sang, b5, b6, bao, dap },
     so: 2, ten: "Động học cơ cấu", hoi: "Tay quay quay đều, con trượt chạy nhanh hay chậm?",
     hinh: {
-      may: V => V.khung(620, 480, "Máy bào ngang: tay quay, con trượt, thanh lắc, đầu bào", m => V.anh("hinh/c2/baongang.webp", 40, 0, 560, 472) + V.nhan(411, 194, 500, 230, "con trượt B") + V.nhan(300, 190, 200, 210, "bánh răng mang tay quay", "end").replace("bánh răng mang tay quay", "tay quay AB") + V.nhan(416, 150, 500, 150, "thanh lắc CD") + V.nhan(448, 66, 500, 96, "thanh DE") + V.nhan(230, 32, 210, 100, "đầu bào", "middle") + V.nhan(116, 96, 110, 140, "dao", "middle") + V.nhan(364, 388, 470, 380, "gối C")),
+      may: V => V.khung(620, 480, "Máy bào ngang: tay quay, con trượt, thanh lắc, đầu bào", m => V.anh("hinh/c2/baongang.webp", 40, 0, 560, 472) + V.nhan(411, 194, 500, 230, "con trượt B") + V.nhan(300, 190, 200, 210, "bánh răng mang tay quay", "end").replace("bánh răng mang tay quay", "tay quay AB") + V.nhan(416, 150, 500, 150, "thanh lắc CD") + V.nhan(448, 66, 500, 96, "thanh DE") + V.nhan(230, 32, 210, 100, "đầu bào", "middle") + V.nhan(116, 96, 110, 140, "dao", "middle") + V.nhan(364, 388, 500, 352, "gối C")),
       "2.1": V => V.khung(420, 180, "Cơ cấu tay quay con trượt có điểm M giữa thanh truyền", m => { const f = T_(50, 134, .38), q = v21(66 * D), M = f(cong(q.B, tru(q.C, q.B), .5)); return veTQ(V, m, q, f) + V.C(...M, 4, { f: V.M.tg, s: V.M.tg }) + V.T(M[0] - 4, M[1] + 22, "M", { i: 1 }); }),
       "2.2": viTri,
       "2.3": V => V.khung(430, 190, "Cơ cấu bốn khâu bản lề", m => { const f = T_(60, 150, .42); return ve4(V, m, bon(200, 700, 300, [720, 0], 66 * D, 1), f); }),
@@ -204,7 +204,7 @@
             s0 += lt > 44 ? N.the(cong(A, tru(B, A), .5), 1, M.dan) : N.dat(cong(cong(A, tru(B, A), .5), [-(B[1] - A[1]) / lt * 13, (B[0] - A[0]) / lt * 13]), 1, { c: M.dan, b: 1 });
             return s0 + (dong ? N.dat([A[0] - 30, A[1] + 19], "A", { i: 1 }) + N.dat(cong(B, tru(B, A), 17 / lt), "B", { i: 1 }) + N.dat([C[0] + 28, C[1] - 15], 3, { c: M.bd, b: 1 }) + N.dat([C[0] + 4, C[1] - 21], "C", { i: 1 })
               : N.chon(A, "A", { i: 1 }, PI * .8, 18) + N.chon(B, "B", { i: 1 }, go(B, A)) + N.chon(C, "C", { i: 1 }, -PI / 2, 21) + N.chon(C, 3, { c: M.bd, b: 1 }, -PI / 4, 28)); };
-          if (b === 0) { // họa đồ vị trí: tỷ lệ tự co để con trượt không ra khỏi khung
+          if (b === 0) { // họa đồ vị trí: tỉ lệ tự co để con trượt không ra khỏi khung
             const k = Math.min(.27, 220 / (v.r + v.l)), f = T_(90, 140, k), a = t * 1.4, q = tqct(v.r, v.l, a, 1); let d = "", dd = []; for (let i = 0; i <= 60; i++) { const z = tqct(v.r, v.l, i * PI / 30, 1), P = f(cong(z.B, tru(z.C, z.B), .5)); dd.push(P); d += (i ? "L" : "M") + V.S(P); }
             const M1 = f(cong(q.B, tru(q.C, q.B), .5)), x1 = 90 + (v.l - v.r) * k, x2 = 90 + (v.l + v.r) * k; N.net(dd, 1); N.net([[x1, 140], [x2, 140]], 3); N.cung([90, 140], v.r * k, 0, 2 * PI, 24, 1);
             return V.C(90, 140, v.r * k, { s: M.dan, d: "7 5" }) + V.L(d, { s: M.tg, d: "7 5", w: 2 }) + V.L(`M${V.f(x1)} 140H${V.f(x2)}`, { s: M.bd, w: 6, o: .35 }) + tq(q, f, 1) + V.C(...M1, 4.5, { f: M.tg, s: M.tg }) + (() => { const B1 = f(q.B), C1 = f(q.C), l = Math.hypot(C1[0] - B1[0], C1[1] - B1[1]), n = [(C1[1] - B1[1]) / l, -(C1[0] - B1[0]) / l], s1 = n[1] > 0 ? -1 : 1; return N.dat([M1[0] + s1 * 15 * n[0], M1[1] + s1 * 15 * n[1]], "M", { i: 1 }); })() + T(180, 274, `con trượt chạy một đoạn 2 · AB = ${2 * v.r} mm`, { z: 13 }); }
@@ -233,7 +233,7 @@
 - **C** chạy qua lại trên đường thẳng.
 - **M**, giữa thanh BC, vẽ ra hình trứng.
 
-Đường mà một điểm vẽ ra gọi là **quỹ đạo**. Trên giấy, em vẽ thu nhỏ theo **tỷ lệ xích**:
+Đường mà một điểm vẽ ra gọi là **quỹ đạo**. Trên giấy, em vẽ thu nhỏ theo **tỉ lệ xích**:
 
 $$\mu_l=\frac{\text{chiều dài thật (m)}}{\text{chiều dài vẽ (mm)}}$$`, hoi: ["Tăng chiều dài thanh truyền BC thì hành trình con trượt thay đổi thế nào?", ["Dài ra", 0, "Em kéo thử BC: đoạn tô xanh dương (hành trình con trượt) chỉ dời chỗ, không dài thêm."], ["Không đổi", 1, "Đúng. Với cơ cấu không lệch tâm như hình, hành trình bằng 2 lần AB."]], so: v => [`2\\cdot AB=2\\cdot ${v.r}=${2 * v.r}\\ \\mathrm{mm}`] },
         { ten: "Vận tốc điểm quay", keo: ["r", "w", "a"], bai: String.raw`Điểm B quay quanh A. Vận tốc của nó:
@@ -254,7 +254,7 @@ Vẽ trên giấy, 4 nét:
 2. Từ **b** kẻ đường vuông góc BC.
 3. Từ **p** kẻ đường ngang (vì C chỉ chạy ngang).
 4. Hai đường cắt nhau tại **c**. Đoạn **$pc$** là $\vec v_C$ (nét đậm), đoạn **$bc$** là $\vec v_{CB}$ (nét đứt).`, hoi: ["Vì sao $\\vec v_{CB}$ vuông góc với BC?", ["Vì C quay quanh B", 1, "Đúng. Quay thì vận tốc luôn vuông góc bán kính."], ["Vì C trượt dọc BC", 0, "Thanh BC cứng, C không thể chạy dọc theo nó."]], so: (v, r) => ["\\vec v_C=\\vec v_B+\\vec v_{CB}"] },
-        { ten: "Đo ra vận tốc thật", keo: ["a", "w", "r", "l"], bai: String.raw`Vẽ $pb$ dài tùy ý, ví dụ 20 mm. Tỷ lệ xích của họa đồ:
+        { ten: "Đo ra vận tốc thật", keo: ["a", "w", "r", "l"], bai: String.raw`Vẽ $pb$ dài tùy ý, ví dụ 20 mm. Tỉ lệ xích của họa đồ:
 
 $$\mu_v=\frac{v_B}{pb}$$
 
@@ -319,17 +319,17 @@ Hình vẽ biểu diễn vị trí các khâu ứng với từng vị trí của
 
 Khi cơ cấu chuyển động, mỗi điểm trên khâu vẽ nên một đường thẳng hoặc đường cong. Đường đó được gọi là **quỹ đạo** của điểm.
 
-#### b) Tỷ lệ xích của họa đồ vị trí
+#### b) Tỉ lệ xích của họa đồ vị trí
 
-Giả sử chiều dài thật của khâu AB là $l_{AB}$ (m), được biểu diễn bằng đoạn AB (mm) trên họa đồ, thì **tỷ lệ xích** $\mu_l$ là:
+Giả sử chiều dài thật của khâu AB là $l_{AB}$ (m), được biểu diễn bằng đoạn AB (mm) trên họa đồ, thì **tỉ lệ xích** $\mu_l$ là:
 
 $$\mu_l=\frac{l_{AB}}{AB}\quad\left(\frac{\mathrm{m}}{\mathrm{mm}}\right)\tag{2.1}$$
 
-Tỷ lệ xích được chọn sao cho họa đồ rõ ràng và phù hợp với khổ giấy. Một số giá trị thường chọn:
+Tỉ lệ xích được chọn sao cho họa đồ rõ ràng và phù hợp với khổ giấy. Một số giá trị thường chọn:
 
-| 1:1 | 1:10 | 1:100 | 1:1000 | 1:10 000 |
-| 1:2 | 1:20 | 1:200 | 1:2000 | 1:20 000 |
-| 1:5 | 1:50 | 1:500 | 1:5000 | 1:50 000 |
+| 1:1 | 1:10 | 1:100 | 1:1 000 | 1:10 000 |
+| 1:2 | 1:20 | 1:200 | 1:2 000 | 1:20 000 |
+| 1:5 | 1:50 | 1:500 | 1:5 000 | 1:50 000 |
 
 #### c) Một số ví dụ
 
@@ -419,11 +419,11 @@ $$\vec v_{B2}=\vec v_{B1}+\vec v_{B2B1}\tag{2.6}$$
 
 Ở đây khâu 2 trượt đối với khâu 1 theo phương AB, do đó $\vec v_{B2B1}\parallel AB$.
 
-**Tỷ lệ xích của họa đồ vận tốc:**
+**Tỉ lệ xích của họa đồ vận tốc:**
 
 $$\mu_v=\frac{\text{vận tốc thật}}{\text{độ dài vectơ biểu diễn vận tốc}}\tag{2.7}$$
 
-Tùy theo khổ giấy vẽ, giá trị thật của vận tốc và cách bố trí hình vẽ mà chọn tỷ lệ xích thích hợp.
+Tùy theo khổ giấy vẽ, giá trị thật của vận tốc và cách bố trí hình vẽ mà chọn tỉ lệ xích thích hợp.
 
 #### c) Nguyên lý đồng dạng của họa đồ vận tốc
 
@@ -462,7 +462,7 @@ $$\vec v_C=\vec v_B+\vec v_{CB}$$
 Trong đó $\vec v_{CB}\perp BC$, còn $\vec v_C$ nằm ngang vì C là con trượt. Trình tự vẽ:
 
 1. Gọi p là gốc của họa đồ vận tốc.
-2. Từ p vẽ vectơ $pb$ dài 20 mm (chọn tùy ý cho vừa giấy), vuông góc AB, biểu diễn $\vec v_B$. Tỷ lệ xích: $\mu_v=\dfrac{v_B}{pb}=\dfrac{500}{20}=25$.
+2. Từ p vẽ vectơ $pb$ dài 20 mm (chọn tùy ý cho vừa giấy), vuông góc AB, biểu diễn $\vec v_B$. Tỉ lệ xích: $\mu_v=\dfrac{v_B}{pb}=\dfrac{500}{20}=25$.
 3. Từ b vẽ đường thẳng α vuông góc BC biểu diễn phương của $\vec v_{CB}$.
 4. Từ p vẽ đường thẳng β nằm ngang biểu diễn phương của $\vec v_C$.
 5. Hai đường α và β giao nhau tại c.
@@ -489,7 +489,7 @@ $$v_B=\omega\cdot AB=2\cdot20=40\ \mathrm{cm/s}=400\ \mathrm{mm/s},\qquad\vec v_
 
 Khâu 2 song phẳng: $\vec v_C=\vec v_B+\vec v_{CB}$ với $\vec v_{CB}\perp BC$. Điểm C còn thuộc khâu 3 quay quanh D nên $\vec v_C\perp CD$.
 
-Vẽ $pb=20$ mm vuông góc AB, tỷ lệ xích $\mu_v=\dfrac{400}{20}=20$. Từ b kẻ $\alpha\perp BC$, từ p kẻ $\beta\perp CD$, giao điểm là c.
+Vẽ $pb=20$ mm vuông góc AB, tỉ lệ xích $\mu_v=\dfrac{400}{20}=20$. Từ b kẻ $\alpha\perp BC$, từ p kẻ $\beta\perp CD$, giao điểm là c.
 
 [2.12] Họa đồ vận tốc cơ cấu bốn khâu bản lề
 
@@ -513,7 +513,7 @@ $$\vec v_{B3}=\vec v_{B2}+\vec v_{B3B2}$$
 
 với $\vec v_{B3B2}\parallel BC$, còn $\vec v_{B3}\perp BC$ vì khâu 3 quay quanh C.
 
-1. Từ p vẽ $pb_1$ vuông góc AB biểu diễn $\vec v_{B1}$. Tỷ lệ xích $\mu_v=\dfrac{v_{B1}}{pb_1}$. Điểm $b_2$ trùng $b_1$.
+1. Từ p vẽ $pb_1$ vuông góc AB biểu diễn $\vec v_{B1}$. Tỉ lệ xích $\mu_v=\dfrac{v_{B1}}{pb_1}$. Điểm $b_2$ trùng $b_1$.
 2. Từ $b_2$ vẽ α song song BC.
 3. Từ p vẽ β vuông góc BC. Giao điểm là $b_3$.
 
@@ -538,7 +538,7 @@ Khâu dẫn quay với tốc độ $\omega$, chiều dài các khâu đo trực 
 - Điểm D chuyển động thẳng đứng: $\vec v_D=\vec v_C+\vec v_{DC}$, với $\vec v_{DC}\perp CD$.
 - E và D cùng thuộc khâu 5 tịnh tiến nên $\vec v_E=\vec v_D$.
 
-Tỷ lệ xích $\mu_v=\dfrac{v_{A1}}{pa_1}$. Vận tốc của mỗi điểm bằng tỷ lệ xích nhân với độ dài biểu diễn tương ứng.
+Tỉ lệ xích $\mu_v=\dfrac{v_{A1}}{pa_1}$. Vận tốc của mỗi điểm bằng tỉ lệ xích nhân với độ dài biểu diễn tương ứng.
 
 ::
 
@@ -606,7 +606,7 @@ $$\vec a_C=\vec a_D+\vec a_{CD}^{\,n}+\vec a_{CD}^{\,t}$$
 
 $a_{CD}^{\,n}=\omega_3^2\,l_{CD}$, chiều từ C đến D; $a_{CD}^{\,t}=\varepsilon_3\,l_{CD}$, vuông góc CD.
 
-**Tỷ lệ xích của họa đồ gia tốc:**
+**Tỉ lệ xích của họa đồ gia tốc:**
 
 $$\mu_a=\frac{\text{gia tốc thật }(\mathrm{m/s^2})}{\text{độ dài vectơ biểu diễn gia tốc }(\mathrm{mm})}\tag{2.11}$$
 
@@ -732,7 +732,7 @@ $$\vec v_{A3}=\vec v_{A2}+\vec v_{A3A2}$$
 
 [2.27] Họa đồ vận tốc cơ cấu culit
 
-Từ p vẽ $pa_1$ vuông góc OA, tỷ lệ xích $\mu_v=\dfrac{v_{A1}}{pa_1}$, $a_2$ trùng $a_1$. Từ $a_2$ kẻ đường song song AB, từ p kẻ đường vuông góc AB, giao điểm là $a_3$.
+Từ p vẽ $pa_1$ vuông góc OA, tỉ lệ xích $\mu_v=\dfrac{v_{A1}}{pa_1}$, $a_2$ trùng $a_1$. Từ $a_2$ kẻ đường song song AB, từ p kẻ đường vuông góc AB, giao điểm là $a_3$.
 
 **Gia tốc.**
 
@@ -752,12 +752,12 @@ $\vec a_{A3A2}^{\,K}$ có chiều của $\vec v_{A3A2}$ quay 90° theo chiều $
 
 1. Trình bày mục đích nghiên cứu của động học cơ cấu. Nhận xét phương pháp vẽ họa đồ có những ưu điểm và nhược điểm gì so với các phương pháp khác.
 2. Tổng hợp lý thuyết về vận tốc, gia tốc của điểm. Xác định phương, chiều, độ lớn của vectơ vận tốc, gia tốc (gia tốc pháp, gia tốc tiếp).
-3. Trình bày công thức tính tỷ lệ xích của họa đồ vị trí, vận tốc và gia tốc.
+3. Trình bày công thức tính tỉ lệ xích của họa đồ vị trí, vận tốc và gia tốc.
 4. Nêu trình tự và những lưu ý khi vẽ họa đồ vị trí, vận tốc và gia tốc.`,
     bai: (() => {
       const S = .03, c = (n, dv, x, le, vi, tx, sai = [], nhan = []) => [n, dv, x, le, vi, tx, sai, nhan, S], d = dai, a = Math.abs;
       const W = ["Bậc tự do $W$", "", 1, 0, "Năm khâu động, bảy khớp loại 5.", "W=3\\cdot5-2\\cdot7=1", [[4, "Hình như em đếm cả giá vào số khâu động."]]], L2 = ["Loại cơ cấu", "", 2, 0, "Hai nhóm Atxua, mỗi nhóm 2 khâu 3 khớp.", "\\text{loại 2}", []];
-      const kv = "Đo trên họa đồ rồi nhân với tỷ lệ xích.";
+      const kv = "Đo trên họa đồ rồi nhân với tỉ lệ xích.";
       return [
         { ten: "Bài 2.1. Bốn khâu bản lề", loai: "Vận tốc và gia tốc", hinh: "2.29", de: "AB = 60 mm, BC = 280 mm, CD = 150 mm, AD = 204 mm (nằm ngang). AB nghiêng 113° so với phương AD. Tay quay quay đều $\\omega=0{,}8$ rad/s cùng chiều kim đồng hồ. Vẽ họa đồ ra giấy rồi nhập số đo. Sai số vẽ 3% vẫn tính đúng.",
           cau: [c("$v_B$", "mm/s", d(b1.vB), 0, "B quay quanh A nên dùng $v=\\omega\\cdot R$.", "v_B=0{,}8\\cdot60=48\\ \\mathrm{mm/s}"), c("$v_C$", "mm/s", d(b1.vC), 1, "Từ b kẻ vuông góc BC, từ p kẻ vuông góc CD, cắt nhau tại c. " + kv, `v_C=\\mu_v\\cdot pc${eq(d(b1.vC), 1)}\\ \\mathrm{mm/s}`), c("$a_B$", "mm/s²", d(b1.aB), 1, "Quay đều nên chỉ có gia tốc pháp.", "a_B=0{,}8^2\\cdot60=38{,}4\\ \\mathrm{mm/s^2}", [[48, "Em quên bình phương $\\omega$."]]), c("$a_C$", "mm/s²", d(b1.aC), 1, "Gia tốc pháp của CB và CD tính từ họa đồ vận tốc; hai đường tiếp vuông góc BC và CD cắt nhau tại c.", `a_{CB}^{\\,n}=\\frac{v_{CB}^2}{BC}${eq(d(b1.vCB) ** 2 / 280, 1)},\\quad a_C^{\\,n}=\\frac{v_C^2}{CD}${eq(d(b1.vC) ** 2 / 150, 1)}\\;\\Rightarrow\\;a_C${eq(d(b1.aC), 1)}\\ \\mathrm{mm/s^2}`)], ket: "Vẽ càng to, đo càng chính xác. Chọn $pb$ khoảng 50 mm." },
@@ -770,9 +770,9 @@ $\vec a_{A3A2}^{\,K}$ có chiều của $\vec v_{A3A2}$ quay 90° theo chiều $
         { ten: "Bài 2.5. Hai con trượt nối tiếp", loai: "Có đáp số giáo trình", hinh: "2.33", de: "Tay quay AB quay đều $\\omega=\\dfrac{10\\pi}{3}$ rad/s. AB = 100 mm, BC = 300 mm, CD = DE = 200 mm, EF = 250 mm. Các khoảng cách khác ghi trên hình.",
           cau: [W, L2, c("$v_B$", "m/s", d(b5.vB) / 1e3, 3, "B quay quanh A.", "v_B=\\frac{10\\pi}{3}\\cdot0{,}1\\approx 1{,}047\\ \\mathrm{m/s}", [[1047.2, "Đơn vị câu này là m/s."]]), c("$v_F$", "m/s", d(b5.vF) / 1e3, 3, "Tìm $v_C$ trên khâu CDE. D ở giữa nên $\\vec v_E=-\\vec v_C$. Từ e kẻ vuông góc EF, từ p kẻ ngang.", `v_C=v_E${eq(d(b5.vC) / 1e3, 3)},\\quad v_F${eq(d(b5.vF) / 1e3, 2)}\\ \\mathrm{m/s}`, [[1239, "Đơn vị câu này là m/s."]], [[1.26, "Đúng. Giáo trình đo trên hình vẽ được 1,26; tính chính xác là 1,24."]])], ket: "C và E ở hai đầu, D ở giữa: chạy ngược chiều nhau." },
         { ten: "Bài 2.6. Tay quay dẫn thanh lắc", loai: "Có đáp số giáo trình", hinh: "2.34", de: "Tay quay AB quay đều $\\omega=5\\pi$ rad/s. AB = 150 mm, BC = 450 mm, CE = 300 mm, DE = 150 mm, EF = 350 mm. C cao hơn A 37,5 mm.",
-          cau: [W, L2, c("$v_F$", "mm/s", d(b6.vF), 0, "Tìm $v_C$, rồi $v_E=\\dfrac{DE}{DC}v_C=\\dfrac{v_C}{3}$. Từ e kẻ vuông góc EF, từ p kẻ ngang.", `v_B=5\\pi\\cdot150\\approx 2356,\\quad v_C${eq(d(b6.vC), 0)},\\quad v_F${eq(d(b6.vF), 0)}\\ \\mathrm{mm/s}`), c("$\\omega_{CD}$", "rad/s", a(b6.w3), 2, "Khâu CD quay quanh D, bán kính CD = 450 mm.", `\\omega_{CD}=\\frac{${s(d(b6.vC), 0)}}{450}${eq(a(b6.w3), 2)}\\ \\mathrm{rad/s}`, [], [[3.5, "Đúng. Giáo trình đo trên hình vẽ được 3,5; tính chính xác là 3,39."]])], ket: "Đáp số giáo trình là số đo bằng thước nên lệch vài phần trăm." },
+          cau: [W, L2, c("$v_F$", "mm/s", d(b6.vF), 0, "Tìm $v_C$, rồi $v_E=\\dfrac{DE}{DC}v_C=\\dfrac{v_C}{3}$. Từ e kẻ vuông góc EF, từ p kẻ ngang.", `v_B=5\\pi\\cdot150\\approx 2\\,356,\\quad v_C${eq(d(b6.vC), 0)},\\quad v_F${eq(d(b6.vF), 0)}\\ \\mathrm{mm/s}`), c("$\\omega_{CD}$", "rad/s", a(b6.w3), 2, "Khâu CD quay quanh D, bán kính CD = 450 mm.", `\\omega_{CD}=\\frac{${s(d(b6.vC), 0)}}{450}${eq(a(b6.w3), 2)}\\ \\mathrm{rad/s}`, [], [[3.5, "Đúng. Giáo trình đo trên hình vẽ được 3,5; tính chính xác là 3,39."]])], ket: "Đáp số giáo trình là số đo bằng thước nên lệch vài phần trăm." },
         { ten: "Bài làm thêm. Máy bào ngang", loai: "Từ phần trắc nghiệm", hinh: "bao", de: "AB = 110 mm, AC = 290 mm, CD = 600 mm, DE = 200 mm, a = 610 mm, $\\omega=2$ rad/s, AB nghiêng 22°. Tính vận tốc đầu bào E.",
-          cau: [c("$v_{B2}$", "mm/s", 220, 0, "B quay quanh A.", "v_B=2\\cdot110=220\\ \\mathrm{mm/s}"), c("$v_{B3}$", "mm/s", d(bao.v3), 1, "Từ $b_2$ kẻ song song CD, từ p kẻ vuông góc CD.", `v_{B3}${eq(d(bao.v3), 1)}\\ \\mathrm{mm/s}`), c("$v_D$", "mm/s", d(bao.vD), 1, "B₃ và D cùng thuộc thanh lắc nên tỷ lệ với khoảng cách tới C.", `v_D=v_{B3}\\frac{CD}{CB}${eq(d(bao.v3), 1)}\\cdot\\frac{600}{${s(bao.l, 1)}}${eq(d(bao.vD), 1)}\\ \\mathrm{mm/s}`), c("$v_E$", "mm/s", d(bao.vE), 1, "Từ d kẻ vuông góc DE, từ p kẻ ngang.", `v_E${eq(d(bao.vE), 1)}\\ \\mathrm{mm/s}`)], ket: "Đầu bào chạy nhanh hơn tay quay vì thanh lắc phóng đại chuyển động." },
+          cau: [c("$v_{B2}$", "mm/s", 220, 0, "B quay quanh A.", "v_B=2\\cdot110=220\\ \\mathrm{mm/s}"), c("$v_{B3}$", "mm/s", d(bao.v3), 1, "Từ $b_2$ kẻ song song CD, từ p kẻ vuông góc CD.", `v_{B3}${eq(d(bao.v3), 1)}\\ \\mathrm{mm/s}`), c("$v_D$", "mm/s", d(bao.vD), 1, "B₃ và D cùng thuộc thanh lắc nên tỉ lệ với khoảng cách tới C.", `v_D=v_{B3}\\frac{CD}{CB}${eq(d(bao.v3), 1)}\\cdot\\frac{600}{${s(bao.l, 1)}}${eq(d(bao.vD), 1)}\\ \\mathrm{mm/s}`), c("$v_E$", "mm/s", d(bao.vE), 1, "Từ d kẻ vuông góc DE, từ p kẻ ngang.", `v_E${eq(d(bao.vE), 1)}\\ \\mathrm{mm/s}`)], ket: "Đầu bào chạy nhanh hơn tay quay vì thanh lắc phóng đại chuyển động." },
       ];
     })(),
     tn: String.raw`? {tq} Chuyển động của khâu 1, 2 và 3 lần lượt là gì?
@@ -845,7 +845,7 @@ $\vec a_{A3A2}^{\,K}$ có chiều của $\vec v_{A3A2}$ quay 90° theo chiều $
 - Song phẳng | Dao không đổi hướng.
 + Tịnh tiến | Chạy thẳng qua lại.
 - Tất cả đều sai | Có một đáp án đúng.
-? {bao} AB = 110 mm, ω = 2 rad/s. Vẽ $pb_1$ dài 110 mm thì tỷ lệ xích họa đồ là bao nhiêu?
+? {bao} AB = 110 mm, ω = 2 rad/s. Vẽ $pb_1$ dài 110 mm thì tỉ lệ xích họa đồ là bao nhiêu?
 - 1 | Đó là khi chọn $pb_1=220$ mm.
 + 2 | v = 2·110 = 220 mm/s, chia cho 110 được 2.
 - 3 | Tính lại 220 : 110.
@@ -878,7 +878,7 @@ $\vec a_{A3A2}^{\,K}$ có chiều của $\vec v_{A3A2}$ quay 90° theo chiều $
 + Song phẳng | Hai đầu C và E đi hai đường khác nhau.
 - Tịnh tiến | Góc nghiêng thay đổi.
 - Tất cả đều sai | Có một đáp án đúng.
-? {dap} AB = 100 mm, ω = 4 rad/s. Vẽ $pb$ dài 50 mm thì tỷ lệ xích là bao nhiêu?
+? {dap} AB = 100 mm, ω = 4 rad/s. Vẽ $pb$ dài 50 mm thì tỉ lệ xích là bao nhiêu?
 - 2 | Tính lại 400 : 50.
 - 4 | Đó là ω.
 - 6 | Tính lại 400 : 50.
@@ -891,7 +891,7 @@ $\vec a_{A3A2}^{\,K}$ có chiều của $\vec v_{A3A2}$ quay 90° theo chiều $
 Đổi vòng/phút sang rad/s | \omega=\frac{\pi n}{30} | rad/s
 Khâu song phẳng | \vec v_C=\vec v_B+\vec v_{CB},\;\vec v_{CB}\perp BC | mm/s
 Hai khâu trượt nhau | \vec v_{B3}=\vec v_{B2}+\vec v_{B3B2},\;\vec v_{B3B2}\parallel\text{phương trượt} | mm/s
-Tỷ lệ xích họa đồ vận tốc | \mu_v=\frac{v}{\text{độ dài vẽ}} | (mm/s)/mm
+Tỉ lệ xích họa đồ vận tốc | \mu_v=\frac{v}{\text{độ dài vẽ}} | (mm/s)/mm
 Gia tốc pháp | a^{n}=\omega^2R=\frac{v^2}{R} | mm/s², hướng về tâm
 Gia tốc tiếp | a^{t}=\varepsilon R | mm/s², vuông góc bán kính
 Gia tốc Côriôlit | a^{K}=2\,\omega_{\text{thanh}}\,v_{\text{trượt}} | mm/s²; $\omega$ của thanh mà con trượt chạy trên đó`,
@@ -914,7 +914,7 @@ Gia tốc Côriôlit | a^{K}=2\,\omega_{\text{thanh}}\,v_{\text{trượt}} | mm/
       loi: `Vẽ vận tốc dọc theo tay quay | Điểm quay thì vận tốc luôn vuông góc bán kính.
 Quên đổi vòng/phút | Công thức v = ωR cần rad/s.
 Nhầm chỗ quay với chỗ trượt | Quay quanh nhau thì vuông góc, trượt lên nhau thì song song.
-Quên nhân tỷ lệ xích | Số đo bằng thước là mm, chưa phải vận tốc.
+Quên nhân tỉ lệ xích | Số đo bằng thước là mm, chưa phải vận tốc.
 Vẽ gia tốc trước vận tốc | Gia tốc pháp cần có vận tốc trước.
 Quên gia tốc Côriôlit | Có con trượt chạy trên thanh đang quay thì phải có.`,
     },

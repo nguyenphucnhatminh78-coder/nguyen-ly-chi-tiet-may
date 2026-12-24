@@ -4,10 +4,10 @@
   const { $, $$, khiMo, itChuyenDong, doc } = Web;
 
   /* ---- Máy: động cơ → đai → cặp bánh răng → tay quay con trượt (phim dựng 3D, một vòng lặp = một vòng tay quay) ---- */
-  // Tỉ số: đai D2/D1 = 2,4 (1.440 → 600 vòng/phút, bỏ qua trượt); bánh răng z2/z1 = 35/14 = 2,5 (600 → 240 vòng/phút); tổng 2,4 · 2,5 = 6
+  // Tỉ số: đai D2/D1 = 2,4 (1 440 → 600 vòng/phút, bỏ qua trượt); bánh răng z2/z1 = 35/14 = 2,5 (600 → 240 vòng/phút); tổng 2,4 · 2,5 = 6
   const LOI = {
-    ca: "Bấm từng phần để xem tốc độ giảm ở đâu: bộ truyền đai giảm 2,4 lần, cặp bánh răng giảm 2,5 lần; 2,4 × 2,5 = 6 = 1.440 : 240.",
-    dai: "Đường kính bánh đai lớn gấp 2,4 lần bánh đai nhỏ: 1.440 : 2,4 = 600 vòng/phút (bỏ qua trượt). Học ở Chương 8.",
+    ca: "Bấm từng phần để xem tốc độ giảm ở đâu: bộ truyền đai giảm 2,4 lần, cặp bánh răng giảm 2,5 lần; 2,4 × 2,5 = 6 = 1 440 : 240.",
+    dai: "Đường kính bánh đai lớn gấp 2,4 lần bánh đai nhỏ: 1 440 : 2,4 = 600 vòng/phút (bỏ qua trượt). Học ở Chương 8.",
     rang: "Bánh răng nhỏ 14 răng dẫn bánh răng lớn 35 răng, tỉ số 35/14 = 2,5: 600 : 2,5 = 240 vòng/phút. Học ở Chương 3 và Chương 9.",
     co: "Tay quay quay 240 vòng/phút. Thanh truyền đổi chuyển động quay thành chuyển động tịnh tiến qua lại của con trượt: mỗi vòng tay quay là một chu kỳ đi và về, nên con trượt thực hiện 240 chu kỳ mỗi phút. Học ở Chương 1 và Chương 2.",
     truc: "Trục mang bánh đai, bánh răng; ổ trục đỡ cho trục quay. Học ở Chương 12 và Chương 13."

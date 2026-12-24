@@ -8,6 +8,8 @@
   const br = (V, x, y, z, mo, a, f, o = {}) => V.G(x, y, a / D, V.L(V.rang(z, mo), { f, w: o.w || 1.2, s: o.s || "#46566e" }));
   const nh3 = (V, ds) => ds.map(([x0, y0, x1, y1, s, a]) => V.nhan(x0, y0, x1, y1, s, a || "start")).join("");
   const s_ = (V, a, b) => V.sub(a, b);
+  // Nền trắng dưới chữ (viền trắng vẽ trước nét chữ) để nhãn không lẫn vào nét vẽ phía sau
+  const nen = s => s.replace(/<text /g, '<text paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round" ');
   // Bảng hệ số dạng răng y (dịch chỉnh 0), nội suy
   const YB = [[16, .338], [17, .357], [20, .392], [25, .429], [30, .451], [40, .476], [50, .49], [60, .499], [80, .511], [100, .517]];
   const heY = z => { if (z <= 16) return .338; for (let i = 1; i < YB.length; i++) if (z <= YB[i][0]) { const [a, b] = YB[i - 1], [c, d] = YB[i]; return b + (d - b) * (z - a) / (c - a); } return .517; };
@@ -60,13 +62,13 @@
     const W = [220, 190], g = cap(V, W, 24, 18, 26), cl = "c" + m.id;
     const ds = (p, q, d) => { const a = V.goc(p, q) + PI / 2, h = [Math.cos(a) * d, Math.sin(a) * d]; return [p[0] + h[0], p[1] + h[1], q[0] + h[0], q[1] + h[1]]; };
     const [a, b, c, d] = ds(g.N1, W, 20), [e, f, h, i] = ds(W, g.N2, 20);
-    return `<clipPath id="${cl}"><rect x="10" y="10" width="420" height="320" rx="12"/></clipPath><g clip-path="url(#${cl})">${g.ve(.02)}${V.C(...g.O1, g.r1, { s: V.M.gia, w: 1.2, d: "12 3 2 3" })}${V.C(...g.O2, g.r2, { s: V.M.gia, w: 1.2, d: "12 3 2 3" })}${V.C(...g.O1, g.b1, { s: V.M.phu, w: 1.3, d: "5 3" })}${V.C(...g.O2, g.b2, { s: V.M.phu, w: 1.3, d: "5 3" })}</g>` + V.L(`M${V.S(g.N1)}L${V.S(g.N2)}`, { s: V.M.luc, w: 2.6 }) + V.do(a, b, c, d, s_(V, "ρ", 1), m, { dy: 22, b: 1, i: 1 }) + V.do(e, f, h, i, s_(V, "ρ", 2), m, { dy: 22, b: 1, i: 1 }) + [g.N1, g.N2].map(p => V.C(...p, 4, { f: V.M.luc, s: "#fff" })).join("") + V.C(...W, 5, { f: "#fff", w: 2 }) + V.T(g.N1[0] - 8, g.N1[1] - 8, s_(V, "N", 1), { a: "end", b: 1 }) + V.T(g.N2[0] + 8, g.N2[1] - 6, s_(V, "N", 2), { a: "start", b: 1 }) + V.T(W[0] - 4, W[1] - 14, "W", { b: 1 });
+    return `<clipPath id="${cl}"><rect x="10" y="10" width="420" height="320" rx="12"/></clipPath><g clip-path="url(#${cl})">${g.ve(.02)}${V.C(...g.O1, g.r1, { s: V.M.gia, w: 1.2, d: "12 3 2 3" })}${V.C(...g.O2, g.r2, { s: V.M.gia, w: 1.2, d: "12 3 2 3" })}${V.C(...g.O1, g.b1, { s: V.M.phu, w: 1.3, d: "5 3" })}${V.C(...g.O2, g.b2, { s: V.M.phu, w: 1.3, d: "5 3" })}</g>` + V.L(`M${V.S(g.N1)}L${V.S(g.N2)}`, { s: V.M.luc, w: 2.6 }) + nen(V.do(a, b, c, d, s_(V, "ρ", 1), m, { dy: 22, b: 1, i: 1 }) + V.do(e, f, h, i, s_(V, "ρ", 2), m, { dy: 22, b: 1, i: 1 })) + [g.N1, g.N2].map(p => V.C(...p, 4, { f: V.M.luc, s: "#fff" })).join("") + V.C(...W, 5, { f: "#fff", w: 2 }) + nen(V.T(g.N1[0] - 8, g.N1[1] - 8, s_(V, "N", 1), { a: "end", b: 1 }) + V.T(g.N2[0] + 8, g.N2[1] - 6, s_(V, "N", 2), { a: "start", b: 1 }) + V.T(W[0] - 4, W[1] - 14, "W", { b: 1 }));
   });
   const h911 = V => V.khung(620, 330, "Ứng suất tại chân răng", m => {
     const x = 170, y = 60, k = 60, bd = (x0, t, l, r) => { const y0 = 150; return V.L(`M${x0 - 48} ${y0}V${y0 - l}L${x0 + 48} ${y0 - r}V${y0}Z`, { f: "#fde3cb", s: V.M.org, w: 2 }) + V.L(`M${x0 - 54} ${y0}H${x0 + 54}`, { w: 1.6 }) + V.T(x0, 235, t, { i: 1, b: 1 }); };
     return rg(V, x, y, k) + V.L(`M${x} 14V310`, { w: 1, d: "12 3 2 3" }) + V.L(`M${x - 61} ${y + 96}H${x + 61}`, { s: V.M.phu, w: 2, d: "6 3" }) + V.do(x - 61, y + 118, x + 61, y + 118, "s", m, { dy: 18, dx: -14, i: 1, b: 1 }) + V.luc(x + 82, 40, PI - 30 * D, 88, "luc", m) + V.T(x + 92, 40, s_(V, "P", "n"), { a: "start", b: 1, i: 1, c: V.M.luc })
       + V.luc(x, 84, PI, 92, "luc", m) + V.T(x - 98, 78, `${s_(V, "P", "n")}cosα′`, { a: "end", i: 1, b: 1, c: V.M.luc }) + V.luc(x, 84, PI / 2, 50, "luc", m) + V.T(x + 8, 128, `${s_(V, "P", "n")}sinα′`, { a: "start", i: 1, b: 1, c: V.M.luc }) + V.do(x - 100, 88, x - 100, y + 96, "", m) + V.T(x - 108, 126, "l", { i: 1, b: 1, a: "end" }) + V.nhan(x + 40, y + 96, x + 78, 250, "tiết diện nguy hiểm", "middle")
-      + bd(400, s_(V, "σ", "u"), -46, 46) + V.T(400, 262, "do uốn") + bd(550, "σ", -62, 30) + V.T(550, 262, "tổng cộng") + V.T(376, 178, "−", { b: 1 }) + V.T(424, 142, "+", { b: 1 }) + V.T(526, 186, "−", { b: 1 }) + V.T(576, 144, "+", { b: 1 }) + V.T(475, 300, `${s_(V, "σ", "n")}  do nén: đều trên cả tiết diện, dấu −`, {});
+      + bd(400, s_(V, "σ", "u"), -46, 46) + V.T(400, 262, "do uốn") + bd(550, "σ", -62, 30) + V.T(550, 262, "tổng cộng") + V.T(376, 178, "−", { b: 1 }) + V.T(424, 142, "+", { b: 1 }) + V.T(526, 186, "−", { b: 1 }) + V.T(576, 144, "+", { b: 1 }) + V.T(475, 300, `${s_(V, "σ", "n")}\u00A0do nén: đều trên cả tiết diện, dấu −`, {});
   });
 
   /* ---- Lược đồ hệ thống: bánh răng nhìn thành hộp, ⊙ ra phía người đọc, ⊗ vào trong ---- */
@@ -142,9 +144,9 @@
     return q.H(30, 110, 190, "d") + q.oh(52, 190) + q.qh(80, 190, 1) + q.nh(110, 190, 56, 26, 1, .62, "d") + q.p(110, 122, 0, "1", -12, 5, "end") + q.f(m, 122, 142, PI / 2, 36, "r1", "luc", 0, 18, "middle") + q.f(m, 122, 142, PI, 46, "a1", "luc", -4, -2, "end") + q.z(100, 266, "1", "d") + q.l(30, 216, "I", "d")
       + q.D(x2, 40, 360, "v") + q.od(x2, 52) + q.od(x2, 350) + q.qv(x2, 208, 1) + q.nv(x2, 160, 74, 20, 1, .9, "v") + q.gv(x2, 100, 40, 40, "v", "\\") + q.gv(x2, 290, 40, 40, "v", "/") + q.l(x2 + 14, 40, "II", "v", "start")
       + q.p(196, 184, 1, "2", 0, 24, "middle") + q.f(m, 204, 172, 0, 40, "r2", "luc", 6, 20, "start") + q.f(m, 204, 172, -PI / 2, 42, "a2", "luc", -6, 6, "end")
-      + q.p(322, 84, 1, "5", 12, 0, "start") + q.f(m, 310, 100, PI, 36, "r5", "luc", 6, -8, "middle") + q.f(m, 310, 100, PI / 2, 40, "a5", "luc", 8, 6, "start") + q.p(322, 306, 1, "3", 12, 10, "start") + q.f(m, 310, 290, PI, 36, "r3", "luc", 6, 20, "middle") + q.f(m, 310, 290, -PI / 2, 40, "a3", "luc", 8, 4, "start")
+      + q.p(322, 84, 1, "5", 12, 0, "start") + nen(q.f(m, 310, 100, PI, 36, "r5", "luc", -8, 5, "end")) + q.f(m, 310, 100, PI / 2, 40, "a5", "luc", 8, 6, "start") + q.p(322, 306, 1, "3", 12, 10, "start") + nen(q.f(m, 310, 290, PI, 36, "r3", "luc", -8, 5, "end")) + q.f(m, 310, 290, -PI / 2, 40, "a3", "luc", 8, 4, "start")
       + q.D(x4, 40, 160, "c") + q.gv(x4, 100, 64, 40, "c", "/") + q.qv(x4, 148, 0) + q.l(x4 + 12, 48, "IV", "c", "start") + q.D(x4, 230, 350, "r") + q.gv(x4, 290, 64, 40, "r", "\\") + q.qv(x4, 242, 0) + q.l(x4 + 12, 350, "III", "r", "start")
-      + q.p(404, 116, 0, "6", -12, 12, "end") + q.f(m, 416, 100, 0, 38, "r6", "luc", 4, -10, "middle") + q.f(m, 416, 100, -PI / 2, 40, "a6", "luc", -6, 4, "end") + q.p(404, 274, 0, "4", -12, 0, "end") + q.f(m, 416, 290, 0, 38, "r4", "luc", 4, 22, "middle") + q.f(m, 416, 290, PI / 2, 40, "a4", "luc", -6, 6, "end")
+      + q.p(404, 116, 0, "6", -12, 12, "end") + nen(q.f(m, 416, 100, 0, 38, "r6", "luc", 3, 5, "start")) + q.f(m, 416, 100, -PI / 2, 40, "a6", "luc", -6, 4, "end") + q.p(404, 274, 0, "4", -12, 0, "end") + nen(q.f(m, 416, 290, 0, 38, "r4", "luc", 3, 5, "start")) + q.f(m, 416, 290, PI / 2, 40, "a4", "luc", -6, 6, "end")
       + q.z(552, 106, "6", "c", "start") + q.z(552, 296, "4", "r", "start") + q.z(222, 96, "5", "v", "end") + q.z(222, 300, "3", "v", "end") + chugiai(V, 20, 382);
   });
   const h919 = V => V.khung(300, 250, "Cặp bánh răng nghiêng, bánh trên dẫn", () => { const q = he(V); return q.H(40, 240, 76, "d") + q.gh(150, 76, 54, 40, "d", "\\") + q.qh(70, 76, 0) + q.H(40, 240, 174, "r") + q.gh(150, 174, 54, 56, "r", "/") + q.oh(222, 76) + q.oh(222, 174) + q.oh(70, 174) + q.z(190, 48, "1", "d", "start") + q.z(190, 226, "2", "r", "start") + V.T(24, 122, "dẫn", { a: "start", c: LM.d }); });
@@ -239,13 +241,13 @@ Chiều cao răng vẫn tính theo $m_n$, không chia.`, hoi: ["Tăng $\\beta$ t
 
 $$M_1=9\,550\,000\,\frac{N}{n_1}\;\text{(N·mm)}\qquad P=\frac{2M_1}{d_1}$$
 
-$$P_r=\frac{P\tan20^\circ}{\cos\beta}\qquad P_a=P\tan\beta$$
+$$P_r=\frac{P\operatorname{tg}20^\circ}{\cos\beta}\qquad P_a=P\operatorname{tg}\beta$$
 
 Chiều của lực:
 
 - $P$ trên bánh **dẫn**: **ngược** chiều quay. Trên bánh bị dẫn: cùng chiều quay.
 - $P_r$: hướng vào **tâm** bánh răng (với cặp ăn khớp ngoài).
-- $P_a$: dọc trục, đẩy vào mặt răng đang làm việc. Răng thẳng thì $P_a=0$.`, hoi: ["Vì sao dùng $M_1$ bằng N·mm mà không dùng N·m?", ["Vì $d_1$ tính bằng mm", 1, "Đúng. N·mm chia mm mới ra N."], ["Vì số to dễ nhìn hơn", 0, "Lý do là đơn vị: $d_1$ đo bằng mm."]], so: (v, r) => [`M_1=9\\,550\\,000\\cdot\\frac{${v.N}}{${v.n}}${xb(r.M1, 1)}\\;\\text{N·mm}`, `d_1=\\frac{${d2(r.m)}\\cdot ${v.z}}{\\cos ${v.be}^\\circ}${xb(r.d1n)}\\;\\text{mm};\\quad P=\\frac{2M_1}{d_1}${xb(r.P, 1)}\\;\\text{N}`, `P_r=\\frac{P\\tan20^\\circ}{\\cos ${v.be}^\\circ}${xb(r.Pr, 1)}\\;\\text{N};\\quad P_a=P\\tan ${v.be}^\\circ${xb(r.Pa, 1)}\\;\\text{N}`] },
+- $P_a$: dọc trục, đẩy vào mặt răng đang làm việc. Răng thẳng thì $P_a=0$.`, hoi: ["Vì sao dùng $M_1$ bằng N·mm mà không dùng N·m?", ["Vì $d_1$ tính bằng mm", 1, "Đúng. N·mm chia mm mới ra N."], ["Vì số to dễ nhìn hơn", 0, "Lý do là đơn vị: $d_1$ đo bằng mm."]], so: (v, r) => [`M_1=9\\,550\\,000\\cdot\\frac{${v.N}}{${v.n}}${xb(r.M1, 1)}\\;\\text{N·mm}`, `d_1=\\frac{${d2(r.m)}\\cdot ${v.z}}{\\cos ${v.be}^\\circ}${xb(r.d1n)}\\;\\text{mm};\\quad P=\\frac{2M_1}{d_1}${xb(r.P, 1)}\\;\\text{N}`, `P_r=\\frac{P\\operatorname{tg}20^\\circ}{\\cos ${v.be}^\\circ}${xb(r.Pr, 1)}\\;\\text{N};\\quad P_a=P\\operatorname{tg} ${v.be}^\\circ${xb(r.Pa, 1)}\\;\\text{N}`] },
         { ten: "Chọn khoảng cách trục", keo: ["N", "n", "s"], bai: String.raw`Bộ truyền kín, bôi trơn tốt thường hỏng chủ yếu vì **tróc rỗ**: mặt răng bị ép đi ép lại rồi bong ra. Muốn mặt răng chịu nổi thì bánh răng phải đủ to, tức khoảng cách trục đủ lớn:
 
 $$A\ge(i\pm1)\sqrt[3]{\left(\frac{1{,}05\cdot10^6}{[\sigma]_\text{tx}\,i}\right)^2\frac{KN}{\psi_A\,n_2}}$$
@@ -525,7 +527,7 @@ $$P_{n1}=\frac{P_1}{\cos\alpha}=P_{n2}\tag{9.5}$$
 
 $$P_1=\frac{2M_1}{d_1}=P_2\tag{9.6}$$
 
-$$P_{r1}=P_1\tan\alpha=P_{r2}\tag{9.7}$$
+$$P_{r1}=P_1\operatorname{tg}\alpha=P_{r2}\tag{9.7}$$
 
 Trong đó $M_1$ là mômen xoắn trên bánh răng dẫn 1; $\alpha$ là góc áp lực, thường lấy $\alpha=20^\circ$.
 
@@ -632,9 +634,9 @@ $$P_{n1}=P_{n2}=\frac{P_1}{\cos\alpha_n\cos\beta}\tag{9.15}$$
 
 $$P_1=\frac{2M_1}{d_1}=P_2=\frac{2\cdot9{,}55\cdot10^6\,KN_1}{d_1n_1}\tag{9.16}$$
 
-$$P_{r1}=\frac{P_1\tan\alpha_n}{\cos\beta}=P_{r2}\tag{9.17}$$
+$$P_{r1}=\frac{P_1\operatorname{tg}\alpha_n}{\cos\beta}=P_{r2}\tag{9.17}$$
 
-$$P_{a1}=P_1\tan\beta=P_{a2}\tag{9.18}$$
+$$P_{a1}=P_1\operatorname{tg}\beta=P_{a2}\tag{9.18}$$
 
 Trong đó $\alpha_n$ là góc ăn khớp trong mặt phẳng pháp tuyến, thường $\alpha_n=20^\circ$; $\beta$ là góc nghiêng răng; $M_1$ là mômen xoắn trên bánh dẫn.
 
@@ -717,9 +719,9 @@ Vành bánh răng nón được giới hạn bởi hai mặt nón phụ ngoài v
 
 Với góc giữa hai trục $\delta_1+\delta_2=90^\circ$:
 
-$$\delta_1=\arctan\frac{Z_1}{Z_2}=\arctan\frac1i\tag{9.23}$$
+$$\delta_1=\operatorname{arctg}\frac{Z_1}{Z_2}=\operatorname{arctg}\frac1i\tag{9.23}$$
 
-$$\delta_2=\arctan\frac{Z_2}{Z_1}=\arctan i=90^\circ-\delta_1\tag{9.24}$$
+$$\delta_2=\operatorname{arctg}\frac{Z_2}{Z_1}=\operatorname{arctg} i=90^\circ-\delta_1\tag{9.24}$$
 
 $$i=\frac{n_1}{n_2}=\frac{Z_2}{Z_1}\tag{9.25}$$
 
@@ -777,9 +779,9 @@ Phân tích lực pháp tuyến $P_n$ thành 3 thành phần: lực vòng $P$, l
 
 $$P_1=\frac{2M_1}{d_1}=P_2\tag{9.41}$$
 
-$$P_{r1}=P_1\tan\alpha\cos\delta_1=P_{a2}\tag{9.42}$$
+$$P_{r1}=P_1\operatorname{tg}\alpha\cos\delta_1=P_{a2}\tag{9.42}$$
 
-$$P_{a1}=P_1\tan\alpha\sin\delta_1=P_{r2}\tag{9.43}$$
+$$P_{a1}=P_1\operatorname{tg}\alpha\sin\delta_1=P_{r2}\tag{9.43}$$
 
 $$P_{n1}=\frac{P_1}{\cos\alpha}=P_{n2}\tag{9.44}$$
 
@@ -851,31 +853,31 @@ Nhiệt luyện bánh răng thường dùng các phương pháp sau:
 - **Thấm nitơ**: bề dày thấm 0,1 ÷ 0,6 mm. Bánh răng nhạy với quá tải và không thích hợp khi có sự mài mòn, dùng cho thép 38CrWVAlA, 38CrAlA…
 - **Thấm nitơ – cacbon**: thấm cacbon trong môi trường khí nitơ, đạt 60 ÷ 63 HRC. Bề dày thấm 0,3 ÷ 0,8 mm, dùng cho thép 25CrMnMo, 25CrMnTi…
 
-**Ghi chú của web:** hai chỗ ở mục này chép đúng bản in nhưng nên kiểm lại: ở tôi thể tích, C45, 40Cr là thép cacbon trung bình (khoảng 0,4 ÷ 0,45% cacbon) chứ chưa phải cacbon cao; ở thấm than, bề dày lớp thấm 0,1 ÷ 0,15 mm là quá mỏng so với thực tế bánh răng (thường vài phần mười milimét đến 1–2 mm, hay lấy theo môđun, cỡ $(0{,}1\div0{,}15)m$), có thể bản in thiếu chữ $m$.
+**Ghi chú của web:** hai chỗ ở mục này chép đúng bản in nhưng nên kiểm lại: ở tôi thể tích, C45, 40Cr là thép cacbon trung bình (khoảng 0,4 ÷ 0,45% cacbon) chứ chưa phải cacbon cao; ở thấm than, bề dày lớp thấm 0,1 ÷ 0,15 mm là quá mỏng so với thực tế bánh răng (thường vài phần mười milimét đến 1 ÷ 2 mm, hay lấy theo môđun, cỡ $(0{,}1\div0{,}15)m$), có thể bản in thiếu chữ $m$.
 
 **Bảng 9.9. Cơ tính của một số loại thép**
 
 | Thép, nhiệt luyện | Đường kính phôi, mm | $\sigma_\text{bk}$, N/mm² | $\sigma_\text{ch}$, N/mm² | Độ rắn HB |
-| 35 thường hóa | dưới 100 | 520 | 270 | 140 – 190 |
-| 35 thường hóa | 100 – 300 | 500 | 260 | 140 – 190 |
-| 35 thường hóa | 300 – 500 | 480 | 240 | 140 – 190 |
-| 35 thường hóa | 500 – 750 | 460 | 230 | 140 – 190 |
-| 40 thường hóa | dưới 100 | 560 | 280 | 150 – 210 |
-| 40 thường hóa | 100 – 300 | 540 | 270 | 150 – 210 |
-| 40 thường hóa | 300 – 500 | 520 | 260 | 150 – 210 |
-| 40 thường hóa | 500 – 750 | 500 | 250 | 150 – 210 |
-| 45 thường hóa | dưới 100 | 600 | 300 | 170 – 220 |
-| 45 thường hóa | 100 – 300 | 580 | 290 | 170 – 220 |
-| 45 thường hóa | 300 – 500 | 560 | 280 | 170 – 220 |
-| 45 thường hóa | 500 – 750 | 540 | 270 | 170 – 220 |
-| 45 tôi cải thiện | 60 – 90 | 750 – 850 | 450 | 210 – 240 |
-| 45 tôi cải thiện | 90 – 120 | 700 – 800 | 400 | 190 – 220 |
-| 45 tôi cải thiện | 180 – 250 | 650 – 750 | 350 | 180 – 210 |
-| 50 thường hóa | dưới 100 | 620 | 320 | 180 – 230 |
-| 50 thường hóa | 100 – 300 | 600 | 300 | 180 – 230 |
-| 50 thường hóa | 300 – 500 | 580 | 290 | 180 – 230 |
+| 35 thường hóa | dưới 100 | 520 | 270 | 140 ÷ 190 |
+| 35 thường hóa | 100 ÷ 300 | 500 | 260 | 140 ÷ 190 |
+| 35 thường hóa | 300 ÷ 500 | 480 | 240 | 140 ÷ 190 |
+| 35 thường hóa | 500 ÷ 750 | 460 | 230 | 140 ÷ 190 |
+| 40 thường hóa | dưới 100 | 560 | 280 | 150 ÷ 210 |
+| 40 thường hóa | 100 ÷ 300 | 540 | 270 | 150 ÷ 210 |
+| 40 thường hóa | 300 ÷ 500 | 520 | 260 | 150 ÷ 210 |
+| 40 thường hóa | 500 ÷ 750 | 500 | 250 | 150 ÷ 210 |
+| 45 thường hóa | dưới 100 | 600 | 300 | 170 ÷ 220 |
+| 45 thường hóa | 100 ÷ 300 | 580 | 290 | 170 ÷ 220 |
+| 45 thường hóa | 300 ÷ 500 | 560 | 280 | 170 ÷ 220 |
+| 45 thường hóa | 500 ÷ 750 | 540 | 270 | 170 ÷ 220 |
+| 45 tôi cải thiện | 60 ÷ 90 | 750 ÷ 850 | 450 | 210 ÷ 240 |
+| 45 tôi cải thiện | 90 ÷ 120 | 700 ÷ 800 | 400 | 190 ÷ 220 |
+| 45 tôi cải thiện | 180 ÷ 250 | 650 ÷ 750 | 350 | 180 ÷ 210 |
+| 50 thường hóa | dưới 100 | 620 | 320 | 180 ÷ 230 |
+| 50 thường hóa | 100 ÷ 300 | 600 | 300 | 180 ÷ 230 |
+| 50 thường hóa | 300 ÷ 500 | 580 | 290 | 180 ÷ 230 |
 
-**Ghi chú của web:** hàng thép 45 tôi cải thiện chép đúng bản in, các khoảng đường kính phôi nhảy từ 90 – 120 sang 180 – 250, không có 120 – 180; có thể bản in sót hoặc in nhầm (ví dụ 120 – 180), nên kiểm lại.
+**Ghi chú của web:** hàng thép 45 tôi cải thiện chép đúng bản in, các khoảng đường kính phôi nhảy từ 90 ÷ 120 sang 180 ÷ 250, không có 120 ÷ 180; có thể bản in sót hoặc in nhầm (ví dụ 120 ÷ 180), nên kiểm lại.
 
 ### 9.6.2. Ứng suất cho phép
 
@@ -908,8 +910,8 @@ Trong đó $[\sigma]_{0\text{tx}}$ là ứng suất tiếp xúc cho phép khi b�
 | Thép hợp kim thấm than và tôi, HRC 56 ÷ 62: 15Cr, 20Cr… ($[\sigma]_{0\text{tx}}$ lớn khi HRC lõi lớn) | (15 ÷ 17) HRC | $25\cdot10^7$ |
 | Thép hợp kim có sức bền cao, thấm than và tôi HRC 56 ÷ 62: 12CrNi3, 20CrNi3, 18CrNiWA và HRC lõi ≥ 35 | 19 HRC | $25\cdot10^7$ |
 | Như trên, HRC lõi < 35 | 17 HRC | $25\cdot10^7$ |
-| Thép thấm nitơ, HRC lõi ≥ 35 | 1300 | $10\cdot10^7$ |
-| Thép thấm nitơ, HRC lõi < 35 | 1200 | $10\cdot10^7$ |
+| Thép thấm nitơ, HRC lõi ≥ 35 | 1 300 | $10\cdot10^7$ |
+| Thép thấm nitơ, HRC lõi < 35 | 1 200 | $10\cdot10^7$ |
 | Gang cải tiến | 1,8 HB | – |
 | Téctôlit | 43 ÷ 57 | – |
 | Linhôphôn | 52 ÷ 63 | – |
@@ -928,7 +930,7 @@ Bộ truyền làm việc **2 chiều**, ứng suất uốn thay đổi theo chu
 
 $$[\sigma]_u=\frac{\sigma_{-1}}{n_s\,K_\sigma}K'_N\tag{9.54}$$
 
-- $m=6$ khi bánh răng làm bằng thép tôi; $m=9$ khi bánh răng làm bằng thép thường hóa hay tôi cải thiện (số mũ này không phải môđun);
+- $m=6$ khi bánh răng làm bằng thép tôi; $m=9$ khi bánh răng làm bằng thép thường hóa hay tôi cải thiện (số mũ này không phải môđun); **Ghi chú của web:** hai trị số $m$ chép đúng bản in (tr. 108: $m=6$ khi thép tôi, $m=9$ khi thép tôi thường hóa hay tôi cải thiện). Nhiều tài liệu thiết kế khác ghi ngược lại: $m=6$ khi độ rắn mặt răng HB ≤ 350 (thường hóa, tôi cải thiện), $m=9$ khi HB > 350 (tôi); trị số này nên kiểm lại theo sổ tay trước khi dùng.
 - $\sigma_0$: giới hạn mỏi uốn ứng với chu kỳ mạch động; $\sigma_{-1}$: giới hạn mỏi uốn ứng với chu kỳ đối xứng;
 - $\sigma_{-1}=(0{,}4\div0{,}5)\,\sigma_\text{bk}$ đối với thép; $\sigma_{-1}=0{,}25\,\sigma_\text{bk}$ đối với gang;
 - $\sigma_\text{bk}$: giới hạn bền kéo, tra bảng 9.9;
@@ -994,9 +996,9 @@ $$d_1=\frac{m_nZ_1}{\cos\beta}=\frac{2\cdot33}{\cos16{,}6^\circ}\approx68{,}87\;
 
 **Lực tác dụng lên bộ truyền** ($M_1=80$ N·m $=80\cdot10^3$ N·mm):
 
-$$P_1=P_2=\frac{2M_1}{d_1}=\frac{2\cdot80\cdot10^3}{68{,}87}\approx2323{,}2\;\text{N}$$
+$$P_1=P_2=\frac{2M_1}{d_1}=\frac{2\cdot80\cdot10^3}{68{,}87}\approx2\,323{,}2\;\text{N}$$
 
-$$P_{r1}=P_{r2}=\frac{P_1\tan20^\circ}{\cos16{,}6^\circ}\approx882{,}4\;\text{N};\qquad P_{a1}=P_{a2}=P_1\tan16{,}6^\circ\approx692{,}5\;\text{N}$$
+$$P_{r1}=P_{r2}=\frac{P_1\operatorname{tg}20^\circ}{\cos16{,}6^\circ}\approx882{,}4\;\text{N};\qquad P_{a1}=P_{a2}=P_1\operatorname{tg}16{,}6^\circ\approx692{,}5\;\text{N}$$
 
 Các số trên tính với góc chưa làm tròn $\beta=\arccos(230/240)$. Nếu thay đúng $\beta=16{,}6^\circ$ đã làm tròn thì $P_a\approx692{,}6$ N; sai khác này do làm tròn góc.
 ::
@@ -1035,7 +1037,7 @@ Hai bánh 3 và 5 cùng trên trục II có răng nghiêng ngược nhau nên $P
 - Mục 9.5.4: bản in “$y$ được tra ở bảng 6.7” → web “bảng 9.8”; mục 9.6.2b: bản in “$\sigma_\text{bk}$ tra bảng 6.8” → web “bảng 9.9”.
 - Bảng 9.10: bản in ghi mác thép theo ký hiệu Nga 15X, 20X, 12XH3, 20XH3, 18XHBA → web 15Cr, 20Cr, 12CrNi3, 20CrNi3, 18CrNiWA.
 - Đáp số bài 9.6: bản in “$\delta_1=18{,}43^\circ$; $\delta_1=71{,}57^\circ$” → web “$\delta_2=71{,}57^\circ$”. Đề bài 9.7: bản in “môđun trung bình $m_e=7$ mm” → web “môđun mặt nón lớn $m_e=7$ mm”.
-- Đáp số bài 9.11 câu c: bản in ghi lực cặp 3–4 là “$P_1=P_2=9550$ N; $P_{r1}=P_{r2}=3475{,}92$ N” → web “$P_3=P_4$; $P_{r3}=P_{r4}$”.
+- Đáp số bài 9.11 câu c: bản in ghi lực cặp 3–4 là “$P_1=P_2=9\,550$ N; $P_{r1}=P_{r2}=3\,475{,}92$ N” → web “$P_3=P_4$; $P_{r3}=P_{r4}$”.
 ::`,
     bai: [
       { ten: "Bài 9.1", loai: "Tìm môđun", de: String.raw`Bánh răng dẫn không dịch chỉnh có số răng $Z_1=21$, đường kính vòng đỉnh $d_{a1}=126{,}5$ mm. Xác định môđun $m$ của răng.`,
@@ -1048,41 +1050,41 @@ Hai bánh 3 và 5 cùng trên trục II có răng nghiêng ngược nhau nên $P
           ["Trong: $d_{f2}$", "mm", 495, 0, "Chân răng của vành nằm xa tâm hơn vòng chia.", "d_{f2}\\approx2A+d_{a1}+0{,}5m=2\\cdot145+200+5=495", [[445, "Vành răng trong có chân răng nằm ngoài vòng chia: cộng $2{,}5m$."]]],
           ["Trong: $A$", "mm", 145, 0, "Hai tâm nằm cùng một phía của chỗ ăn khớp: hiệu hai bán kính.", "A=\\frac{10\\,(47-18)}{2}=145", [[325, "Đó là ăn khớp ngoài. Ăn khớp trong thì trừ."]]]], ket: "Bánh nhỏ giống nhau cho hai trường hợp: $d_{a1}=200$ mm, $d_{f1}=155$ mm." },
       { ten: "Bài 9.3", loai: "Chọn môđun pháp và góc nghiêng", de: String.raw`Bộ truyền bánh răng trụ răng nghiêng có $A=710$ mm, $Z_1=24$, $Z_2=151$, không dịch chỉnh. Chọn môđun pháp tiêu chuẩn $m_n$ và tính góc nghiêng $\beta$ (trong khoảng 8° đến 20°).`,
-        cau: [["$m_n$ tiêu chuẩn", "mm", 8, 0, "Rút $m_n$ từ công thức khoảng cách trục, thay $\\beta$ từ 8° đến 20° rồi chọn số tiêu chuẩn nằm trong khoảng.", "m_n=\\frac{2A\\cos\\beta}{Z_1+Z_2}=\\frac{1420\\cos\\beta}{175}\\;\\Rightarrow\\;7{,}625\\le m_n\\le8{,}035\\;\\Rightarrow\\; m_n=8", [[8.114, "Đó là khi $\\beta=0$. Môđun phải lấy số tiêu chuẩn."]]],
+        cau: [["$m_n$ tiêu chuẩn", "mm", 8, 0, "Rút $m_n$ từ công thức khoảng cách trục, thay $\\beta$ từ 8° đến 20° rồi chọn số tiêu chuẩn nằm trong khoảng.", "m_n=\\frac{2A\\cos\\beta}{Z_1+Z_2}=\\frac{1\\,420\\cos\\beta}{175}\\;\\Rightarrow\\;7{,}625\\le m_n\\le8{,}035\\;\\Rightarrow\\; m_n=8", [[8.114, "Đó là khi $\\beta=0$. Môđun phải lấy số tiêu chuẩn."]]],
           ["$\\beta$", "độ", 9.628, 2, "Có $m_n$ rồi thì $\\beta$ là góc duy nhất cho đúng khoảng cách trục.", "\\beta=\\arccos\\frac{8\\cdot175}{2\\cdot710}\\approx\\arccos0{,}98592\\approx9{,}63^\\circ", []]] },
-      { ten: "Bài 9.4", loai: "Bộ truyền răng nghiêng", de: String.raw`Cặp bánh răng trụ răng nghiêng có $Z_1=24$, $n_1=1200$ vòng/phút, $n_2=480$ vòng/phút, $A=250$ mm, $m_n=5{,}5$ mm. Tính tỉ số truyền, $Z_2$, góc nghiêng, đường kính vòng chia và vòng đỉnh.`,
-        cau: [["$i$", "", 2.5, 2, "Đề cho tốc độ nên dùng tỉ số tốc độ.", "i=\\frac{1200}{480}=2{,}5", [[.4, "Em lấy ngược. Bánh dẫn ở tử số."]]], ["$Z_2$", "răng", 60, 0, "Tỉ số truyền cũng bằng tỉ số răng.", "Z_2=2{,}5\\cdot24=60", []],
+      { ten: "Bài 9.4", loai: "Bộ truyền răng nghiêng", de: String.raw`Cặp bánh răng trụ răng nghiêng có $Z_1=24$, $n_1=1\,200$ vòng/phút, $n_2=480$ vòng/phút, $A=250$ mm, $m_n=5{,}5$ mm. Tính tỉ số truyền, $Z_2$, góc nghiêng, đường kính vòng chia và vòng đỉnh.`,
+        cau: [["$i$", "", 2.5, 2, "Đề cho tốc độ nên dùng tỉ số tốc độ.", "i=\\frac{1\\,200}{480}=2{,}5", [[.4, "Em lấy ngược. Bánh dẫn ở tử số."]]], ["$Z_2$", "răng", 60, 0, "Tỉ số truyền cũng bằng tỉ số răng.", "Z_2=2{,}5\\cdot24=60", []],
           ["$\\beta$", "độ", 22.48, 2, "Rút từ công thức khoảng cách trục.", "\\beta=\\arccos\\frac{5{,}5\\,(24+60)}{2\\cdot250}=\\arccos0{,}924\\approx22{,}48^\\circ", []],
           ["$d_1$", "mm", 142.86, 2, "Phải chia cho $\\cos\\beta$, vì $m_n$ là môđun pháp.", "d_1=\\frac{5{,}5\\cdot24}{0{,}924}\\approx142{,}86", [[132, "Em quên chia cho $\\cos\\beta$."], [121.97, "Em nhân với $\\cos\\beta$. Phải chia."]]],
-          ["$d_2$", "mm", 357.14, 2, "Như $d_1$.", "d_2=\\frac{5{,}5\\cdot60}{0{,}924}\\approx357{,}14", []], ["$d_{a1}$", "mm", 153.86, 2, "Chiều cao răng tính theo $m_n$, không chia $\\cos\\beta$.", "d_{a1}=d_1+2m_n\\approx142{,}86+2\\cdot5{,}5=153{,}86", []], ["$d_{a2}$", "mm", 368.14, 2, "Như $d_{a1}$.", "d_{a2}=d_2+2m_n\\approx357{,}14+11=368{,}14", []]], ket: "Kiểm tra: $(142{,}86+357{,}14)/2=250$ mm, đúng bằng $A$. Góc 22,48° hơi lớn hơn khoảng khuyên dùng 8° – 20° nên lực dọc trục khá lớn." },
+          ["$d_2$", "mm", 357.14, 2, "Như $d_1$.", "d_2=\\frac{5{,}5\\cdot60}{0{,}924}\\approx357{,}14", []], ["$d_{a1}$", "mm", 153.86, 2, "Chiều cao răng tính theo $m_n$, không chia $\\cos\\beta$.", "d_{a1}=d_1+2m_n\\approx142{,}86+2\\cdot5{,}5=153{,}86", []], ["$d_{a2}$", "mm", 368.14, 2, "Như $d_{a1}$.", "d_{a2}=d_2+2m_n\\approx357{,}14+11=368{,}14", []]], ket: "Kiểm tra: $(142{,}86+357{,}14)/2=250$ mm, đúng bằng $A$. Góc 22,48° hơi lớn hơn khoảng khuyên dùng 8° ÷ 20° nên lực dọc trục khá lớn." },
       { ten: "Bài 9.5", loai: "Tìm số răng và góc nghiêng", de: String.raw`Bộ truyền bánh răng trụ răng nghiêng có $A=940$ mm, $m_n=16$ mm, không dịch chỉnh, tỉ số truyền $i=5$. Xác định số răng và góc nghiêng $\beta$.`,
         cau: [["$Z_1$", "răng", 19, 0, "Thay $Z_2=5Z_1$ rồi cho $\\beta$ chạy từ 8° đến 20°, chọn số nguyên trong khoảng.", "\\frac{2\\cdot940\\cos20^\\circ}{16\\cdot6}\\le Z_1\\le\\frac{2\\cdot940\\cos8^\\circ}{16\\cdot6}\\;\\Rightarrow\\;18{,}40\\le Z_1\\le19{,}39\\;\\Rightarrow\\; Z_1=19", [[20, "$Z_1=20$ cho $\\cos\\beta>1$, không có góc nào thỏa."]]],
           ["$Z_2$", "răng", 95, 0, "$Z_2=iZ_1$.", "Z_2=5\\cdot19=95", []], ["$\\beta$", "độ", 14.02, 2, "Tính lại góc cho đúng $A$.", "\\beta=\\arccos\\frac{16\\,(19+95)}{2\\cdot940}\\approx\\arccos0{,}97021\\approx14{,}02^\\circ", []]] },
       { ten: "Bài 9.6", loai: "Bánh răng nón", de: String.raw`Bộ truyền bánh răng nón răng thẳng có $R_e=158$ mm, $Z_1=25$, $Z_2=75$, hai trục vuông góc. Xác định môđun $m_e$ và các góc nón chia.`,
-        cau: [["$m_e$ tiêu chuẩn", "mm", 4, 0, "Rút $m_e$ từ công thức chiều dài nón rồi lấy tròn theo bảng 9.1.", "m_e=\\frac{2R_e}{\\sqrt{25^2+75^2}}\\approx\\frac{316}{79{,}057}\\approx3{,}997\\;\\Rightarrow\\;m_e=4", []], ["$\\delta_1$", "độ", 18.43, 2, "Bánh ít răng thì nón nhọn hơn.", "\\delta_1=\\arctan\\frac{25}{75}\\approx18{,}43^\\circ", [[71.57, "Đó là $\\delta_2$ của bánh lớn."]]], ["$\\delta_2$", "độ", 71.57, 2, "Hai trục vuông góc nên tổng hai góc bằng 90°.", "\\delta_2=90^\\circ-18{,}43^\\circ=71{,}57^\\circ", []]] },
+        cau: [["$m_e$ tiêu chuẩn", "mm", 4, 0, "Rút $m_e$ từ công thức chiều dài nón rồi lấy tròn theo bảng 9.1.", "m_e=\\frac{2R_e}{\\sqrt{25^2+75^2}}\\approx\\frac{316}{79{,}057}\\approx3{,}997\\;\\Rightarrow\\;m_e=4", []], ["$\\delta_1$", "độ", 18.43, 2, "Bánh ít răng thì nón nhọn hơn.", "\\delta_1=\\operatorname{arctg}\\frac{25}{75}\\approx18{,}43^\\circ", [[71.57, "Đó là $\\delta_2$ của bánh lớn."]]], ["$\\delta_2$", "độ", 71.57, 2, "Hai trục vuông góc nên tổng hai góc bằng 90°.", "\\delta_2=90^\\circ-18{,}43^\\circ=71{,}57^\\circ", []]] },
       { ten: "Bài 9.7", loai: "Bánh răng nón", de: String.raw`Bộ truyền bánh răng nón răng thẳng có môđun mặt nón lớn $m_e=7$ mm, chiều rộng vành răng $b=75$ mm, $Z_1=25$, $Z_2=50$. Xác định các góc nón chia, chiều dài nón $R_e$ và môđun trung bình $m$.`,
-        cau: [["$\\delta_1$", "độ", 26.57, 2, "Hai trục vuông góc.", "\\delta_1=\\arctan\\frac{25}{50}\\approx26{,}57^\\circ", []], ["$\\delta_2$", "độ", 63.43, 2, "Phụ với $\\delta_1$.", "\\delta_2=90^\\circ-26{,}57^\\circ=63{,}43^\\circ", []], ["$R_e$", "mm", 195.66, 2, "Nửa môđun lớn nhân căn tổng bình phương số răng.", "R_e=\\frac72\\sqrt{25^2+50^2}\\approx195{,}66", [[391.3, "Em quên chia 2."]]],
+        cau: [["$\\delta_1$", "độ", 26.57, 2, "Hai trục vuông góc.", "\\delta_1=\\operatorname{arctg}\\frac{25}{50}\\approx26{,}57^\\circ", []], ["$\\delta_2$", "độ", 63.43, 2, "Phụ với $\\delta_1$.", "\\delta_2=90^\\circ-26{,}57^\\circ=63{,}43^\\circ", []], ["$R_e$", "mm", 195.66, 2, "Nửa môđun lớn nhân căn tổng bình phương số răng.", "R_e=\\frac72\\sqrt{25^2+50^2}\\approx195{,}66", [[391.3, "Em quên chia 2."]]],
           ["$m$", "mm", 5.66, 2, "Mặt trung bình cách mặt lớn nửa bề rộng răng, nên môđun nhỏ đi theo tỉ lệ.", "m=7\\cdot\\frac{195{,}66-0{,}5\\cdot75}{195{,}66}\\approx5{,}66", [[4.317, "Em trừ cả $b$. Mặt trung bình chỉ lùi vào nửa $b$."]]]] },
       { ten: "Bài 9.9a", loai: "Lực trên hai cặp răng nghiêng", hinh: "9.21a", de: String.raw`Tính các lực tác dụng lên các cặp bánh răng theo sơ đồ. $M_1=80$ N·m; $Z_1=20$; $Z_2=40$; $Z_3=18$; $Z_4=54$; $m_n=4$ mm; $\beta=10^\circ$; $\alpha=20^\circ$; hiệu suất bằng 1.<br>**Ghi chú của web:** phần bài tập của bản in đánh số 1–7 rồi 9–14, không có bài 8; web giữ số bài như bản in.`,
-        cau: [["$P_1=P_2$", "N", 1969.62, 1, "Tính $d_1$ trước. Mômen đổi ra N·mm.", "d_1=\\frac{4\\cdot20}{\\cos10^\\circ}\\approx81{,}234;\\quad P_1=\\frac{2\\cdot80\\,000}{81{,}234}\\approx1969{,}6", [[2000, "Em quên chia $d_1$ cho $\\cos\\beta$."], [1.97, "Mômen phải đổi ra N·mm."]]],
-          ["$P_{a1}=P_{a2}$", "N", 347.3, 1, "Lực dọc trục theo góc nghiêng.", "P_{a1}=P_1\\tan10^\\circ\\approx347{,}3", []], ["$P_{r1}=P_{r2}$", "N", 727.94, 1, "Răng nghiêng phải chia cho $\\cos\\beta$.", "P_{r1}=\\frac{P_1\\tan20^\\circ}{\\cos10^\\circ}\\approx727{,}9", [[716.88, "Em quên chia cho $\\cos\\beta$. Sai khác nhỏ nhưng công thức của răng nghiêng có phần này."]]],
-          ["$P_3=P_4$", "N", 4376.92, 1, "Trục II quay chậm hơn 2 lần nên mômen lớn hơn 2 lần: $M_2=160$ N·m.", "d_3=\\frac{4\\cdot18}{\\cos10^\\circ}\\approx73{,}111;\\quad P_3=\\frac{2\\cdot160\\,000}{73{,}111}\\approx4376{,}9", [[2188.5, "Em dùng $M_1$. Bánh 3 nằm trên trục II, phải dùng $M_2=iM_1$."]]],
-          ["$P_{a3}=P_{a4}$", "N", 771.77, 1, "Như cặp 1–2.", "P_{a3}=P_3\\tan10^\\circ\\approx771{,}8", []], ["$P_{r3}=P_{r4}$", "N", 1617.64, 1, "Như cặp 1–2.", "P_{r3}=\\frac{P_3\\tan20^\\circ}{\\cos10^\\circ}\\approx1617{,}6", []]], ket: "Lực trên cặp chậm lớn hơn cặp nhanh hơn 2 lần. Vì vậy cấp chậm trong hộp giảm tốc thường phải làm to hơn.<br><b>Ghi chú của web:</b> đáp số bản in ghi $P_1=P_2=16969{,}62$ N; web sửa thành 1969,62 N (bản in thừa chữ số 6), khớp với $P_{a1}=P_1\\tan10^\\circ=347{,}30$ N của chính bản in." },
+        cau: [["$P_1=P_2$", "N", 1969.62, 1, "Tính $d_1$ trước. Mômen đổi ra N·mm.", "d_1=\\frac{4\\cdot20}{\\cos10^\\circ}\\approx81{,}234;\\quad P_1=\\frac{2\\cdot80\\,000}{81{,}234}\\approx1\\,969{,}6", [[2000, "Em quên chia $d_1$ cho $\\cos\\beta$."], [1.97, "Mômen phải đổi ra N·mm."]]],
+          ["$P_{a1}=P_{a2}$", "N", 347.3, 1, "Lực dọc trục theo góc nghiêng.", "P_{a1}=P_1\\operatorname{tg}10^\\circ\\approx347{,}3", []], ["$P_{r1}=P_{r2}$", "N", 727.94, 1, "Răng nghiêng phải chia cho $\\cos\\beta$.", "P_{r1}=\\frac{P_1\\operatorname{tg}20^\\circ}{\\cos10^\\circ}\\approx727{,}9", [[716.88, "Em quên chia cho $\\cos\\beta$. Sai khác nhỏ nhưng công thức của răng nghiêng có phần này."]]],
+          ["$P_3=P_4$", "N", 4376.92, 1, "Trục II quay chậm hơn 2 lần nên mômen lớn hơn 2 lần: $M_2=160$ N·m.", "d_3=\\frac{4\\cdot18}{\\cos10^\\circ}\\approx73{,}111;\\quad P_3=\\frac{2\\cdot160\\,000}{73{,}111}\\approx4\\,376{,}9", [[2188.5, "Em dùng $M_1$. Bánh 3 nằm trên trục II, phải dùng $M_2=iM_1$."]]],
+          ["$P_{a3}=P_{a4}$", "N", 771.77, 1, "Như cặp 1–2.", "P_{a3}=P_3\\operatorname{tg}10^\\circ\\approx771{,}8", []], ["$P_{r3}=P_{r4}$", "N", 1617.64, 1, "Như cặp 1–2.", "P_{r3}=\\frac{P_3\\operatorname{tg}20^\\circ}{\\cos10^\\circ}\\approx1\\,617{,}6", []]], ket: "Lực trên cặp chậm lớn hơn cặp nhanh hơn 2 lần. Vì vậy cấp chậm trong hộp giảm tốc thường phải làm to hơn.<br><b>Ghi chú của web:</b> đáp số bản in ghi $P_1=P_2=16\\,969{,}62$ N; web sửa thành 1 969,62 N (bản in thừa chữ số 6), khớp với $P_{a1}=P_1\\operatorname{tg}10^\\circ=347{,}30$ N của chính bản in." },
       { ten: "Bài 9.9b", loai: "Lực trên cặp nón và cặp trụ thẳng", hinh: "9.21b", de: String.raw`Như bài 9.9a nhưng theo sơ đồ b: cặp 1–2 là bánh răng nón có $m_e=4$ mm, $b=30$ mm; cặp 3–4 là bánh răng trụ răng thẳng $m=4$ mm. $M_1=80$ N·m; $Z_1=20$; $Z_2=40$; $Z_3=18$; $Z_4=54$.`,
         cau: [["Môđun trung bình $m$", "mm", 3.329, 3, "Lực đặt ở giữa bề rộng răng nên phải dùng đường kính trung bình.", "R_e=\\frac42\\sqrt{20^2+40^2}\\approx89{,}443;\\quad m=4\\cdot\\frac{89{,}443-15}{89{,}443}\\approx3{,}329", []],
-          ["$P_1=P_2$", "N", 2403, 0, "Dùng $d_1=mZ_1$ với môđun trung bình.", "d_1=mZ_1\\approx66{,}584;\\quad P_1=\\frac{2\\cdot80\\,000}{66{,}584}\\approx2403{,}0", [[2000, "Em dùng $m_e$. Lực tính ở mặt trung bình, dùng $m$."]]],
-          ["$P_{r1}=P_{a2}$", "N", 782.28, 1, "Bánh nhỏ có góc nón nhỏ nên phần hướng tâm lớn.", "\\delta_1=\\arctan\\frac{20}{40}\\approx26{,}57^\\circ;\\quad P_{r1}=P_1\\tan20^\\circ\\cos\\delta_1\\approx782{,}3", [[391.14, "Đó là $P_{a1}$, dùng sin."]]], ["$P_{a1}=P_{r2}$", "N", 391.14, 1, "Dùng sin của góc nón.", "P_{a1}=P_1\\tan20^\\circ\\sin\\delta_1\\approx391{,}1", []],
-          ["$P_3=P_4$", "N", 4444.4, 1, "$M_2=2M_1=160$ N·m, răng thẳng nên $d_3=mZ_3$.", "P_3=\\frac{2\\cdot160\\,000}{4\\cdot18}\\approx4444{,}4", []], ["$P_{r3}=P_{r4}$", "N", 1617.6, 1, "Răng thẳng: không chia $\\cos\\beta$, không có lực dọc trục.", "P_{r3}=P_3\\tan20^\\circ\\approx1617{,}6", []]], ket: "<b>Ghi chú của web:</b> đáp số bản in ghi $P_{a3}=P_{r4}=723{,}43$ N, $P_{r3}=P_{a4}=1446{,}86$ N, tức tính cặp 3–4 như bánh nón với góc nón của cặp 1–2. Hình 9.21b vẽ cặp 3–4 là bánh trụ răng thẳng nên web tính $P_{r3}=P_{r4}=P_3\\tan20^\\circ\\approx1617{,}6$ N và cặp này không có lực dọc trục." },
+          ["$P_1=P_2$", "N", 2403, 0, "Dùng $d_1=mZ_1$ với môđun trung bình.", "d_1=mZ_1\\approx66{,}584;\\quad P_1=\\frac{2\\cdot80\\,000}{66{,}584}\\approx2\\,403{,}0", [[2000, "Em dùng $m_e$. Lực tính ở mặt trung bình, dùng $m$."]]],
+          ["$P_{r1}=P_{a2}$", "N", 782.28, 1, "Bánh nhỏ có góc nón nhỏ nên phần hướng tâm lớn.", "\\delta_1=\\operatorname{arctg}\\frac{20}{40}\\approx26{,}57^\\circ;\\quad P_{r1}=P_1\\operatorname{tg}20^\\circ\\cos\\delta_1\\approx782{,}3", [[391.14, "Đó là $P_{a1}$, dùng sin."]]], ["$P_{a1}=P_{r2}$", "N", 391.14, 1, "Dùng sin của góc nón.", "P_{a1}=P_1\\operatorname{tg}20^\\circ\\sin\\delta_1\\approx391{,}1", []],
+          ["$P_3=P_4$", "N", 4444.4, 1, "$M_2=2M_1=160$ N·m, răng thẳng nên $d_3=mZ_3$.", "P_3=\\frac{2\\cdot160\\,000}{4\\cdot18}\\approx4\\,444{,}4", []], ["$P_{r3}=P_{r4}$", "N", 1617.6, 1, "Răng thẳng: không chia $\\cos\\beta$, không có lực dọc trục.", "P_{r3}=P_3\\operatorname{tg}20^\\circ\\approx1\\,617{,}6", []]], ket: "<b>Ghi chú của web:</b> đáp số bản in ghi $P_{a3}=P_{r4}=723{,}43$ N, $P_{r3}=P_{a4}=1\\,446{,}86$ N, tức tính cặp 3–4 như bánh nón với góc nón của cặp 1–2. Hình 9.21b vẽ cặp 3–4 là bánh trụ răng thẳng nên web tính $P_{r3}=P_{r4}=P_3\\operatorname{tg}20^\\circ\\approx1\\,617{,}6$ N và cặp này không có lực dọc trục." },
       { ten: "Bài 9.10", loai: "Tốc độ các trục", hinh: "9.22", de: String.raw`Hệ thống truyền chuyển động từ động cơ sang bộ truyền đai, hộp giảm tốc khai triển, bộ truyền bánh răng nón để hở, bộ truyền xích rồi đến máy công tác. $n_\text{đc}=968$ vòng/phút; đai: $D_1=180$, $D_2=360$ mm; $Z_1=17$; $Z_2=34$; $Z_3=20$; $Z_4=60$; $Z_5=18$; $Z_6=36$. Tính tốc độ các trục I, II, III, IV.`,
         cau: [["$n_\\text{I}$", "vòng/phút", 484, 0, "Bộ truyền đai: bánh to quay chậm hơn.", "n_\\text{I}=968\\cdot\\frac{180}{360}=484", [[1936, "Bánh đai trên trục I to hơn nên phải quay chậm hơn."]]], ["$n_\\text{II}$", "vòng/phút", 242, 0, "Cặp 1–2.", "n_\\text{II}=484\\cdot\\frac{17}{34}=242", []], ["$n_\\text{III}$", "vòng/phút", 80.67, 2, "Cặp 3–4.", "n_\\text{III}=242\\cdot\\frac{20}{60}\\approx80{,}67", []], ["$n_\\text{IV}$", "vòng/phút", 40.33, 2, "Cặp bánh răng nón 5–6.", "n_\\text{IV}=n_\\text{III}\\cdot\\frac{18}{36}\\approx40{,}33", []]] },
       { ten: "Bài 9.11", loai: "Hộp giảm tốc đồng trục", hinh: "9.23", de: String.raw`Hộp giảm tốc hai cấp đồng trục nhận $N_1=5$ kW ở $n_1=500$ vòng/phút. Cặp nhanh 1–2 răng nghiêng $i_{12}=4$, cặp chậm 3–4 răng thẳng $i_{34}=5$; $m_n=m=4$ mm; $A=240$ mm; $8^\circ\le\beta\le20^\circ$. Tính số răng, $\beta$ và các lực.`,
         cau: [["$Z_1$", "răng", 23, 0, "Cho $\\beta$ từ 8° đến 20° rồi chọn số nguyên.", "\\frac{480\\cos20^\\circ}{4\\cdot5}\\le Z_1\\le\\frac{480\\cos8^\\circ}{4\\cdot5}\\;\\Rightarrow\\;22{,}55\\le Z_1\\le23{,}77\\;\\Rightarrow\\; Z_1=23,\\;Z_2=92", []], ["$Z_3$", "răng", 20, 0, "Đồng trục nên cặp chậm có cùng $A$; răng thẳng nên không có $\\cos\\beta$.", "Z_3=\\frac{2A}{m(i+1)}=\\frac{480}{4\\cdot6}=20,\\;Z_4=100", []], ["$\\beta$", "độ", 16.6, 1, "Tính lại từ khoảng cách trục.", "\\beta=\\arccos\\frac{4\\,(23+92)}{480}\\approx16{,}6^\\circ", []],
-          ["$P_1=P_2$", "N", 1989.6, 1, "$M_1$ từ công suất, đơn vị N·mm.", "M_1=9\\,550\\,000\\cdot\\frac{5}{500}=95\\,500;\\quad d_1=\\frac{4\\cdot23}{\\cos\\beta}=\\frac{2A\\,Z_1}{Z_1+Z_2}=96;\\quad P_1=\\frac{191\\,000}{96}\\approx1989{,}6", []], ["$P_{a1}=P_{a2}$", "N", 593, 0, "Theo góc nghiêng.", "P_{a1}=P_1\\tan\\beta\\approx593{,}0", []], ["$P_{r1}=P_{r2}$", "N", 755.6, 1, "Chia cho $\\cos\\beta$.", "P_{r1}=\\frac{P_1\\tan20^\\circ}{\\cos\\beta}\\approx755{,}6", []],
-          ["$P_3=P_4$", "N", 9550, 0, "$M_2=4M_1$; $d_3=4\\cdot20=80$ mm.", "P_3=\\frac{2\\cdot382\\,000}{80}=9550", [[2387.5, "Em quên nhân mômen với $i_{12}=4$."]]], ["$P_{r3}=P_{r4}$", "N", 3475.9, 1, "Răng thẳng.", "P_{r3}=9550\\tan20^\\circ\\approx3475{,}9", []]], ket: "Chiều quay: trục giữa ngược chiều trục vào, trục ra cùng chiều trục vào." },
+          ["$P_1=P_2$", "N", 1989.6, 1, "$M_1$ từ công suất, đơn vị N·mm.", "M_1=9\\,550\\,000\\cdot\\frac{5}{500}=95\\,500;\\quad d_1=\\frac{4\\cdot23}{\\cos\\beta}=\\frac{2A\\,Z_1}{Z_1+Z_2}=96;\\quad P_1=\\frac{191\\,000}{96}\\approx1\\,989{,}6", []], ["$P_{a1}=P_{a2}$", "N", 593, 0, "Theo góc nghiêng.", "P_{a1}=P_1\\operatorname{tg}\\beta\\approx593{,}0", []], ["$P_{r1}=P_{r2}$", "N", 755.6, 1, "Chia cho $\\cos\\beta$.", "P_{r1}=\\frac{P_1\\operatorname{tg}20^\\circ}{\\cos\\beta}\\approx755{,}6", []],
+          ["$P_3=P_4$", "N", 9550, 0, "$M_2=4M_1$; $d_3=4\\cdot20=80$ mm.", "P_3=\\frac{2\\cdot382\\,000}{80}=9\\,550", [[2387.5, "Em quên nhân mômen với $i_{12}=4$."]]], ["$P_{r3}=P_{r4}$", "N", 3475.9, 1, "Răng thẳng.", "P_{r3}=9\\,550\\operatorname{tg}20^\\circ\\approx3\\,475{,}9", []]], ket: "Chiều quay: trục giữa ngược chiều trục vào, trục ra cùng chiều trục vào." },
       { ten: "Bài 9.12", loai: "Hệ ba cặp bánh răng", hinh: "9.24", de: String.raw`$M_1=100$ N·m. Cặp nón 1–2 có $m_e=4$ mm, môđun trung bình $m=3{,}43$ mm. Cặp nghiêng 3–4 và cặp thẳng 5–6 cùng môđun 4 mm. $Z_1=20$; $Z_2=40$; $Z_3=20$; $Z_4=60$; $Z_5=28$; $Z_6=56$. Bỏ qua mất mát. Tính góc $\beta$ để trục II và IV đồng tâm, và các lực.`,
-        cau: [["$\\beta$", "độ", 17.75, 2, "Đồng tâm nên hai cặp 3–4 và 5–6 có cùng khoảng cách trục.", "\\frac{4\\,(20+60)}{2\\cos\\beta}=\\frac{4\\,(28+56)}{2}\\;\\Rightarrow\\;\\cos\\beta=\\frac{80}{84}\\;\\Rightarrow\\;\\beta\\approx17{,}75^\\circ", []], ["$P_1=P_2$", "N", 2915, 0, "Dùng môđun trung bình.", "P_1=\\frac{2\\cdot100\\,000}{3{,}43\\cdot20}\\approx2915{,}5", [[2500, "Em dùng $m_e$. Phải dùng môđun trung bình."]]], ["$P_{r1}=P_{a2}$", "N", 949.1, 1, "$\\delta_1=\\arctan(20/40)=26{,}57^\\circ$.", "P_{r1}=P_1\\tan20^\\circ\\cos\\delta_1\\approx949{,}1", []], ["$P_{a1}=P_{r2}$", "N", 474.56, 1, "Dùng sin.", "P_{a1}=P_1\\tan20^\\circ\\sin\\delta_1\\approx474{,}6", []],
-          ["$P_3=P_4$", "N", 4761.9, 1, "$M_2=2\\cdot100=200$ N·m.", "d_3=\\frac{4\\cdot20}{\\cos\\beta}=4\\cdot20\\cdot\\frac{84}{80}=84;\\quad P_3=\\frac{400\\,000}{84}\\approx4761{,}9", []], ["$P_{a3}=P_{a4}$", "N", 1524.55, 1, "Theo góc nghiêng.", "P_{a3}=P_3\\tan\\beta\\approx1524{,}6", []], ["$P_{r3}=P_{r4}$", "N", 1819.85, 1, "Chia cho $\\cos\\beta$.", "P_{r3}=\\frac{P_3\\tan20^\\circ}{\\cos\\beta}\\approx1819{,}9", []],
-          ["$P_5=P_6$", "N", 10714.29, 1, "$M_3=3\\cdot200=600$ N·m; $d_5=4\\cdot28=112$ mm.", "P_5=\\frac{1\\,200\\,000}{112}\\approx10\\,714{,}3", []], ["$P_{r5}=P_{r6}$", "N", 3899.68, 1, "Răng thẳng.", "P_{r5}=P_5\\tan20^\\circ\\approx3899{,}7", []]] },
+        cau: [["$\\beta$", "độ", 17.75, 2, "Đồng tâm nên hai cặp 3–4 và 5–6 có cùng khoảng cách trục.", "\\frac{4\\,(20+60)}{2\\cos\\beta}=\\frac{4\\,(28+56)}{2}\\;\\Rightarrow\\;\\cos\\beta=\\frac{80}{84}\\;\\Rightarrow\\;\\beta\\approx17{,}75^\\circ", []], ["$P_1=P_2$", "N", 2915, 0, "Dùng môđun trung bình.", "P_1=\\frac{2\\cdot100\\,000}{3{,}43\\cdot20}\\approx2\\,915{,}5", [[2500, "Em dùng $m_e$. Phải dùng môđun trung bình."]]], ["$P_{r1}=P_{a2}$", "N", 949.1, 1, "$\\delta_1=\\operatorname{arctg}(20/40)=26{,}57^\\circ$.", "P_{r1}=P_1\\operatorname{tg}20^\\circ\\cos\\delta_1\\approx949{,}1", []], ["$P_{a1}=P_{r2}$", "N", 474.56, 1, "Dùng sin.", "P_{a1}=P_1\\operatorname{tg}20^\\circ\\sin\\delta_1\\approx474{,}6", []],
+          ["$P_3=P_4$", "N", 4761.9, 1, "$M_2=2\\cdot100=200$ N·m.", "d_3=\\frac{4\\cdot20}{\\cos\\beta}=4\\cdot20\\cdot\\frac{84}{80}=84;\\quad P_3=\\frac{400\\,000}{84}\\approx4\\,761{,}9", []], ["$P_{a3}=P_{a4}$", "N", 1524.55, 1, "Theo góc nghiêng.", "P_{a3}=P_3\\operatorname{tg}\\beta\\approx1\\,524{,}6", []], ["$P_{r3}=P_{r4}$", "N", 1819.85, 1, "Chia cho $\\cos\\beta$.", "P_{r3}=\\frac{P_3\\operatorname{tg}20^\\circ}{\\cos\\beta}\\approx1\\,819{,}9", []],
+          ["$P_5=P_6$", "N", 10714.29, 1, "$M_3=3\\cdot200=600$ N·m; $d_5=4\\cdot28=112$ mm.", "P_5=\\frac{1\\,200\\,000}{112}\\approx10\\,714{,}3", []], ["$P_{r5}=P_{r6}$", "N", 3899.68, 1, "Răng thẳng.", "P_{r5}=P_5\\operatorname{tg}20^\\circ\\approx3\\,899{,}7", []]] },
       { ten: "Bài 9.13", loai: "Đổi chiều quay", hinh: "9.25", de: String.raw`Cho hệ truyền động như hình. Em tự xác định chiều quay các trục và chiều các lực. Khi đổi chiều quay trục I, có bao nhiêu lực đổi chiều trên mỗi bánh răng nghiêng? (Đếm trong ba lực $P$, $P_r$, $P_a$.)`,
         cau: [["Số lực đổi chiều", "", 2, 0, "Lực vòng ngược với chiều quay của bánh dẫn nên đổi theo. Lực dọc trục phụ thuộc chiều quay và hướng răng nên cũng đổi. Lực hướng tâm luôn đi vào tâm nên giữ nguyên.", "P\\;\\text{đổi},\\quad P_a\\;\\text{đổi},\\quad P_r\\;\\text{giữ nguyên}", [[3, "Lực hướng tâm chỉ vào tâm bánh răng, không phụ thuộc chiều quay."], [1, "Lực dọc trục cũng đổi chiều theo chiều quay."]]]], ket: "Trên bánh răng nón răng thẳng chỉ lực vòng đổi chiều: lực dọc trục luôn đẩy ra xa đỉnh nón. Với chiều quay như hình (trục I bên trái đi ra): trục II phía trên đi vào trong tại chỗ ăn khớp với bánh 1, trục III và IV quay ngược chiều trục II." },
       { ten: "Bài 9.14", loai: "Tốc độ trục ra", hinh: "9.26", de: String.raw`Trục I quay $n_1=986$ vòng/phút. $Z_1=23$; $Z_2=46$; $Z_3=Z'_3=20$; $Z_4=Z'_4=60$; $Z_5=20$; $Z_6=40$. Xác định tốc độ quay trục IV.`,
@@ -1128,16 +1130,16 @@ Hai bánh 3 và 5 cùng trên trục II có răng nghiêng ngược nhau nên $P
 + Truyền động êm hơn | Đúng. Răng vào khớp từ từ.
 - Truyền động với vận tốc thấp hơn | Răng nghiêng chạy được vận tốc cao hơn.
 - Tất cả đều sai | Có một phương án đúng.
-? Bộ truyền răng nghiêng: $m_n=4$ mm, $n_1=1350$ vòng/phút, $Z_1=32$, $Z_2=64$, $\beta=17^\circ$. Tỉ số truyền là:
+? Bộ truyền răng nghiêng: $m_n=4$ mm, $n_1=1\,350$ vòng/phút, $Z_1=32$, $Z_2=64$, $\beta=17^\circ$. Tỉ số truyền là:
 - 5 | Lấy $Z_2/Z_1$.
 - 4 | Đó là môđun.
 + 2 | Đúng. $64/32=2$.
 - 3 | Lấy $Z_2/Z_1$.
-? Cùng bộ truyền trên ($i=2$, $n_1=1350$). Tốc độ $n_2$ của bánh bị dẫn là:
-- 2700 vòng/phút | Em nhân thay vì chia.
-+ 675 vòng/phút | Đúng. $1350/2=675$.
-- 580 vòng/phút | Tính lại: $1350/2$.
-- 1500 vòng/phút | Bánh bị dẫn to hơn nên quay chậm hơn.
+? Cùng bộ truyền trên ($i=2$, $n_1=1\,350$). Tốc độ $n_2$ của bánh bị dẫn là:
+- 2 700 vòng/phút | Em nhân thay vì chia.
++ 675 vòng/phút | Đúng. $1\,350/2=675$.
+- 580 vòng/phút | Tính lại: $1\,350/2$.
+- 1 500 vòng/phút | Bánh bị dẫn to hơn nên quay chậm hơn.
 ? Cùng bộ truyền trên ($m_n=4$, $Z_1=32$, $\beta=17^\circ$). Đường kính vòng chia $d_1$ là:
 - 106,45 mm | Tính lại: $4\cdot32/\cos17^\circ$.
 - 68,21 mm | Tính lại: $4\cdot32/\cos17^\circ$.
@@ -1223,14 +1225,14 @@ Khoảng cách trục, răng thẳng | A=\frac{m(Z_2\pm Z_1)}{2} | mm, + ngoài,
 Khoảng cách trục, răng nghiêng | A=\frac{m_n(Z_2\pm Z_1)}{2\cos\beta} | mm
 Mômen xoắn | M=9\,550\,000\,\frac Nn | N·mm, $N$: kW, $n$: vòng/phút
 Lực vòng | P=\frac{2M_1}{d_1} | N
-Lực hướng tâm | P_r=\frac{P\tan20^\circ}{\cos\beta} | N, răng thẳng: $\beta=0$
-Lực dọc trục | P_a=P\tan\beta | N
+Lực hướng tâm | P_r=\frac{P\operatorname{tg}20^\circ}{\cos\beta} | N, răng thẳng: $\beta=0$
+Lực dọc trục | P_a=P\operatorname{tg}\beta | N
 Thiết kế khoảng cách trục | A\ge(i\pm1)\sqrt[3]{\left(\frac{1{,}05\cdot10^6}{[\sigma]_\text{tx}i}\right)^2\frac{KN_2}{\psi_A\theta n_2}} | mm, răng thẳng: $\theta=1$
 Kiểm tra uốn | \sigma_u=\frac{19{,}1\cdot10^6KN}{m^2byZn\,\theta'}\le[\sigma]_u | N/mm², răng thẳng: $\theta'=1$
-Góc nón chia | \delta_1=\arctan\frac{Z_1}{Z_2}\qquad\delta_2=90^\circ-\delta_1 | độ
+Góc nón chia | \delta_1=\operatorname{arctg}\frac{Z_1}{Z_2}\qquad\delta_2=90^\circ-\delta_1 | độ
 Chiều dài nón | R_e=\frac{m_e}{2}\sqrt{Z_1^2+Z_2^2} | mm
 Môđun trung bình | m=m_e\frac{R_e-0{,}5b}{R_e} | mm
-Lực trên bánh nón | P_{r1}=P\tan\alpha\cos\delta_1=P_{a2}\qquad P_{a1}=P\tan\alpha\sin\delta_1=P_{r2} | N`.replace(/\*\*/g, ""),
+Lực trên bánh nón | P_{r1}=P\operatorname{tg}\alpha\cos\delta_1=P_{a2}\qquad P_{a1}=P\operatorname{tg}\alpha\sin\delta_1=P_{r2} | N`.replace(/\*\*/g, ""),
       them: String.raw`## Môđun tiêu chuẩn (mm)
 
 | Dãy | Môđun |
@@ -1246,7 +1248,7 @@ Lực trên bánh nón | P_{r1}=P\tan\alpha\cos\delta_1=P_{a2}\qquad P_{a1}=P\ta
 | Dọc trục $P_a$, bánh nón | ra xa đỉnh nón | ra xa đỉnh nón |`,
       loi: String.raw`Nhân với $\cos\beta$ thay vì chia | Răng nghiêng thì bánh to ra: $d$ và $A$ đều chia cho $\cos\beta$.
 Chia cả chiều cao răng cho $\cos\beta$ | $h$, $d_a-d$, $d-d_f$ chỉ tính theo $m_n$.
-Dùng $M$ bằng N·m với $d$ bằng mm | Lực ra nhỏ đi 1000 lần. Đổi 1 N·m = 1000 N·mm.
+Dùng $M$ bằng N·m với $d$ bằng mm | Lực ra nhỏ đi 1 000 lần. Đổi 1 N·m = 1 000 N·mm.
 Dùng $M_1$ cho bánh 3 | Bánh 3 nằm trên trục II: $M_2=iM_1$ (bỏ qua mất mát).
 Dùng $m_e$ để tính lực bánh nón | Lực đặt ở giữa răng, dùng môđun trung bình $m$.
 Lấy môđun lẻ | Môđun phải có trong bảng. Tính ra $m\ge3{,}2$ thì chọn 3,5 (dãy 2) hoặc 4 (dãy 1, ưu tiên), không để 3,2 và không lấy tròn xuống 3.
