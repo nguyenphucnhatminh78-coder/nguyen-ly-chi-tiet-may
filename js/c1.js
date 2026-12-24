@@ -84,16 +84,23 @@
   const xocHinh = (V, m, u, th, mo) => xoc(V, m, { th, tach: u, mo }) + (u ? V.T(10, 18, "Sơ đồ tách nhóm (phân tích cấu trúc)", { a: "start", c: V.M.phu }) + V.T(110, 244, "nhóm (4, 5)", { c: V.M.bd, b: 1 }) + (u > 1 ? V.T(140, 40, "nhóm (2, 3)", { c: V.M.tg, b: 1 }) + V.T(272, 180, "khâu dẫn 1", { c: V.M.dan, b: 1 }) : V.T(250, 200, "phần còn lại vẫn là cơ cấu", { c: V.M.phu })) : "");
   // Bàn ép: B gối tay đòn, A, C, D gối, E, F
   const ep = (V, m, x = 0) => { const p = (a, b) => [x + a, b], B = p(210, 214), A = p(236, 134), Cc = p(70, 134), Dd = p(104, 214), E = p(112, 74), T2 = p(270, 34); return V.th([B, A, T2]) + V.R(T2[0] - 7, 10, 14, 30, { f: m.cam, r: 5 }).replace("<rect", `<rect transform="rotate(20 ${T2[0]} 34)"`) + V.th([A, Cc]) + V.th([Cc, Dd]) + V.th([Cc, E]) + V.th([E, p(112, 8)]) + V.ct(...p(112, 34), 90, { g: 1, w: 30, h: 14, d: 30 }) + V.gd(...B) + V.gd(...Dd) + kh(V, A, Cc, E) + ten(V, [x + 192, 212, "B"], [x + 252, 142, "A"], [x + 54, 138, "C"], [x + 86, 212, "D"], [x + 128, 80, "E"], [x + 140, 38, "F"]) + so(V, x + 236, 182, 1) + so(V, x + 160, 126, 2) + so(V, x + 100, 176, 3) + so(V, x + 80, 100, 4) + so(V, x + 126, 60, 5); };
-  // Máy nén hai pittông
-  const nen = (V, m, x = 0, y = 0, dan = 3) => { const p = (a, b) => [x + a, y + b], O = p(280, 40), A = p(236, 92), B = p(172, 76), Cc = p(50, 50), Dd = p(140, 150); return V.th([Cc, B, A]) + V.th([A, O]) + V.th([B, Dd]) + V.th([Dd, p(140, 205)]) + V.ct(...Cc, 0, { g: 1, k: 1 }) + V.ct(...Dd, 90, { g: 1, k: 1 }) + V.gd(...O, -90) + kh(V, A, B) + ten(V, [x + 50, y + 26, "C"], [x + 178, y + 64, "B"], [x + 246, y + 110, "A"], [x + 276, y + 24, "O"], [x + 100, y + 154, "D"]) + so(V, x + 90, y + 86, dan === 1 ? 3 : 1) + so(V, x + 112, y + 54, 2) + so(V, x + 272, y + 86, dan === 1 ? 1 : 3) + so(V, x + 146, y + 112, 4) + so(V, x + 178, y + 154, 5) + (dan === 1 ? quay(V, ...O, 30, 2.9, 1.6, m) : V.L(`M${x + 34} ${y + 92}h34`, { s: V.M.vt, w: 2.4, m: m.vt })); };
+  // Máy nén hai pittông; số của con trượt C ghi bên trái con trượt (thanh CB đã mang số 2)
+  const nen = (V, m, x = 0, y = 0, dan = 3) => { const p = (a, b) => [x + a, y + b], O = p(280, 40), A = p(236, 92), B = p(172, 76), Cc = p(50, 50), Dd = p(140, 150); return V.th([Cc, B, A]) + V.th([A, O]) + V.th([B, Dd]) + V.th([Dd, p(140, 205)]) + V.ct(...Cc, 0, { g: 1, k: 1 }) + V.ct(...Dd, 90, { g: 1, k: 1 }) + V.gd(...O, -90) + kh(V, A, B) + ten(V, [x + 50, y + 26, "C"], [x + 178, y + 64, "B"], [x + 246, y + 110, "A"], [x + 276, y + 24, "O"], [x + 100, y + 154, "D"]) + so(V, x + 21, y + 55, dan === 1 ? 3 : 1) + so(V, x + 112, y + 54, 2) + so(V, x + 272, y + 86, dan === 1 ? 1 : 3) + so(V, x + 146, y + 112, 4) + so(V, x + 178, y + 154, 5) + (dan === 1 ? quay(V, ...O, 30, 2.9, 1.6, m) : V.L(`M${x + 34} ${y + 92}h34`, { s: V.M.vt, w: 2.4, m: m.vt })); };
   // Máy bào ngang; o.thay: đã thay khớp loại 4
   const ngang = (V, m, x = 0, o = {}) => {
     const p = (a, b) => [x + a, b], A = p(56, 178), B = p(150, 128), F = p(224, 38), Dd = p(182, 226), g = V.goc(F, Dd), Cc = [F[0] + 108 * Math.cos(g), F[1] + 108 * Math.sin(g)], E = p(232, 238), O = [A[0] + 40 * Math.cos(V.goc(A, B)), A[1] + 40 * Math.sin(V.goc(A, B))], dt = o.thay ? { d: "5 4", w: 1.2, s: "#7a869a" } : { f: "#eef3fb", w: 2 };
     let r = V.C(...A, 40, dt) + V.C(...B, Math.hypot(B[0] - A[0], B[1] - A[1]) - 40, dt);
-    const P = p(93, 173), Q = p(88, 137), n = o.thay ? [1, 2, 3, 4, 5, 6, 7] : [1, "", 2, 3, 4, 5, 6];
-    if (o.thay) r += V.th([A, P, Q]) + V.th([Q, B, Cc], { kin: 1, f: m.gachx });
-    r += V.th([F, Dd, E]) + V.ct(...Cc, g / D, { w: 32, h: 18, k: 1 }) + V.ct(...F, 0, { g: 2, k: 1, d: 100 }) + V.gd(...A) + V.gd(...B) + V.gd(...E) + kh(V, Dd) + (o.thay ? kh(V, P, Q) : V.T(O[0] - 4, O[1] + 20, "O", { i: 1 }) + V.C(...O, 3.5, { f: V.M.luc, s: V.M.luc })) + quay(V, ...A, 22, -2.9, -.6, m);
-    return r + ten(V, [x + 38, 196, "A"], o.thay ? [x + 132, 128, "B"] : [x + 150, 116, "B"], [Cc[0] + 24, Cc[1] + 6, "C"], [x + 166, 234, "D"], [x + 250, 242, "E"], [x + 240, 72, "F"]) + so(V, x + 28, 228, n[0]) + (o.thay ? so(V, x + 92, 128, 2) : "") + so(V, x + (o.thay ? 172 : 126), o.thay ? 92 : 86, n[2]) + so(V, Cc[0] - 24, Cc[1] + (o.thay ? 20 : 14), n[3]) + so(V, x + 226, 98, n[4]) + so(V, x + 206, 222, n[5]) + so(V, x + 196, 26, n[6]);
+    /* Thay khớp cao (răng thân khai, góc ăn khớp 20°): khâu 2 nằm trên đường ăn khớp, qua tâm ăn khớp O (tiếp điểm hai vòng lăn),
+       hai khớp quay của khâu 2 ở tâm cong của hai mặt răng, tức hai tiếp điểm N₁, N₂ của đường ăn khớp với hai vòng cơ sở.
+       Bánh 1 quay cùng chiều kim đồng hồ (mũi tên) nên lực từ bánh 1 sang bánh 2 có hướng nn; AN₁ ⊥ N₁N₂, BN₂ ⊥ N₁N₂. */
+    const al = 20 * D, u = [(B[0] - A[0]) / Math.hypot(B[0] - A[0], B[1] - A[1]), (B[1] - A[1]) / Math.hypot(B[0] - A[0], B[1] - A[1])], r2 = Math.hypot(B[0] - A[0], B[1] - A[1]) - 40;
+    const nn = [Math.cos(al) * -u[1] + Math.sin(al) * u[0], Math.cos(al) * u[0] + Math.sin(al) * u[1]], dO = t => [O[0] + t * nn[0], O[1] + t * nn[1]];
+    const P = dO(-40 * Math.sin(al)), Q = dO(r2 * Math.sin(al)), n = o.thay ? [1, 2, 3, 4, 5, 6, 7] : [1, "", 2, 3, 4, 5, 6];
+    if (o.thay) r += V.C(...A, 40 * Math.cos(al), { s: V.M.phu, w: .8 }) + V.C(...B, r2 * Math.cos(al), { s: V.M.phu, w: .8 }) + V.th([A, P, Q]) + V.th([Q, B, Cc], { kin: 1, f: m.gachx });
+    // sau khi thay, gối B vẽ chân hướng lên để không nằm trong tam giác của khâu 3
+    r += V.th([F, Dd, E]) + V.ct(...Cc, g / D, { w: 32, h: 18, k: 1 }) + V.ct(...F, 0, { g: 2, k: 1, d: 100 }) + V.gd(...A) + V.gd(...B, o.thay ? 180 : 0) + V.gd(...E) + kh(V, Dd) + (o.thay ? kh(V, P, Q) + V.C(...O, 2.6, { f: V.M.luc, s: V.M.luc }) + V.T(O[0] - 8, O[1] + 16, "O", { i: 1, z: 12.5 }) : V.T(O[0] - 4, O[1] + 20, "O", { i: 1 }) + V.C(...O, 3.5, { f: V.M.luc, s: V.M.luc })) + quay(V, ...A, 22, -2.9, o.thay ? -1.25 : -.6, m);   // sau khi thay, mũi tên ngắn lại để không đè khâu 1
+    const M2 = [(P[0] + Q[0]) / 2 + 13 * nn[1], (P[1] + Q[1]) / 2 - 13 * nn[0] + 5];
+    return r + ten(V, [x + 38, 196, "A"], o.thay ? [x + 128, 124, "B"] : [x + 150, 116, "B"], [Cc[0] + 24, Cc[1] + 6, "C"], [x + 166, 234, "D"], [x + 250, 242, "E"], [x + 240, 72, "F"]) + so(V, x + 28, 228, n[0]) + (o.thay ? so(V, ...M2, 2) : "") + so(V, x + (o.thay ? 152 : 126), o.thay ? 182 : 86, n[2]) + so(V, Cc[0] - (o.thay ? 20 : 24), Cc[1] + (o.thay ? 34 : 14), n[3]) + so(V, x + 226, 98, n[4]) + so(V, x + 206, 222, n[5]) + so(V, x + 196, 26, n[6]);
   };
   // Gàu xúc
   const gau = (V, m) => { const xy = (x, y, x2, y2, t, n) => { const a = V.goc([x, y], [x2, y2]), l = Math.hypot(x2 - x, y2 - y); return V.G(x, y, a / D, V.R(8, -11, l * .52, 22, { f: "#dfe5ee" }) + V.L(`M${l * .42} 0H${l}`, { w: 3.4 }) + V.R(l * .42 - 4, -10, 7, 20, { f: V.M.ink })) + V.gd(x, y, 90, 5); }, Cc = [214, 42], Dd = [186, 130], E = [272, 152], F = [340, 172], g = [398, 64]; return xy(50, 104, ...Cc) + xy(50, 246, ...E) + V.th([Cc, Dd]) + V.th([Dd, E, F]) + V.th([Cc, g]) + V.L(`M${g[0]} ${g[1]}L${F[0]} ${F[1]}L${F[0] + 8} 196L500 200C450 170 418 120 ${g[0]} ${g[1]}Z`, { f: m.cam, w: 2 }) + V.gd(...Dd, 90) + kh(V, Cc, E, F, g) + ten(V, [58, 84, "A"], [128, 54, "B"], [214, 28, "C"], [192, 154, "D"], [286, 146, "E"], [322, 182, "F"], [398, 50, "G"], [58, 226, "I"], [153, 181, "H"]) + so(V, 90, 118, 1) + so(V, 160, 84, 2) + so(V, 212, 92, 3) + so(V, 232, 132, 4) + so(V, 304, 44, 5) + so(V, 216, 192, 6) + so(V, 86, 264, 7) + so(V, 378, 126, 8) + V.T(462, 226, "gàu xúc"); };
@@ -222,7 +229,7 @@
 Khâu đứng yên gọi là **giá**. Khâu nhận chuyển động từ bên ngoài (từ động cơ) gọi là **khâu dẫn**, thường đánh số 1.
 
 Hình bên có khâu dẫn **1**, thanh **2**, thanh **3** và giá **4**.`, hoi: ["Thanh truyền có thân, nắp, bu lông, đai ốc, bạc lót. Nó là mấy khâu?", ["5 khâu", 0, "Đó là 5 loại chi tiết. Chúng bắt chặt vào nhau nên không cử động tương đối."], ["1 khâu", 1, "Đúng. Cả cụm chuyển động như một khối cứng."]], so: () => ["\\text{3 khâu động}+\\text{1 giá}"] },
-        { ten: "Khớp khóa chuyển động", tinh: () => true, keo: ["k"], bai: String.raw`Một vật thả tự do trong không gian có **6** cách chuyển động: trượt theo 3 trục và quay quanh 3 trục. Mỗi cách là một **bậc tự do**.
+        { ten: "Khớp khóa chuyển động", keo: ["k"], bai: String.raw`Một vật thả tự do trong không gian có **6** cách chuyển động: trượt theo 3 trục và quay quanh 3 trục. Mỗi cách là một **bậc tự do**.
 
 Khớp nối khóa bớt một số cách. Khóa bao nhiêu thì gọi là **khớp loại** bấy nhiêu:
 
@@ -237,7 +244,7 @@ $$W=3n-(2p_5+p_4)$$
 - $p_5$, $p_4$: số khớp loại 5, loại 4.
 
 $W=1$: cần **một** khâu dẫn thì cơ cấu chuyển động xác định. $W=0$: nếu không có ràng buộc thừa (xem bước 5) thì hệ không chuyển động được, đó là giàn.`, hoi: ["Quên trừ giá, đếm $n=4$ cho cơ cấu bốn khâu thì ra bao nhiêu?", ["$W=1$", 0, "Đó là kết quả đúng, với $n=3$."], ["$W=4$", 1, "Đúng, 3·4 − 2·4 = 4 và đáp số này sai. Giá đứng yên nên không đếm."]], so: (v, r) => ({ ct: [`W=3\\cdot ${r.n}-(2\\cdot ${r.p5}+0)=${r.W}`], xau: r.W < 1, loi: r.W < 1 ? "W = 0: hệ này không có ràng buộc thừa nên không chuyển động được, đó là giàn chứ không phải cơ cấu." : r.W === 1 ? "Cho một khâu dẫn chuyển động là vị trí mọi khâu khác được xác định." : "Cần hai khâu dẫn thì chuyển động mới xác định." }) },
-        { ten: "Cần mấy khâu dẫn?", tinh: () => true, keo: ["a", "b"], bai: String.raw`Cơ cấu **năm khâu** có $n=4$, $p_5=5$:
+        { ten: "Cần mấy khâu dẫn?", keo: ["a", "b"], bai: String.raw`Cơ cấu **năm khâu** có $n=4$, $p_5=5$:
 
 $$W=3\cdot4-2\cdot5=2$$
 

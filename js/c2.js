@@ -236,7 +236,7 @@
 Đường mà một điểm vẽ ra gọi là **quỹ đạo**. Trên giấy, em vẽ thu nhỏ theo **tỉ lệ xích**:
 
 $$\mu_l=\frac{\text{chiều dài thật (m)}}{\text{chiều dài vẽ (mm)}}$$`, hoi: ["Tăng chiều dài thanh truyền BC thì hành trình con trượt thay đổi thế nào?", ["Dài ra", 0, "Em kéo thử BC: đoạn tô xanh dương (hành trình con trượt) chỉ dời chỗ, không dài thêm."], ["Không đổi", 1, "Đúng. Với cơ cấu không lệch tâm như hình, hành trình bằng 2 lần AB."]], so: v => [`2\\cdot AB=2\\cdot ${v.r}=${2 * v.r}\\ \\mathrm{mm}`] },
-        { ten: "Vận tốc điểm quay", tinh: () => true, keo: ["r", "w", "a"], bai: String.raw`Điểm B quay quanh A. Vận tốc của nó:
+        { ten: "Vận tốc điểm quay", keo: ["r", "w", "a"], bai: String.raw`Điểm B quay quanh A. Vận tốc của nó:
 
 $$v_B=\omega\cdot AB$$
 
@@ -244,7 +244,7 @@ $$v_B=\omega\cdot AB$$
 - Chiều: theo chiều quay.
 
 $\omega$ phải tính bằng rad/s. Nếu đề cho vòng/phút thì đổi: $\omega=\dfrac{\pi n}{30}$.`, hoi: ["Tay quay dài gấp đôi, $\\omega$ giữ nguyên. $v_B$ thế nào?", ["Gấp đôi", 1, "Đúng. Càng xa tâm càng chạy nhanh."], ["Không đổi", 0, "$\\omega$ không đổi nhưng quãng đường mỗi vòng dài gấp đôi."]], so: (v, r) => [`v_B=${v.w}\\cdot ${v.r}${eq(r.vB, 0)}\\ \\mathrm{mm/s}`] },
-        { ten: "Họa đồ vận tốc", tinh: () => true, keo: ["a"], bai: String.raw`C vừa đi theo B, vừa quay quanh B:
+        { ten: "Họa đồ vận tốc", keo: ["a"], bai: String.raw`C vừa đi theo B, vừa quay quanh B:
 
 $$\vec v_C=\vec v_B+\vec v_{CB}$$
 
@@ -263,7 +263,7 @@ Lấy thước đo $pc$ rồi nhân lại:
 $$v_C=\mu_v\cdot pc$$
 
 Kéo góc về gần 0° và 180°: con trượt **dừng** để đổi chiều. Đó là hai điểm chết.`, hoi: ["Ở 0° và 180°, B vẫn chạy mà C đứng yên. Vì sao?", ["Vì $\\vec v_B$ vuông góc với phương trượt", 1, "Đúng. B đi theo phương thẳng đứng, không kéo C sang ngang chút nào."], ["Vì tay quay dừng lại", 0, "Tay quay vẫn quay đều."]], so: (v, r) => ({ ct: [`\\mu_v=\\frac{${s(r.vB, 0)}}{20}${eq(r.vB / 20, 1)}`, `pc${eq(r.vC / r.vB * 20, 2)}\\ \\mathrm{mm}\\;\\Rightarrow\\;v_C${eq(r.vC, 0)}\\ \\mathrm{mm/s}`], loi: r.vC < r.vB * .2 ? "Gần điểm chết: con trượt gần như dừng." : r.vC > r.vB ? "Lúc này con trượt nhanh hơn cả điểm B." : "" }) },
-        { ten: "Culit: hai khâu trượt nhau", tinh: () => true, keo: ["a", "w"], bai: String.raw`Con trượt 2 chạy dọc thanh 3. Tại chỗ B có hai điểm chồng nhau: $B_2$ trên con trượt, $B_3$ trên thanh.
+        { ten: "Culit: hai khâu trượt nhau", keo: ["a", "w"], bai: String.raw`Con trượt 2 chạy dọc thanh 3. Tại chỗ B có hai điểm chồng nhau: $B_2$ trên con trượt, $B_3$ trên thanh.
 
 $$\vec v_{B3}=\vec v_{B2}+\vec v_{B3B2}$$
 
@@ -272,7 +272,7 @@ $$\vec v_{B3}=\vec v_{B2}+\vec v_{B3B2}$$
 - $\vec v_{B3}$ **vuông góc** BC, vì thanh quay quanh C.
 
 Rồi tính tốc độ góc thanh lắc: $\omega_3=\dfrac{v_{B3}}{BC}$. Ở đây AC = 350 mm.`, hoi: ["Ở bước trước vận tốc tương đối vuông góc BC, ở đây lại song song. Vì sao?", ["Vì ở đây hai điểm trượt lên nhau, không quay quanh nhau", 1, "Đúng. Quay thì vuông góc, trượt thì song song."], ["Vì con trượt nằm ngang", 0, "Con trượt nghiêng theo thanh."]], so: (v, r) => [`v_{B3}${eq(dai(r.c.v3), 0)}\\ \\mathrm{mm/s}`, `\\omega_3=\\frac{${s(dai(r.c.v3), 0)}}{${s(r.c.l, 0)}}${eq(Math.abs(r.c.w3), 2)}\\ \\mathrm{rad/s}`] },
-        { ten: "Họa đồ gia tốc", tinh: () => true, keo: ["a", "w"], bai: String.raw`Điểm quay có **gia tốc pháp** hướng về tâm. Tay quay quay đều nên $a_B$ chỉ có phần này:
+        { ten: "Họa đồ gia tốc", keo: ["a", "w"], bai: String.raw`Điểm quay có **gia tốc pháp** hướng về tâm. Tay quay quay đều nên $a_B$ chỉ có phần này:
 
 $$a_B=\omega^2\cdot AB$$
 
