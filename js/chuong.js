@@ -122,11 +122,11 @@ window.Chuong = (() => {
     const q = x.find(q => gan(q, dung, ss));
     if (q !== undefined) {
       // Nhập đúng số đã làm tròn như in trong lời giải (hoặc làm tròn đúng chiều) thì báo Đúng, chỉ nhắc nhẹ chiều làm tròn;
-      // ⚠ chỉ khi số nhập nhỏ hơn (gh: "min") hay lớn hơn (gh: "max") số đã làm tròn đó. o.nhac: lời nhắc riêng (ví dụ khả năng tải C của ổ)
+      // ⚠ chỉ khi số nhập nhỏ hơn (gh: "min") hay lớn hơn (gh: "max") số đã làm tròn in ra (lời giải in d số lẻ, lời nhắc in ít nhất 3 số lẻ). o.nhac: lời nhắc riêng (ví dụ khả năng tải C của ổ)
       const inRa = +dung.toFixed(d ?? 2), in3 = +dung.toFixed(Math.max(d ?? 2, 3)), daIn = Math.abs(q - inRa) < 1e-9 || Math.abs(q - in3) < 1e-9;
       const nhac = o.nhac || (o.gh === "min" ? "Khi chọn kích thước thì lấy tròn lên." : "Khi chọn trị số sử dụng thì lấy tròn xuống.");
-      if (o.gh === "min" && q < inRa - 1e-9 && !daIn) return [1, `Đúng đáp số tính toán (sai lệch do làm tròn). Nhưng ${t.trim()} nhỏ hơn ${soLe(dung, d)} ${dv}. ${o.nhac || "Khi chọn kích thước thiết kế phải lấy tròn lên, nếu không sẽ chưa thỏa điều kiện bền."}`, 1];
-      if (o.gh === "max" && q > inRa + 1e-9 && !daIn) return [1, `Đúng đáp số tính toán (sai lệch do làm tròn). Nhưng ${t.trim()} lớn hơn ${soLe(dung, d)} ${dv}. ${o.nhac || "Khi chọn trị số sử dụng phải lấy tròn xuống, nếu không sẽ chưa thỏa điều kiện bền."}`, 1];
+      if (o.gh === "min" && q < dung * (1 - 1e-9) && q < Math.min(inRa, in3) - 1e-9) return [1, `Đúng đáp số tính toán (sai lệch do làm tròn). Nhưng ${t.trim()} nhỏ hơn ${soLe(dung, d)} ${dv}. ${o.nhac || "Khi chọn kích thước thiết kế phải lấy tròn lên, nếu không sẽ chưa thỏa điều kiện bền."}`, 1];
+      if (o.gh === "max" && q > dung * (1 + 1e-9) && q > Math.max(inRa, in3) + 1e-9) return [1, `Đúng đáp số tính toán (sai lệch do làm tròn). Nhưng ${t.trim()} lớn hơn ${soLe(dung, d)} ${dv}. ${o.nhac || "Khi chọn trị số sử dụng phải lấy tròn xuống, nếu không sẽ chưa thỏa điều kiện bền."}`, 1];
       if (o.gh) return [1, "Đúng. " + nhac];
       return [1, "Đúng."];
     }
