@@ -2,7 +2,8 @@
  "ghiChu": "Mỗi lỗi đã gặp thì thêm một ca ở đây, trong chính PR sửa lỗi đó. soLieu chỉ ghi những thanh khác số ban đầu; thanh chọn theo thứ tự thì ghi số thứ tự (ví dụ chương 7, d = 14 là ren M20).",
  "ca": [
   { "chuong": 7, "buoc": 5, "soLieu": { "P": 1, "n": 12, "f": 0.13, "d": 14 }, "vi": "bảng 1.1: in 962, bấm máy 957,7" },
-  { "chuong": 5, "buoc": 6, "soLieu": { "P": 20, "M": 2.3, "ld": 90, "b": 280, "de": 16 }, "vi": "bảng 1.1: 34,3 + 1,9 in 36,3, bấm máy 36,2" },
+  { "chuong": 5, "buoc": 6, "soLieu": { "P": 20, "M": 2.3, "ld": 90, "b": 280, "de": 16 }, "vi": "bảng 1.1, đúng số liệu trong bảng: 3,9 + 5,4 in 9,2, bấm máy 9,3" },
+  { "chuong": 5, "buoc": 6, "soLieu": { "b": 280, "de": 16 }, "vi": "bảng 1.1, đúng con số trong bảng: 34,3 + 1,9 in 36,3, bấm máy 36,2" },
   { "chuong": 9, "buoc": 6, "soLieu": { "m": 4, "z": 21, "N": 2, "n": 750 }, "vi": "bảng 1.1: in 10,8, bấm máy 10,85" },
   { "chuong": 10, "buoc": 4, "soLieu": { "n": 300, "m": 0, "z1": 1 }, "vi": "bảng 1.1: 0,408/cos 4,40° in 0,410, bấm máy 0,409" },
   { "chuong": 12, "buoc": 4, "soLieu": { "a": 165, "b": 60, "d": 500 }, "vi": "bảng 1.1: 115,86·165 in 19 118, bấm máy 19 116,9" },
