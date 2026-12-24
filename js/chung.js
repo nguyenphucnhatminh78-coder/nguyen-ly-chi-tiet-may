@@ -56,7 +56,7 @@ window.Web = (() => {
   const LA_DV = new RegExp(`^(?:${DV}|vòng/giây|triệu vòng|mắt)$`, "u"), QH = /^(?:=|<|>|\\approx|\\leq?|\\geq?|\\Rightarrow)$/;
   const DAU_CACH = /^(?:\\[;,: ]|\s)+/, CUOI_CACH = /(?:\\[;,: ]|\s)+$/;
   const laChu = t => t.startsWith("\\text{") && t.slice(6, -1).trim().length > 1 && !LA_DV.test(t.slice(6, -1).trim());
-  const anToan = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const anToan = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/(\p{L}) (?=\d)/gu, "$1\u00A0");   // "bảng 12.2", "ổ 306" không bị ngắt giữa chừng
   function dongThaySo(x) {
     const M = x.match(/\\text\{[^{}]*\}|\\[a-zA-Z]+|\\[^]|[^]/gu) || [];
     let ra = "", m = "", sau = 0;
@@ -67,7 +67,7 @@ window.Web = (() => {
       const cuoi = CUOI_CACH.test(t); t = t.replace(CUOI_CACH, "");
       if (ra && /^[,;:.]/.test(t)) { ra = ra.trimEnd() + t[0]; t = t.slice(1); if (DAU_CACH.test(t)) { ra += " "; t = t.replace(DAU_CACH, ""); } }
       const dau = (t.match(/^(?:\\[a-zA-Z]+|[^])/) || [""])[0], noi = ra && QH.test(dau);
-      if (t) ra += (noi ? "<wbr>" : "") + tex("\\displaystyle " + (/^[+-]$/.test(t) ? `{}${t}{}` : noi ? "{}" + t : t));
+      if (t) ra += (noi ? "<wbr>" : "") + tex("\\displaystyle " + (/^[+-]$/.test(t) ? `{}${t}{}` : noi ? "{}" + dau + (t === dau ? "" : "\\nobreak ") + t.slice(dau.length) : t));   // \\nobreak: dấu =, ≈… luôn đi liền vế sau
       if (cuoi || QH.test(t)) ra += " ";   // dấu ⇒ đứng ngay trước câu chữ vẫn cách ra
     };
     for (let i = 0; i < M.length; i++) {

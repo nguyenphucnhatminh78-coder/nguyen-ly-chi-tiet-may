@@ -67,6 +67,8 @@ export function lamTheo(mp, tt, v = macDinh(mp), b = 0) {
   return v;
 }
 
+/* Thao tác để đưa trang tới đúng số liệu của một ca hồi quy: kéo từng thanh ở bước có thanh đó, cuối cùng về bước cần xem */
+export function thaoTacTu(mp, buoc, soLieu) { const tt = []; for (const [k, x] of Object.entries(soLieu)) { const b = mp.buoc[buoc].keo.includes(k) ? buoc : mp.buoc.findIndex(y => y.keo.includes(k)); if (b >= 0) tt.push({ b }, { k, x }); } return [...tt, { b: buoc }]; }
 /* Số seed cần chạy cho một bước khi muốn ít nhất `so` ca: bước nhỏ thì chạy hết mọi tổ hợp */
 export const soSeed = (mp, b, so) => { const N = soToHop(mp, b); return N < NGUONG_CHAY_HET ? Math.max(N, so) : so; };
 /* Thanh nào có trị số ngoài khoảng hoặc không nằm trên nấc (sinh viên không kéo tới được)? "" nghĩa là hợp lệ */

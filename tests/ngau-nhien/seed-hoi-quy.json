@@ -19,6 +19,16 @@
   { "chuong": 11, "buoc": 6, "soLieu": { "z1": 25, "n": 100, "N": 3, "k": 22 }, "vi": "N_t = 3,3 đúng bằng [N] = 3,3: phải chọn được cỡ 25,4" },
   { "chuong": 11, "buoc": 4, "soLieu": { "a": 1100, "p": 0 }, "vi": "câu cảnh báo viết 80·pt, chỉ số dưới viết liền" },
   { "chuong": 6, "buoc": 6, "soLieu": { "d": 33, "l": 26 }, "vi": "F_d tính lại từ D đã in ra số khác (d và l kéo ở bước khác)" },
-  { "chuong": 12, "buoc": 2, "soLieu": { "N": 1, "n": 1260, "C": 120 }, "vi": "d ≥ 11,1: giáo trình có cỡ 11,5, web chọn 12 (chờ thầy quyết)" }
+  { "chuong": 12, "buoc": 2, "soLieu": { "N": 1, "n": 1260, "C": 120 }, "vi": "d ≥ 11,1: giáo trình có cỡ 11,5, web chọn 12 (chờ thầy quyết)" },
+  { "chuong": 8, "buoc": 5, "soLieu": { "n1": 2210, "D1": 360, "D2": 500, "N": 12, "S0": 240 }, "vi": "φ = 0,6001 in thành 0,600 > 0,6" },
+  { "chuong": 11, "buoc": 6, "soLieu": { "z1": 22, "z2": 50, "n": 100, "p": 2, "N": 1, "k": 8 }, "vi": "N_t = 0,4545 in thành 0,45, trùng với [N] = 0,45 mà thanh tô không đạt" },
+  { "chuong": 9, "buoc": 5, "soLieu": { "z": 39, "z2": 37, "be": 15, "N": 5, "n": 1350, "s": 400 }, "vi": "A tính lại từ n₂ đã in ra số khác" },
+  { "chuong": 1, "buoc": 4, "soLieu": { "a": 160, "b": 86 }, "vi": "màn 768: khâu đi ngang qua chữ α" },
+  { "chuong": 2, "buoc": 1, "soLieu": { "r": 300, "l": 350 }, "vi": "màn 1366: khi chạy, điểm M đè lên số 1 của tay quay" },
+  { "chuong": 5, "buoc": 6, "soLieu": { "P": 105, "de": 4, "b": 300, "ld": 200, "M": 6 }, "vi": "màn 1366: khung vẽ cao lên mà không tính lại mức thu, chữ còn 8,4 px" },
+  { "chuong": 7, "buoc": 5, "soLieu": { "P": 88, "n": 6, "f": 0.24, "d": 19 }, "vi": "màn 1366: như trên, chữ còn 9 px" },
+  { "chuong": 8, "buoc": 2, "soLieu": { "n1": 2020, "D1": 355, "D2": 355, "A": 410 }, "vi": "màn 320: hai nhãn số vòng quay chồng nhau" },
+  { "chuong": 14, "buoc": 3, "soLieu": { "w": 1, "e": 1, "l": 2 }, "vi": "mục 1.2, màn 390: câu chữ bị cắt mép phải" },
+  { "chuong": 12, "buoc": 6, "soLieu": { "D": 63, "ks": 0 }, "vi": "mục 1.2, màn 390: câu trong ngoặc bị cắt mép phải" }
  ]
 }

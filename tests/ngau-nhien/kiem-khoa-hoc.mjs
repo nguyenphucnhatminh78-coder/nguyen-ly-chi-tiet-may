@@ -33,7 +33,7 @@ function tachDong(web, tex) {
   let h; try { h = web.Web.dongThaySo(tex); } catch (e) { return "dongThaySo: " + e.message.slice(0, 100); } finally { K.renderToString = cu; }
   const goc = khoi.map(s => s.replace(/^\\displaystyle /, "").replace(/\{\\char"([0-9A-F]+)\}/g, (_, x) => String.fromCodePoint(parseInt(x, 16))));
   for (const s of goc) try { if (/katex-error/.test(web.katexThat(s))) return "katex-error ở khối " + s; } catch (e) { return `khối ${s}: ${e.message.slice(0, 80)}`; }
-  const gon = s => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/\\(?:text|mathrm|q?quad)\b|\\[;,: ]|[{}\s]/g, "");
+  const gon = s => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/\\(?:text|mathrm|q?quad|nobreak)\b|\\[;,: ]|[{}\s]/g, "");
   const ghep = gon(h.replace(/<[^>]*>/g, "").replace(/@#(\d+)#@/g, (_, i) => goc[i]));
   return ghep === gon(tex) ? null : `dòng cắt ra không còn đủ như dòng gốc: ${ghep.slice(0, 120)}`;
 }
