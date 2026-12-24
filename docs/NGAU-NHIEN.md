@@ -70,7 +70,7 @@ Dòng nào không tách được để bấm máy lại thì được đếm và
 | Trình duyệt | 200 số liệu mỗi bước, 4 cỡ, 8 máy | 1 000 số liệu mỗi bước, 4 cỡ, 8 máy |
 | Ô nhập | toàn bộ | toàn bộ, chuỗi gõ khác theo ngày |
 | Thêm | mọi ca trong `seed-hoi-quy.json` | cài 27 lỗi thử để chắc bộ dò còn bắt được |
-| Thời gian đo được | 4 phút 45 giây | khoảng 17 phút rưỡi (tính toán 12 đến 16 phút; mỗi máy trình duyệt 7 đến 17 phút) |
+| Thời gian đo được | 4 phút 45 giây | 17 phút rưỡi và 19 phút ở hai lần đo (tính toán 12 đến 18 phút; mỗi máy trình duyệt 7 đến 17 phút) |
 
 **Vì sao chọn hai con số ban đêm** (đo ngày 24/12/2026, máy `ubuntu-latest` của GitHub):
 

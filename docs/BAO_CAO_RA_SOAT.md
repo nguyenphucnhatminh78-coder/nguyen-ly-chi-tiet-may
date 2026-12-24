@@ -42,7 +42,7 @@ Mỗi bản có 298 396 dòng thay số, tách thành 1 023 101 vế có số, 2
 
 d9 được chạy thêm một dải seed khác (từ 700 000), cũng 168 000 số liệu: 0 lỗi 2.3 và 2.4.
 
-**Chạy thử một đêm đủ tải trên GitHub** (2 688 583 số liệu, seed 20261224000 trở đi): tìm thêm 14 ca hiếm mà 2 000 số liệu mỗi bước chưa gặp, gồm 9 ca ở 2.4, 4 ca ở 6.5, 1 ca ở 7.5. Đã sửa, thêm vào danh sách hồi quy, rồi chạy lại đúng dải seed đó: 2 688 583 số liệu và 80 524 lần gõ đáp số, 0 lỗi 2.3 và 2.4.
+**Chạy thử một đêm đủ tải trên GitHub** (2 688 583 số liệu, seed 20261224000 trở đi): tìm thêm 14 ca hiếm mà 2 000 số liệu mỗi bước chưa gặp, gồm 9 ca ở 2.4, 4 ca ở 6.5, 1 ca ở 7.5. Đã sửa, thêm vào danh sách hồi quy, rồi chạy lại đúng dải seed đó: 2 688 583 số liệu và 80 524 lần gõ đáp số, 0 lỗi 2.3 và 2.4. Chạy tiếp một đêm nữa với dải seed mới (từ 20261224000000): 2 688 583 số liệu và 80 481 lần gõ, vẫn 0 lỗi. Các bước có dưới 60 000 tổ hợp thì đêm nào cũng chạy hết, nên phần này trùng nhau giữa hai đêm.
 
 25 bước bị lệch ở mục 1.1: 2.5; 5.6; 6.2, 6.4, 6.6; 7.3, 7.5, 7.6; 8.5, 8.6; 9.4, 9.5, 9.6; 10.4, 10.5; 11.3, 11.5; 12.3 đến 12.6; 13.5, 13.6; 14.2, 14.6.
 
@@ -63,7 +63,7 @@ Dòng "Chương 5 bước 6" của bảng 1.1: số liệu ghi trong bảng (P =
 
 Con số là số ca (số liệu × cỡ màn hình) có lỗi. Hoạt hình đo ở 8 thời điểm trong một chu kỳ, gõ thẻ HTML vào mọi ô: không có mã nào lọt vào trang ở cả ba bản.
 
-**Nhóm 2.5 sau khi sửa: không còn lỗi nào để liệt kê** ở 200 số liệu mỗi bước mỗi cỡ (seed 320000, 390000, 768000, 1366000 trở đi), cùng 42 tab đọc × 4 cỡ và 29 ca hồi quy × 4 cỡ. Danh sách ngoại lệ đang trống. Lần chạy đêm thử với 1 000 số liệu mỗi bước mỗi cỡ (237 556 số liệu, seed khác): cũng 0 lỗi.
+**Nhóm 2.5 sau khi sửa: không còn lỗi nào để liệt kê** ở 200 số liệu mỗi bước mỗi cỡ (seed 320000, 390000, 768000, 1366000 trở đi), cùng 42 tab đọc × 4 cỡ và 29 ca hồi quy × 4 cỡ. Danh sách ngoại lệ đang trống. Hai lần chạy đêm thử với 1 000 số liệu mỗi bước mỗi cỡ (mỗi lần 237 556 số liệu, seed khác nhau): cũng 0 lỗi.
 
 **Lỗi mới của d8 so với d7** (đã sửa luôn trong d9): chữ 12 đơn vị ở chương 13 bước 1, còn 8,6 px trên màn 320; câu mới ở chương 14 bước 3 bị cắt mép; một nhãn nhỏ ở tab Giáo trình chương 1 và một ở chương 9; bốn nhãn chương 9 bị nét gạch qua.
 
@@ -89,13 +89,13 @@ Không đổi công thức, trị số bảng, đáp số tab Làm bài và nộ
 
 ## 4. Chờ thầy Minh quyết
 
-**Dãy đường kính trục, mục 12.2.** Tab Giáo trình ghi dãy "10; 10,5; 11; 11,5; 12; 13; …". Mô phỏng chương 12 (bước 2, 5, 6) không có 10,5 và 11,5.
+**Dãy đường kính trục, mục 12.2.** Tab Giáo trình ghi dãy "10; 10,5; 11; 11,5; 12; 13; …". Mô phỏng chương 12 không có 10,5 và 11,5; khác nhau hiện ra nhiều nhất ở bước 2 và bước 5.
 
 | Ví dụ | Theo dãy trong giáo trình | Web đang làm |
 |---|---|---|
 | N = 1 kW, n = 1 260 vòng/phút, C = 120: d ≥ 11,1 mm | chọn 11,5 mm | chọn 12 mm |
 
-Trong 2 688 583 số liệu chạy đêm thử có 605 ca khác nhau vì chỗ này. Web chọn số lớn hơn nên vẫn đủ bền. Chưa sửa: hoặc thêm hai số vào mô phỏng, hoặc giữ nguyên và ghi chú.
+Trong 2 688 583 số liệu chạy đêm thử có khoảng 600 ca khác nhau vì chỗ này (605 và 615 ca ở hai đêm). Web chọn số lớn hơn nên vẫn đủ bền. Chưa sửa: hoặc thêm hai số vào mô phỏng, hoặc giữ nguyên và ghi chú.
 
 **Lời giải ở tab Làm bài, bấm lại theo số đã in thì lệch chữ số cuối.** Đáp số để chấm vẫn đúng, đây chỉ là cách làm tròn khi in. Chưa sửa vì yêu cầu là không đổi tab Làm bài.
 
