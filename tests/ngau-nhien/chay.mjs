@@ -16,16 +16,16 @@ import { Worker, isMainThread, parentPort, workerData } from "node:worker_thread
 import { napWeb } from "./nap-web.mjs";
 import { sinhDe, soToHop, macDinh, loiLuoi, NGUONG_CHAY_HET } from "./sinh-de.mjs";
 import { kiemCa } from "./kiem-khoa-hoc.mjs";
-import { kiemMoiCau, dsCau } from "./kiem-o-nhap.mjs";
+import { kiemMoiCau, dsCau, maCau, TEP_LOI_NHAC } from "./kiem-o-nhap.mjs";
 import { kiemSoHoc } from "./tex-so.mjs";
 
 const DAY = path.dirname(fileURLToPath(import.meta.url)), GOC = path.resolve(DAY, "../..");
 export const NHOM = {   // loại lỗi → mục trong lệnh
   "tinh-lech": "2.3a", "so-in": "2.3b", "nhan-hinh": "2.3b", "dau-bang": "2.3b", "so-hoc": "2.3c", "bat-dang-thuc": "2.3c", "ket-luan": "2.3d", "hinh": "2.3e", "chuoi-hong": "2.3f", "katex": "2.3f", "js": "2.3f",
-  "so-in-bi-canh-bao": "2.4", "so-in-bi-tu-choi": "2.4", "dung-bi-tu-choi": "2.4", "sai-duoc-nhan": "2.4", "loi-nhac-khong-hien": "2.4", "cham-hong": "2.4", "chen-ma": "2.4",
+  "so-in-bi-canh-bao": "2.4", "so-in-bi-tu-choi": "2.4", "dung-bi-tu-choi": "2.4", "sai-duoc-nhan": "2.4", "loi-nhac-khong-hien": "2.4", "loi-nhac-mat": "2.4", "cham-hong": "2.4", "chen-ma": "2.4",
   "cuon-ngang": "2.5a", "nhan-chong": "2.5b", "nhan-ngoai-khung": "2.5b", "chu-nho": "2.5b", "net-qua-chu": "2.5c", "cat-mep": "2.5d", "cach-viet": "2.5f", "phien": "2.1"
 };
-const TEN = { "tinh-lech": "tinh() lệch đối chứng", "so-in": "số in lệch đối chứng", "nhan-hinh": "số trong hình lệch đối chứng", "dau-bang": "dấu = cho số đã làm tròn", "so-hoc": "bấm máy lại số in ra kết quả khác", "bat-dang-thuc": "bất đẳng thức in ra không đúng", "ket-luan": "kết luận không khớp số", "hinh": "hình không khớp số", "chuoi-hong": "NaN, undefined, −0", "katex": "lỗi KaTeX", "js": "lỗi JavaScript", "cach-viet": "cách viết", "so-in-bi-canh-bao": "số in bị web cảnh báo ⚠", "so-in-bi-tu-choi": "số in bị chấm sai", "dung-bi-tu-choi": "đáp số đúng bị chấm sai", "sai-duoc-nhan": "số sai được chấm đúng", "loi-nhac-khong-hien": "lời nhắc riêng không bao giờ hiện", "cham-hong": "hàm chấm hỏng", "chen-ma": "chèn được thẻ HTML", "cuon-ngang": "trang cuộn ngang", "nhan-chong": "nhãn chồng nhau", "nhan-ngoai-khung": "nhãn ra ngoài khung", "chu-nho": "chữ trong hình dưới 9,5 px", "net-qua-chu": "nét gạch qua chữ", "cat-mep": "dòng bị cắt mép, không có gợi ý", "phien": "phiên kéo thả không khớp số đã lưu" };
+const TEN = { "tinh-lech": "tinh() lệch đối chứng", "so-in": "số in lệch đối chứng", "nhan-hinh": "số trong hình lệch đối chứng", "dau-bang": "dấu = cho số đã làm tròn", "so-hoc": "bấm máy lại số in ra kết quả khác", "bat-dang-thuc": "bất đẳng thức in ra không đúng", "ket-luan": "kết luận không khớp số", "hinh": "hình không khớp số", "chuoi-hong": "NaN, undefined, −0", "katex": "lỗi KaTeX", "js": "lỗi JavaScript", "cach-viet": "cách viết", "so-in-bi-canh-bao": "số in bị web cảnh báo ⚠", "so-in-bi-tu-choi": "số in bị chấm sai", "dung-bi-tu-choi": "đáp số đúng bị chấm sai", "sai-duoc-nhan": "số sai được chấm đúng", "loi-nhac-khong-hien": "lời nhắc riêng không bao giờ hiện", "loi-nhac-mat": "lời nhắc riêng bị xóa", "cham-hong": "hàm chấm hỏng", "chen-ma": "chèn được thẻ HTML", "cuon-ngang": "trang cuộn ngang", "nhan-chong": "nhãn chồng nhau", "nhan-ngoai-khung": "nhãn ra ngoài khung", "chu-nho": "chữ trong hình dưới 9,5 px", "net-qua-chu": "nét gạch qua chữ", "cat-mep": "dòng bị cắt mép, không có gợi ý", "phien": "phiên kéo thả không khớp số đã lưu" };
 
 /* ---------- Tầng tính toán: chia việc cho các luồng ---------- */
 const GIU = 40;    // mỗi bước, mỗi loại lỗi giữ chi tiết 40 ca đầu; các ca sau chỉ đếm
@@ -100,8 +100,9 @@ export function tongLoai(ds) { const M = {}; for (const b of ds) for (const k in
 async function chinh() {
   const a = process.argv.slice(2), o = { so: 200, seedDau: 0, luong: Math.max(1, os.availableParallelism?.() ?? os.cpus().length), dong: 10, tang: "tinh,nhap" };
   const TEN_O = { "--goc": "goc", "--so": "so", "--chuong": "chuong", "--buoc": "buoc", "--seed": "seed", "--seed-dau": "seedDau", "--luong": "luong", "--dong": "dong", "--tang": "tang", "--ra": "ra", "--co": "co", "--phan": "phan", "--phien": "phienKeo", "--so-trinh-duyet": "soTrinhDuyet" };
-  for (let i = 0; i < a.length; i++) { if (a[i] === "--het") o.het = 1; else if (a[i] === "--ngay") o.seedDau = +new Date().toISOString().slice(0, 10).replace(/-/g, "") * 1000; else if (TEN_O[a[i]]) { const v = a[++i]; o[TEN_O[a[i - 1]]] = /^-?\d+$/.test(v) ? +v : v; } else { console.error("Không hiểu tham số " + a[i]); process.exit(2); } }
+  for (let i = 0; i < a.length; i++) { if (a[i] === "--het") o.het = 1; else if (a[i] === "--ghi-loi-nhac") o.ghiLoiNhac = 1; else if (a[i] === "--ngay") o.seedDau = +new Date().toISOString().slice(0, 10).replace(/-/g, "") * 1000; else if (TEN_O[a[i]]) { const v = a[++i]; o[TEN_O[a[i - 1]]] = /^-?\d+$/.test(v) ? +v : v; } else { console.error("Không hiểu tham số " + a[i]); process.exit(2); } }
   const goc = path.resolve(o.goc || GOC), ra = path.resolve(o.ra || path.join(DAY, "ket-qua"));
+  if (o.ghiLoiNhac) { fs.writeFileSync(TEP_LOI_NHAC, "{\n" + dsCau(napWeb(goc)).map(q => ` "${maCau(q)}": [${q.loi.length}, ${q.nhan.length}]`).join(",\n") + "\n}\n"); return console.log("Đã ghi so-loi-nhac.json"); }
   if (o.seed !== undefined) return motCa(goc, o);
   fs.mkdirSync(ra, { recursive: true });
   const t0 = performance.now(), TH = { luc: new Date().toISOString(), phienBan: phienBan(goc), thamSo: { so: o.so, het: !!o.het, seedDau: o.seedDau }, tang: {} }, ghi = []; let hong = 0;
@@ -117,7 +118,7 @@ async function chinh() {
     console.log(`\nTẦNG TÍNH TOÁN: ${soVN(ca)} số liệu ở ${ds.length} bước, ${TH.tang.tinh.giay} giây, ${o.luong} luồng`);
     console.log(`  Dòng thay số ${soVN(dem.dong || 0)}; vế tách được ${soVN(dem.ve - dem.khongTach)}; vế không tách được ${dem.khongTach}; vế chỉ có ký hiệu ${soVN(dem.chu)}; phép so sánh ${soVN(dem.soSanh)}`);
     console.log(`  Số in đã đối chứng ${soVN(dem.soIn - dem.inChua)}/${soVN(dem.soIn)}; nhãn hình có số đã đối chứng ${soVN(dem.nhan - dem.nhanChua)}/${soVN(dem.nhan)}`);
-    inLoai(M);
+    inLoai(M, ds.flatMap(b => b.loi));
     for (const l of liet.slice(0, 30)) console.log(`  LIỆT KÊ ×${l.so} [${l.chuong}.${l.buoc} seed ${l.seed}] ${l.loai}: ${l.chiTiet}${l.tex ? "  " + l.tex.slice(0, 120) : ""}`);
     for (const c of ct) console.log(`  CHỜ THẦY QUYẾT ×${c.so} [${c.chuong}.${c.buoc} seed ${c.seed}] ${c.chiTiet}`);
     console.log(`  Hồi quy: ${hq.so} ca, ${hq.L.length} lỗi`); for (const l of hq.L.slice(0, 40)) console.log(`    [${l.chuong}.${l.buoc}] ${l.loai}: ${l.chiTiet}  (${l.hoiQuy})`);
@@ -141,7 +142,7 @@ async function chinh() {
     else {
       ghi.push(...r.loi.map(l => ({ tang: "trinh-duyet", ...l }))); TH.tang["trinh-duyet"] = { ca: r.ca, giay: r.giay, co: r.co, loai: r.loai, ngoaiLe: r.ngoaiLe, dem: r.dem, nhoNhat: r.nhoNhat };
       console.log(`\nTẦNG TRÌNH DUYỆT: ${soVN(r.ca)} số liệu, ${r.co.join(", ")}, ${r.giay} giây; ${soVN(r.dem.nhan)} nhãn, ${soVN(r.dem.hoatHinh)} thời điểm hoạt hình, ${r.dem.phien} phiên kéo thả, ${r.dem.tab} tab đọc, ${soVN(r.dem.go)} lần gõ chèn mã`);
-      for (const k in r.loai) { r.loai[k].muc = NHOM[k] || "?"; r.loai[k].ten = TEN[k] || k; } inLoai(r.loai); for (const n of r.ngoaiLe) console.log(`  Ngoại lệ có lý do ×${n.so}: ${n.loai} ${n.mau}: ${n.vi}`); if (Object.keys(r.loai).length) hong = 1;
+      for (const k in r.loai) { r.loai[k].muc = NHOM[k] || "?"; r.loai[k].ten = TEN[k] || k; } inLoai(r.loai, r.loi); for (const n of r.ngoaiLe) console.log(`  Ngoại lệ có lý do ×${n.so}: ${n.loai} ${n.mau}: ${n.vi}`); if (Object.keys(r.loai).length) hong = 1;
     }
   }
   fs.writeFileSync(path.join(ra, `loi${duoi}.jsonl`), ghi.map(x => JSON.stringify(x)).join("\n") + (ghi.length ? "\n" : ""));
@@ -149,9 +150,13 @@ async function chinh() {
   console.log(`\n${hong ? "ĐỎ" : "XANH"} · phiên bản ${TH.phienBan} · ${TH.giay} giây · chi tiết ở ${path.relative(process.cwd(), ra) || "."}`);
   process.exitCode = hong;
 }
-function inLoai(M) {
+function inLoai(M, loi = []) {
   const k = Object.keys(M).sort((a, b) => (M[a].muc || "").localeCompare(M[b].muc || "") || M[b].ca - M[a].ca); if (!k.length) return console.log("  0 lỗi");
-  for (const x of k) { const l = M[x].dau; console.log(`  ĐỎ ${M[x].muc} ${x} (${M[x].ten}): ${soVN(M[x].ca)} ca ở ${Object.keys(M[x].o).length} bước: ${Object.entries(M[x].o).map(([a, b]) => `${a} ×${soVN(b)}`).join(", ")}`); if (l) console.log(`     ví dụ [${l.chuong}.${l.buoc ?? l.tab} seed ${l.seed}${l.coManHinh ? " " + l.coManHinh : ""}] ${l.chiTiet}${l.tex ? "  " + l.tex.slice(0, 170) : ""}`); }
+  for (const x of k) {
+    console.log(`  ĐỎ ${M[x].muc} ${x} (${M[x].ten}): ${soVN(M[x].ca)} ca ở ${Object.keys(M[x].o).length} bước: ${Object.entries(M[x].o).map(([a, b]) => `${a} ×${soVN(b)}`).join(", ")}`);
+    const daIn = new Set(), ds = loi.filter(l => l.loai === x); if (!ds.length && M[x].dau) ds.push(M[x].dau);
+    for (const l of ds) { const m = `${l.chuong}.${l.buoc ?? l.tab}`; if (daIn.has(m) && !(l.tab && ds.length < 25)) continue; daIn.add(m); console.log(`     [${m} seed ${l.seed}${l.coManHinh ? " " + l.coManHinh : ""}] ${l.chiTiet}${l.tex ? "  " + l.tex.slice(0, 170) : ""}${l.t ? " (t = " + l.t + ")" : ""}`); }
+  }
 }
 export const phienBan = goc => (fs.readFileSync(path.join(goc, "index.html"), "utf8").match(/20\d\d\.\d\d\.\d\d-d\d+/) || ["?"])[0];
 

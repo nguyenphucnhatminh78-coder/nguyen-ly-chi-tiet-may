@@ -16,7 +16,7 @@ window.__DO = (() => {
     }
   }
   /* Chữ của một khối: mỗi công thức KaTeX đổi lại thành LaTeX gốc */
-  const chuGoc = e => { const c = e.cloneNode(true); $$(".katex", c).forEach(k => { k.replaceWith(k.querySelector("annotation")?.textContent || k.textContent); }); return c.textContent; };
+  const chuGoc = e => { const c = e.cloneNode(true); $$(".katex", c).forEach(k => { k.replaceWith(k.querySelector("annotation")?.textContent || k.textContent); }); return c.textContent.replace(/\{?\\char"([0-9A-F]+)\}?/g, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/\\displaystyle\s*/g, ""); };
 
   /* ---- Nhãn trong một SVG ---- */
   const bac = getComputedStyle, mo = (c, o) => !c || c === "none" || c === "transparent" || /rgba\([^)]*,\s*0\)/.test(c) || +o === 0;

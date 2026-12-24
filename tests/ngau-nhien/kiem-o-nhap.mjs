@@ -1,5 +1,6 @@
 /* Mục 2.4: kiểm ô nhập đáp số của mọi câu số ở tab Làm bài (13 chương dùng Chuong.cham, chương 8 dùng CHAM_DAI).
    Mỗi câu 200 kiểu gõ sinh theo seed, cộng các kiểu cố định (chép số in, lời nhắc riêng, chuỗi vô nghĩa). */
+import fs from "node:fs";
 import { boSinh } from "./sinh-de.mjs";
 import { kiemSoHoc } from "./tex-so.mjs";
 
@@ -14,6 +15,10 @@ export function dsCau(web) {
 }
 const tenBai = (web, q) => `${(q.chuong === 8 ? web.baiDai : web.DS[q.chuong].bai)[q.bai].ten}, câu ${q.cau + 1}`;
 const VN = (x, k, nhom = "", phay = ",") => { let [a, b] = Math.abs(x).toFixed(k).split("."); if (nhom) a = a.replace(/\B(?=(\d{3})+$)/g, nhom); return (x < 0 ? "-" : "") + a + (b ? phay + b : ""); };
+// Số lời nhắc riêng (loi, nhan) của từng câu đã được duyệt: câu nào ít hơn là có lời nhắc bị xóa. Cập nhật: chay.mjs --ghi-loi-nhac
+export const TEP_LOI_NHAC = new URL("./so-loi-nhac.json", import.meta.url);
+const DA_DUYET = fs.existsSync(TEP_LOI_NHAC) ? JSON.parse(fs.readFileSync(TEP_LOI_NHAC, "utf8")) : {};
+export const maCau = q => `${q.chuong}.${q.bai + 1}.${q.cau + 1}`;
 const saiSo = (x, y) => Math.abs(x - y) <= Math.abs(y) * .0062 + 1e-9;
 const RAC = ["", " ", "abc", "12-3", "1,5e3", "--5", "1,2,3", "1.2.3.", "NaN", "Infinity", "undefined", "9".repeat(5000), "1 ".repeat(3000), "a".repeat(20000), "<img src=x onerror=alert(1)>", "12<b>x</b>", "<script>alert(1)</script>", "1/2", "=", "≈", "-", "+", ",5", "5,", "1 2", "12 345 6", "0x1F", "１２", "\u0000", "🙂", "5 mm mm", "$\\frac{1}{2}$", "&lt;i&gt;", "null", "[object Object]"];
 /* Cách viết đơn vị mà sinh viên hay gõ */
@@ -61,12 +66,15 @@ export function kiemCau(web, q, seed, soKieu = 200) {
     const k0 = (String(+v.toPrecision(12)).split(".")[1] || "").length, ks = [...new Set([Math.min(k0, 10), 3, 2, 1, 0, 4, 5])], hien = ks.some(k => { const x = +v.toFixed(k); return saiSo(x, v) && thu(VN(x, k))[1] === l; });
     if (!hien) bao("loi-nhac-khong-hien", `lời nhắc cho ${+v.toPrecision(6)} không bao giờ hiện: "${l.slice(0, 90)}" (gõ ${VN(+v.toPrecision(6), Math.min(k0, 5))} thì nhận "${thu(VN(v, Math.min(k0, 5)))[1].slice(0, 60)}")`, VN(v, Math.min(k0, 5)));
   }
+  const cu = DA_DUYET[maCau(q)]; if (cu && (q.loi.length < cu[0] || q.nhan.length < cu[1])) bao("loi-nhac-mat", `còn ${q.loi.length} lời nhắc lỗi và ${q.nhan.length} lời nhắc "vẫn nhận", bản đã duyệt có ${cu[0]} và ${cu[1]}`);
   // 5. Chuỗi vô nghĩa: không lỗi, không được chấm đúng, không trả lại thẻ HTML
   for (const t of RAC) { const [ok, l] = thu(t); dem.rac++; if (ok && !trongDung(parseFloat(t))) bao("sai-duoc-nhan", `chuỗi vô nghĩa "${t.slice(0, 30)}" được chấm đúng`, t); if (/<(img|script|b)\b/i.test(l)) bao("chen-ma", `câu trả lời chép lại thẻ HTML của "${t.slice(0, 40)}"`, t); }
   return { L, dem };
 }
 export function kiemMoiCau(web, seed = 1, soKieu = 200, loc = () => true) {
   const L = [], liet = [], dem = { cau: 0, dung: 0, sai: 0, boQua: 0, rac: 0, loiNhac: 0 };
-  for (const q of dsCau(web)) { if (!loc(q)) continue; dem.cau++; const r = kiemCau(web, q, seed, soKieu); for (const k in r.dem) dem[k] += r.dem[k]; for (const l of r.L) (l.liet ? liet : L).push({ chuong: q.chuong, bai: q.bai + 1, cau: q.cau + 1, ...l }); }
+  const Q = dsCau(web), co = new Set(Q.map(maCau));
+  for (const k in DA_DUYET) if (!co.has(k) && loc({ chuong: +k.split(".")[0] })) { const [c, b, j] = k.split(".").map(Number); L.push({ chuong: c, bai: b, cau: j, loai: "loi-nhac-mat", chiTiet: `câu ${k} có trong bản đã duyệt nhưng không còn trên web` }); }
+  for (const q of Q) { if (!loc(q)) continue; dem.cau++; const r = kiemCau(web, q, seed, soKieu); for (const k in r.dem) dem[k] += r.dem[k]; for (const l of r.L) (l.liet ? liet : L).push({ chuong: q.chuong, bai: q.bai + 1, cau: q.cau + 1, ...l }); }
   return { L, liet, dem };
 }
