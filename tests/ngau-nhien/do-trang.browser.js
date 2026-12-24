@@ -92,7 +92,9 @@ window.__DO = (() => {
       const chu = $$(":scope > div", V.live).map(chuGoc).join(" "), cs = chu.replace(/\D/g, "");   // chỉ so dòng thay số; câu nhận xét đã kiểm trong Node
       if (c.cs !== undefined && cs !== c.cs) L.push({ loai: "phien", chiTiet: `dòng thay số trên trang khác bản kiểm trong Node: ${chu.slice(0, 160)}` });
       const h = V.live.textContent.match(/NaN|undefined|Infinity/); if (h || V.live.querySelector(".katex-error")) L.push({ loai: h ? "chuoi-hong" : "katex", chiTiet: chu.slice(0, 160) });
-      const svg = V.mp.querySelector("svg"), kq = svg ? doNhan(svg, L) : (L.push({ loai: "js", chiTiet: "không có hình mô phỏng" }), {});
+      let svg = V.mp.querySelector("svg"), kq = {};
+      if (!svg) L.push({ loai: "js", chiTiet: "không có hình mô phỏng" });
+      else { let N = []; kq = doNhan(svg, N); if (window.__RONG > 860 && N.some(l => l.loai === "chu-nho")) { await nghi(150); svg = V.mp.querySelector("svg"); N = []; kq = doNhan(svg, N); } L.push(...N); }   // máy tính: đo lại khi khung hình đã đứng yên
       if (V.live.scrollWidth > V.live.clientWidth + 1 && !coGoiY(V.live)) await nghi(60);        // gợi ý kéo ngang do trang thêm sau một khung hình
       doCat(V.live, L); cuon(L);
       if (o.dong && !dai() && V.chay && !V.chay.disabled) { // hoạt hình: 8 thời điểm trong một chu kỳ, gọi đúng hàm vẽ của trang

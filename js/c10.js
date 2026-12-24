@@ -110,7 +110,7 @@
           if (b < 2) {
             const z2 = v.z2, mo = Math.min(5.4, 236 / (r.q + z2 + 4)), full = -t * 9 * v.z1 / 2, r1 = mo * r.q / 2;
             const D0 = b ? full : full * .6, g = cap(V, m, 180, 14 + mo + r1, mo, r.q, v.z1, z2, 1, D0 % (PI * mo * z2), 1, 126, { dai: 40 });
-            return g.s + V.C(180, g.y2, 7, { f: "#fff" }) + nua(V, 292, 14 + mo + r1, 1, m, "vt", .9) + (b ? T(306, 14 + mo + r1 + 5, vs(v.n, 0), { a: "start", b: 1, c: M.vt, z: 14 }) + V.quay(180, g.y2, 24, -.6, -2.4, m, { s: M.vt, m: m.vt }) + T(180, 276, `trục vít quay ${vs(r.i, 2)} vòng, bánh vít mới quay 1 vòng`, { b: 1, z: 14 }) : V.L(`M150 ${14 + mo + r1}H34M170 ${V.f(g.y2)}H34`, { w: .8, s: M.phu }) + V.do(42, 14 + mo + r1, 42, g.y2, "", m) + T(8, g.y2 / 2 + 24, "A", { a: "start", b: 1 }) + T(180, 276, `d₁ = ${vs(r.d1)}; d₂ = ${vs(r.d)}; A = ${vs(r.A)} mm`, { b: 1, z: 14 }));
+            return g.s + V.C(180, g.y2, 7, { f: "#fff" }) + nua(V, 292, 14 + mo + r1, 1, m, "vt", .9) + (b ? T(306, 14 + mo + r1 + 5, vs(v.n, 0), { a: "start", b: 1, c: M.vt, z: 14 }) + V.quay(180, g.y2, 24, -.6, -2.4, m, { s: M.vt, m: m.vt }) + T(180, 276, `trục vít quay ${vs(r.i, 2)} vòng, bánh vít quay 1 vòng`, { b: 1, z: 14 }) : V.L(`M150 ${14 + mo + r1}H34M170 ${V.f(g.y2)}H34`, { w: .8, s: M.phu }) + V.do(42, 14 + mo + r1, 42, g.y2, "", m) + T(8, g.y2 / 2 + 24, "A", { a: "start", b: 1 }) + T(180, 276, `d₁ = ${vs(r.d1)}; d₂ = ${vs(r.d)}; A = ${vs(r.A)} mm`, { b: 1, z: 14 }));
           }
           if (b === 2) {
             const L = Math.min(236, 136 * PI * r.d1 / (r.S + (v.z1 - 1) * r.p)), x0 = 74, y0 = 214, k = L / (PI * r.d1), H = r.S * k;   // nhiều đầu ren thì thu nhỏ để đường ren không đè lên chữ
@@ -124,7 +124,7 @@
           if (b === 4) {
             const w = 300 * r.eta, c = r.ham ? M.luc : M.vt;
             return V.R(30, 40, 300, 44, { f: "#fbd9d6", s: M.luc, r: 6 }) + V.R(30, 40, w, 44, { f: "#cfe6da", s: M.vt, r: 6 }) + T(30 + w / 2, 68, `có ích ${vs(r.eta * 100, 0)}%`, { b: 1, c: M.vt }) + T(180, 26, "trục vít dẫn: 100% công suất vào", { z: 14 }) + T(326, 104, `thành nhiệt ${vs(100 - r.eta * 100, 0)}%`, { a: "end", c: M.luc, z: 14 })
-              + T(30, 126, r.ham ? "bánh vít dẫn ngược: không quay được trục vít" : `bánh vít dẫn ngược: η′ ≈ ${vs(r.eta2 * 100, 0)}%`, { a: "start", b: 1, z: 14, c: r.ham ? M.luc : M.ink })
+              + T(180, 126, r.ham ? "bánh vít dẫn ngược: không quay được trục vít" : `bánh vít dẫn ngược: η′ ≈ ${vs(r.eta2 * 100, 0)}%`, { b: 1, z: 14, c: r.ham ? M.luc : M.ink })
               + (() => { const x = 60, y = 236, aa = r.lam, L = Math.min(210, 86 / Math.tan(aa)); const u = r.ham ? .62 : .62 - ((t * .16) % .5), px = x + L * u, py = y - L * u * Math.tan(aa); return V.L(`M${x} ${y}h${V.f(L)}v${V.f(-L * Math.tan(aa))}Z`, { f: "#dbe7fb", s: M.gia, w: 1.8 }) + V.G(px, py, -aa / D, V.R(-17, -24, 34, 24, { f: F2, s: "#a8780a", w: 1.8, r: 2 })) + V.cung(x, y, 64, 0, -aa, { s: M.phu, w: 2 }) + T(x - 6, y - 4, "λ", { a: "end", b: 1 }); })() + T(180, 266, r.ham ? `λ ≈ ${vs(r.lam / D, 2)}° ≤ ρ ≈ ${vs(r.ro / D, 2)}°: tự hãm (lý thuyết)` : `λ ≈ ${vs(r.lam / D, 2)}° > ρ ≈ ${vs(r.ro / D, 2)}°: không tự hãm`, { b: 1, c });
           }
           return sodo(V, m, 158, v.tr ? 62 : 218, 72, v.tay ? 1 : -1, !!v.q, !!v.tr, 1) + chugiai(V, 262, v.tr ? 226 : 30);

@@ -173,7 +173,7 @@ a.card .st { color: var(--blue); font-weight: 600; }
 
 /* Hình mô phỏng của các chương: khung vẽ rộng 360 đơn vị */
 .mp svg { width: min(100%, 520px); margin: 6px auto 0; }
-.sim .mp svg text { font-size: 11.5px; }
+.sim .mp svg text { font-size: 12px; }   /* hình thu 0,8 lần cho vừa màn hình: chữ còn 9,6 px */
 .lesson figure { margin-top: 10px; }
 .ex figure { margin: 12px 0 0; }
 .ex figcaption { text-align: center; }

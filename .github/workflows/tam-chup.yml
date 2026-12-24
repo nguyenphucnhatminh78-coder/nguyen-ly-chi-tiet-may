@@ -1,0 +1,20 @@
+# Tạm thời: chụp vài bước để xem bằng mắt trong lúc sửa. Xóa trước khi mở PR.
+name: Tạm chụp ảnh
+on:
+  push:
+    branches: [bo-do-ngau-nhien]
+    paths: [tests/ngau-nhien/xem.txt]
+permissions:
+  contents: read
+jobs:
+  chup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - working-directory: tests/ngau-nhien
+        run: npm ci --no-audit --no-fund && npx playwright install --with-deps --only-shell chromium
+      - run: xargs node tests/ngau-nhien/chup.mjs < tests/ngau-nhien/xem.txt
+      - run: for f in tests/ngau-nhien/ket-qua/xem/*.jpg; do echo "ANH $(basename "$f")"; base64 -w 3000 "$f"; echo "HET"; done

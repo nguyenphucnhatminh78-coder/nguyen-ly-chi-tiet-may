@@ -24,12 +24,12 @@ jobs:
         if: always()
         with: { name: ket-qua-tinh, path: tests/ngau-nhien/ket-qua, if-no-files-found: ignore }
   trinh-duyet:
-    name: Trình duyệt, phần ${{ matrix.phan }}/4
+    name: Trình duyệt, phần ${{ matrix.phan }}/8
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
-      matrix: { phan: [1, 2, 3, 4] }
+      matrix: { phan: [1, 2, 3, 4, 5, 6, 7, 8] }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -38,7 +38,7 @@ jobs:
         working-directory: tests/ngau-nhien
         run: npm ci --no-audit --no-fund && npx playwright install --with-deps --only-shell chromium
       - name: Bốn cỡ màn hình
-        run: node tests/ngau-nhien/chay.mjs --tang trinh-duyet --so 50 --phan ${{ matrix.phan }}/4
+        run: node tests/ngau-nhien/chay.mjs --tang trinh-duyet --so 200 --phan ${{ matrix.phan }}/8
       - uses: actions/upload-artifact@v6
         if: always()
         with: { name: "ket-qua-trinh-duyet-${{ matrix.phan }}", path: tests/ngau-nhien/ket-qua, if-no-files-found: ignore }

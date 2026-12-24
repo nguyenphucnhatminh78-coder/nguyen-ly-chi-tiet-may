@@ -68,7 +68,7 @@
     const x = 170, y = 60, k = 60, bd = (x0, t, l, r) => { const y0 = 150; return V.L(`M${x0 - 48} ${y0}V${y0 - l}L${x0 + 48} ${y0 - r}V${y0}Z`, { f: "#fde3cb", s: V.M.org, w: 2 }) + V.L(`M${x0 - 54} ${y0}H${x0 + 54}`, { w: 1.6 }) + V.T(x0, 235, t, { i: 1, b: 1 }); };
     return rg(V, x, y, k) + V.L(`M${x} 14V310`, { w: 1, d: "12 3 2 3" }) + V.L(`M${x - 61} ${y + 96}H${x + 61}`, { s: V.M.phu, w: 2, d: "6 3" }) + V.do(x - 61, y + 118, x + 61, y + 118, "s", m, { dy: 18, dx: -14, i: 1, b: 1 }) + V.luc(x + 82, 40, PI - 30 * D, 88, "luc", m) + V.T(x + 92, 40, s_(V, "P", "n"), { a: "start", b: 1, i: 1, c: V.M.luc })
       + V.luc(x, 84, PI, 92, "luc", m) + V.T(x - 98, 78, `${s_(V, "P", "n")}cosα′`, { a: "end", i: 1, b: 1, c: V.M.luc }) + V.luc(x, 84, PI / 2, 50, "luc", m) + V.T(x + 8, 128, `${s_(V, "P", "n")}sinα′`, { a: "start", i: 1, b: 1, c: V.M.luc }) + V.do(x - 100, 88, x - 100, y + 96, "", m) + V.T(x - 108, 126, "l", { i: 1, b: 1, a: "end" }) + V.nhan(x + 40, y + 96, x + 78, 250, "tiết diện nguy hiểm", "middle")
-      + bd(400, s_(V, "σ", "u"), -46, 46) + V.T(400, 262, "do uốn") + bd(550, "σ", -62, 30) + V.T(550, 262, "tổng cộng") + V.T(376, 178, "−", { b: 1 }) + V.T(424, 142, "+", { b: 1 }) + V.T(526, 186, "−", { b: 1 }) + V.T(576, 144, "+", { b: 1 }) + V.T(475, 300, `${s_(V, "σ", "n")}\u00A0do nén: đều trên cả tiết diện, dấu −`, {});
+      + bd(400, s_(V, "σ", "u"), -46, 46) + V.T(400, 262, "do uốn") + bd(550, "σ", -62, 30) + V.T(550, 262, "tổng cộng") + V.T(376, 178, "−", { b: 1, nen: 1 }) + V.T(424, 142, "+", { b: 1, nen: 1 }) + V.T(526, 186, "−", { b: 1, nen: 1 }) + V.T(576, 144, "+", { b: 1, nen: 1 }) + V.T(475, 300, `${s_(V, "σ", "n")}\u00A0do nén: đều trên cả tiết diện, dấu −`, {});
   });
 
   /* ---- Lược đồ hệ thống: bánh răng nhìn thành hộp, ⊙ ra phía người đọc, ⊗ vào trong ---- */
@@ -91,7 +91,7 @@
       nv: (x, y, r, b, k, t, c) => V.L(`M${x - r} ${y}L${x - r + b * t} ${y + k * b}H${x + r - b * t}L${x + r} ${y}Z`, { f: to(c), s: lm(c), w: 2 }),
       qh: (x, y, tr) => cham(x, y - 16, tr) + cham(x, y + 16, !tr), qv: (x, y, tr) => cham(x - 16, y, tr) + cham(x + 16, y, !tr),
       z: (x, y, s, c, a) => V.T(x, y, /'/.test(s) ? V.sub("Z′", s.replace("'", "")) : V.sub("Z", s), { i: 1, b: 1, c: lm(c), a }), l: (x, y, s, c, a) => V.T(x, y, s, { b: 1, c: lm(c || "k"), a }),
-      f: (m, x, y, h, d, s, c, dx, dy, a) => V.luc(x, y, h, d, c, m) + V.T(x + d * Math.cos(h) + dx, y + d * Math.sin(h) + dy, V.sub("P", s), { i: 1, b: 1, c: V.M[c], a }),
+      f: (m, x, y, h, d, s, c, dx, dy, a) => V.luc(x, y, h, d, c, m) + V.T(x + d * Math.cos(h) + dx, y + d * Math.sin(h) + dy, V.sub("P", s), { i: 1, b: 1, c: V.M[c], a, nen: 1 }),
       p: (x, y, ra, s, dx, dy, a) => cham(x, y, ra, V.M.luc) + V.T(x + dx, y + dy, V.sub("P", s), { i: 1, b: 1, c: V.M.luc, a }),
     };
   };
@@ -200,7 +200,7 @@
           }
           if (b === 3) {
             const k = 120 / Math.max(r.P, 1), W = [170, 78], kk = Math.min(1, r.P / 6000 * .7 + .45), L = x => x * k * kk, q = he(V);
-            return q.H(20, 320, 150, "d") + q.gh(170, 150, 110, 72, "d", v.be ? "/" : 0) + q.qh(296, 150, 1) + q.cham(...W, 0, M.luc) + T(184, 60, `P ≈ ${vs(r.P, 0)} N`, { a: "start", b: 1, c: M.luc, nen: 1 }) + T(184, 75, "hướng vào trong", { a: "start", c: M.luc, nen: 1 }) + V.luc(170, 86, PI / 2, Math.max(16, L(r.Pr)), "luc", m) + T(180, 86 + Math.max(16, L(r.Pr)) - 2, `${s_(V, "P", "r")} ≈ ${vs(r.Pr, 0)} N`, { a: "start", b: 1, c: M.luc, nen: 1 }) + (v.be ? V.luc(160, 78, PI, Math.max(14, L(r.Pa)), "luc", m) + T(160 - Math.max(14, L(r.Pa)) - 4, 68, `${s_(V, "P", "a")} ≈ ${vs(r.Pa, 0)} N`, { a: "middle", b: 1, c: M.luc, nen: 1 }) : T(90, 68, `${s_(V, "P", "a")} = 0`, { b: 1, c: M.luc })) + T(180, 258, "Bánh dẫn: phía trên đang đi ra, lực P đẩy ngược vào", { z: 14 });
+            return q.H(20, 320, 150, "d") + q.gh(170, 150, 110, 72, "d", v.be ? "/" : 0) + q.qh(296, 150, 1) + q.cham(...W, 0, M.luc) + T(184, 60, `P ≈ ${vs(r.P, 0)} N`, { a: "start", b: 1, c: M.luc, nen: 1 }) + T(184, 75, "hướng vào trong", { a: "start", c: M.luc, nen: 1 }) + V.luc(170, 86, PI / 2, Math.max(16, L(r.Pr)), "luc", m) + T(180, 86 + Math.max(16, L(r.Pr)) - 2, `${s_(V, "P", "r")} ≈ ${vs(r.Pr, 0)} N`, { a: "start", b: 1, c: M.luc, nen: 1 }) + (v.be ? V.luc(160, 78, PI, Math.max(14, L(r.Pa)), "luc", m) + T(160 - Math.max(14, L(r.Pa)) - 4, 68, `${s_(V, "P", "a")} ≈ ${vs(r.Pa, 0)} N`, { a: "middle", b: 1, c: M.luc, nen: 1 }) : T(90, 68, `${s_(V, "P", "a")} = 0`, { b: 1, c: M.luc })) + T(180, 244, "Bánh dẫn: phía trên đang đi ra,", { z: 14 }) + T(180, 263, "lực P đẩy ngược vào", { z: 14 });
           }
           if (b === 4) {
             const A = r.A, k = Math.min(1.2, 250 / (A * 2 * 1.02)), a1 = A / (r.i + 1), a2 = A - a1, x1 = 180 - (a2 - a1) * k - A * k / 2 + (a2 - a1) * k / 2 + (a2 - a1) * k / 2 - 0, X1 = 180 - A * k / 2 - (a2 - a1) * k / 2, X2 = X1 + A * k, y = 116;

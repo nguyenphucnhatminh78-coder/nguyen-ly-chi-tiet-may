@@ -21,9 +21,10 @@
     for (const c of ["ink", "blue", "red", "green", "luc", "phan", "vt", "dan", "phu"]) mt[c] = ` marker-end="url(#${id}${c})"`;
     mt.hai = ` marker-start="url(#${id}ink)" marker-end="url(#${id}ink)"`;
     mt.gach = `url(#${id}g)`; mt.gachx = `url(#${id}x)`;
-    return `<svg viewBox="${ox} 0 ${w} ${h}" style="width:min(100%,${Math.round(w * 1.12)}px);min-width:${w > 400 ? Math.round(w * .86) : 0}px"${w > 400 ? ' class="rong"' : ""} role="img" aria-label="${ten}"><defs>${["ink", "blue", "red", "green", "luc", "phan", "vt", "dan", "phu"].map(c => `<marker id="${id}${c}" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M10 4 0 0 3 4 0 8Z" fill="${M[c]}"/></marker>`).join("")}
+    const than = ve(mt), chuNho = Math.min(14, ...[...than.matchAll(/font-size:([\d.]+)px/g)].map(q => +q[1])), hepNhat = Math.min(w, Math.ceil(Math.max(w > 400 ? w * .86 : 0, w * 9.6 / chuNho)));   // chữ nhỏ nhất trong hình không dưới 9,5 px, như js/ve.js
+    return `<svg viewBox="${ox} 0 ${w} ${h}" style="width:min(100%,${Math.round(w * 1.12)}px);min-width:${hepNhat}px"${w > 400 ? ' class="rong"' : ""} role="img" aria-label="${ten}"><defs>${["ink", "blue", "red", "green", "luc", "phan", "vt", "dan", "phu"].map(c => `<marker id="${id}${c}" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M10 4 0 0 3 4 0 8Z" fill="${M[c]}"/></marker>`).join("")}
       <pattern id="${id}g" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e9f0fb"/><path d="M0 0V6" stroke="#6f8fc4" stroke-width="1.3"/></pattern>
-      <pattern id="${id}x" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#e5e9f0"/><path d="M0 0V5M0 0H5" stroke="#8b97a9" stroke-width=".9"/></pattern></defs>${ve(mt)}</svg>`;
+      <pattern id="${id}x" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#e5e9f0"/><path d="M0 0V5M0 0H5" stroke="#8b97a9" stroke-width=".9"/></pattern></defs>${than}</svg>`;
   }
 
   // Tiếp tuyến ngoài của hai bánh đai, dùng cho mọi hình có dây đai
