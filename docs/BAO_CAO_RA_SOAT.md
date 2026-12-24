@@ -4,8 +4,8 @@ Ngày 24/12/2026. Ba bản web được đo bằng cùng một bộ dò, cùng s
 
 | Bản | Commit | Ghi chú |
 |---|---|---|
-| d7 | `e0e9b91` | đang mở cho sinh viên |
-| d8 | `7ff4564` | PR #7, chưa gộp |
+| d7 | `e0e9b91` | bản gốc để đối chiếu trong lệnh; sinh viên dùng tới tối 24/12 |
+| d8 | `7ff4564` | đang mở cho sinh viên (PR #7, trên `main` là `686a98a`, cùng nội dung) |
 | d9 | nhánh `bo-do-ngau-nhien` | d8 cộng phần sửa trong PR này |
 
 Phép đo nào chưa chạy thì ghi rõ là chưa chạy, không ghi "đạt".
@@ -42,6 +42,8 @@ Mỗi bản có 298 396 dòng thay số, tách thành 1 023 101 vế có số, 2
 
 d9 được chạy thêm một dải seed khác (từ 700 000), cũng 168 000 số liệu: 0 lỗi 2.3 và 2.4.
 
+**Chạy thử một đêm đủ tải trên GitHub** (2 688 583 số liệu, seed 20261224000 trở đi): tìm thêm 14 ca hiếm mà 2 000 số liệu mỗi bước chưa gặp, gồm 9 ca ở 2.4, 4 ca ở 6.5, 1 ca ở 7.5. Đã sửa, thêm vào danh sách hồi quy, rồi chạy lại đúng dải seed đó: 2 688 583 số liệu và 80 524 lần gõ đáp số, 0 lỗi 2.3 và 2.4.
+
 25 bước bị lệch ở mục 1.1: 2.5; 5.6; 6.2, 6.4, 6.6; 7.3, 7.5, 7.6; 8.5, 8.6; 9.4, 9.5, 9.6; 10.4, 10.5; 11.3, 11.5; 12.3 đến 12.6; 13.5, 13.6; 14.2, 14.6.
 
 Dòng "Chương 5 bước 6" của bảng 1.1: số liệu ghi trong bảng (P = 20, M = 2,3, l_d = 90) cho 3,9 + 5,4 in 9,2, bấm máy 9,3. Con số 34,3 + 1,9 → 36,3 ứng với P, M, l_d ban đầu, chỉ đổi b = 280 và δ = 16. Cả hai đều đỏ và đều nằm trong danh sách hồi quy.
@@ -61,7 +63,7 @@ Dòng "Chương 5 bước 6" của bảng 1.1: số liệu ghi trong bảng (P =
 
 Con số là số ca (số liệu × cỡ màn hình) có lỗi. Hoạt hình đo ở 8 thời điểm trong một chu kỳ, gõ thẻ HTML vào mọi ô: không có mã nào lọt vào trang ở cả ba bản.
 
-**Nhóm 2.5 sau khi sửa: không còn lỗi nào để liệt kê** ở 200 số liệu mỗi bước mỗi cỡ (seed 320000, 390000, 768000, 1366000 trở đi), cùng 42 tab đọc × 4 cỡ và 29 ca hồi quy × 4 cỡ. Danh sách ngoại lệ đang trống. @@DEM_TD@@
+**Nhóm 2.5 sau khi sửa: không còn lỗi nào để liệt kê** ở 200 số liệu mỗi bước mỗi cỡ (seed 320000, 390000, 768000, 1366000 trở đi), cùng 42 tab đọc × 4 cỡ và 29 ca hồi quy × 4 cỡ. Danh sách ngoại lệ đang trống. Lần chạy đêm thử với 1 000 số liệu mỗi bước mỗi cỡ (237 556 số liệu, seed khác): cũng 0 lỗi.
 
 **Lỗi mới của d8 so với d7** (đã sửa luôn trong d9): chữ 12 đơn vị ở chương 13 bước 1, còn 8,6 px trên màn 320; câu mới ở chương 14 bước 3 bị cắt mép; một nhãn nhỏ ở tab Giáo trình chương 1 và một ở chương 9; bốn nhãn chương 9 bị nét gạch qua.
 
@@ -81,6 +83,8 @@ Không đổi công thức, trị số bảng, đáp số tab Làm bài và nộ
    - Số lưu trong máy bị hỏng làm chương 12 và 13 không mở được. Nay số hỏng thì về số ban đầu.
    - Chương 4, 5, 7 trên máy tính: khung vẽ cao lên theo số liệu mà không tính lại mức thu, chữ còn 8,4 px.
    - Một số nhãn bị nét gạch qua: chừa viền trắng hoặc dời chỗ (1.4, 2.1, 9.2, 9.4, 9.5, 11.1, 12.2, 12.4 và vài hình tĩnh).
+   - Chương 2 bước 4: φ = 90° thì v_C bằng đúng v_B mà trang ghi "nhanh hơn cả điểm B".
+   - Chương 6 bước 5: cần l ≥ 10,002 mm mà in thành "10 < 10".
    - Chương 10 bước 2: câu trong hình bỏ chữ "mới" cho vừa khung ở cỡ chữ mới.
 
 ## 4. Chờ thầy Minh quyết
@@ -91,7 +95,7 @@ Không đổi công thức, trị số bảng, đáp số tab Làm bài và nộ
 |---|---|---|
 | N = 1 kW, n = 1 260 vòng/phút, C = 120: d ≥ 11,1 mm | chọn 11,5 mm | chọn 12 mm |
 
-Trong 168 000 số liệu có khoảng 40 ca khác nhau vì chỗ này. Web chọn số lớn hơn nên vẫn đủ bền. Chưa sửa: hoặc thêm hai số vào mô phỏng, hoặc giữ nguyên và ghi chú.
+Trong 2 688 583 số liệu chạy đêm thử có 605 ca khác nhau vì chỗ này. Web chọn số lớn hơn nên vẫn đủ bền. Chưa sửa: hoặc thêm hai số vào mô phỏng, hoặc giữ nguyên và ghi chú.
 
 **Lời giải ở tab Làm bài, bấm lại theo số đã in thì lệch chữ số cuối.** Đáp số để chấm vẫn đúng, đây chỉ là cách làm tròn khi in. Chưa sửa vì yêu cầu là không đổi tab Làm bài.
 

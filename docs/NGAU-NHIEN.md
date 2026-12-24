@@ -26,7 +26,7 @@ node tests/ngau-nhien/chup.mjs 12.6@390x844:5                    # chụp chươ
 |---|---|
 | `--so N` | số liệu mỗi bước |
 | `--chuong`, `--buoc`, `--seed` | chỉ chạy một chương, một bước, một ca |
-| `--seed-dau N`, `--ngay` | seed bắt đầu từ N, hoặc lấy theo ngày |
+| `--seed-dau N`, `--ngay` | seed bắt đầu từ N, hoặc lấy theo ngày giờ Việt Nam (ngày 24/12/2026 bắt đầu từ 20261224000000; hai ngày cách nhau một triệu nên số liệu không lặp lại) |
 | `--het` | bước có dưới 60 000 tổ hợp thì chạy hết |
 | `--tang tinh,nhap,trinh-duyet` | chọn tầng |
 | `--co 390x844` | một cỡ màn hình |
@@ -66,17 +66,22 @@ Dòng nào không tách được để bấm máy lại thì được đếm và
 | | Mỗi lần đẩy mã, mỗi PR | Mỗi đêm (01:17 giờ Việt Nam) |
 |---|---|---|
 | Tệp | `.github/workflows/bo-do.yml` | `.github/workflows/bo-do-dem.yml` |
-| Tính toán | 200 số liệu mỗi bước, seed cố định | @@SO_TINH@@ số liệu mỗi bước, bước nhỏ chạy hết, seed theo ngày |
-| Trình duyệt | 200 số liệu mỗi bước, 4 cỡ, 8 máy | @@SO_TD@@ số liệu mỗi bước, 4 cỡ, 8 máy |
+| Tính toán | 200 số liệu mỗi bước, seed cố định | 50 000 số liệu mỗi bước, bước nhỏ chạy hết, seed theo ngày |
+| Trình duyệt | 200 số liệu mỗi bước, 4 cỡ, 8 máy | 1 000 số liệu mỗi bước, 4 cỡ, 8 máy |
 | Ô nhập | toàn bộ | toàn bộ, chuỗi gõ khác theo ngày |
 | Thêm | mọi ca trong `seed-hoi-quy.json` | cài 27 lỗi thử để chắc bộ dò còn bắt được |
-| Thời gian đo được | @@GIO_DAY@@ | @@GIO_DEM@@ |
+| Thời gian đo được | 4 phút 45 giây | khoảng 17 phút rưỡi (tính toán 12 đến 16 phút; mỗi máy trình duyệt 7 đến 17 phút) |
 
-@@LY_DO@@
+**Vì sao chọn hai con số ban đêm** (đo ngày 24/12/2026, máy `ubuntu-latest` của GitHub):
+
+- **Tính toán 50 000:** cả 84 bước là 2 688 583 số liệu, vì 57 bước có ít tổ hợp hơn 50 000 nên chạy hết. Mức này đủ gặp lỗi rất hiếm: đêm thử đầu tìm ra 14 ca, có lỗi chỉ gặp 1 lần trong 50 000, mà 2 000 số liệu mỗi bước chưa gặp lần nào.
+- **Trình duyệt 1 000:** bắt đầu từ 300 thì mỗi máy chỉ mất 3,5 đến 5 phút, nên tăng lên 1 000 (237 556 số liệu ở 4 cỡ) để hai phần xong gần cùng lúc. Tăng nữa thì phần trình duyệt kéo dài cả lần chạy.
+
+Muốn đổi thì sửa hai dòng `SO_TINH` và `SO_TRINH_DUYET` ở đầu tệp `bo-do-dem.yml`.
 
 **Đêm có lỗi:** mở một Issue; đêm sau còn lỗi thì cập nhật chính Issue đó, không mở thêm. Issue ghi loại lỗi, số ca, seed và ảnh. Đêm sạch thì ghi một dòng vào Issue đang mở; việc đóng để thầy làm.
 
-**Bảng cộng dồn** nằm ở nhánh `ket-qua-do` (tệp `README.md`, `bang.csv`, thư mục `dem/<ngày>`). Nhánh này không gộp vào `main`, nên trang của sinh viên không bị dựng lại mỗi đêm.
+**Bảng cộng dồn** nằm ở nhánh `ket-qua-do` (tệp `README.md`, `bang.csv`, thư mục `dem/<ngày>`). Nhánh này không gộp vào `main`, nên trang của sinh viên không bị dựng lại mỗi đêm. Chạy lại trong cùng một ngày thì dùng đúng seed của ngày đó, nên dòng của ngày đó được thay chứ không cộng hai lần; bản cũ vẫn còn trong lịch sử của nhánh.
 
 **Quyền:** mặc định chỉ đọc. Riêng việc ghi nhánh `ket-qua-do` có `contents: write`, riêng việc báo Issue có `issues: write`.
 
