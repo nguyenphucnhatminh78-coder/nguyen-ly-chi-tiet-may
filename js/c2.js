@@ -262,7 +262,7 @@ Lấy thước đo $pc$ rồi nhân lại:
 
 $$v_C=\mu_v\cdot pc$$
 
-Kéo góc về gần 0° và 180°: con trượt **dừng** để đổi chiều. Đó là hai điểm chết.`, hoi: ["Ở 0° và 180°, B vẫn chạy mà C đứng yên. Vì sao?", ["Vì $\\vec v_B$ vuông góc với phương trượt", 1, "Đúng. B đi theo phương thẳng đứng, không kéo C sang ngang chút nào."], ["Vì tay quay dừng lại", 0, "Tay quay vẫn quay đều."]], so: (v, r) => ({ ct: [`\\mu_v=\\frac{${s(r.vB, 0)}}{20}${eq(r.vB / 20, 1)}`, `pc${eq(r.vC / r.vB * 20, 2)}\\ \\mathrm{mm}\\;\\Rightarrow\\;v_C${eq(r.vC, 0)}\\ \\mathrm{mm/s}`], loi: r.vC < r.vB * .2 ? "Gần điểm chết: con trượt gần như dừng." : r.vC > r.vB ? "Lúc này con trượt nhanh hơn cả điểm B." : "" }) },
+Kéo góc về gần 0° và 180°: con trượt **dừng** để đổi chiều. Đó là hai điểm chết.`, hoi: ["Ở 0° và 180°, B vẫn chạy mà C đứng yên. Vì sao?", ["Vì $\\vec v_B$ vuông góc với phương trượt", 1, "Đúng. B đi theo phương thẳng đứng, không kéo C sang ngang chút nào."], ["Vì tay quay dừng lại", 0, "Tay quay vẫn quay đều."]], so: (v, r) => ({ ct: [`\\mu_v=\\frac{${s(r.vB, 0)}}{20}${eq(r.vB / 20, 1)}`, `pc${eq(r.vC / r.vB * 20, 2)}\\ \\mathrm{mm}\\;\\Rightarrow\\;v_C${eq(r.vC, 0)}\\ \\mathrm{mm/s}`], loi: r.vC < r.vB * .2 ? "Gần điểm chết: con trượt gần như dừng." : r.vC > r.vB * (1 + 1e-9) ? "Lúc này con trượt nhanh hơn cả điểm B." : "" }) },
         { ten: "Culit: hai khâu trượt nhau", keo: ["a", "w"], bai: String.raw`Con trượt 2 chạy dọc thanh 3. Tại chỗ B có hai điểm chồng nhau: $B_2$ trên con trượt, $B_3$ trên thanh.
 
 $$\vec v_{B3}=\vec v_{B2}+\vec v_{B3B2}$$

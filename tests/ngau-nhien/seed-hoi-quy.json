@@ -29,6 +29,9 @@
   { "chuong": 7, "buoc": 5, "soLieu": { "P": 88, "n": 6, "f": 0.24, "d": 19 }, "vi": "màn 1366: như trên, chữ còn 9 px" },
   { "chuong": 8, "buoc": 2, "soLieu": { "n1": 2020, "D1": 355, "D2": 355, "A": 410 }, "vi": "màn 320: hai nhãn số vòng quay chồng nhau" },
   { "chuong": 14, "buoc": 3, "soLieu": { "w": 1, "e": 1, "l": 2 }, "vi": "mục 1.2, màn 390: câu chữ bị cắt mép phải" },
-  { "chuong": 12, "buoc": 6, "soLieu": { "D": 63, "ks": 0 }, "vi": "mục 1.2, màn 390: câu trong ngoặc bị cắt mép phải" }
+  { "chuong": 12, "buoc": 6, "soLieu": { "D": 63, "ks": 0 }, "vi": "mục 1.2, màn 390: câu trong ngoặc bị cắt mép phải" },
+  { "chuong": 6, "buoc": 5, "soLieu": { "N": 15, "n": 840, "d": 62, "l": 2 }, "vi": "cần l ≥ 10,002 in thành 10, dòng sau thành 10 < 10" },
+  { "chuong": 7, "buoc": 5, "soLieu": { "P": 1, "n": 12, "f": 0.16, "d": 4 }, "vi": "V = 781,25 nằm đúng ranh giới làm tròn: in 781,3" },
+  { "chuong": 2, "buoc": 4, "soLieu": { "a": 90, "w": 10, "r": 300, "l": 380 }, "vi": "φ = 90°: v_C bằng đúng v_B mà ghi nhanh hơn B" }
  ]
 }

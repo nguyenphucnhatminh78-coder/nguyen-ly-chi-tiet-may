@@ -95,7 +95,7 @@ G[2] = (b, v) => {
     ky: { v_B: vB, "\\mu_v": vB / 20, v_C: Math.abs(vC), v_B3: Math.abs(w3) * L, "\\omega_3": Math.abs(w3), a_B: w * w * r, a_C: Math.abs(aC) },
     khac: b === 0 ? [2 * r] : b === 3 ? [pc] : [], trong: [r, w, 2, 20, vB, L, Math.abs(w3) * L],
     nhan: b === 0 ? [[/^con trượt chạy một đoạn 2 · AB = NUM mm$/, [2 * r]]] : [], boNhan: [/^\d$/, /^b[₂₃]/],
-    ket: c => b === 3 ? (Math.abs(vC) < .2 * vB ? coChu(c, /điểm chết/, "gần điểm chết") : Math.abs(vC) > vB ? coChu(c, /nhanh hơn/, "nhanh hơn B") : c.loi ? ["có câu nhận xét thừa"] : []) : []
+    ket: c => b === 3 ? (Math.abs(vC) < .2 * vB ? coChu(c, /điểm chết/, "gần điểm chết") : Math.abs(vC) > vB * (1 + 1e-9) ? coChu(c, /nhanh hơn/, "nhanh hơn B") : c.loi ? ["có câu nhận xét thừa"] : []) : []
   };
 };
 /* So thêm với đạo hàm số (sai phân trung tâm bậc 4) */
