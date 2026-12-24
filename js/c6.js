@@ -20,7 +20,7 @@
   const bang2 = V => THEN.map((q, i) => `| ${i ? "trên " + THEN[i - 1][0] + " đến " : "6 đến "}${q[0]} | ${q.slice(1).map(x => String(x).replace(".", ",")).join(" | ")} |`).join("\n");
   const k_ = (V, m) => V.khung(420, 380, "Mặt cắt mối ghép then bằng và các kích thước", m => {
     const { L, T, R, M, truc, dan } = V;
-    return cat(V, m, 190, 220, 90, { b: 44, h: 48, t1: 28, Ro: 140 }) + truc("M190 66V374M36 220H344") + dp(V, "M168 172V52M212 172V52") + L("M168 60H212", { ...KT, m: hai(m) }) + T(190, 50, "b", { i: 1, b: 1 }) + dp(V, "M214 110H398M214 158H398") + L("M390 110V158", { ...KT, m: hai(m) }) + T(400, 139, "h", { i: 1, b: 1, a: "start" }) + dp(V, "M192 130H330") + L("M322 130V158", { ...KT, m: hai(m) }) + T(330, 149, "t₁", { a: "start", i: 1 }) + L("M296 110V130", { ...KT, m: hai(m) }) + T(304, 125, "t₂", { a: "start", i: 1 }) + L("M126 284L254 156", { ...KT, m: hai(m) }) + T(236, 192, "d", { i: 1, b: 1 }) + nen(T(215, 282, "trục")) + nen(T(109, 301, "mayơ"));
+    return cat(V, m, 190, 220, 90, { b: 44, h: 48, t1: 28, Ro: 140, them: R(-22, -117, 44, 7, { f: "#fff", w: 1.4 }) }) + truc("M190 66V374M36 220H344") + dp(V, "M168 172V52M212 172V52") + L("M168 60H212", { ...KT, m: hai(m) }) + T(190, 50, "b", { i: 1, b: 1 }) + dp(V, "M214 110H398M214 158H398") + L("M390 110V158", { ...KT, m: hai(m) }) + T(400, 139, "h", { i: 1, b: 1, a: "start" }) + dp(V, "M192 130H330") + L("M322 130V158", { ...KT, m: hai(m) }) + T(330, 149, "t₁", { a: "start", i: 1 }) + dp(V, "M214 103H306") + L("M296 103V130", { ...KT, m: hai(m) }) + T(304, 122, "t₂", { a: "start", i: 1 }) + L("M126 284L254 156", { ...KT, m: hai(m) }) + T(236, 192, "d", { i: 1, b: 1 }) + nen(T(215, 282, "trục")) + nen(T(109, 301, "mayơ"));
   });
 
   Chuong({

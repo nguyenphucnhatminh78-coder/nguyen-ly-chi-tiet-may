@@ -69,14 +69,21 @@
   function cham(c, t) {
     const [, dv, dung, d, , loi = [], nhan = [], ss = .01, o = {}] = c, dd = Web.docDapSo(t, dv), x = dd.so || [], tt = t.trim().replace(/[<>&$]/g, "");
     if (!x.length) return [0, dd.loi || "Em nhập một con số, ví dụ 12,5."];
+    // Lời nhắc riêng cho đúng một trị số (ví dụ số làm tròn của giáo trình) xét trước, kẻo bị sai số chung che mất
+    for (const [g, l] of nhan) if (x.some(q => gan(q, g, .0005))) return [1, l];
     const q = x.find(q => gan(q, dung, ss));
     if (q !== undefined) {
+      // Nhập đúng số đã làm tròn như in trong lời giải thì không cảnh báo, chỉ nhắc chiều làm tròn
+      const in1 = +dung.toFixed(Math.max(d ?? 2, 3)), in2 = +dung.toFixed(d ?? 2), daIn = Math.abs(q - in1) < 1e-9 || Math.abs(q - in2) < 1e-9;
+      if (o.gh && daIn) return [1, o.gh === "min" ? "Đúng. Khi chọn kích thước thiết kế thì lấy tròn lên." : "Đúng. Khi chọn trị số sử dụng thì lấy tròn xuống."];
       if (o.gh === "min" && q < dung * (1 - 1e-9)) return [1, `Đúng đáp số tính toán (sai lệch do làm tròn). Nhưng ${tt} nhỏ hơn giá trị tối thiểu ${soLe(dung, d)} ${dv}, nên chưa thỏa điều kiện bền: khi chọn kích thước thiết kế phải lấy tròn lên.`, 1];
       if (o.gh === "max" && q > dung * (1 + 1e-9)) return [1, `Đúng đáp số tính toán (sai lệch do làm tròn). Nhưng ${tt} lớn hơn giới hạn ${soLe(dung, d)} ${dv}, nên chưa thỏa điều kiện bền: khi chọn trị số sử dụng phải lấy tròn xuống.`, 1];
       return [1, "Đúng."];
     }
     for (const [g, l] of nhan) if (x.some(q => gan(q, g, .006))) return [1, l];
     for (const [g, l] of loi) if (x.some(q => gan(q, g))) return [0, l];
+    if (o.gh === "min" && x.some(q => q > dung && q <= dung * 1.1)) return [0, "Lấy tròn lên là đúng hướng khi chọn kích thước, nhưng ô này cần giá trị tính được, trước khi làm tròn."];
+    if (o.gh === "max" && x.some(q => q < dung && q >= dung * .9)) return [0, "Lấy tròn xuống là đúng hướng khi chọn trị số sử dụng, nhưng ô này cần giá trị tính được, trước khi làm tròn."];
     return [0, x.some(q => gan(q, dung, .05)) ? "Gần đúng nhưng lệch quá 1%. Em kiểm tra lại phép tính, chú ý không làm tròn số trung gian quá sớm." : "Chưa đúng. Em xem lại công thức và đơn vị."];
   }
 
@@ -128,6 +135,7 @@
     ["Vật liệu làm đai cần đặc tính nào để lực tác dụng lên ổ nhỏ?", ["Độ dẻo cao", "Hệ số ma sát lớn", "Trọng lượng riêng nhỏ", "Độ cứng cao"], [1], ["Độ dẻo giúp uốn dễ, không làm giảm lực lên ổ.", "Ma sát lớn thì chỉ cần căng đai ít mà vẫn kéo được tải, nên ổ chịu lực nhỏ.", "Trọng lượng riêng nhỏ làm giảm lực ly tâm, không phải lực căng ép lên ổ.", "Đai cứng khó uốn, không giúp giảm lực."]]
   ];
   let tl = doc("dai:tn22", {});
+  for (const i in tl) if (!Q[i]?.[1][tl[i]]) delete tl[i];   // bỏ câu trả lời lưu từ bản cũ không còn hợp lệ
   const diem = () => { const k = Object.keys(tl); $("#tn-diem").textContent = k.length ? `Đúng ${k.filter(i => Q[i][2].includes(tl[i])).length} trên ${k.length} câu đã làm (${Q.length} câu)` : `${Q.length} câu`; };
   $("#tn").innerHTML = Q.map((q, i) => `<div class="ask" id="q${i}"><b>Câu ${i + 1}. ${chu(q[0])}</b><div class="opt">${q[1].map((o, j) => `<button type="button">${"abcd"[j]}.&nbsp;<span>${chu(o)}</span></button>`).join("")}</div><p class="fb" aria-live="polite"></p></div>`).join("");
   const hien = i => {

@@ -70,7 +70,7 @@
         + tr("546.3 365.700", "612.700 346.800") + tr("661.200 374.500", "612.700 346.800") + C(612.7, 346.8, 4, { f: M.green, s: M.green }) + T(612, 330, "hai trục cắt nhau", { c: M.green, b: 1 }) + nhan(572, 505, 520, 566, "bánh phụ", "end");
     }),
     "8.8a": () => khung(440, 270, "Căng đai bằng đế động cơ quay quanh tâm", m => anh("h8a", 0, 6, 440, 260)
-      + nhan(124, 164, 172, 160, "tâm quay của đế") + cung(124, 166, 104, 2.95, 3.75, { s: M.vt, w: 3, m: m.vt })),
+      + nhan(124, 164, 172, 160, "tâm quay của đế") + cung(124, 166, 104, 3.75, 2.95, { s: M.vt, w: 3, m: m.vt })),
     "8.8b": () => khung(440, 270, "Căng đai bằng đế trượt và vít điều chỉnh", m => anh("h8b", 0, 6, 440, 260)
       + nhan(268, 160, 330, 236, "vít điều chỉnh", "middle").replace(/(<text[^>]*y=")[^"]*/, "$1254.0") + L("M112 212H46", { s: M.vt, w: 3, m: m.vt }) + T(120, 217, "tăng A", { a: "start", c: "#fff", b: 1 })),
     "8.9": () => khung(460, 276, "Bánh căng phụ đặt trên nhánh chùng", m => anh("h9", 0, 24, 460, 230)

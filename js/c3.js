@@ -95,7 +95,7 @@
   }
   const benvisai = (V, m, x, y, r1, r2) => { const g = lu(V, m), A = r1 + r2; return g.t(x, x + 62, y, X.d) + g.o(x + 36, y) + g.g(x, y, r1, X.d) + g.g(x, y - A, r2, X.v) + g.t(x - 26, x, y - A, X.v) + g.k(x - 20, y - A, X.c, 6, 16) + g.N(`M${x - 20} ${y - A + 6}V${y}H${x - 78}`, X.c) + g.o(x - 52, y); };
   const h34b = V => V.khung(430, 270, "Hệ bánh răng vi sai phẳng", m => chinhvisai(V, m, [100, 180], 5, 24, 15) + V.T(165, 40, "ω₂", { c: V.M.vt, b: 1, i: 1 }) + V.T(12, 190, "ω₁", { c: V.M.vt, b: 1, i: 1 }) + V.T(176, 158, "ω<tspan dy='4' font-size='75%'>C</tspan>", { c: V.M.vt, b: 1, i: 1 }) + benvisai(V, m, 330, 180, 60, 37) + chuZ(V, 330, 260, "1", { c: X.d }) + chuZ(V, 330, 36, "2", { c: X.v }) + V.T(296, 130, "C", { c: X.c, b: 1, a: "end" }), { x: -8 });
-  const h34c = V => V.khung(330, 230, "Hệ bánh răng vi sai không gian", m => {
+  const h34c = V => V.khung(330, 238, "Hệ bánh răng vi sai không gian", m => {
     const g = lu(V, m), y = 150;
     return g.t(30, 98, y, X.d) + g.o(62, y) + g.bx(98, y, 78, 150, X.d) + g.by(150, y - 78, 52, y, X.v, 6) + g.by(150, y - 30, 30, y, X.v, 6) + g.N(`M144 ${y - 78}V${y - 30}M156 ${y - 78}V${y - 30}`, X.v, 2.6) + g.N(`M150 ${y - 96}V${y}H300`, X.c) + g.bx(180, y, 30, 150, X.r, 6) + g.ong(180, 225, y, X.r) + g.o(212, y, 7) + g.o(276, y)
       + g.z(84, 226, "1", { c: X.d }) + g.z(150, 46, "2", { c: X.v }) + g.z(112, 124, "2'", { c: X.v }) + g.z(196, 194, "3", { c: X.r }) + g.l(240, 140, "C", { c: X.c });
@@ -130,7 +130,7 @@
     const g = lu(V, m), y = 190, p = y - 86;
     return g.t(20, 100, y, X.d) + g.o(56, y) + g.g(100, y, 52, X.d) + g.g(100, p, 34, X.v) + g.t(100, 190, p, X.v) + g.g(190, p, 45, X.v) + g.k(140, p, X.c) + g.N(`M140 ${p + 6}V${y}H290`, X.c) + g.g(190, y, 41, X.r, 6) + g.ong(190, 240, y, X.r) + g.o(222, y, 7) + g.o(272, y)
       + g.z(100, 260, "1", { c: X.d }) + g.z(100, 60, "2", { c: X.v }) + g.z(190, 50, "2'", { c: X.v }) + g.z(190, 250, "3", { c: X.r }) + g.l(130, 160, "C", { c: X.c, a: "end" }) + g.l(20, 180, "I", { c: X.d }) + g.l(300, 195, "III", { c: X.k }) + g.l(146, p - 14, "II", { c: X.v })
-      + V.anh(A3 + "visai.webp", 300, 26, 320, 261) + nhan3(V, [[440, 230, 390, 276, "Z1", "d", "end"], [440, 74, 392, 46, "Z2", "v", "end"], [540, 90, 590, 60, "Z2'", "v"], [546, 210, 596, 240, "Z3", "r"], [484, 130, 484, 16, "C", "c", "middle"]]);
+      + V.anh(A3 + "visai.webp", 300, 26, 320, 261) + nhan3(V, [[440, 230, 390, 276, "Z1", "d", "end"], [440, 74, 392, 46, "Z2", "v", "end"], [540, 90, 590, 60, "Z2'", "v"], [546, 210, 596, 240, "Z3", "r"], [484, 130, 484, 24, "C", "c", "middle"]]);
   });
   const h313 = V => V.khung(470, 330, "Ba bánh răng trên cần C, bánh 1 cố định", m => {
     const mo = 4, O = [[105, 230], [105, 230 - 72], [105, 230 - 132]], z = [24, 12, 18], p1 = 0, p2 = kn(p1, 24, -PI / 2, 12), p3 = kn(p2, 12, -PI / 2, 18);
@@ -198,7 +198,8 @@
       tinh: v => ({ i: v.z2 / v.z1 * (v.k ? 1 : -1), i3: v.z2 * v.z3 / (v.z1 * v.zp), nv: v.c - (v.n - v.c) * v.z1 / v.z2 }),
       /* Ăn khớp trong, bánh răng tiêu chuẩn alpha = 20°, h_a = m: vành phải nhiều hơn bánh nhỏ ít nhất 9 răng và đỉnh răng vành không lấn vào
          chân răng bánh nhỏ (giao thoa thân khai): sin²α·Z1(2Z2 − Z1)/4 ≥ Z2 − 1. Thanh trượt tự chọn cặp số răng hợp lệ gần nhất, giữ số em vừa kéo. */
-      chan(v, k) {
+      chan(v, k, b) {
+        if (b !== 1) return;   // chỉ bước "ngoài hay trong" vẽ vành răng trong
         const s2 = Math.sin(20 * D) ** 2, ok = (a, b) => b - a >= 9 && s2 * a * (2 * b - a) / 4 >= b - 1;
         if (!v.k || ok(v.z1, v.z2)) return;
         let tot = null, gia = 1e9;

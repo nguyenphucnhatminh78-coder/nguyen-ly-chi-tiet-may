@@ -267,7 +267,7 @@ window.Web = (() => {
         const c = sim.querySelector("[data-chay], #mp-chay");
         if (!c) return;
         e.preventDefault(); if (t !== document.body && t.blur) t.blur(); c.click();
-      } else if ((e.key === "f" || e.key === "F") && !t.closest("button, a")) {
+      } else if (e.key === "f" || e.key === "F") {
         e.preventDefault(); phongTo(sim, !sim.classList.contains("to"));
       }
     });

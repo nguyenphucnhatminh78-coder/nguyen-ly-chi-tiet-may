@@ -157,7 +157,7 @@
       const t1 = `${so(v.n1, 0)} vòng/phút`, t2 = `${so(r.n2, 0)} vòng/phút`, quanh = (x, q) => [[x, y - q - 16], [x, y + q + 28], [x, y - q - 34], [x, y + q + 46]];
       const p1 = datNhan(t1, 14, quanh(x1, r1), vc, W, Ht), p2 = datNhan(t2, 14, quanh(x2, r2), vc, W, Ht);
       if (p1 && p2) them += mau(MK.dan, t1, p1[0], p1[1]) + mau(MK.bd, t2, p2[0], p2[1]);
-      else bang1 = `<text x="${(W / 2).toFixed(1)}" y="20" text-anchor="middle"><tspan style="fill:${MK.dan}">n₁ = ${t1}</tspan><tspan style="fill:${MK.phu}"> · </tspan><tspan style="fill:${MK.bd}">n₂ ≈ ${t2}</tspan></text>`;   // hết chỗ cạnh bánh thì ghi ở dải trên
+      else bang1 = `<text x="${(W / 2).toFixed(1)}" y="20" text-anchor="middle"${vua(`n₁ = ${t1} · n₂ ≈ ${t2}`)}><tspan style="fill:${MK.dan}">n₁ = ${t1}</tspan><tspan style="fill:${MK.phu}"> · </tspan><tspan style="fill:${MK.bd}">n₂ ≈ ${t2}</tspan></text>`;   // hết chỗ cạnh bánh thì ghi ở dải trên
     }
     hinh.innerHTML = `<svg width="${W}" height="${Ht}" viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Bộ truyền đai vẽ theo tỉ lệ: bánh dẫn ${so(v.D1)} mm, bánh bị dẫn ${so(v.D2)} mm, khoảng cách trục ${so(v.A)} mm${mat ? "; nhánh chùng mất căng" : ""}">
       ${banh("s1", x1, r1 - tw / 2, 3, MK.dan, "#fbe7cc")}${banh("s2", x2, r2 - tw / 2, 5, MK.bd, "#dfe8fb")}
@@ -176,7 +176,7 @@
   }
   function nhan(r) {
     if (b === 4) {
-      if (r.phi <= PHI0) return `<p><b>${chu("$\\varphi\\le\\varphi_0$: chỉ có trượt đàn hồi, bộ truyền làm việc bình thường.")}</b></p>`;
+      if (r.phi <= PHI0) return `<p><b>${chu("$\\varphi\\le\\varphi_0$: chỉ có trượt đàn hồi, bộ truyền làm việc bình thường.")}</b></p>` + (r.v1 > 30 ? `<p>${chu(`Lưu ý: $v_1\\approx ${s(r.v1, 1)}$ m/s vượt mức thường dùng (khoảng 25–30 m/s). Lực ly tâm khi đó đáng kể, các công thức này không còn đủ.`)}</p>` : "");
       if (!r.mat) return `<p><b>${chu(`$\\varphi>\\varphi_0$: quá tải, đai có trượt trơn; $\\varphi$ càng lớn thì càng gần trượt trơn toàn phần. Đai mau mòn. Tăng $S_0$ hoặc giảm $N$.`)}</b></p><p class="small">Mô phỏng minh họa định tính: bánh bị dẫn quay chậm lại.</p>`;
       const banhTruot = v.D1 <= v.D2 ? "bánh dẫn" : "bánh bị dẫn";
       // Gọn để hình, thanh trượt, công thức và cảnh báo cùng nằm trong một màn hình; giải thích đầy đủ ở khung lưu ý của bài và giáo trình (8.4)
