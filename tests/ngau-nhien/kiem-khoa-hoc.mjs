@@ -15,7 +15,7 @@ const gan = (a, b) => Math.abs(a - b) <= 1e-6 * Math.max(Math.abs(a), Math.abs(b
 
 /* Chữ trong hình: bỏ thẻ, giữ cả bản thô để xét chỉ số dưới viết liền */
 export function docNhan(svg) {
-  return [...svg.matchAll(/<text([^>]*)>(.*?)<\/text>/gs)].map(m => ({ thuoc: m[1], tho: m[2], chu: m[2].replace(/<tspan[^>]*font-size=.1.[^>]*> <\/tspan>/g, "").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, "\u00a0").replace(/&lt;/g, "<").replace(/&gt;/g, ">").trim() }));
+  return [...svg.matchAll(/<text([^>]*)>(.*?)<\/text>/gs)].map(m => ({ thuoc: m[1], tho: m[2], chu: m[2].replace(/<tspan[^>]*font-size=.1.[^>]*> <\/tspan>/g, "").replace(/<[^>]+>/g, "").replace(/\u200b/g, "").replace(/&nbsp;|\u00a0/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").trim() }));
 }
 const soTrong = (tex, ra = []) => { for (const t of tach(tex)) { if (t.k === "so" && !t.hang) ra.push(t); for (const q of [t.a, t.b]) if (typeof q === "string") soTrong(q, ra); } return ra; };
 
@@ -28,11 +28,17 @@ function katexHong(web, tex) {
 }
 
 export function kiemCa(web, de, tuy = {}) {
+  const q = giai(de.chuong, de.buoc, de.v), A = kiemMot(web, de, tuy, q);
+  // Đối chứng và web khác nhau vì một chỗ đã biết trong giáo trình: ghi riêng cho thầy quyết, không sửa web
+  if (!A.L.length || !q.khacBiet) return A;
+  const B = kiemMot(web, de, tuy, q.khacBiet.q()); if (B.L.length >= A.L.length) return A;
+  B.choThay = [{ loai: "cho-thay-quyet", chiTiet: `mục ${q.khacBiet.muc}: ${q.khacBiet.vi}` }]; return B;
+}
+function kiemMot(web, de, tuy, q) {
   const { chuong, buoc, v } = de, mp = web.MP[chuong], L = [], bao = (loai, ct, them = {}) => L.push({ loai, chiTiet: ct, ...them });
   const dem = { dong: 0, ve: 0, so: 0, thay: 0, chu: 0, khongTach: 0, soSanh: 0, soIn: 0, soTrong: 0, nhan: 0, nhanChua: 0, inChua: 0 }, liet = [];
   let kq;
   try { kq = mp.chay({ ...v }, buoc, tuy.t || 0, tuy.hinh !== false); } catch (e) { bao("js", e.message.slice(0, 200)); return { L, dem, liet }; }
-  const q = giai(chuong, buoc, v);
 
   // a) tinh() so với đối chứng
   for (const [p, dung] of Object.entries(q.tinh)) {
@@ -54,7 +60,7 @@ export function kiemCa(web, de, tuy = {}) {
       dem.soIn++;
       const d = x.kh && x.kh in q.ky ? [q.ky[x.kh]].flat() : q.khac.concat(x.kh ? [] : duoc).concat(q.loiSo || []);
       if (!d.length) { dem.inChua++; liet.push({ loai: "so-in-chua-doi-chung", chiTiet: `${x.kh || "(không ký hiệu)"} = ${x.v}`, tex }); continue; }
-      const dung = d.find(z => typeof z === "number" && khop(x.v, x.dvc, z));
+      const dung = d.find(z => z === x.v) ?? d.find(z => typeof z === "number" && khop(x.v, x.dvc, z));
       if (dung === undefined) bao("so-in", `${x.kh || "số"} in ${x.v}, đối chứng ${d.filter(z => typeof z === "number").slice(0, 4).map(z => +z.toPrecision(7)).join(" hoặc ")}`, { tex, dong: i + 1 });
       else if (x.qh === "=" && Math.abs(x.v - dung) > 1e-9 * Math.max(1, Math.abs(dung)) * 10) bao("dau-bang", `dùng dấu = cho số đã làm tròn: ${x.v} (đúng ${+dung.toPrecision(9)})`, { tex, dong: i + 1 });
     }

@@ -48,7 +48,7 @@ export function tach(s0) {
       }
       if (l === "operatorname") { const t = nhom(); T.push(HAM.has(t) ? { k: "ham", t } : { k: "kh", t }); continue; }
       if (HAM.has(l)) { T.push({ k: "ham", t: l }); continue; }
-      if (l === "frac" || l === "dfrac") { while (s[i] === " ") i++; const a = nhom(); while (s[i] === " ") i++; T.push({ k: "phan", a, b: nhom() }); continue; }
+      if (l === "frac" || l === "dfrac" || l === "tfrac") { while (s[i] === " ") i++; const a = nhom(); while (s[i] === " ") i++; T.push({ k: "phan", a, b: nhom() }); continue; }
       if (l === "sqrt") { let n = "2"; if (s[i] === "[") { const j = s.indexOf("]", i); n = s.slice(i + 1, j); i = j + 1; } T.push({ k: "can", n: +n, a: nhom() }); continue; }
       if (l === "vec" || l === "overline") { T.push({ k: "kh", t: L + nhom() }); continue; }
       if (l === "circ") { T.push({ k: "do" }); continue; }
@@ -67,7 +67,8 @@ export function tach(s0) {
       if (T.at(-1)?.k === "kh" && !/^\d+$/.test(a)) { T.at(-1).t += "^" + a; continue; }   // \tau_c^t là một ký hiệu
       T.push({ k: "mu", a }); continue;
     }
-    if (c === "'") { if (T.at(-1)?.k === "kh") T.at(-1).t += "'"; i++; continue; }
+    if (c === "'") { // 9^\circ26' là 9 độ 26 phút
+      if (T.at(-1)?.k === "kh") T.at(-1).t += "'"; else if (T.at(-1)?.k === "so" && T.at(-2)?.k === "do" && T.at(-3)?.k === "so") { const p = T.pop(); T.at(-2).v += p.v / 60; } i++; continue; }
     if (QH[c]) { T.push({ k: "qh", t: QH[c] }); i++; continue; }
     if ("+-/()[]|".includes(c)) { T.push({ k: c }); i++; continue; }
     if (c === "{") { const a = nhom(); T.push({ k: "nhom", a }); continue; }
@@ -173,10 +174,14 @@ const nguyenSo = T0 => { // vế chỉ là một con số in ra (có thể kèm 
   return i === T.length ? { v: d * s.v * tl, g, dvc: 10 ** -s.le * tl, le: s.le } : null;
 };
 
+// Đổi đơn vị trong một dãy: 86 400 N = 86,4 kN. Vế không ghi đơn vị thì tính theo đơn vị của vế ngay sau nó
+const HE = { "N": ["F", 1], "kN": ["F", 1000], "N·mm": ["M", 1], "N·m": ["M", 1000], "N\\cdot mm": ["M", 1], "N\\cdot m": ["M", 1000], "kN·m": ["M", 1e6], "mm": ["l", 1], "cm": ["l", 10], "m": ["l", 1000], "mm/s": ["v", 1], "m/s": ["v", 1000] };
+const dvCua = T => HE[T.findLast(t => t.k === "dv")?.t];
+
 /* Kiểm số học của một bước. dong: các dòng LaTeX; env0: ký hiệu đã biết (thanh kéo, hằng số của giáo trình).
    Trả về { loi: [...], dem: {ve, so, thay, chu, khongTach}, kt: [...liệt kê vế không tách được], in: số in cuối mỗi chuỗi } */
 export function kiemSoHoc(dong, env0 = {}) {
-  const env = { ...env0 }, loi = [], kt = [], dem = { dong: dong.length, ve: 0, so: 0, thay: 0, chu: 0, khongTach: 0, soSanh: 0 }, inRa = [];
+  const env = { ...env0 }, loi = [], kt = [], dem = { dong: dong.length, ve: 0, so: 0, thay: 0, chu: 0, khongTach: 0, soSanh: 0 }, inRa = [], phanSo = [];
   dong.forEach((tex, iD) => {
     const ra = []; inRa.push(ra);
     for (const c of docDong(tex)) {
@@ -200,14 +205,17 @@ export function kiemSoHoc(dong, env0 = {}) {
       let dau = 0;
       const dong1 = (a, b) => { // ve[a..b] bằng nhau
         let cuoi = -1; for (let i = b; i >= a; i--) if (ve[i].n) { cuoi = i; break; }
-        if (cuoi < 0) { const s = ve.slice(a, b + 1).filter(x => x.loai === "so"); for (let i = 1; i < s.length; i++) { dem.soSanh++; if (Math.abs(s[i].v - s[0].v) > 1e-6 * Math.max(1, Math.abs(s[0].v))) loi.push({ loai: "so-hoc", dong: iD + 1, tex, bam: s[0].v, in: s[i].v }); } return; }
+        if (cuoi < 0) { const s = ve.slice(a, b + 1).filter(x => x.loai === "so"); if (s.length) phanSo.push(s.at(-1).v); for (let i = 1; i < s.length; i++) { dem.soSanh++; if (Math.abs(s[i].v - s[0].v) > 1e-6 * Math.max(1, Math.abs(s[0].v))) loi.push({ loai: "so-hoc", dong: iD + 1, tex, bam: s[0].v, in: s[i].v }); } return; }
         const p = ve[cuoi].n; ra.push({ v: p.v, le: p.le, dvc: p.dvc, g: p.g, qh: cuoi > a ? qh[cuoi - 1] : "", kh: ve[a].T.length === 1 && ve[a].T[0].k === "kh" ? ve[a].T[0].t : "" });
         // vế toàn số được ưu tiên; vế ký hiệu (thay bằng số đã in) chỉ dùng khi dãy không có vế toàn số nào
         const coSo = ve.slice(a, cuoi).some(x => x.loai === "so" && !x.thay);
+        const uc = dvCua(ve[cuoi].T); let u = uc; const doiDv = [];
+        for (let i = cuoi - 1; i >= a; i--) { u = dvCua(ve[i].T) || u; doiDv[i] = u && uc && u[0] === uc[0] ? u[1] / uc[1] : 1; }
         for (let i = a; i < cuoi; i++) if (ve[i].loai === "so" && !(coSo && ve[i].thay)) {
           dem.soSanh++;
-          const l = Math.abs(ve[i].v - p.v);
-          if (!(l <= .5 * p.dvc * (1 + 1e-6) + 1e-9 * Math.max(1, Math.abs(p.v)))) loi.push({ loai: "so-hoc", dong: iD + 1, tex, bam: ve[i].v, in: p.v, dvc: p.dvc });
+          // hai số in kề nhau (≈ 25 840 N ≈ 25,84 kN): số trước cũng đã làm tròn nên cộng nửa đơn vị của nó
+          const l = Math.max(0, Math.abs(ve[i].v * doiDv[i] - p.v) - (doiDv[i] !== 1 && ve[i].n ? .5 * ve[i].n.dvc * doiDv[i] : 0));
+          if (!(l <= .5 * p.dvc * (1 + 1e-6) + 1e-9 * Math.max(1, Math.abs(p.v)))) loi.push({ loai: "so-hoc", dong: iD + 1, tex, bam: ve[i].v * doiDv[i], in: p.v, dvc: p.dvc });
         }
         // ký hiệu đứng riêng ở đầu dãy nhận số vừa in (không đè số của thanh kéo)
         for (let i = a; i < cuoi; i++) if (ve[i].T.length === 1 && ve[i].T[0].k === "kh") env[ve[i].T[0].t] = { v: p.v, g: p.g };
@@ -224,5 +232,5 @@ export function kiemSoHoc(dong, env0 = {}) {
       dong1(dau, ve.length - 1);
     }
   });
-  return { loi, dem, kt, in: inRa, env };
+  return { loi, dem, kt, in: inRa, phanSo, env };
 }

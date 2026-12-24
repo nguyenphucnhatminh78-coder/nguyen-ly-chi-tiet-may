@@ -1,0 +1,18 @@
+{
+ "ghiChu": "Mỗi lỗi đã gặp thì thêm một ca ở đây, trong chính PR sửa lỗi đó. soLieu chỉ ghi những thanh khác số ban đầu; thanh chọn theo thứ tự thì ghi số thứ tự (ví dụ chương 7, d = 14 là ren M20).",
+ "ca": [
+  { "chuong": 7, "buoc": 5, "soLieu": { "P": 1, "n": 12, "f": 0.13, "d": 14 }, "vi": "bảng 1.1: in 962, bấm máy 957,7" },
+  { "chuong": 5, "buoc": 6, "soLieu": { "P": 20, "M": 2.3, "ld": 90, "b": 280, "de": 16 }, "vi": "bảng 1.1: 34,3 + 1,9 in 36,3, bấm máy 36,2" },
+  { "chuong": 9, "buoc": 6, "soLieu": { "m": 4, "z": 21, "N": 2, "n": 750 }, "vi": "bảng 1.1: in 10,8, bấm máy 10,85" },
+  { "chuong": 10, "buoc": 4, "soLieu": { "n": 300, "m": 0, "z1": 1 }, "vi": "bảng 1.1: 0,408/cos 4,40° in 0,410, bấm máy 0,409" },
+  { "chuong": 12, "buoc": 4, "soLieu": { "a": 165, "b": 60, "d": 500 }, "vi": "bảng 1.1: 115,86·165 in 19 118, bấm máy 19 116,9" },
+  { "chuong": 12, "buoc": 6, "soLieu": { "D": 67, "ks": 0 }, "vi": "bảng 1.1: in 104,66, bấm máy 104,73" },
+  { "chuong": 13, "buoc": 5, "soLieu": { "Q": 2900, "C": 1, "n": 2600 }, "vi": "bảng 1.1: in 941 giờ, bấm máy 941,7" },
+  { "chuong": 13, "buoc": 6, "soLieu": { "d": 20, "Q": 2700, "n": 1650, "Lh": 10500 }, "vi": "bảng 1.1: in 27 351, bấm máy 27 355" },
+  { "chuong": 14, "buoc": 2, "soLieu": { "N": 1, "n": 2960, "K": 12 }, "vi": "bảng 1.1: 1,2·3 226 in 3 872, bấm máy 3 871,2" },
+  { "chuong": 2, "buoc": 5, "soLieu": {}, "vi": "ω₃ tính lại từ v_B3 và BP đã in ra số khác", "seed": 4 },
+  { "chuong": 3, "buoc": 2, "soLieu": { "n": 0, "k": 0 }, "vi": "n₁ = 0 in thành −0" },
+  { "chuong": 8, "buoc": 5, "soLieu": {}, "vi": "P = 1 000·N/v₁ tính lại từ v₁ đã in ra số khác", "seed": 2 },
+  { "chuong": 11, "buoc": 3, "soLieu": {}, "vi": "P = 1 000·N/V tính lại từ V đã in ra số khác" }
+ ]
+}

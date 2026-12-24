@@ -69,4 +69,5 @@ export function lamTheo(mp, tt, v = macDinh(mp), b = 0) {
 
 /* Số seed cần chạy cho một bước khi muốn ít nhất `so` ca: bước nhỏ thì chạy hết mọi tổ hợp */
 export const soSeed = (mp, b, so) => { const N = soToHop(mp, b); return N < NGUONG_CHAY_HET ? Math.max(N, so) : so; };
-export const loiLuoi = (mp, v) => Object.entries(mp.so).filter(([k, [a, z, s]]) => !(v[k] >= a - 1e-9 && v[k] <= z + 1e-9)).map(([k]) => k);
+/* Thanh nào có trị số ngoài khoảng hoặc không nằm trên nấc (sinh viên không kéo tới được)? "" nghĩa là hợp lệ */
+export const loiLuoi = (mp, v) => Object.entries(mp.so).filter(([k, [a, z, s]]) => !(v[k] >= a - 1e-9 && v[k] <= z + 1e-9 && Math.abs((v[k] - a) / s - Math.round((v[k] - a) / s)) < 1e-6)).map(([k]) => `${k} = ${v[k]}`).join(", ");

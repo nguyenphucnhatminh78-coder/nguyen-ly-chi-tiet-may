@@ -37,7 +37,7 @@ export const BANG_WX = [[28, 1855], [30, 2320], [32, 2730], [35, 3660], [36, 401
 // Bảng 12.4, thép cacbon
 export const BANG_EPS = [[15, .95], [20, .92], [30, .88], [40, .86], [50, .81], [70, .76], [100, .70], [200, .61]];
 // Bảng 12.3, cột 500: trơn; góc lượn D/d = 2,5, r/D = 0,10; rãnh then; góc lượn D/d = 2,5, r/D = 0,02
-const K_SIGMA = [1, 1.58, 1.5, 2.42];
+const K_SIGMA = [1, 1.58, 1.5, 2.42], K_RD = [undefined, .1, undefined, .02];
 // Bảng 13.11: ổ bi đỡ một dãy, [ký hiệu, C (kN)] theo đường kính trong
 export const BANG_O = { 20: [["104", 7.36], ["204", 10], ["304", 12.5]], 25: [["105", 7.9], ["205", 11], ["305", 17.6], ["405", 29.2]], 30: [["106", 10.4], ["206", 15.3], ["306", 22], ["406", 37.2]], 35: [["107", 12.5], ["207", 20.1], ["307", 26.2], ["407", 43.6]], 40: [["108", 13.2], ["208", 25.6], ["308", 31.9], ["408", 50.3]], 45: [["109", 16.5], ["209", 25.7], ["309", 37.8], ["409", 60.4]], 50: [["110", 16.5], ["210", 27.5], ["310", 48.5], ["410", 68.5]] };
 
@@ -46,7 +46,8 @@ const noiSuy = (B, x) => { // nội suy bậc nhất trong bảng
   const i = B.findIndex(h => h[0] >= x); const [a, p] = B[i - 1], [b, q] = B[i]; return p + (q - p) * (x - a) / (b - a);
 };
 const thenTheoTruc = d => BANG_THEN.find(h => d <= h[0]);
-const nhoNhat = (day, x) => day.find(k => k >= x);          // cỡ tiêu chuẩn nhỏ nhất đạt
+const SG = x => +x.toPrecision(12);                         // bỏ đuôi sai số dấu phẩy động trước khi so sánh, để 3,3 không thành 3,3000000000000003
+const nhoNhat = (day, x) => day.find(k => k >= SG(x));      // cỡ tiêu chuẩn nhỏ nhất đạt
 const N955 = 9.55e6;                                        // (6.1)
 
 /* ================= Kết luận: dùng chung ================= */
@@ -57,7 +58,7 @@ const ketLuan = (c, sai, thoa, khong) => {
   if (sai ? !khong.test(t) : (!thoa.test(t) || khong.test(t))) L.push(`câu kết luận không khớp: "${t.slice(0, 90)}"`);
   return L;
 };
-const KO = /không thỏa|chưa thỏa|Không thỏa/, CO = /thỏa/;
+const KO = /không thỏa|chưa thỏa|Không thỏa/, CO = /[Tt]hỏa/;
 const coChu = (c, re, ten) => re.test(c.loi || "") ? [] : [`thiếu ý "${ten}" trong câu kết luận: "${(c.loi || "").slice(0, 90)}"`];
 
 /* ================= Từng chương ================= */
@@ -119,8 +120,8 @@ G[3] = (b, v) => {
 
 /* Chương 4. Đinh tán, một mặt cắt (i = 1): (4.1) – (4.5) */
 G[4] = (b, v) => {
-  const F = v.P * 1000 / v.n, tc = F / (PI * v.d ** 2 / 4), sd = F / (v.d * v.de), sk = v.P * 1000 / (v.de * (v.b - v.n * v.d)), tt = F / (2 * v.de * (v.e - v.d / 2));
-  const ty = { "cắt đinh": tc / 140, "dập": sd / 320, "kéo tấm": sk / 160, "cắt mép": tt / 100 }, mx = Math.max(...Object.values(ty)), ten = Object.keys(ty).filter(k => ty[k] >= mx * (1 - 1e-12));
+  const F = v.P * 1000 / v.n, tc = SG(F / (PI * v.d ** 2 / 4)), sd = SG(F / (v.d * v.de)), sk = SG(v.P * 1000 / (v.de * (v.b - v.n * v.d))), tt = SG(F / (2 * v.de * (v.e - v.d / 2)));
+  const ty = { "cắt đinh": tc / 140, "dập": sd / 320, "kéo tấm": sk / 160, "cắt mép": tt / 100 }, mx = Math.max(...Object.values(ty)), ten = Object.keys(ty).filter(k => ty[k] >= mx * (1 - 1e-10));
   return {
     tinh: { tc, sd, sk, tt }, ky: { P_n: v.P / v.n, "\\tau_c": tc, "\\sigma_d": sd, "\\sigma_k": sk, "\\tau_c^t": tt }, khac: b === 5 ? Object.values(ty) : [],
     trong: [v.P, v.P * 1000, v.n, v.d, v.de, v.b, v.e, 4, 2, 1], nhan: [],
@@ -130,10 +131,10 @@ G[4] = (b, v) => {
 
 /* Chương 5. Hàn: (5.1), (5.4), (5.7), (5.10); [τc] = 96 */
 G[5] = (b, v) => {
-  const P = v.P * 1000, M = v.M * 1e6, k = .7 * v.de, sk = P / (v.de * v.b), td = P / (2 * k * v.ld), tn = P / (2 * k * v.b), tP = P / (k * (2 * v.ld + v.b)), tM = M / (k * (v.ld * v.b + v.b ** 2 / 6)), t = tP + tM;
+  const P = v.P * 1000, M = v.M * 1e6, k = .7 * v.de, sk = SG(P / (v.de * v.b)), td = SG(P / (2 * k * v.ld)), tn = SG(P / (2 * k * v.b)), tP = P / (k * (2 * v.ld + v.b)), tM = M / (k * (v.ld * v.b + v.b ** 2 / 6)), t = SG(tP + tM);
   // l_d nhỏ nhất: (5.10) = 96 là phương trình bậc hai theo l
   const T = 96 * k, B = v.b; // T·(2l+B)(lB+B²/6) = P(lB+B²/6) + M(2l+B)
-  const a2 = 2 * T * B, a1 = T * (B * B + B * B / 3) - P * B - 2 * M, a0 = T * B ** 3 / 6 - P * B * B / 6 - M * B, ld0 = Math.max(0, (-a1 + Math.sqrt(a1 * a1 - 4 * a2 * a0)) / (2 * a2)), lm = P / (k * B) + M / (k * B * B / 6) <= 96 ? 0 : ld0, dai = v.ld > 50 * v.de;
+  const a2 = 2 * T * B, a1 = T * (B * B + B * B / 3) - P * B - 2 * M, a0 = T * B ** 3 / 6 - P * B * B / 6 - M * B, ld0 = Math.max(0, (-a1 + Math.sqrt(a1 * a1 - 4 * a2 * a0)) / (2 * a2)), lm = SG(P / (k * B) + M / (k * B * B / 6)) <= 96 ? 0 : ld0, dai = v.ld > 50 * v.de;
   const kd = c => dai ? [...(c.xau ? [] : ["vượt 50δ mà không tô đỏ"]), ...coChu(c, /vượt giới hạn/, "vượt 50δ")] : /vượt giới hạn/.test(c.loi) ? ["báo vượt 50δ sai"] : [];
   const kl = (c, x) => { const L = []; if (!!c.xau !== (x > 96 || dai)) L.push("màu không khớp bất đẳng thức"); if (KO.test(c.loi) !== x > 96) L.push("câu kết luận không khớp bất đẳng thức"); return [...L, ...kd(c)]; };
   return {
@@ -145,7 +146,7 @@ G[5] = (b, v) => {
 
 /* Chương 6. Then bằng (6.1) – (6.3), trục then (6.7) */
 G[6] = (b, v) => {
-  const [, bb, h, t1, t2] = thenTheoTruc(v.d), l = DAY_THEN[v.l], Mz = N955 * v.N / v.n, tc = 2 * Mz / (bb * l * v.d), sd = 4 * Mz / (h * l * v.d), lc = 2 * Mz / (bb * v.d * 80), ld = 4 * Mz / (h * v.d * 100), can = Math.max(lc, ld), chon = nhoNhat(DAY_THEN, can);
+  const [, bb, h, t1, t2] = thenTheoTruc(v.d), l = DAY_THEN[v.l], Mz = N955 * v.N / v.n, tc = SG(2 * Mz / (bb * l * v.d)), sd = SG(4 * Mz / (h * l * v.d)), lc = 2 * Mz / (bb * v.d * 80), ld = 4 * Mz / (h * v.d * 100), can = SG(Math.max(lc, ld)), chon = nhoNhat(DAY_THEN, can);
   const D = 1.16 * v.d, Fd = (D - v.d) / 2 * l, dtb = (D + v.d) / 2, sh = 2 * Mz / (dtb * .75 * v.Z * Fd);
   return {
     tinh: { b: bb, h, t1, t2, M: Mz, l, P: 2 * Mz / v.d, tc, sd, lc, ld, D },
@@ -160,7 +161,7 @@ G[6] = (b, v) => {
 /* Chương 7. Ghép ren: (7.3) – (7.13); hệ số an toàn chống trượt k = 1,5, χ = 0,25 */
 G[7] = (b, v) => {
   const [d, d2, d1, p] = BANG_REN[v.d], P = v.P * 1000, P1 = P / v.n, F1 = PI * d1 * d1 / 4, k = 1.5, chi = .25;
-  const lam = Math.atan2(p, PI * d2) / RAD, ro = Math.atan(v.f / cosd(30)) / RAD, s1 = P / F1, tc = P1 / (PI * d * d / 4), sd = P1 / (d * v.de), sv = 1.3 * v.V * 1000 / F1, V = k * P1 / v.f, sn = 1.3 * V / F1, V6 = k * (1 - chi) * P1, Ps = 1.3 * V6 + chi * P1, sb = Ps / F1;
+  const lam = Math.atan2(p, PI * d2) / RAD, ro = Math.atan(v.f / cosd(30)) / RAD, s1 = SG(P / F1), tc = SG(P1 / (PI * d * d / 4)), sd = SG(P1 / (d * v.de)), sv = SG(1.3 * v.V * 1000 / F1), V = k * P1 / v.f, sn = SG(1.3 * V / F1), V6 = k * (1 - chi) * P1, Ps = 1.3 * V6 + chi * P1, sb = SG(Ps / F1);
   const hai = (c, sai) => ketLuan(c, sai, CO, KO);
   return {
     tinh: { A: F1, s1, tc, sd, sv, V, sn, Ps, sb, P1, "q.0": d, "q.1": d2, "q.2": d1, "q.3": p },
@@ -168,7 +169,7 @@ G[7] = (b, v) => {
     khac: b === 0 ? [d] : b === 5 ? [chi * P1] : [], trong: [d, d1, d2, p, v.f, 30, 4, P, P1, v.n, v.de, 1.3, 1.5, .75, 1, 2, v.V * 1000, V, V6, Ps],
     hang: { "\\chi": .25, d_1: d1 }, nhan: [[/^P = NUM kN$/, [v.P]], [/^P₁ = P\/n [=≈] NUM kN$/, [v.P / v.n]]],
     // ren tiêu chuẩn nhỏ nhất đạt [σk] = 160 (7.4b)
-    renNhoNhat: { 1: BANG_REN.find(r => r[2] >= Math.sqrt(4 * P / (PI * 160))), 4: BANG_REN.find(r => r[2] >= Math.sqrt(1.3 * 4 * V / (PI * 160))) }[b],
+    renNhoNhat: { 1: BANG_REN.find(r => r[2] >= SG(Math.sqrt(4 * P / (PI * 160)))), 4: BANG_REN.find(r => r[2] >= SG(Math.sqrt(1.3 * 4 * V / (PI * 160)))) }[b],
     ket: c => b === 0 ? [...(!!c.xau !== lam > ro ? ["màu không khớp λ và ρ'"] : []), ...(lam <= ro !== /thỏa điều kiện tự hãm/.test(c.loi) ? ["câu tự hãm không khớp"] : [])]
       : b === 1 ? hai(c, s1 > 160) : b === 2 ? [...(!!c.xau !== (tc > 100 || sd > 200) ? ["màu không khớp"] : []), ...(tc > 100 && sd > 200 ? coChu(c, /cả điều kiện bền cắt và bền dập/, "không thỏa cả hai") : tc > 100 ? coChu(c, /không thỏa điều kiện bền cắt/, "không thỏa cắt") : sd > 200 ? coChu(c, /không thỏa điều kiện bền dập/, "không thỏa dập") : KO.test(c.loi) ? ["báo không thỏa sai"] : [])]
       : b === 3 ? hai(c, sv > 160) : b === 4 ? hai(c, sn > 160) : hai(c, sb > 160)
@@ -180,12 +181,12 @@ G[8] = (b, v) => {
   const { D1, D2, A, n1, N, S0 } = v, xi = .02, v1 = PI * D1 * n1 / 60000, P = 1000 * N / v1, i = D2 / (D1 * (1 - xi)), n2 = n1 / i, a1 = 180 - (D2 - D1) * 57 / A;
   const L = 2 * A + PI * (D1 + D2) / 2 + (D2 - D1) ** 2 / (4 * A), be = Math.asin((D2 - D1) / (2 * A)), a1x = 180 - 2 * be / RAD;
   // chiều dài chính xác: hai đoạn thẳng √(A² − (R2−R1)²) và hai cung ôm
-  const dt = Math.sqrt(A * A - ((D2 - D1) / 2) ** 2), Lx = 2 * dt + D1 / 2 * (PI - 2 * be) + D2 / 2 * (PI + 2 * be), S1 = S0 + P / 2, S2 = S0 - P / 2, phi = P / (2 * S0), u = v1 / (L / 1000);
+  const dt = Math.sqrt(A * A - ((D2 - D1) / 2) ** 2), Lx = 2 * dt + D1 / 2 * (PI - 2 * be) + D2 / 2 * (PI + 2 * be), S1 = S0 + P / 2, S2 = SG(S0 - P / 2), phi = SG(P / (2 * S0)), u = SG(v1 / (L / 1000));
   return {
     tinh: { v1, P, L, i, n2, a1, a1x, Lx, S1, S2, phi, u, be },
     ky: { v_1: v1, i, n_2: n2, "\\alpha_1": [a1, a1x], L: Lx, P, S_1: S1, S_2: S2, "\\varphi": phi, u, "\\varphi_0": .6 }, khac: [P / 2, L, a1, 0],
     trong: [PI, D1, D2, n1, A, 60, 1000, 2, 4, 1, .02, .98, 180, 57, v1, P, P / 2, N, S0, L / 1000, 8.1, 8.2],
-    loiSo: [v1, S2, P / 1.2, .6, 8.4, 2, 3, 5, 0], nhan: [[/^nhánh chùng NUM N$/, [S2]], [/^nhánh căng NUM N$/, [S1]], [/^α₁ [=≈] NUM° \(đo trên hình\) · theo \(8\.1\) ≈ NUM°$/, [a1x, a1]], [/^NUM vòng\/phút$/, [[n1, n2]]], [/^n₁ = NUM vòng\/phút · n₂ ≈ NUM vòng\/phút$/, [n1, n2]], [/^A = NUM mm$/, [A]]], boNhan: [/S₂ ≤ 0/, /nhánh (căng|chùng)( · |$)/],
+    loiSo: [v1, S2, P / 1.2, .6, 8.4, 2, 3, 5, 0], nhan: [[/^nhánh chùng NUM N · nhánh căng NUM N$/, [S2, S1]], [/^nhánh chùng NUM N$/, [S2]], [/^nhánh căng NUM N$/, [S1]], [/^α₁ [=≈] NUM° \(đo trên hình\) · theo \(8\.1\) ≈ NUM°$/, [a1x, a1]], [/^NUM vòng\/phút$/, [[n1, n2]]], [/^n₁ = NUM vòng\/phút · n₂ ≈ NUM vòng\/phút$/, [n1, n2]], [/^A = NUM mm$/, [A]]], boNhan: [/S₂ ≤ 0/, /nhánh (căng|chùng)( · |$)/],
     ket: c => b === 4 ? [...(!!c.xau !== phi > .6 ? ["màu không khớp φ và φ₀"] : []), ...(S2 <= 0 ? coChu(c, /Không khả thi/, "không khả thi") : phi > .6 ? coChu(c, /quá tải/, "quá tải") : coChu(c, /làm việc bình thường/, "làm việc bình thường"))]
       : b === 5 ? [...(!!c.xau !== (S2 <= 0 || u > 10) ? ["màu không khớp u và [u]"] : []), ...coChu(c, u > 10 ? /Vượt \[u\]/ : u > 5 ? /không đạt với đai dẹt/ : /Đạt với đai thang; với đai dẹt/, "so u với [u]")] : []
   };
@@ -194,7 +195,7 @@ G[8] = (b, v) => {
 /* Chương 9. Bánh răng: (9.1), (9.10), (9.13), (9.16) – (9.18); K = 1,4, ψA = 0,4, coi N₂ ≈ N */
 G[9] = (b, v) => {
   const m = [1.5, 2, 2.5, 3, 4, 5, 6][v.m], d = m * v.z, i = v.z2 / v.z, cb = cosd(v.be), d1 = d / cb, M1 = N955 * v.N / v.n, P = 2 * M1 / d1, Pr = P * tg(20) / cb, Pa = P * tg(v.be), A0 = m / 2 * (v.z + v.z2), n2 = v.n / i;
-  const A = (i + 1) * ((1.05e6 / (v.s * i)) ** 2 * 1.4 * v.N / (.4 * n2)) ** (1 / 3), y = noiSuy(BANG_Y, v.z), bw = Math.max(10, Math.round(.4 * A0)), su = 19.1e6 * 1.4 * v.N / (m ** 2 * bw * y * v.z * v.n);
+  const A = (i + 1) * ((1.05e6 / (v.s * i)) ** 2 * 1.4 * v.N / (.4 * n2)) ** (1 / 3), y = noiSuy(BANG_Y, v.z), bw = Math.max(10, Math.round(.4 * A0)), su = SG(19.1e6 * 1.4 * v.N / (m ** 2 * bw * y * v.z * v.n));
   return {
     tinh: { m, cb, i, M1, d1n: d1, P, Pr, Pa, A, y, At: A0, b: bw, su },
     ky: { d, d_a: d + 2 * m, d_f: d - 2.5 * m, A: b === 4 ? A : A0, i, d_1: d1, M_1: M1, P, P_r: Pr, P_a: Pa, n_2: n2, y, b: bw, "\\sigma_u": su }, khac: b === 4 ? [A] : [],
@@ -206,7 +207,7 @@ G[9] = (b, v) => {
 
 /* Chương 10. Trục vít: (10.1) – (10.5), hiệu suất mục 10.8.1. Chiều lực: suy từ tích có hướng, xem dưới */
 G[10] = (b, v) => {
-  const [m, q] = BANG_MQ[v.m], d1 = m * q, d2 = m * v.z2, lam = Math.atan2(v.z1, q) / RAD, f = .02 + .01 * v.f, ro = Math.atan(f) / RAD, v1 = v.n * PI * d1 / 60000, n2 = v.n * v.z1 / v.z2, v2 = n2 * PI * d2 / 60000, vt = Math.hypot(v1, v2), eta = tg(lam) / tg(lam + ro), eta2 = tg(lam - ro) / tg(lam), ham = lam <= ro;
+  const [m, q] = BANG_MQ[v.m], d1 = m * q, d2 = m * v.z2, lam = Math.atan2(v.z1, q) / RAD, f = .02 + .01 * v.f, ro = Math.atan(f) / RAD, v1 = v.n * PI * d1 / 60000, n2 = v.n * v.z1 / v.z2, v2 = n2 * PI * d2 / 60000, vt = SG(Math.hypot(v1, v2)), eta = tg(lam) / tg(lam + ro), eta2 = tg(lam - ro) / tg(lam), ham = SG(lam) <= SG(ro);
   // Trục vít nằm theo trục x (sang phải), người xem nhìn từ +z, y hướng lên. Mặt trước (z = +1) đi xuống ⇒ ωx = +1 vì ω×r = (0, −ωx, 0).
   // Ren phải: quay +ωx thì trục vít muốn tiến về +x so với bánh vít, nên đẩy răng bánh vít về −x; phản lực dọc trục lên trục vít là +x.
   const wx = v.q ? 1 : -1, ren = v.tay ? 1 : -1, fBanh = -wx * ren, fVit = -fBanh;
@@ -228,9 +229,9 @@ G[10] = (b, v) => {
 
 /* Chương 11. Xích: (11.1), (11.6) – (11.10), (11.15); Z₀₁ = 25 */
 G[11] = (b, v) => {
-  const p = BUOC_XICH[v.p], { z1, z2, n, N } = v, K = v.k / 10, D1 = p / Math.sin(PI / z1), D2 = p / Math.sin(PI / z2), V = z1 * n * p / 60000, P = 1000 * N / V, i = z2 / z1, c = ((z2 - z1) / (2 * PI)) ** 2, X = (z1 + z2) / 2 + 2 * v.a / p + c * p / v.a, Xc = 2 * Math.round(X / 2), a = Xc - (z1 + z2) / 2, Ac = p / 4 * (a + Math.sqrt(a * a - 8 * c));
+  const p = BUOC_XICH[v.p], { z1, z2, n, N } = v, K = v.k / 10, D1 = p / Math.sin(PI / z1), D2 = p / Math.sin(PI / z2), V = SG(z1 * n * p / 60000), P = 1000 * N / V, i = z2 / z1, c = ((z2 - z1) / (2 * PI)) ** 2, X = (z1 + z2) / 2 + 2 * v.a / p + c * p / v.a, Xc = 2 * Math.round(X / 2), a = Xc - (z1 + z2) / 2, Ac = p / 4 * (a + Math.sqrt(a * a - 8 * c));
   let j = 0; COT_XICH.forEach((x, k) => { if (Math.abs(x - n) < Math.abs(COT_XICH[j] - n)) j = k; });   // cột gần n₁ nhất; ở giữa hai cột thì lấy cột nhỏ
-  const n0 = COT_XICH[j], KZ = 25 / z1, Kn = n0 / n, Nt = N * K * KZ * Kn, hang = BANG_XICH.find(h => h[2 + j] !== null && h[2 + j] >= Nt), vmax = PI * D1 * n / 60000, vmin = vmax * Math.cos(PI / z1), dl = 1 - Math.cos(PI / z1);
+  const n0 = COT_XICH[j], KZ = 25 / z1, Kn = n0 / n, Nt = SG(N * K * KZ * Kn), hang = BANG_XICH.find(h => h[2 + j] !== null && h[2 + j] >= Nt), vmax = PI * D1 * n / 60000, vmin = vmax * Math.cos(PI / z1), dl = 1 - Math.cos(PI / z1);
   return {
     tinh: { p, V, X, Xc, Ac, D1, D2, i, P, n0, Kz: KZ, Kn, Nt, dl, Vmax: vmax, Vmin: vmin, "h.0": hang?.[0] },
     ky: { i, n_2: n / i, D_1: D1, V, P, X: b === 3 ? [X, Xc] : X, a, A: Ac, V_max: vmax, V_min: vmin, V_tb: V, K_Z: KZ, K_n: Kn, N_t: Nt }, khac: b === 4 ? [dl] : [],
@@ -242,15 +243,18 @@ G[11] = (b, v) => {
 };
 
 /* Chương 12. Trục: (12.2), (12.4), (12.5), (12.7); chỗ rãnh then thêm 7%; σ₋₁ = 240 */
-G[12] = (b, v) => {
+G[12] = (b, v, day = DAY_TRUC) => {
   const Mz = N955 * v.N / v.n, P = 2 * Mz / v.d, Pr = P * tg(20), l = v.a + v.b;
   const YC = Pr * v.a / l, YA = Pr - YC, XC = P * v.a / l, XA = P - XC, Mx = YA * v.a, My = XA * v.a, Mu = Math.sqrt(Mx * Mx + My * My), Mtd = Math.sqrt(Mu * Mu + .75 * Mz * Mz), us = UNG_SUAT_TRUC[v.vl], dB = (Mtd / (.1 * us)) ** (1 / 3), dT = dB * 1.07, dSo = v.C * (v.N / v.n) ** (1 / 3);
-  const trongBang = BANG_WX.some(h => h[0] === v.D), W = v.ks === 2 ? noiSuy(BANG_WX, v.D) : .1 * v.D ** 3, sb = Mu / W, eps = noiSuy(BANG_EPS, v.D), ks = K_SIGMA[v.ks], ns = 240 / (ks / eps * sb);
-  const cSo = nhoNhat(DAY_TRUC, dSo) ?? 160, cB = nhoNhat(DAY_TRUC, dT) ?? 160;
+  const trongBang = BANG_WX.some(h => h[0] === v.D), W = v.ks === 2 ? noiSuy(BANG_WX, v.D) : .1 * v.D ** 3, sb = Mu / W, eps = noiSuy(BANG_EPS, v.D), ks = K_SIGMA[v.ks], ns = SG(240 / (ks / eps * sb));
+  const cSo = nhoNhat(day, dSo) ?? 160, cB = nhoNhat(day, dT) ?? 160;
+  // Web bỏ 10,5 và 11,5 khỏi dãy khi chọn d, còn tab Giáo trình (mục 12.2) có hai số này: để thầy Minh quyết, không tính là lỗi tính toán
+  const dayWeb = day.filter(x => x !== 10.5 && x !== 11.5), khacBiet = day === DAY_TRUC && (nhoNhat(dayWeb, dSo) !== cSo || nhoNhat(dayWeb, dT) !== cB) ? { muc: "12.2", q: () => G[12](b, v, dayWeb), vi: `dãy đường kính ở mục 12.2 có 10,5 và 11,5; theo dãy đó d sơ bộ chọn ${cSo} mm, d_B chọn ${cB} mm; web bỏ hai số này nên chọn ${nhoNhat(dayWeb, dSo) ?? 160} mm và ${nhoNhat(dayWeb, dT) ?? 160} mm` } : undefined;
   return {
+    khacBiet,
     tinh: { Mu, eps, W, M: Mz, P, Pr, YA, YC, XA, XC, Mx, My, Mt: Mtd, s: us, dB, dT, dC: cB, so: dSo, ks, sb, ns },
-    ky: { M_z: Mz, P, P_r: Pr, Y_A: YA, Y_C: YC, X_A: XA, X_C: XC, M_x: Mx, M_y: My, M_u: Mu, "M_tđ": Mtd, d: b === 1 ? cSo : v.D, d_B: cB, "\\varepsilon_\\sigma": eps, "k_\\sigma": ks, "\\sigma_bđ": sb, "n_\\sigma": ns, W_x: W },
-    khac: b === 1 ? [dSo, cSo] : b === 2 ? [Pr, 0] : b === 4 ? [dB, dT, cB] : b === 5 ? [1.5] : [],
+    ky: { M_z: b === 0 && v.kieu !== 2 ? 0 : Mz, P, P_r: Pr, Y_A: YA, Y_C: YC, X_A: XA, X_C: XC, M_x: Mx, M_y: My, M_u: Mu, "M_tđ": Mtd, d: b === 1 ? cSo : v.D, d_B: cB, "\\varepsilon_\\sigma": eps, "k_\\sigma": ks, "\\sigma_bđ": sb, "n_\\sigma": ns, W_x: W },
+    khac: b === 1 ? [dSo, cSo] : b === 2 ? [Pr, 0] : b === 4 ? [dB, dT, cB] : b === 5 ? [1.5, 2.5, K_RD[v.ks]] : [],
     trong: [N955, v.N, v.n, v.C, 2, Mz, v.d, 20, Pr, P, v.a, v.b, l, YA, XA, YC, Mx, My, .75, Mtd, .1, us, dB, 1.07, Mu, W, v.D, sb, 240, ks, eps, 3, 0, 12.2, 12.3, 12.4, 2.5, .1, .02],
     hang: { AB: v.a, AC: l }, nhan: [[/^Mz = NUM N·mm$/, [Mz]], [/^d ≥ NUM mm, chọn NUM mm$/, [dSo, cSo]], [/^Pr ≈ NUM N$/, [Pr]], [/^P ≈ NUM N$/, [P]], [/^YA ≈ NUM$/, [YA]], [/^YC ≈ NUM$/, [YC]], [/^XA ≈ NUM$/, [XA]], [/^XC ≈ NUM$/, [XC]], [/^NUM$/, [[Mx, My, Mz]]], [/^cần tối thiểu NUM mm$/, [dB]], [/^rãnh then: thêm 7% thành NUM mm$/, [dT]], [/^chọn tiêu chuẩn NUM mm$/, [cB]], [/^σ ≈ ±NUM N\/mm²$/, [sb]], [/^hệ số an toàn khi uốn: ≈ NUM$/, [ns]]], boNhan: [/^(1,5|2,5)$/, /rất lớn/],
     ket: c => b === 5 ? [...(!!c.xau !== ns < 1.5 ? ["màu không khớp n_σ và 1,5"] : []), ...(/không thỏa/.test(c.ct.join(" ")) !== ns < 1.5 ? ["chữ không thỏa không khớp n_σ"] : []), ...(v.ks === 2 && /nội suy/.test(c.ct.join(" ")) === trongBang ? ["ghi nội suy hay tra bảng 12.2 không khớp"] : [])]
@@ -261,7 +265,7 @@ G[12] = (b, v) => {
 
 /* Chương 13. Ổ trục: (13.4), (13.6) – (13.8); ổ bi đỡ chặn α = 26°: e = 0,68, X = 0,41, Y = 0,87 */
 G[13] = (b, v) => {
-  const ty = v.R ? v.P / v.R : Infinity, nang = ty > .68, X = nang ? .41 : 1, Y = nang ? .87 : 0, Q = (X * v.R + Y * v.P) * v.Kt / 10, C = BANG_O[30][v.C][1] * 1000, L = (C / v.Q) ** 3, Lh = L * 1e6 / (60 * v.n), Lc = 60 * v.n * v.Lh / 1e6, Ctt = v.Q * Lc ** (1 / 3), chon = BANG_O[v.d].find(o => o[1] * 1000 >= Ctt), d = v.m < 4 ? [10, 12, 15, 17][v.m] : 5 * v.m;
+  const ty = v.R ? SG(v.P / v.R) : Infinity, nang = ty > .68, X = nang ? .41 : 1, Y = nang ? .87 : 0, Q = (X * v.R + Y * v.P) * v.Kt / 10, C = BANG_O[30][v.C][1] * 1000, L = (C / v.Q) ** 3, Lh = L * 1e6 / (60 * v.n), Lc = 60 * v.n * v.Lh / 1e6, Ctt = SG(v.Q * Lc ** (1 / 3)), chon = BANG_O[v.d].find(o => o[1] * 1000 >= Ctt), d = v.m < 4 ? [10, 12, 15, 17][v.m] : 5 * v.m;
   return {
     tinh: { ...(v.R ? { k: ty } : {}), X, Y, Qq: Q, C, L, h: Lh, Lc, Ct: Ctt, dd: d, "chon.0": chon?.[0] },
     ky: { d, Q, L: b === 5 ? Lc : L, L_h: Lh, C_tt: Ctt, C: (chon ?? BANG_O[v.d].at(-1))[1] * 1000, R: 0 }, khac: b === 2 ? [ty] : b === 5 ? [Ctt] : [],
@@ -274,7 +278,7 @@ G[13] = (b, v) => {
 
 /* Chương 14. Khớp nối: M_t = K·M_z; then bằng (6.2), (6.3) với [τc] = 100, [σd] = 120 */
 G[14] = (b, v) => {
-  const Mz = N955 * v.N / v.n, Mt = Mz * v.K / 10, [, bb, h] = thenTheoTruc(v.d), tau = 2 * Mt / (v.d * bb * v.lt), sig = 4 * Mt / (v.d * h * v.lt), ok = tau <= 100 && sig <= 120;
+  const Mz = N955 * v.N / v.n, Mt = Mz * v.K / 10, [, bb, h] = thenTheoTruc(v.d), tau = SG(2 * Mt / (v.d * bb * v.lt)), sig = SG(4 * Mt / (v.d * h * v.lt)), ok = tau <= 100 && sig <= 120;
   const lech = v.l === 0 && v.e > 0 || v.l === 2 && v.e > 5, chon = v.b ? 2 : v.a ? 1 : 0;
   return {
     tinh: { Mz, Mt, b: bb, h, tau, sig, ok, xau: lech, chon },
