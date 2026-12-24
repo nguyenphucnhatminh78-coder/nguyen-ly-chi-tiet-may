@@ -36,7 +36,7 @@
     let d = "", n = Math.round(w / p);
     for (let i = 0; i < n; i++) d += pro.map(([u, v]) => `L${V.f(x + (i + u) * p)} ${V.f(y - v * h)}`).join("");
     d = d.slice(1) + `L${x + w} ${V.f(y - pro[0][1] * h)}`;
-    return V.L(`M${x} ${y - h - 38}H${x + w}V${y - pro[0][1] * h}L${d.split("L").reverse().join("L")}L${x} ${y - h - 38}Z`, { f: m.gach }) + V.L(`M${d}V${y + 34}H${x}Z`, { f: m.gachx }) + V.L("M" + d, { w: 2.4 }) + V.T(x + w - 38, y - h - 20, "đai ốc") + V.T(x + w - 38, y + 24, "bu lông") + V.L(`M${x + p * (o.d ?? .5)} ${y - h - 10}h${p}`, { ...KT, m: hai(m) }) + dp(V, `M${x + p * (o.d ?? .5)} ${y - h - 4}v-12m${p} 0v12`) + V.T(x + p * ((o.d ?? .5) + .5), y - h - 16, "p", { i: 1 }) + (o.goc ? V.cung(x + p * (o.g ?? 1), y - .02 * h, 26, -PI / 2 - o.goc / 2, -PI / 2 + o.goc / 2, { s: V.M.phu, w: 2 }) + V.T(x + p * (o.g ?? 1), y - 32, o.gt, { c: V.M.phu, b: 1 }) : "");
+    return V.L(`M${x} ${y - h - 38}H${x + w}V${y - pro[0][1] * h}L${d.split("L").reverse().join("L")}L${x} ${y - h - 38}Z`, { f: m.gach }) + V.L(`M${d}V${y + 34}H${x}Z`, { f: m.gachx }) + V.L("M" + d, { w: 2.4 }) + V.T(x + w - 8, y - h - 20, "đai ốc", { a: "end" }) + V.T(x + w - 8, y + 24, "bu lông", { a: "end" }) + V.L(`M${x + p * (o.d ?? .5)} ${y - h - 10}h${p}`, { ...KT, m: hai(m) }) + dp(V, `M${x + p * (o.d ?? .5)} ${y - h - 4}v-12m${p} 0v12`) + V.T(x + p * ((o.d ?? .5) + .5), y - h - 16, "p", { i: 1 }) + (o.goc ? V.cung(x + p * (o.g ?? 1), y - .02 * h, 26, -PI / 2 - o.goc / 2, -PI / 2 + o.goc / 2, { s: V.M.phu, w: 2 }) + V.T(x + p * (o.g ?? 1), y - 32, o.gt, { c: V.M.phu, b: 1 }) : "");
   };
   const tamgiac = [[0, .06], [.06, .06], [.46, .97], [.54, .97], [.94, .06]];
   const nap = V => V.khung(430, 330, "Nắp bình kín ghép bằng 12 bu lông, áp lực đẩy nắp lên", m => {
@@ -241,7 +241,7 @@ Bản in không có mục này. Ren tự hãm (lực dọc trục không làm đ
 
 $$\lambda\le\rho',\qquad \rho'=\operatorname{arctg} f',\qquad f'=\frac{f}{\cos(\alpha/2)}$$
 
-với $f$ là hệ số ma sát trên ren. Ren hệ mét bước lớn trong bảng 7.1 có $\lambda=\operatorname{arctg}\frac{p}{\pi d_2}$ khoảng 2°–3,6° (lớn nhất ở M4), còn $\rho'$ khoảng 6°–13° khi $f=0{,}1$–$0{,}2$, nên thường tự hãm khi chịu tải tĩnh. Khi rung động, va đập, đai ốc vẫn có thể tự lỏng (mục 7.3.1).
+với $f$ là hệ số ma sát trên ren. Ren hệ mét bước lớn trong bảng 7.1 có $\lambda=\operatorname{arctg}\frac{p}{\pi d_2}$ khoảng 2° ÷ 3,6° (lớn nhất ở M4), còn $\rho'$ khoảng 6° ÷ 13° khi $f=0{,}1\div 0{,}2$, nên thường tự hãm khi chịu tải tĩnh. Khi rung động, va đập, đai ốc vẫn có thể tự lỏng (mục 7.3.1).
 ::
 
 [7.3] Số đầu mối ren (mỗi màu là một đầu mối)
@@ -420,11 +420,11 @@ với $W_0=\dfrac{\pi d_1^3}{16}$ là mômen chống xoắn, mm³. Theo thuyết
 
 $$\sigma_{td}=\sqrt{\sigma_k^2+3\tau_z^2}=\frac{4V}{\pi d_1^2}\sqrt{1+12\left[\operatorname{tg}(\lambda+\rho')\frac{d_2}{d_1}\right]^2}\tag{7.7}$$
 
-Với bu lông tiêu chuẩn lấy gần đúng $d_2=1{,}12d_1$, $\lambda=2^\circ30'$, $f'=0{,}15$–$0{,}2$ thì (7.7) cho $\sigma_{td}\approx(1{,}25\text{–}1{,}38)\,\sigma_k$; giáo trình lấy tròn $\sigma_{td}\approx 1{,}3\sigma_k$. Điều kiện bền:
+Với bu lông tiêu chuẩn lấy gần đúng $d_2=1{,}12d_1$, $\lambda=2^\circ30'$, $f'=0{,}15\div 0{,}2$ thì (7.7) cho $\sigma_{td}\approx(1{,}25\div 1{,}38)\,\sigma_k$; giáo trình lấy tròn $\sigma_{td}\approx 1{,}3\sigma_k$. Điều kiện bền:
 
 $$\sigma_{td}=1{,}3\,\frac{4V}{\pi d_1^2}\le[\sigma_k]\tag{7.8}$$
 
-**Ghi chú của web:** bản in lấy $f'=0{,}2$ và ghi kết quả $\sigma_{td}=1{,}3\sigma_k$. Tính đúng theo (7.7) với $f'=0{,}2$ được khoảng $1{,}38\sigma_k$, nên web ghi $f'=0{,}15$–$0{,}2$ (cho $1{,}25$–$1{,}38$) và coi 1,3 là trị số lấy tròn của giáo trình.
+**Ghi chú của web:** bản in lấy $f'=0{,}2$ và ghi kết quả $\sigma_{td}=1{,}3\sigma_k$. Tính đúng theo (7.7) với $f'=0{,}2$ được khoảng $1{,}38\sigma_k$, nên web ghi $f'=0{,}15\div 0{,}2$ (cho $1{,}25\div 1{,}38$) và coi 1,3 là trị số lấy tròn của giáo trình.
 
 #### b) Chịu ngoại lực không đổi dọc trục bu lông
 

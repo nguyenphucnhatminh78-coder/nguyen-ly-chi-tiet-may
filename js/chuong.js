@@ -121,29 +121,45 @@ window.Chuong = (() => {
     for (const [g, l] of nhan) if (x.some(q => gan(q, g, .0005))) return [1, l];
     const q = x.find(q => gan(q, dung, ss));
     if (q !== undefined) {
-      // Nhập đúng số đã làm tròn như in trong lời giải thì không cảnh báo, chỉ nhắc chiều làm tròn
-      const in1 = +dung.toFixed(Math.max(d ?? 2, 3)), in2 = +dung.toFixed(d ?? 2), daIn = Math.abs(q - in1) < 1e-9 || Math.abs(q - in2) < 1e-9;
-      if (o.gh && daIn) return [1, o.gh === "min" ? "Đúng. Khi chọn kích thước thiết kế thì lấy tròn lên." : "Đúng. Khi chọn trị số sử dụng thì lấy tròn xuống."];
-      if (o.gh === "min" && q < dung * (1 - 1e-9)) return [1, `Đúng đáp số tính toán (sai lệch do làm tròn). Nhưng ${t.trim()} nhỏ hơn giá trị tối thiểu ${soLe(dung, d)} ${dv}, nên chưa thỏa điều kiện bền: khi chọn kích thước thiết kế phải lấy tròn lên.`, 1];
-      if (o.gh === "max" && q > dung * (1 + 1e-9)) return [1, `Đúng đáp số tính toán (sai lệch do làm tròn). Nhưng ${t.trim()} lớn hơn giới hạn ${soLe(dung, d)} ${dv}, nên chưa thỏa điều kiện bền: khi chọn trị số sử dụng phải lấy tròn xuống.`, 1];
+      // Nhập đúng số đã làm tròn như in trong lời giải (hoặc làm tròn đúng chiều) thì báo Đúng, chỉ nhắc nhẹ chiều làm tròn;
+      // ⚠ chỉ khi số nhập nhỏ hơn (gh: "min") hay lớn hơn (gh: "max") số đã làm tròn in ra (lời giải in d số lẻ, lời nhắc in ít nhất 3 số lẻ). o.nhac: lời nhắc riêng (ví dụ khả năng tải C của ổ)
+      const inRa = +dung.toFixed(d ?? 2), in3 = +dung.toFixed(Math.max(d ?? 2, 3)), daIn = Math.abs(q - inRa) < 1e-9 || Math.abs(q - in3) < 1e-9;
+      const nhac = o.nhac || (o.gh === "min" ? "Khi chọn kích thước thì lấy tròn lên." : "Khi chọn trị số sử dụng thì lấy tròn xuống.");
+      if (o.gh === "min" && q < dung * (1 - 1e-9) && q < Math.min(inRa, in3) - 1e-9) return [1, `Đúng đáp số tính toán (sai lệch do làm tròn). Nhưng ${t.trim()} nhỏ hơn ${soLe(dung, d)} ${dv}. ${o.nhac || "Khi chọn kích thước thiết kế phải lấy tròn lên, nếu không sẽ chưa thỏa điều kiện bền."}`, 1];
+      if (o.gh === "max" && q > dung * (1 + 1e-9) && q > Math.max(inRa, in3) + 1e-9) return [1, `Đúng đáp số tính toán (sai lệch do làm tròn). Nhưng ${t.trim()} lớn hơn ${soLe(dung, d)} ${dv}. ${o.nhac || "Khi chọn trị số sử dụng phải lấy tròn xuống, nếu không sẽ chưa thỏa điều kiện bền."}`, 1];
+      if (o.gh) return [1, "Đúng. " + nhac];
       return [1, "Đúng."];
     }
     for (const [g, l] of nhan) if (x.some(q => gan(q, g, .006))) return [1, l];
     for (const [g, l] of loi) if (x.some(q => gan(q, g))) return [0, l];
-    if (o.gh === "min" && x.some(q => q > dung && q <= dung * 1.1)) return [0, "Lấy tròn lên là đúng hướng khi chọn kích thước, nhưng ô này cần giá trị tính được, trước khi làm tròn."];
-    if (o.gh === "max" && x.some(q => q < dung && q >= dung * .9)) return [0, "Lấy tròn xuống là đúng hướng khi chọn trị số sử dụng, nhưng ô này cần giá trị tính được, trước khi làm tròn."];
+    if (o.gh === "min" && x.some(q => q > dung && q <= dung * 1.1)) return [0, (o.nhac ? "Lấy tròn lên là đúng hướng" : "Lấy tròn lên là đúng hướng khi chọn kích thước") + ", nhưng ô này cần giá trị tính được, trước khi làm tròn."];
+    if (o.gh === "max" && x.some(q => q < dung && q >= dung * .9)) return [0, (o.nhac ? "Lấy tròn xuống là đúng hướng" : "Lấy tròn xuống là đúng hướng khi chọn trị số sử dụng") + ", nhưng ô này cần giá trị tính được, trước khi làm tròn."];
     return [0, x.some(q => gan(q, dung, .05)) ? "Gần đúng nhưng lệch quá 1%. Em kiểm tra lại phép tính, chú ý không làm tròn số trung gian quá sớm." : "Chưa đúng. Em xem lại công thức và đơn vị."];
   }
   // Trắc nghiệm viết thành chữ: "? câu hỏi", "+ đúng | vì sao", "- sai | vì sao"
   const docTN = s => s.trim().split(/\n(?=\? )/).map(k => { const d = k.split("\n").map(x => x.trim()).filter(Boolean); const m = d[0].slice(2).match(/^(?:\{(.+?)\} )?(.*)$/); return { h: m[1], hoi: m[2], pa: d.slice(1).map(x => { const [a, l] = x.slice(2).split(" | "); return { dung: x[0] === "+", a, l: l || "" }; }) }; });
+  // Câu trắc nghiệm; các câu liền nhau dùng cùng một hình thì gom thành một nhóm, vẽ hình một lần ở đầu nhóm.
+  // Thứ tự và số câu (data-q) giữ nguyên nên bài em đã lưu không bị lệch câu.
+  const tnHinh = (c, h) => hinh(c, `[${h}]`).replace(/<figcaption>.*<\/figcaption>/, "").replace(/ alt="[^"]*"/, ' alt="Hình của câu hỏi"');
+  const tnCau = (q, i, coHinh, c) => `<div class="ask" data-q="${i}"><b>Câu ${i + 1}. ${chu(q.hoi)}</b>${coHinh && q.h ? tnHinh(c, q.h) : ""}<div class="opt">${q.pa.map((p, j) => `<button type="button">${"abcdef"[j]}.&nbsp;<span>${chu(p.a)}</span></button>`).join("")}</div><p class="fb" aria-live="polite"></p></div>`;
+  function tnHtml(c, Q) {
+    let s = "";
+    for (let i = 0; i < Q.length;) {
+      let j = i + 1;
+      if (Q[i].h) while (j < Q.length && Q[j].h === Q[i].h) j++;
+      if (j - i > 1) s += `<div class="nhom-tn"><div class="nhom-hinh"><p class="small"><b>Câu ${i + 1} ${j - i === 2 ? "và" : "đến"} ${j}</b> dùng chung hình dưới đây.</p>${tnHinh(c, Q[i].h)}</div><div class="mcq">${Q.slice(i, j).map((q, k) => tnCau(q, i + k, 0, c)).join("")}</div></div>`;
+      else s += tnCau(Q[i], i, 1, c);
+      i = j;
+    }
+    return s;
+  }
   function lam(c, o) {
     const K = c.ma, Q = docTN(c.tn);
-    const dau = i => { while (i && Q[i - 1].h === Q[i].h) i--; return i; };   // nhiều câu liền nhau chung một hình thì chỉ vẽ ở câu đầu
     o.innerHTML = `<div class="wrap stack2"><div><h2>Bài tập</h2><p class="small">Nhập số với dấu phẩy, ví dụ 12,5. Đáp số lệch không quá 1% vẫn tính đúng. Với kích thước nhỏ nhất (hoặc tải lớn nhất), số làm tròn chưa đủ điều kiện bền sẽ được nhắc lại. Bài làm lưu trên máy này.</p></div>
       ${c.bai.map((b, i) => `<article class="box ex"><div class="exh"><h3>${b.ten}${b.loai ? ". " + b.loai : ""}</h3><span class="small" data-d></span></div>${b.hinh ? hinh(c, `[${b.hinh}]${b.hinhTen ? " " + b.hinhTen : ""}`) : ""}<p class="de">${dong(b.de)}</p>
       <form>${b.cau.map((q, j) => `<div class="tl"><label for="${K}b${i}-${j}">${chu(q[0])}</label><span class="o"><input id="${K}b${i}-${j}" inputmode="decimal" autocomplete="off"><span>${q[1]}</span></span><div class="r" aria-live="polite"></div></div>`).join("")}
       <div class="exa"><button class="main">Kiểm tra</button><button type="button" data-g aria-expanded="false">Xem lời giải</button><button type="button" data-x>Làm lại</button></div></form><ol class="giai" hidden></ol></article>`).join("")}
-      <div class="box"><div class="exh"><h2>Trắc nghiệm</h2><div class="exa" style="margin:0"><span class="small" data-diem></span><button type="button" data-tnlai>Làm lại</button></div></div><div class="mcq">${Q.map((q, i) => `<div class="ask" data-q="${i}"><b>Câu ${i + 1}. ${chu(q.hoi)}</b>${q.h && dau(i) < i ? `<p class="small" style="margin:6px 0 0">Dùng hình ở câu ${dau(i) + 1}.</p>` : q.h ? hinh(c, `[${q.h}]`).replace(/<figcaption>.*<\/figcaption>/, "").replace(/ alt="[^"]*"/, ' alt="Hình của câu hỏi"') : ""}<div class="opt">${q.pa.map((p, j) => `<button type="button">${"abcdef"[j]}.&nbsp;<span>${chu(p.a)}</span></button>`).join("")}</div><p class="fb" aria-live="polite"></p></div>`).join("")}</div></div></div>`;
+      <div class="box"><div class="exh"><h2>Trắc nghiệm</h2><div class="exa" style="margin:0"><span class="small" data-diem></span><button type="button" data-tnlai>Làm lại</button></div></div><div class="mcq">${tnHtml(c, Q)}</div></div></div>`;
     $$(".ex", o).forEach((e, i) => {
       const b = c.bai[i], k = K + ":bai" + i, ip = $$("input", e), r = $$(".r", e), g = $(".giai", e), ng = $("[data-g]", e), dd = $("[data-d]", e);
       const ch = () => { let d = 0, w = 0; ip.forEach((x, j) => { if (!x.value.trim()) { r[j].textContent = ""; return; } const [ok, l, canh] = cham(b.cau[j], x.value); d += ok; w += !!canh; r[j].className = "r " + (canh ? "canh" : ok ? "dung" : "sai"); r[j].innerHTML = (canh ? "⚠ " : ok ? "✔ " : "✘ ") + chu(l.replace(/</g, "&lt;")); }); dd.textContent = `Đúng ${d}/${ip.length} câu` + (w ? `, ${w} câu cần lưu ý` : ""); };
