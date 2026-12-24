@@ -4,7 +4,7 @@
 import fs from "node:fs";
 
 const [tep] = process.argv.slice(2), thu = process.argv.includes("--thu"), T = JSON.parse(fs.readFileSync(tep, "utf8")), kho = process.env.GITHUB_REPOSITORY, DAU = "<!-- bo-do-ngau-nhien -->";
-const goi = async (duong, method = "GET", body) => { const r = await fetch(`https://api.github.com/repos/${kho}/${duong}`, { method, headers: { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, accept: "application/vnd.github+json", "x-github-api-version": "2022-11-28" }, body: body && JSON.stringify(body) }); if (!r.ok) throw new Error(`${method} ${duong}: ${r.status} ${(await r.text()).slice(0, 200)}`); return r.json(); };
+const goi = async (duong, method = "GET", body) => { const r = await fetch(`${process.env.GITHUB_API_URL || "https://api.github.com"}/repos/${kho}/${duong}`, { method, headers: { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, accept: "application/vnd.github+json", "x-github-api-version": "2022-11-28" }, body: body && JSON.stringify(body) }); if (!r.ok) throw new Error(`${method} ${duong}: ${r.status} ${(await r.text()).slice(0, 200)}`); return r.json(); };
 
 // Tìm Issue đang mở do bộ dò tạo: nhận ra bằng dòng đánh dấu ẩn, nên đổi tiêu đề cũng không mở trùng
 async function dangMo() { for (let p = 1; p < 20; p++) { const ds = await goi(`issues?state=open&per_page=100&page=${p}`), i = ds.find(x => !x.pull_request && (x.body || "").includes(DAU) && x.user?.type === "Bot"); if (i || ds.length < 100) return i; } }

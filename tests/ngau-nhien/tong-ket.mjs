@@ -57,7 +57,7 @@ ${so.thieu.length ? `\n**Chưa đủ kết quả:** ${so.thieu.join("; ")}. Ph�
 | Nhóm | Loại lỗi | Số ca | Chương.bước | Seed ví dụ |
 |---|---|---|---|---|
 ${K.map(k => hop([loai[k].muc, `${k} (${loai[k].ten})`, soVN(loai[k].so), Object.entries(loai[k].o).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([o, n]) => `${o} ×${soVN(n)}`).join(", ") || "", (loai[k].mau || []).slice(0, 3).map(m => `${m.o}: ${m.seed}${m.co ? ` (${m.co})` : ""}`).join("; ")].map(sach))).join("\n")}
-${K.filter(k => loai[k].mau?.length).map(k => `\n**${k}:** ${sach(loai[k].mau[0].chiTiet)}${loai[k].anh ? `\n\n![Ảnh lỗi đầu tiên loại ${k}](${goc}/raw/ket-qua-do/${loai[k].anh})` : ""}`).join("\n")}
+${K.filter(k => loai[k].mau?.length).map(k => `\n**${k}:** \`${sach(loai[k].mau[0].chiTiet).replace(/`/g, "'").replace(/&lt;/g, "<")}\`${loai[k].anh ? `\n\n![Ảnh lỗi đầu tiên loại ${k}](${goc}/raw/ket-qua-do/${loai[k].anh})` : ""}`).join("\n")}
 
 Chạy lại một ca: \`node tests/ngau-nhien/chay.mjs --chuong 7 --buoc 5 --seed 1689\` (thay số theo bảng). [Lần chạy này](${goc}/actions/runs/${lan}) · [Bảng cộng dồn và danh sách lỗi](${goc}/tree/ket-qua-do).`;
 fs.writeFileSync(path.join(vao, "tong-ket.json"), JSON.stringify({ do: doDem, ngay, tieuDe: "Bộ dò ngẫu nhiên: đêm có lỗi", than, loai, so, giay }, null, 1));
