@@ -165,7 +165,7 @@ const B9 = `| 36100* | 10 | 26 | 8 | 0,5 | 0,3 | 4,76 | 9 | 4 170 | 2 500 | 
 | 1000909 | 45 | 68 | 12 | 1 | 10,3 | 8,29 |
 | 1000911 | 55 | 80 | 13 | 1,5 | 12,3 | 10,2 |
 | 1000912 | 60 | 85 | 13 | 1,5 | 12,5 | 10,8 |
-| 1000915 | 75 | 100 | 16 | 1,5 | 19,1 | 17,2 |
+| 1000915 | 75 | 105 | 16 | 1,5 | 19,1 | 17,2 |
 | **Cỡ đặc biệt nhẹ, hẹp** |  |  |  |  |  |  |
 | 700105 | 25 | 47 | 8 | 0,5 | 6,57 | 4,24 |
 | 700106 | 30 | 55 | 9 | 0,5 | 7,56 | 5,4 |
@@ -986,7 +986,7 @@ ${B10}
 | Ký hiệu | $d$ (mm) | $D$ (mm) | $B$ (mm) | $r$ (mm) | $C$ (kN) | $C_0$ (kN) |
 ${B11}
 
-**Ghi chú của web:** web chép đúng bản in, nhưng một số ô có thể in nhầm, nên kiểm lại: ổ 119 ghi $d=100$ mm (theo quy tắc ký hiệu phải là $d=95$ mm) và $C=C_0=42{,}3$ kN; $C_0$ của 316 (71,7) nhỏ hơn của 315 (72,8); 409 và 410 cùng $C_0=53$ kN; 1000901 → 1000902 có $C$ giảm (2,66 → 2,53 kN) dù ổ lớn hơn; ổ 1000915 ghi $D=100$ mm, trong khi ổ cùng cỡ theo ký hiệu ISO (61915) thường ghi $75\times105\times16$ mm, tức $D=105$ mm (bản in trang 202).
+**Ghi chú của web:** ổ 1000915 bản in (trang 202) ghi $D=100$ mm, web sửa thành $D=105$ mm theo ГОСТ 8338-75 (ổ SKF 61915 cùng cỡ cũng là $75\times105\times16$ mm). Các ô còn lại web chép đúng bản in, nhưng một số ô có thể in nhầm, nên kiểm lại: ổ 119 ghi $d=100$ mm (theo quy tắc ký hiệu phải là $d=95$ mm) và $C=C_0=42{,}3$ kN; $C_0$ của 316 (71,7) nhỏ hơn của 315 (72,8); 409 và 410 cùng $C_0=53$ kN; 1000901 → 1000902 có $C$ giảm (2,66 → 2,53 kN) dù ổ lớn hơn.
 
 ## 13.4. Câu hỏi ôn tập
 
