@@ -5,8 +5,10 @@ Ngày 24/12/2026. Ba bản web được đo bằng cùng một bộ dò, cùng s
 | Bản | Commit | Ghi chú |
 |---|---|---|
 | d7 | `e0e9b91` | bản gốc để đối chiếu trong lệnh; sinh viên dùng tới tối 24/12 |
-| d8 | `7ff4564` | đang mở cho sinh viên (PR #7, trên `main` là `686a98a`, cùng nội dung) |
-| d9 | nhánh `bo-do-ngau-nhien` | d8 cộng phần sửa trong PR này |
+| d8 | `7ff4564` | sinh viên dùng từ tối 24/12 tới trưa 25/12 (PR #7, trên `main` là `686a98a`, cùng nội dung) |
+| d10 | nhánh `bo-do-ngau-nhien` | d8 cộng phần sửa trong PR này, cộng ba sửa ở bảng và ghi chú chương 12, 13 của bản `c7a025a` (2026.12.25-d9): ổ 1000915 có D = 105 mm, số tham khảo thép 40X, nguồn của cỡ then 24 × 14 |
+
+Số đo ở cột d10 lấy trên nhánh này lúc còn ghi 2026.12.24-d9, trước khi ghép ba sửa ở chương 12, 13. Ghép xong đã chạy lại: 168 000 số liệu tính toán và 80 483 lần gõ đáp số, 0 lỗi 2.3 và 2.4. Tầng trình duyệt chạy lại ở lần đẩy mã cuối của PR #8, phải xanh mới gộp.
 
 Phép đo nào chưa chạy thì ghi rõ là chưa chạy, không ghi "đạt".
 
@@ -25,7 +27,7 @@ Phép đo nào chưa chạy thì ghi rõ là chưa chạy, không ghi "đạt".
 
 ### Tầng tính toán và ô nhập (2 000 số liệu mỗi bước, 84 bước, 168 000 số liệu mỗi bản)
 
-| Loại lỗi | d7 | d8 | d9 |
+| Loại lỗi | d7 | d8 | d10 |
 |---|---|---|---|
 | 2.3a `tinh()` lệch đối chứng | 0 | 0 | 0 |
 | 2.3b số in, số trong hình lệch đối chứng | 0 | 0 | 0 |
@@ -40,7 +42,7 @@ Phép đo nào chưa chạy thì ghi rõ là chưa chạy, không ghi "đạt".
 
 Mỗi bản có 298 396 dòng thay số, tách thành 1 023 101 vế có số, 261 951 phép so sánh. 401 705 vế chỉ gồm ký hiệu (ví dụ `P=2M/d`) thì không có gì để bấm máy, được đếm riêng. Mọi số in (350 083) và mọi nhãn hình có số (261 082) đều có trị số đối chứng tương ứng.
 
-d9 được chạy thêm một dải seed khác (từ 700 000), cũng 168 000 số liệu: 0 lỗi 2.3 và 2.4.
+d10 được chạy thêm một dải seed khác (từ 700 000), cũng 168 000 số liệu: 0 lỗi 2.3 và 2.4.
 
 **Chạy thử một đêm đủ tải trên GitHub** (2 688 583 số liệu, seed 20261224000 trở đi): tìm thêm 14 ca hiếm mà 2 000 số liệu mỗi bước chưa gặp, gồm 9 ca ở 2.4, 4 ca ở 6.5, 1 ca ở 7.5. Đã sửa, thêm vào danh sách hồi quy, rồi chạy lại đúng dải seed đó: 2 688 583 số liệu và 80 524 lần gõ đáp số, 0 lỗi 2.3 và 2.4. Chạy tiếp một đêm nữa với dải seed mới (từ 20261224000000): 2 688 583 số liệu và 80 481 lần gõ, vẫn 0 lỗi. Các bước có dưới 60 000 tổ hợp thì đêm nào cũng chạy hết, nên phần này trùng nhau giữa hai đêm.
 
@@ -48,9 +50,9 @@ d9 được chạy thêm một dải seed khác (từ 700 000), cũng 168 000 s�
 
 Dòng "Chương 5 bước 6" của bảng 1.1: số liệu ghi trong bảng (P = 20, M = 2,3, l_d = 90) cho 3,9 + 5,4 in 9,2, bấm máy 9,3. Con số 34,3 + 1,9 → 36,3 ứng với P, M, l_d ban đầu, chỉ đổi b = 280 và δ = 16. Cả hai đều đỏ và đều nằm trong danh sách hồi quy.
 
-### Tầng trình duyệt (200 số liệu mỗi bước mỗi cỡ, 4 cỡ: 53 956 số liệu với d7 và d8, 54 072 với d9 vì có thêm ca hồi quy)
+### Tầng trình duyệt (200 số liệu mỗi bước mỗi cỡ, 4 cỡ: 53 956 số liệu với d7 và d8, 54 072 với d10 vì có thêm ca hồi quy)
 
-| Loại lỗi | d7 | d8 | d9 |
+| Loại lỗi | d7 | d8 | d10 |
 |---|---|---|---|
 | 2.5a trang cuộn ngang | 0 | 0 | 0 |
 | 2.5b chữ dưới 9,5 px | 2 589 | 2 652 | 0 |
@@ -65,7 +67,7 @@ Con số là số ca (số liệu × cỡ màn hình) có lỗi. Hoạt hình đ
 
 **Nhóm 2.5 sau khi sửa: không còn lỗi nào để liệt kê** ở 200 số liệu mỗi bước mỗi cỡ (seed 320000, 390000, 768000, 1366000 trở đi), cùng 42 tab đọc × 4 cỡ và 29 ca hồi quy × 4 cỡ. Danh sách ngoại lệ đang trống. Hai lần chạy đêm thử với 1 000 số liệu mỗi bước mỗi cỡ (mỗi lần 237 556 số liệu, seed khác nhau): cũng 0 lỗi.
 
-**Lỗi mới của d8 so với d7** (đã sửa luôn trong d9): chữ 12 đơn vị ở chương 13 bước 1, còn 8,6 px trên màn 320; câu mới ở chương 14 bước 3 bị cắt mép; một nhãn nhỏ ở tab Giáo trình chương 1 và một ở chương 9; bốn nhãn chương 9 bị nét gạch qua.
+**Lỗi mới của d8 so với d7** (đã sửa luôn trong d10): chữ 12 đơn vị ở chương 13 bước 1, còn 8,6 px trên màn 320; câu mới ở chương 14 bước 3 bị cắt mép; một nhãn nhỏ ở tab Giáo trình chương 1 và một ở chương 9; bốn nhãn chương 9 bị nét gạch qua.
 
 ## 3. Đã sửa gì
 
