@@ -1,0 +1,114 @@
+# Bộ dò ngẫu nhiên, bản đêm: nhiều số liệu hơn, seed lấy theo ngày. Giải thích và cách đọc kết quả: docs/NGAU-NHIEN.md
+name: Bộ dò hằng đêm
+on:
+  schedule:
+    - cron: "17 18 * * *"          # 01 giờ 17 sáng giờ Việt Nam
+  workflow_dispatch:
+    inputs:
+      so_tinh: { description: "Số liệu mỗi bước, tầng tính toán", default: "50000" }
+      so_trinh_duyet: { description: "Số liệu mỗi bước, tầng trình duyệt", default: "1000" }
+  push:                             # chạy thử khi sửa chính tệp này: ghi [chay-dem] trong lời ghi commit; Issue chỉ in thử, không mở
+    branches: [bo-do-ngau-nhien]
+permissions:
+  contents: read
+concurrency:
+  group: bo-do-dem-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  SO_TINH: ${{ inputs.so_tinh || '50000' }}
+  SO_TRINH_DUYET: ${{ inputs.so_trinh_duyet || '1000' }}
+jobs:
+  tinh:
+    name: Tính toán và ô nhập
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[chay-dem]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: node tests/ngau-nhien/chay.mjs --so "$SO_TINH" --het --ngay --tang tinh,nhap
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with: { name: dem-tinh, path: tests/ngau-nhien/ket-qua, if-no-files-found: ignore }
+  trinh-duyet:
+    name: Trình duyệt, phần ${{ matrix.phan }}/8
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[chay-dem]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix: { phan: [1, 2, 3, 4, 5, 6, 7, 8] }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: tests/ngau-nhien/package-lock.json }
+      - working-directory: tests/ngau-nhien
+        run: npm ci --no-audit --no-fund && npx playwright install --with-deps --only-shell chromium
+      - run: node tests/ngau-nhien/chay.mjs --tang trinh-duyet --so "$SO_TRINH_DUYET" --ngay --phan ${{ matrix.phan }}/8
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with: { name: "dem-trinh-duyet-${{ matrix.phan }}", path: tests/ngau-nhien/ket-qua, if-no-files-found: ignore }
+  thu-bo-do:
+    name: Thử chính bộ dò (cài lỗi)
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[chay-dem]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: tests/ngau-nhien/package-lock.json }
+      - working-directory: tests/ngau-nhien
+        run: npm ci --no-audit --no-fund && npx playwright install --with-deps --only-shell chromium
+      - run: node tests/ngau-nhien/cai-loi.mjs --trinh-duyet
+  ghi-ket-qua:
+    name: Bảng cộng dồn (nhánh ket-qua-do)
+    needs: [tinh, trinh-duyet]
+    if: ${{ !cancelled() && needs.tinh.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write               # chỉ để đẩy lên nhánh ket-qua-do, không bao giờ lên main
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - uses: actions/download-artifact@v7
+        with: { pattern: "dem-*", path: ket-qua-dem }
+      - name: Lấy nhánh ket-qua-do (chưa có thì tạo nhánh trống)
+        run: |
+          if git ls-remote --exit-code origin refs/heads/ket-qua-do > /dev/null; then
+            git fetch --depth 1 origin ket-qua-do:refs/remotes/origin/ket-qua-do
+            git worktree add -B ket-qua-do ../ket-qua-do origin/ket-qua-do
+          else
+            git worktree add --orphan -b ket-qua-do ../ket-qua-do
+          fi
+      - run: node tests/ngau-nhien/tong-ket.mjs ket-qua-dem ../ket-qua-do
+        env:
+          CAN_CO: dem-tinh,dem-trinh-duyet-1,dem-trinh-duyet-2,dem-trinh-duyet-3,dem-trinh-duyet-4,dem-trinh-duyet-5,dem-trinh-duyet-6,dem-trinh-duyet-7,dem-trinh-duyet-8
+      - name: Đẩy lên ket-qua-do
+        run: |
+          cd ../ket-qua-do
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Kết quả đêm, lần chạy $GITHUB_RUN_ID" || exit 0
+          git push origin HEAD:refs/heads/ket-qua-do
+      - uses: actions/upload-artifact@v6
+        with: { name: tong-ket, path: ket-qua-dem/tong-ket.json }
+  issue:
+    name: Mở hoặc cập nhật Issue
+    needs: ghi-ket-qua
+    if: ${{ !cancelled() && needs.ghi-ket-qua.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write                 # chỉ việc này được ghi Issue
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - uses: actions/download-artifact@v7
+        with: { name: tong-ket, path: tong-ket }
+      - run: node tests/ngau-nhien/bao-issue.mjs tong-ket/tong-ket.json ${{ github.event_name == 'push' && '--thu' || '' }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

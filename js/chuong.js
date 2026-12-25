@@ -48,8 +48,8 @@ window.Chuong = (() => {
   /* ---- Tab Học ---- */
   function hoc(c, o) {
     const H = c.hoc, B = H.buoc, K = c.ma, v = {}, cu = doc(K + ":so", {});
-    for (const k in H.so) v[k] = cu[k] >= H.so[k][2] && cu[k] <= H.so[k][3] ? cu[k] : H.so[k][5];
-    let b = Math.min(doc(K + ":dang", 0), B.length - 1), t = 0, chay = !!H.dong && !itChuyenDong, khung = 0, truoc = 0, song = true;
+    for (const k in H.so) v[k] = Web.trenThanh(cu?.[k], H.so[k]) ? cu[k] : H.so[k][5];
+    let b = Web.soBuoc(doc(K + ":dang", 0), B.length), t = 0, chay = !!H.dong && !itChuyenDong, khung = 0, truoc = 0, song = true, khungCu;
     const xong = doc(K + ":buoc", {});
     luu(K + ":tong", B.length);   // trang chủ đọc để hiện "Đã học n/tổng bước"
     o.innerHTML = `<div class="wrap"><div class="steps" aria-label="Các bước của bài học"></div><div class="lab">
@@ -65,7 +65,8 @@ window.Chuong = (() => {
       const nut = q("[data-chay]"), tinh = !!(B[b].tinh && B[b].tinh(v));
       if (nut) { nut.disabled = tinh; nut.title = tinh ? (B[b].goiTinh || "Bước này là hình tĩnh, không có chuyển động") : ""; nut.textContent = tinh ? "Chạy" : chay ? "Dừng" : "Chạy"; }
       q(".live").className = "live" + (ds.xau ? " xau" : "");
-      q(".live").innerHTML = (ds.ct || []).map(x => `<div>${tex("\\displaystyle " + x)}</div>`).join("") + (ds.loi ? `<p><b>${chu(ds.loi)}</b></p>` : "");
+      q(".live").innerHTML = (ds.ct || []).map(x => `<div>${Web.dongThaySo(x)}</div>`).join("") + (ds.loi ? `<p><b>${chu(ds.loi)}</b></p>` : "");
+      const vb = mp.querySelector("svg")?.getAttribute("viewBox"); if (vb !== khungCu) { khungCu = vb; Web.vua(q(".sim")); }   // khung vẽ cao lên (nhiều đinh, tấm rộng…): tính lại mức thu hình
     };
     const buoc = ts => { khung = 0; if (!song || !chay || o.hidden) return; t += Math.min(ts - truoc, 50) / 1000; truoc = ts; veHinh(H.tinh(v)); khung = requestAnimationFrame(buoc); };
     const tiep = () => { if (song && chay && !o.hidden && !khung) { truoc = performance.now(); khung = requestAnimationFrame(buoc); } };
@@ -131,7 +132,7 @@ window.Chuong = (() => {
       return [1, "Đúng."];
     }
     for (const [g, l] of nhan) if (x.some(q => gan(q, g, .006))) return [1, l];
-    for (const [g, l] of loi) if (x.some(q => gan(q, g))) return [0, l];
+    const nhacLoi = Web.loiGanNhat(loi, x); if (nhacLoi) return [0, nhacLoi];
     if (o.gh === "min" && x.some(q => q > dung && q <= dung * 1.1)) return [0, (o.nhac ? "Lấy tròn lên là đúng hướng" : "Lấy tròn lên là đúng hướng khi chọn kích thước") + ", nhưng ô này cần giá trị tính được, trước khi làm tròn."];
     if (o.gh === "max" && x.some(q => q < dung && q >= dung * .9)) return [0, (o.nhac ? "Lấy tròn xuống là đúng hướng" : "Lấy tròn xuống là đúng hướng khi chọn trị số sử dụng") + ", nhưng ô này cần giá trị tính được, trước khi làm tròn."];
     return [0, x.some(q => gan(q, dung, .05)) ? "Gần đúng nhưng lệch quá 1%. Em kiểm tra lại phép tính, chú ý không làm tròn số trung gian quá sớm." : "Chưa đúng. Em xem lại công thức và đơn vị."];

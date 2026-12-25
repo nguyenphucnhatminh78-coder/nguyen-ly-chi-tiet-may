@@ -1,0 +1,56 @@
+# Bộ dò ngẫu nhiên, bản nhanh: chạy mỗi lần đẩy mã và mỗi PR. Seed cố định nên cùng một mã luôn cho cùng kết quả.
+name: Bộ dò ngẫu nhiên
+on:
+  push:
+    branches-ignore: [ket-qua-do]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: bo-do-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  tinh:
+    name: Tính toán và ô nhập
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - name: 200 số liệu mỗi bước, toàn bộ ô nhập, các ca hồi quy
+        run: node tests/ngau-nhien/chay.mjs --so 200 --tang tinh,nhap
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with: { name: ket-qua-tinh, path: tests/ngau-nhien/ket-qua, if-no-files-found: ignore }
+  trinh-duyet:
+    name: Trình duyệt, phần ${{ matrix.phan }}/8
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix: { phan: [1, 2, 3, 4, 5, 6, 7, 8] }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: tests/ngau-nhien/package-lock.json }
+      - name: Cài Playwright (bản ghi trong package-lock.json)
+        working-directory: tests/ngau-nhien
+        run: npm ci --no-audit --no-fund && npx playwright install --with-deps --only-shell chromium
+      - name: Bốn cỡ màn hình
+        run: node tests/ngau-nhien/chay.mjs --tang trinh-duyet --so 200 --phan ${{ matrix.phan }}/8
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with: { name: "ket-qua-trinh-duyet-${{ matrix.phan }}", path: tests/ngau-nhien/ket-qua, if-no-files-found: ignore }
+  # Một việc duy nhất để chọn khi bật quy tắc "đỏ thì không được gộp" (docs/NGAU-NHIEN.md)
+  ket-luan:
+    name: Bộ dò
+    if: always()
+    needs: [tinh, trinh-duyet]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          echo "Tính toán và ô nhập: ${{ needs.tinh.result }}"
+          echo "Trình duyệt: ${{ needs.trinh-duyet.result }}"
+          test "${{ needs.tinh.result }}" = success && test "${{ needs.trinh-duyet.result }}" = success

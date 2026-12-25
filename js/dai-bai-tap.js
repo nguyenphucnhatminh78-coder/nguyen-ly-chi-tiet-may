@@ -83,7 +83,7 @@
       return [1, "Đúng."];
     }
     for (const [g, l] of nhan) if (x.some(q => gan(q, g, .006))) return [1, l];
-    for (const [g, l] of loi) if (x.some(q => gan(q, g))) return [0, l];
+    const nhacLoi = Web.loiGanNhat(loi, x); if (nhacLoi) return [0, nhacLoi];
     if (o.gh === "min" && x.some(q => q > dung && q <= dung * 1.1)) return [0, (o.nhac ? "Lấy tròn lên là đúng hướng" : "Lấy tròn lên là đúng hướng khi chọn kích thước") + ", nhưng ô này cần giá trị tính được, trước khi làm tròn."];
     if (o.gh === "max" && x.some(q => q < dung && q >= dung * .9)) return [0, (o.nhac ? "Lấy tròn xuống là đúng hướng" : "Lấy tròn xuống là đúng hướng khi chọn trị số sử dụng") + ", nhưng ô này cần giá trị tính được, trước khi làm tròn."];
     return [0, x.some(q => gan(q, dung, .05)) ? "Gần đúng nhưng lệch quá 1%. Em kiểm tra lại phép tính, chú ý không làm tròn số trung gian quá sớm." : "Chưa đúng. Em xem lại công thức và đơn vị."];

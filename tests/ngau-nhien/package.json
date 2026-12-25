@@ -1,0 +1,7 @@
+{
+  "name": "bo-do-ngau-nhien",
+  "private": true,
+  "description": "Bộ dò lỗi bằng số liệu ngẫu nhiên. Web không dùng thư mục này. Chỉ tầng trình duyệt cần cài Playwright.",
+  "type": "module",
+  "devDependencies": { "playwright": "1.66.1" }
+}

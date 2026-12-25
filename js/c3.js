@@ -249,7 +249,7 @@ Với răng tiêu chuẩn (góc áp lực 20°, không dịch chỉnh), vành ph
 
 $$i_{12}=\frac{n_1}{n_2}=\pm\frac{Z_2}{Z_1}$$
 
-Đổi kiểu ăn khớp để thấy bánh 2 đổi chiều.`, hoi: ["Vành răng trong ăn khớp với bánh nhỏ. Hai bánh quay thế nào?", ["Cùng chiều", 1, "Đúng. Ăn khớp trong, dấu cộng."], ["Ngược chiều", 0, "Đó là ăn khớp ngoài."]], so: (v, r) => ({ ct: [`i_{12}=${v.k ? "+" : "-"}\\frac{${v.z2}}{${v.z1}}${nb(r.i)}`, `n_2=\\frac{n_1}{i_{12}}=${v.k ? "" : "-"}${ng(v.n)}\\cdot\\frac{${v.z1}}{${v.z2}}${nb(v.n / r.i)}\\;\\text{vòng/phút}`], loi: v.n ? (v.k ? "Cùng dấu với $n_1$: quay cùng chiều." : "Trái dấu với $n_1$: quay ngược chiều.") : "" }) },
+Đổi kiểu ăn khớp để thấy bánh 2 đổi chiều.`, hoi: ["Vành răng trong ăn khớp với bánh nhỏ. Hai bánh quay thế nào?", ["Cùng chiều", 1, "Đúng. Ăn khớp trong, dấu cộng."], ["Ngược chiều", 0, "Đó là ăn khớp ngoài."]], so: (v, r) => ({ ct: [`i_{12}=${v.k ? "+" : "-"}\\frac{${v.z2}}{${v.z1}}${nb(r.i)}`, `n_2=\\frac{n_1}{i_{12}}=${v.k || !v.n ? "" : "-"}${ng(v.n)}\\cdot\\frac{${v.z1}}{${v.z2}}${nb(v.n / r.i)}\\;\\text{vòng/phút}`], loi: v.n ? (v.k ? "Cùng dấu với $n_1$: quay cùng chiều." : "Trái dấu với $n_1$: quay ngược chiều.") : "" }) },
         { ten: "Nối nhiều cặp", keo: ["z1", "z2", "zp", "z3"], bai: String.raw`Muốn giảm tốc nhiều, em nối các cặp với nhau. Bánh 2 và bánh 2′ gắn **chung một trục** nên cùng tốc độ. Trong hình nhìn dọc trục, bánh 2′ và bánh 3 nằm ở mặt phẳng phía trước bánh 1 và bánh 2, nên trông như chồng lên nhau. Tỉ số truyền chung là **tích** của từng cặp:
 
 $$i_{1n}=(-1)^k\,\frac{\text{tích răng các bánh bị dẫn}}{\text{tích răng các bánh dẫn}}$$
