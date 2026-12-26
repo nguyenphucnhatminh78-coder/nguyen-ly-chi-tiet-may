@@ -243,15 +243,12 @@ G[11] = (b, v) => {
 };
 
 /* Chương 12. Trục: (12.2), (12.4), (12.5), (12.7); chỗ rãnh then thêm 7%; σ₋₁ = 240 */
-G[12] = (b, v, day = DAY_TRUC) => {
+G[12] = (b, v) => {
   const Mz = N955 * v.N / v.n, P = 2 * Mz / v.d, Pr = P * tg(20), l = v.a + v.b;
   const YC = Pr * v.a / l, YA = Pr - YC, XC = P * v.a / l, XA = P - XC, Mx = YA * v.a, My = XA * v.a, Mu = Math.sqrt(Mx * Mx + My * My), Mtd = Math.sqrt(Mu * Mu + .75 * Mz * Mz), us = UNG_SUAT_TRUC[v.vl], dB = (Mtd / (.1 * us)) ** (1 / 3), dT = dB * 1.07, dSo = v.C * (v.N / v.n) ** (1 / 3);
   const trongBang = BANG_WX.some(h => h[0] === v.D), W = v.ks === 2 ? noiSuy(BANG_WX, v.D) : .1 * v.D ** 3, sb = Mu / W, eps = noiSuy(BANG_EPS, v.D), ks = K_SIGMA[v.ks], ns = SG(240 / (ks / eps * sb));
-  const cSo = nhoNhat(day, dSo) ?? 160, cB = nhoNhat(day, dT) ?? 160;
-  // Web bỏ 10,5 và 11,5 khỏi dãy khi chọn d, còn tab Giáo trình (mục 12.2) có hai số này: để thầy Minh quyết, không tính là lỗi tính toán
-  const dayWeb = day.filter(x => x !== 10.5 && x !== 11.5), khacBiet = day === DAY_TRUC && (nhoNhat(dayWeb, dSo) !== cSo || nhoNhat(dayWeb, dT) !== cB) ? { muc: "12.2", q: () => G[12](b, v, dayWeb), vi: `dãy đường kính ở mục 12.2 có 10,5 và 11,5; theo dãy đó d sơ bộ chọn ${cSo} mm, d_B chọn ${cB} mm; web bỏ hai số này nên chọn ${nhoNhat(dayWeb, dSo) ?? 160} mm và ${nhoNhat(dayWeb, dT) ?? 160} mm` } : undefined;
+  const cSo = nhoNhat(DAY_TRUC, dSo) ?? 160, cB = nhoNhat(DAY_TRUC, dT) ?? 160;
   return {
-    khacBiet,
     tinh: { Mu, eps, W, M: Mz, P, Pr, YA, YC, XA, XC, Mx, My, Mt: Mtd, s: us, dB, dT, dC: cB, so: dSo, ks, sb, ns },
     ky: { M_z: b === 0 && v.kieu !== 2 ? 0 : Mz, P, P_r: Pr, Y_A: YA, Y_C: YC, X_A: XA, X_C: XC, M_x: Mx, M_y: My, M_u: Mu, "M_tđ": Mtd, d: b === 1 ? cSo : v.D, d_B: cB, "\\varepsilon_\\sigma": eps, "k_\\sigma": ks, "\\sigma_bđ": sb, "n_\\sigma": ns, W_x: W },
     khac: b === 1 ? [dSo, cSo] : b === 2 ? [Pr, 0] : b === 4 ? [dB, dT, cB] : b === 5 ? [1.5, 2.5, K_RD[v.ks]] : [],
