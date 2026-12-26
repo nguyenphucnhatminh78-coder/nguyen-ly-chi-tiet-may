@@ -115,6 +115,10 @@ H[11] = (web, b, v, kq, q, E, L, tuy) => {
     thanhChon(E, String(q.tinh["h.0"] ?? "").replace(".", ","), L);
     const Nt = parseFloat(E.find(e => /^Nt\s/.test(e.chu || ""))?.chu.replace(/^\D+/, "").replace(",", "."));
     for (const e of E.filter(e => e.ten === "rect")) { const c = E.find(t => t.chu !== undefined && t.p[1] > e.y && t.p[1] < e.y + e.h + 2 && t.p[0] > e.x + e.w), x = parseFloat(c?.chu.replace(",", ".")), dat = e.ke.stroke === "#008246"; if (x > 0 && (dat ? x < Nt : x >= Nt)) L.push(`thanh tô ${dat ? "đạt" : "không đạt"} nhưng số in là [N] = ${c.chu}, Nt = ${Nt}`); }
+    // Đường N_t: đứng đúng phía của từng thanh, và dừng bên trái các dòng chữ ở cột phải (bề rộng chữ cỡ 14 đo trên trình duyệt: 107 và 87 đơn vị)
+    const X = E.find(e => e.ten === "path" && e.d?.length === 2 && e.d[0].p[1] === 28 && e.d[1].p[1] === 228)?.d[0].p[0]; if (X === undefined) return void L.push("không thấy đường N_t trên hình");
+    for (const e of E.filter(e => e.ten === "rect" && e.w > 3)) if (e.ke.stroke === "#008246" ? X > e.x + e.w + .15 : X < e.x + e.w - .15) L.push(`đường N_t ở x = ${X} không đúng phía của thanh dài tới ${(e.x + e.w).toFixed(1)}`);
+    for (const e of E) { const w = { "chưa có số liệu": 107, "không dùng": 87 }[e.chu]; if (w && X + 1.2 > e.p[0] - w) L.push(`đường N_t (x = ${X}) đi vào chữ "${e.chu}"`); }
   }
 };
 /* Biểu đồ thanh ngang: thanh tô đậm (#8fd0ab) phải ở đúng hàng của cỡ được chọn; độ dài tỉ lệ với số ghi bên phải */

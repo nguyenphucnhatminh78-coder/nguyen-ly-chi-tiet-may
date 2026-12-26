@@ -32,6 +32,7 @@
   { "chuong": 12, "buoc": 6, "soLieu": { "D": 63, "ks": 0 }, "vi": "mục 1.2, màn 390: câu trong ngoặc bị cắt mép phải" },
   { "chuong": 6, "buoc": 5, "soLieu": { "N": 15, "n": 840, "d": 62, "l": 2 }, "vi": "cần l ≥ 10,002 in thành 10, dòng sau thành 10 < 10" },
   { "chuong": 7, "buoc": 5, "soLieu": { "P": 1, "n": 12, "f": 0.16, "d": 4 }, "vi": "V = 781,25 nằm đúng ranh giới làm tròn: in 781,3" },
-  { "chuong": 2, "buoc": 4, "soLieu": { "a": 90, "w": 10, "r": 300, "l": 380 }, "vi": "φ = 90°: v_C bằng đúng v_B mà ghi nhanh hơn B" }
+  { "chuong": 2, "buoc": 4, "soLieu": { "a": 90, "w": 10, "r": 300, "l": 380 }, "vi": "φ = 90°: v_C bằng đúng v_B mà ghi nhanh hơn B" },
+  { "chuong": 11, "buoc": 6, "soLieu": { "z1": 9, "z2": 22, "n": 1100, "N": 14, "a": 800, "k": 26 }, "vi": "đêm 26/12, seed 20261226390443, màn 390: đường N_t đi qua chữ \"chưa có số liệu\" và chạm \"không dùng\"" }
  ]
 }
