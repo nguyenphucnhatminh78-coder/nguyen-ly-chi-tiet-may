@@ -83,6 +83,8 @@ Muốn đổi thì sửa hai dòng `SO_TINH` và `SO_TRINH_DUYET` ở đầu t�
 
 **Bảng cộng dồn** nằm ở nhánh `ket-qua-do` (tệp `README.md`, `bang.csv`, thư mục `dem/<ngày>`). Nhánh này không gộp vào `main`, nên trang của sinh viên không bị dựng lại mỗi đêm. Chạy lại trong cùng một ngày thì dùng đúng seed của ngày đó, nên dòng của ngày đó được thay chứ không cộng hai lần; bản cũ vẫn còn trong lịch sử của nhánh.
 
+**Thử đủ tải trước khi gộp:** ghi `[chay-dem]` trong lời ghi commit cuối của một nhánh rồi đẩy lên. Lần chạy đó giống một đêm nhưng không ghi vào bảng cộng dồn và không mở Issue.
+
 **Quyền:** mặc định chỉ đọc. Riêng việc ghi nhánh `ket-qua-do` có `contents: write`, riêng việc báo Issue có `issues: write`.
 
 **Lịch đêm chỉ chạy khi tệp `bo-do-dem.yml` đã nằm trên nhánh `main`.** Muốn chạy ngay: tab **Actions** → **Bộ dò hằng đêm** → **Run workflow**.
