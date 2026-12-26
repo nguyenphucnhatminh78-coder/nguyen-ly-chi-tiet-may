@@ -114,7 +114,7 @@
         + ang(x1, r1, d.a1) + ang(x1, r1, d.b1) + ang(x2, r2, d.a2) + ang(x2, r2, d.b2) + cung(x1, y, r1 + 16, d.d, d.u + 2 * Math.PI, { s: M.gia, w: 2.2, m: m.ink }) + T(x1 - r1 - 28, y + 58, sub("α", "1"), { c: M.gia, b: 1 })
         + cung(x2, y, r2 + 16, d.u, d.d, { s: M.gia, w: 2.2, m: m.ink }) + T(x2 + r2 + 34, y - 26, sub("α", "2"), { c: M.gia, b: 1 })
         + L(`M${x1} ${y}L${x2} ${y - (r2 - r1) / Math.cos(d.b)}`, { s: M.phu, w: 1.3, d: "5 4" }) + cung(x1, y, 120, -d.b, 0, { s: M.phu, w: 1.6 }) + T(x1 + 134, y - 10, "β", { c: M.phu, b: 1 })
-        + T(d.a1[0] + 14, d.a1[1] - 16, "A") + T(d.a2[0] - 22, d.a2[1] - 6, "B") + T(d.b2[0] - 22, d.b2[1] + 18, "C") + T(d.b1[0] + 14, d.b1[1] + 26, "D")
+        + T(d.a1[0] + 28, d.a1[1] - 17, "A") + T(d.a2[0] - 22, d.a2[1] - 6, "B") + T(d.b2[0] - 22, d.b2[1] + 18, "C") + T(d.b1[0] + 14, d.b1[1] + 26, "D")
         + L(`M${x1} 284H${x2}`, { w: 1.2, m: m.hai }) + T((x1 + x2) / 2, 304, "khoảng cách trục A", { b: 1 }) + nen(T(x1 + 9, y + 24, sub("D", "1"), { b: 1 })) + T(x2 + 40, y + 46, sub("D", "2"), { a: "start", b: 1 });
     }),
     "8.15": () => khung(500, 250, "Lực trên hai nhánh đai tại bánh dẫn", m => {

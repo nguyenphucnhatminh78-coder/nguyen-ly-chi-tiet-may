@@ -67,8 +67,8 @@
           if (b === 3) g += L(`M${-bb / 2} ${-R0}V${-R0 + t1}`, { s: M.dan, w: 5 }) + L(`M${bb / 2} ${y}V${-R0}`, { s: M.dan, w: 5 });
           g += "</g>";
           // then phóng to nhìn cạnh, dài theo l
-          const x0 = 262, W = Math.min(90, 12 + r.l * .42), hh = Math.max(8, r.h * 2);
-          if (b >= 2) g += R(x0, 60, W, hh, { f: m.vang }) + (b === 2 || b === 4 ? L(`M${x0 - 4} ${60 + hh * .42}H${x0 + W + 4}`, { s: M.dan, w: 2, d: "4 3" }) : "") + T(x0 + W / 2, 52, "nhìn cạnh") + L(`M${x0} ${76 + hh}H${x0 + W}`, { ...KT, m: hai(m) }) + T(x0 + W / 2, 94 + hh, "l = " + r.l + " mm");
+          const x0 = 262, W = Math.min(90, 12 + r.l * .42), hh = Math.max(8, r.h * 2), xc = Math.max(x0 + W / 2, 286);   // then ngắn: chữ lùi sang phải, không chạm vành bánh răng
+          if (b >= 2) g += R(x0, 60, W, hh, { f: m.vang }) + (b === 2 || b === 4 ? L(`M${x0 - 4} ${60 + hh * .42}H${x0 + W + 4}`, { s: M.dan, w: 2, d: "4 3" }) : "") + T(xc, 52, "nhìn cạnh") + L(`M${x0} ${76 + hh}H${x0 + W}`, { ...KT, m: hai(m) }) + T(xc, 94 + hh, "l = " + r.l + " mm");
           else g += V.nhan(cx, cy, 262, 176, "trục") + V.nhan(cx + 70, cy + 60, 262, 210, "bánh răng") + T(300, 60, "then", { c: "#8a6414", b: 1 }) + T(300, 80, `${r.b} × ${r.h} mm`);
           return g;
         }, { tuDo: 1 });

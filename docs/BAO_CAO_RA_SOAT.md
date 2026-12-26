@@ -91,13 +91,7 @@ Không đổi công thức, trị số bảng, đáp số tab Làm bài và nộ
 
 ## 4. Chờ thầy Minh quyết
 
-**Dãy đường kính trục, mục 12.2.** Tab Giáo trình ghi dãy "10; 10,5; 11; 11,5; 12; 13; …". Mô phỏng chương 12 không có 10,5 và 11,5; khác nhau hiện ra nhiều nhất ở bước 2 và bước 5.
-
-| Ví dụ | Theo dãy trong giáo trình | Web đang làm |
-|---|---|---|
-| N = 1 kW, n = 1 260 vòng/phút, C = 120: d ≥ 11,1 mm | chọn 11,5 mm | chọn 12 mm |
-
-Trong 2 688 583 số liệu chạy đêm thử có khoảng 600 ca khác nhau vì chỗ này (605 và 615 ca ở hai đêm). Web chọn số lớn hơn nên vẫn đủ bền. Chưa sửa: hoặc thêm hai số vào mô phỏng, hoặc giữ nguyên và ghi chú.
+**Dãy đường kính trục, mục 12.2.** Thầy Minh đã quyết ngày 26/12: thêm 10,5 và 11,5 vào mô phỏng. Đã làm ở bản d11, xem mục 6.
 
 **Lời giải ở tab Làm bài, bấm lại theo số đã in thì lệch chữ số cuối.** Đáp số để chấm vẫn đúng, đây chỉ là cách làm tròn khi in. Chưa sửa vì yêu cầu là không đổi tab Làm bài.
 
@@ -115,8 +109,26 @@ Trong 2 688 583 số liệu chạy đêm thử có khoảng 600 ca khác nhau v�
 - **Chưa đo trên Safari (iPhone) và Firefox.** Chỉ đo bằng Chromium, có bật chế độ di động cho hai cỡ điện thoại.
 - **Chưa kiểm nội dung tab Giáo trình và Tra cứu** so với bản in; hai tab này chỉ được đo bố cục. Lời giải đối chứng cũng viết theo tab Giáo trình.
 - **Hình máy ở trang chủ** không nằm trong 14 chương nên không được dò.
-- **Lịch chạy đêm chưa tự chạy lần nào:** GitHub chỉ chạy lịch khi tệp đã nằm trên `main`. Đã chạy thử đủ tải từ nhánh này. Việc mở Issue mới được chạy ở chế độ in thử, chưa mở Issue thật nào.
+- **Lịch chạy đêm** đã tự chạy lần đầu đêm 26/12 và mở Issue #9, xem mục 6.
 - **Quy tắc "đỏ thì không được gộp"** chưa bật, thầy Minh tự bật theo `docs/NGAU-NHIEN.md`.
+
+## 6. Bản 2026.12.26-d11
+
+**Trục 10,5 và 11,5 mm.** Dãy đường kính của mô phỏng chương 12 nay có đủ 47 cỡ như mục 12.2 của giáo trình (bản in trang 159). So cả dãy thì trước đó chỉ thiếu đúng hai cỡ này. Ví dụ N = 1 kW, n = 1 260 vòng/phút, C = 120: d ≥ 11,1 mm nay chọn 11,5 thay cho 12. Chỉ các ca có d tính được từ 10 đến 10,5 hoặc từ 11 đến 11,5 mm mới đổi cỡ chọn. 343 đáp số ở tab Làm bài không đổi.
+
+**Đêm dò đầu tiên (26/12, bản d10):** 2 688 583 số liệu tính toán và 80 506 lần gõ, 0 lỗi; 237 556 số liệu trên trình duyệt, 1 lỗi: ở chương 11 bước 6, đường N_t đi qua chữ "chưa có số liệu". 607 ca "chờ thầy quyết" đều là hai cỡ trục nói trên.
+
+**Số 0 của nhóm 2.5c ở mục 2 là chưa đủ.** Cách đo năm điểm trong mỗi nhãn để lọt nét đứng mảnh, nên lỗi ở chương 11 chỉ bị bắt nhờ may. Nay đo 17 điểm với nhãn dài, 11 điểm với nhãn ngắn. Đo lại bản d10 theo cách mới thì thấy thêm các chỗ dưới đây, đều đã sửa bằng cách dời chữ hoặc đổi tỉ lệ vẽ, trị số không đổi:
+
+| Chỗ | Lỗi |
+|---|---|
+| Chương 2 bước 1 | số 2 trên thanh truyền chạm điểm M khi r gần bằng l |
+| Chương 6 bước 3, 4, 5 | chữ "l = … mm" chạm vành bánh răng khi then ngắn |
+| Chương 11 bước 6 | đường N_t đi qua "chưa có số liệu", "không dùng" khi N_t lớn (412 trong 20 000 số liệu) |
+| Chương 13 bước 5 | điểm đỏ chạm số trên trục đứng khi Q nhỏ |
+| Hình 8.14 | đường tâm đi qua chữ A |
+
+**Chạy thử đủ tải trên bản d11** (cùng seed với đêm 26/12): 2 688 583 số liệu tính toán, 80 506 lần gõ đáp số, 237 564 số liệu ở 4 cỡ màn hình: 0 lỗi, không còn ca nào chờ quyết. 27 lỗi cài thử vẫn bị bắt đủ.
 
 ## Phụ lục A. 27 lỗi cài thử
 

@@ -7,7 +7,7 @@
     eq = (x, k = 0) => Math.abs(x - Math.round(x * 10 ** k) / 10 ** k) <= 1e-9 * Math.max(1, Math.abs(x)) ? "=" : "\\approx",
     k1 = (x, k = 1) => { const [a, b] = Web.so(x, k).split(","); return a.replace(/\B(?=(\d{3})+$)/g, "\\,") + (b ? "{,}" + b : ""); },
     kg = (x, n = 5) => Math.min(4, Math.max(0, n - 1 - Math.floor(Math.log10(Math.abs(x) || 1)))), g = (x, n = 5) => k1(x, kg(x, n)), /* g: giữ ít nhất 5 chữ số có nghĩa để phép thế số đọc lại được */ kk = x => String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g, "\\,"), kt = x => String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g, "\u202f");
-  const TC = [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 28, 30, 32, 34, 36, 38, 40, 42, 45, 48, 50, 52, 55, 60, 63, 65, 70, 80, 85, 95, 100, 105, 110, 120, 125, 130, 140, 150, 160], chon = d => TC.find(x => x >= d) || 160;
+  const TC = [10, 10.5, 11, 11.5, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 28, 30, 32, 34, 36, 38, 40, 42, 45, 48, 50, 52, 55, 60, 63, 65, 70, 80, 85, 95, 100, 105, 110, 120, 125, 130, 140, 150, 160], chon = d => TC.find(x => x >= d) || 160, chonT = d => goc(chon(d)).replace(",", "{,}");   // dãy đường kính ở mục 12.2; chonT: viết trong công thức
   // ---- bút vẽ mặt cắt ----
   function truc(V, m, x, y, s, o = {}) { // s: [[bán kính, dài], ...]
     let q = "", X = x; const v = 4;
@@ -114,7 +114,7 @@
           }
           if (b === 1) {
             const R = Math.min(78, r.so * .8), y = 116;
-            return V.L(`M50 ${y - R}H270A${V.f(R * .3)} ${V.f(R)} 0 0 1 270 ${y + R}H50A${V.f(R * .3)} ${V.f(R)} 0 0 1 50 ${y - R}Z`, { f: m.thep, w: 1.7 }) + `<ellipse cx="50" cy="${y}" rx="${V.f(R * .3)}" ry="${V.f(R)}" fill="#e3e9f2" stroke="${M.ink}" stroke-width="1.6"/>` + [-1, 0, 1].map(i => V.L(`M60 ${V.f(y + i * R * .6)}Q160 ${V.f(y + i * R * .6 + 26)} 268 ${V.f(y + i * R * .6 - 4)}`, { s: M.org, w: 1.3, d: "6 4" })).join("") + V.quay(24, y, 20, 1.9, 4.4, m, { s: M.org, m: m.org }) + V.quay(318, y, 20, -1.2, 1.3, m, { s: M.org, m: m.org }) + V.do(200, y - R, 200, y + R, "d", m, { dx: 14, dy: 5, b: 1, i: 1 }) + T(180, 226, `${V.sub("M", "z")}\u00a0= ${vs(r.M)} N·mm`, { b: 1, c: "#b85f0c" }) + T(180, 256, `d ≥ ${vs(r.so, 1)} mm, chọn ${chon(r.so)} mm`, { b: 1 });
+            return V.L(`M50 ${y - R}H270A${V.f(R * .3)} ${V.f(R)} 0 0 1 270 ${y + R}H50A${V.f(R * .3)} ${V.f(R)} 0 0 1 50 ${y - R}Z`, { f: m.thep, w: 1.7 }) + `<ellipse cx="50" cy="${y}" rx="${V.f(R * .3)}" ry="${V.f(R)}" fill="#e3e9f2" stroke="${M.ink}" stroke-width="1.6"/>` + [-1, 0, 1].map(i => V.L(`M60 ${V.f(y + i * R * .6)}Q160 ${V.f(y + i * R * .6 + 26)} 268 ${V.f(y + i * R * .6 - 4)}`, { s: M.org, w: 1.3, d: "6 4" })).join("") + V.quay(24, y, 20, 1.9, 4.4, m, { s: M.org, m: m.org }) + V.quay(318, y, 20, -1.2, 1.3, m, { s: M.org, m: m.org }) + V.do(200, y - R, 200, y + R, "d", m, { dx: 14, dy: 5, b: 1, i: 1 }) + T(180, 226, `${V.sub("M", "z")}\u00a0= ${vs(r.M)} N·mm`, { b: 1, c: "#b85f0c" }) + T(180, 256, `d ≥ ${vs(r.so, 1)} mm, chọn ${goc(chon(r.so))} mm`, { b: 1 });
           }
           const L = 230, k = L / (v.a + v.b), xA = 44, xB = xA + v.a * k, xC = xA + L, xD = xC + 56;
           if (b === 2) {
@@ -130,7 +130,7 @@
           }
           if (b === 4) {
             const q = Math.min(1.1, 74 / r.dC), y = 104, R = r.dC / 2 * q * 1.6, e = Math.min(.92, 1);
-            return truc(V, m, 36, y, [[R * .85, 60], [R * 1.25, 10], [R, 110], [R * .85, 56], [R * .72, 58]]) + rt(V, 118, y, 80, Math.max(10, R * .5)) + V.do(172, y - R, 172, y + R, "", m) + T(214, y - R - 10, "B", { b: 1 }) + T(180, 208, `cần tối thiểu ${vs(r.dB, 2)} mm`, {}) + T(180, 232, `rãnh then: thêm 7% thành ${vs(r.dT, 2)} mm`, {}) + T(180, 258, `chọn tiêu chuẩn ${r.dC} mm`, { b: 1, c: M.green });
+            return truc(V, m, 36, y, [[R * .85, 60], [R * 1.25, 10], [R, 110], [R * .85, 56], [R * .72, 58]]) + rt(V, 118, y, 80, Math.max(10, R * .5)) + V.do(172, y - R, 172, y + R, "", m) + T(214, y - R - 10, "B", { b: 1 }) + T(180, 208, `cần tối thiểu ${vs(r.dB, 2)} mm`, {}) + T(180, 232, `rãnh then: thêm 7% thành ${vs(r.dT, 2)} mm`, {}) + T(180, 258, `chọn tiêu chuẩn ${goc(r.dC)} mm`, { b: 1, c: M.green });
           }
           // mỏi
           const x = 78, y = 82, R = Math.min(58, 18 + v.D * .6), a = 1.8 * t, rd = v.ks === 2 ? R - 13 : R, sx = rd * Math.cos(a - PI / 2), sy = rd * Math.sin(a - PI / 2), am = 40 * Math.min(1, r.sb / 60 + .25), gx = 170, gy = 82;
@@ -151,7 +151,7 @@ $$d\ge C\,\sqrt[3]{\frac Nn}$$
 
 $C=100\div130$ với thép tốt ($[\tau]=30\div35$), $C=150\div170$ khi lấy ứng suất thấp cho an toàn. Tính đúng theo $C=\sqrt[3]{9{,}55\cdot10^6/(0{,}2[\tau])}$ thì được $C\approx111\div117$ và $C\approx134\div168$; các khoảng trên là số làm tròn của giáo trình.
 
-Trục quay càng **chậm** càng phải **to**, vì cùng công suất thì mômen lớn hơn.`, hoi: ["Trong hộp giảm tốc, trục nào to nhất?", ["Trục vào, quay nhanh", 0, "Quay nhanh thì mômen nhỏ."], ["Trục ra, quay chậm", 1, "Đúng. $M_z=9\\,550\\,000\\,N/n$, $n$ nhỏ thì $M_z$ lớn."]], so: (v, r) => [`M_z=\\frac{9\\,550\\,000\\cdot ${d2(v.N, 1)}}{${v.n}}${eq(r.M)}${kk(r.M)}\\;\\text{N·mm}`, `d\\ge ${v.C}\\sqrt[3]{\\frac{${d2(v.N, 1)}}{${v.n}}}\\approx${d2(r.so, 2)}\\;\\text{mm}\\;\\Rightarrow\\;\\text{chọn}\\;${chon(r.so)}\\;\\text{mm}`] },
+Trục quay càng **chậm** càng phải **to**, vì cùng công suất thì mômen lớn hơn.`, hoi: ["Trong hộp giảm tốc, trục nào to nhất?", ["Trục vào, quay nhanh", 0, "Quay nhanh thì mômen nhỏ."], ["Trục ra, quay chậm", 1, "Đúng. $M_z=9\\,550\\,000\\,N/n$, $n$ nhỏ thì $M_z$ lớn."]], so: (v, r) => [`M_z=\\frac{9\\,550\\,000\\cdot ${d2(v.N, 1)}}{${v.n}}${eq(r.M)}${kk(r.M)}\\;\\text{N·mm}`, `d\\ge ${v.C}\\sqrt[3]{\\frac{${d2(v.N, 1)}}{${v.n}}}\\approx${d2(r.so, 2)}\\;\\text{mm}\\;\\Rightarrow\\;\\text{chọn}\\;${chonT(r.so)}\\;\\text{mm}`] },
         { ten: "Phản lực", keo: ["a", "b", "d"], bai: String.raw`Bánh răng trụ răng thẳng đường kính $d$ nhận mômen $M_z$, sinh ra hai lực vuông góc nhau:
 
 $$P=\frac{2M_z}{d}\qquad P_r=P\operatorname{tg}20^\circ$$
@@ -184,7 +184,7 @@ $$d\ge\sqrt[3]{\frac{M_\text{tđ}}{0{,}1\,[\sigma]_u}}$$
 
 Kết quả là đường kính **nhỏ nhất** phải có. Chỗ có rãnh then: tăng thêm **7%**. Cuối cùng chọn số tiêu chuẩn **không nhỏ hơn** số vừa tính.
 
-Mẹo nhớ hệ số: **uốn 0,1, xoắn 0,2**.`, hoi: ["Tính ra $d\\ge36{,}4$ mm, chỗ đó có rãnh then. Lấy bao nhiêu?", ["38 mm", 0, "$36{,}4\\cdot1{,}07\\approx38{,}95$ mm, lớn hơn 38 mm nên 38 mm không đủ."], ["40 mm", 1, "Đúng. Cần ít nhất $38{,}95$ mm, số tiêu chuẩn kế tiếp là 40 mm."]], so: (v, r) => { const k = Web.duSo({ M: [r.Mt, 0], dB: [r.dB, 3], dT: [r.dT, 3] }, [["dT", q => q.dB * 1.07], ["dB", q => can3(q.M / (.1 * r.s))]]); return [`M_\\text{tđ}=\\sqrt{M_x^2+M_y^2+0{,}75M_z^2}\\approx${k1(r.Mt, k.M)}\\;\\text{N·mm}`, `d_B\\ge\\sqrt[3]{\\frac{${k1(r.Mt, k.M)}}{0{,}1\\cdot ${r.s}}}\\approx${d2(r.dB, k.dB)}\\;\\text{mm}`, `\\text{rãnh then: }${d2(r.dB, k.dB)}\\cdot1{,}07\\approx${d2(r.dT, k.dT)}\\;\\Rightarrow\\;\\text{chọn}\\;d_B=${r.dC}\\;\\text{mm}`]; } },
+Mẹo nhớ hệ số: **uốn 0,1, xoắn 0,2**.`, hoi: ["Tính ra $d\\ge36{,}4$ mm, chỗ đó có rãnh then. Lấy bao nhiêu?", ["38 mm", 0, "$36{,}4\\cdot1{,}07\\approx38{,}95$ mm, lớn hơn 38 mm nên 38 mm không đủ."], ["40 mm", 1, "Đúng. Cần ít nhất $38{,}95$ mm, số tiêu chuẩn kế tiếp là 40 mm."]], so: (v, r) => { const k = Web.duSo({ M: [r.Mt, 0], dB: [r.dB, 3], dT: [r.dT, 3] }, [["dT", q => q.dB * 1.07], ["dB", q => can3(q.M / (.1 * r.s))]]); return [`M_\\text{tđ}=\\sqrt{M_x^2+M_y^2+0{,}75M_z^2}\\approx${k1(r.Mt, k.M)}\\;\\text{N·mm}`, `d_B\\ge\\sqrt[3]{\\frac{${k1(r.Mt, k.M)}}{0{,}1\\cdot ${r.s}}}\\approx${d2(r.dB, k.dB)}\\;\\text{mm}`, `\\text{rãnh then: }${d2(r.dB, k.dB)}\\cdot1{,}07\\approx${d2(r.dT, k.dT)}\\;\\Rightarrow\\;\\text{chọn}\\;d_B=${chonT(r.dT)}\\;\\text{mm}`]; } },
         { ten: "Vì sao trục gãy mỏi", keo: ["D", "ks"], bai: String.raw`Lực đứng yên nhưng trục **quay**. Một điểm trên mặt trục lúc ở dưới bị **kéo**, lúc ở trên bị **nén**. Mỗi vòng quay là một lần đổi chiều ứng suất, như bẻ qua bẻ lại cọng kẽm: đó là ứng suất **thay đổi đối xứng**.
 
 Ở rãnh then, chỗ đổi bậc, dòng ứng suất bị dồn lại nên ứng suất **cục bộ** ở đáy rãnh, góc lượn lớn hơn nhiều so với ứng suất danh nghĩa $M_u/W_x$. Giáo trình kể đến điều này bằng **hệ số tập trung ứng suất** $k_\sigma$. Vì vậy vết nứt mỏi thường bắt đầu ở đó, dù tiết diện ở đó chưa chắc là nhỏ nhất.

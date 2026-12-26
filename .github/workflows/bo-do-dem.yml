@@ -7,8 +7,8 @@ on:
     inputs:
       so_tinh: { description: "Số liệu mỗi bước, tầng tính toán", default: "50000" }
       so_trinh_duyet: { description: "Số liệu mỗi bước, tầng trình duyệt", default: "1000" }
-  push:                             # chạy thử khi sửa chính tệp này: ghi [chay-dem] trong lời ghi commit; Issue chỉ in thử, không mở
-    branches: [bo-do-ngau-nhien]
+  push:                             # chạy thử đủ tải trên một nhánh trước khi gộp: ghi [chay-dem] trong lời ghi commit; không ghi bảng cộng dồn, Issue chỉ in thử
+    branches-ignore: [main, ket-qua-do]
 permissions:
   contents: read
 concurrency:
@@ -87,6 +87,7 @@ jobs:
         env:
           CAN_CO: dem-tinh,dem-trinh-duyet-1,dem-trinh-duyet-2,dem-trinh-duyet-3,dem-trinh-duyet-4,dem-trinh-duyet-5,dem-trinh-duyet-6,dem-trinh-duyet-7,dem-trinh-duyet-8
       - name: Đẩy lên ket-qua-do
+        if: github.event_name != 'push'   # lần chạy thử không được đè lên dòng của đêm thật
         run: |
           cd ../ket-qua-do
           git add -A
