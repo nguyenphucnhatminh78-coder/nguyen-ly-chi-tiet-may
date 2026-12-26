@@ -19,7 +19,7 @@ window.__DO = (() => {
   const chuGoc = e => { const c = e.cloneNode(true); $$(".katex", c).forEach(k => { k.replaceWith(k.querySelector("annotation")?.textContent || k.textContent); }); return c.textContent.replace(/\{?\\char"([0-9A-F]+)\}?/g, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/\\displaystyle\s*/g, ""); };
 
   /* ---- Nhãn trong một SVG ---- */
-  const DIEM = [[.5, .5], [.2, .35], [.8, .35], [.2, .65], [.8, .65], ...[.06, .13, .27, .34, .41, .46, .57, .64, .71, .87, .94].map(u => [u, .5]), [.78, .5]];
+  const DIEM = [[.5, .5], [.2, .35], [.8, .35], [.2, .65], [.8, .65], ...[.27, .34, .42, .58, .66, .73, .05, .12, .19, .81, .88, .95].map(u => [u, .5])];   // sáu điểm cuối nằm sát mép, chỉ dùng cho nhãn dài
   const bac = getComputedStyle, mo = (c, o) => !c || c === "none" || c === "transparent" || /rgba\([^)]*,\s*0\)/.test(c) || +o === 0;
   function doNhan(svg, L, them = {}) {
     const S = svg.getBoundingClientRect(), T = $$("text", svg).filter(t => t.textContent.trim() && bac(t).visibility !== "hidden").map(t => {
@@ -42,8 +42,9 @@ window.__DO = (() => {
     // Nét gạch qua chữ: 5 điểm trong hộp, thêm 12 điểm rải ngang giữa chữ (nét đứng mảnh hay lọt giữa 5 điểm), đi từ lớp trên xuống
     for (const a of T) {
       const vien = !mo(bac(a.t).stroke, 1) && parseFloat(bac(a.t).strokeWidth) >= 2 && /stroke/.test(bac(a.t).paintOrder);   // chữ có viền trắng che nét bên dưới
-      for (const [u, k] of DIEM) {
-        const x = a.x + a.w * u, y = a.y + a.h * k; let duoi = false, trung = null;
+      const vm = vien ? parseFloat(bac(a.t).strokeWidth) / 2 * a.co / parseFloat(bac(a.t).fontSize) : 0, dai = a.w > 1.8 * a.co;   // hộp của chữ có viền tính cả viền: bớt phần viền
+      for (const [u, k] of dai ? DIEM : DIEM.slice(0, 11)) {
+        const x = a.x + vm + (a.w - 2 * vm) * u, y = a.y + a.h * k; let duoi = false, trung = null;
         for (const e of document.elementsFromPoint(x, y)) {
           if (!svg.contains(e) || e === svg) { if (e === svg) break; continue; }
           if (e === a.t || a.t.contains(e)) { duoi = true; if (vien) break; continue; }
