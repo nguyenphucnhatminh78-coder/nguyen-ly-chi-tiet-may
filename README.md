@@ -2,10 +2,11 @@
 
 Nhánh này do GitHub Actions ghi, không gộp vào `main` và không ảnh hưởng trang của sinh viên. Cách đọc: `docs/NGAU-NHIEN.md` ở nhánh `main`.
 
-**Cộng dồn 5 đêm:** 13 442 915 số liệu tầng tính toán, 402 601 lần gõ đáp số, 1 187 804 số liệu tầng trình duyệt; 6 lỗi khoa học (2.3), 0 lỗi ô nhập (2.4), 1 lỗi hiển thị (2.5).
+**Cộng dồn 6 đêm:** 16 131 498 số liệu tầng tính toán, 483 133 lần gõ đáp số, 1 425 368 số liệu tầng trình duyệt; 6 lỗi khoa học (2.3), 0 lỗi ô nhập (2.4), 1 lỗi hiển thị (2.5).
 
 | Đêm | Bản | Tính toán | Lần gõ | Trình duyệt | Lỗi 2.3 | Lỗi 2.4 | Lỗi 2.5 | Không tách được | Chờ thầy quyết | Máy không nộp kết quả |
 |---|---|---|---|---|---|---|---|---|---|---|
+| [2026-12-30](https://github.com/nguyenphucnhatminh78-coder/nguyen-ly-chi-tiet-may/actions/runs/52638338868) | 2026.12.26-d11 | 2 688 583 | 80 532 | 237 564 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [2026-12-29](https://github.com/nguyenphucnhatminh78-coder/nguyen-ly-chi-tiet-may/actions/runs/52428722212) | 2026.12.26-d11 | 2 688 583 | 80 536 | 237 564 | 2 | 0 | 0 | 0 | 0 | 0 |
 | [2026-12-28](https://github.com/nguyenphucnhatminh78-coder/nguyen-ly-chi-tiet-may/actions/runs/52179768463) | 2026.12.26-d11 | 2 688 583 | 80 517 | 237 564 | 2 | 0 | 0 | 0 | 0 | 0 |
 | [2026-12-27](https://github.com/nguyenphucnhatminh78-coder/nguyen-ly-chi-tiet-may/actions/runs/52013643574) | 2026.12.26-d11 | 2 688 583 | 80 561 | 237 564 | 2 | 0 | 0 | 0 | 0 | 0 |
